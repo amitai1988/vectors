@@ -1,0 +1,345 @@
+<main id="app">
+<!-- 0 -->
+<div class="screen" data-t="פתיחה">
+  <h2>שיעור 2 · חיבור, חיסור וכפל בסקלר</h2>
+  <div class="step">
+    <div class="say"><div class="bub">בשיעור הקודם הכרנו מהו וקטור — את ההגדרה שלו. <b>היום נלמד על פעולות חשבון עם וקטורים.</b></div></div>
+  </div>
+  <div class="step">
+    <svg class="ill" viewBox="0 0 360 132" aria-hidden="true">
+      <rect x="6" y="8" width="160" height="96" rx="16" fill="#EFF9F2"/><rect x="194" y="8" width="160" height="96" rx="16" fill="#FFF0F0"/>
+      <text x="86" y="64" text-anchor="middle" font-size="26" font-family="Rubik" fill="#26324A" direction="ltr">3 + 5 = 8</text>
+      <text x="86" y="92" text-anchor="middle" font-size="18" fill="#2E8B57">✓</text>
+      <g stroke-linecap="round" stroke-width="5"><line x1="212" y1="74" x2="246" y2="40" stroke="#2f5bea"/><line x1="268" y1="40" x2="300" y2="74" stroke="#d6336c"/></g>
+      <polygon points="250,36 236,40 246,50" fill="#2f5bea"/><polygon points="304,78 302,64 290,72" fill="#d6336c"/>
+      <text x="257" y="64" text-anchor="middle" font-size="24" font-family="Rubik" fill="#26324A">+</text>
+      <text x="330" y="66" text-anchor="middle" font-size="26" font-family="Rubik" fill="#c92a2a">= ?</text>
+      <text x="86" y="124" text-anchor="middle" font-size="14" fill="#5B6680">מספרים</text><text x="274" y="124" text-anchor="middle" font-size="14" fill="#5B6680">וקטורים</text>
+    </svg>
+    <p class="big1">וקטור <b>אינו מספר</b>.</p>
+    <p>מה זה בכלל "לחבר" שני חצים? לכן את פעולות החשבון צריך <b>להגדיר מחדש</b> — ולבדוק אילו חוקים ממשיכים לעבוד כמו עם מספרים רגילים.</p>
+  </div>
+  <div class="step">
+    <h3>מה נלמד היום</h3>
+    <div class="tiles">
+      <div><i>➕</i><b>חיבור</b><span>כלל המשולש וכלל המקבילית</span></div>
+      <div><i>⭕</i><b>וקטור האפס</b><span>מסלול שחוזר להתחלה</span></div>
+      <div><i>➖</i><b>חיסור</b><span>בעזרת הווקטור הנגדי</span></div>
+      <div><i>✖️</i><b>כפל במספר</b><span>מתיחה, כיווץ והיפוך</span></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="plan">
+      <div class="cls"><b>בכיתה, יחד</b>מסכים 1–3</div>
+      <div class="self"><b>לבד</b>מסכים 4–9, הסיכום והתרגול</div>
+    </div>
+    <div class="say"><div class="bub">בסוף כל מסך יש שאלה קצרה. עונים נכון — וממשיכים. ההתקדמות נשמרת, אפשר להמשיך גם מהבית.</div></div>
+  </div>
+</div>
+
+<!-- 1 -->
+<div class="screen" data-t="חיבור כמסע" data-w="w1">
+  <span class="badge cls">בכיתה</span>
+  <h2>חיבור וקטורים</h2>
+  <div class="step">
+    <div class="say"><div class="bub">מטיילת הולכת מ־ <span class="m">A</span> אל <span class="m">B</span>, ומשם אל <span class="m">C</span>. <b>איפה היא בסוף — ביחס ל־ <span class="m">A</span>?</b></div></div>
+  </div>
+  <div class="step">
+    <div class="widget" id="w1">
+      <div class="wt">שתי תזוזות ברצף — גררו את הנקודות</div>
+      <div class="slot"></div>
+      <div class="ctl"><button class="b pri" data-a="sum">הצגת התזוזה הכוללת</button><button class="b" data-a="rnd">מסלול חדש</button></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="step">
+    <p class="big1">התזוזה הכוללת היא <span class="v c-eq">AC</span>.</p>
+    <p>זו בדיוק ההגדרה של חיבור וקטורים. שני דברים חשובים בה:</p>
+    <div class="keypt"><b>1</b><div>התוצאה של חיבור וקטורים היא <b>וקטור</b> — לא מספר.</div></div>
+    <div class="keypt"><b>2</b><div>חיבור וקטורים מוגדר כאשר <b>תחילת הווקטור השני נמצאת על סוף הווקטור הראשון</b> ("ראש־זנב": הזנב של השני על הראש של הראשון).</div></div>
+    <div class="keypt"><b>3</b><div>הסכום הוא הווקטור שיוצא <b>מתחילת הראשון</b> ומגיע <b>לסוף השני</b>.</div></div>
+  </div>
+  <div class="step">
+    <div class="def"><span class="t">כלל המשולש</span>
+      <span class="m" style="font-size:20px"><span class="v c-vec">AB</span> + <span class="v c-vec2">BC</span> = <span class="v c-eq">AC</span></span></div>
+    <div class="say"><div class="bub">טריק לזכירה: האות שבאמצע (<span class="m">B</span>) "נעלמת".</div></div>
+  </div>
+  <div class="more">אפשר לזכור את זה כך: האות ה"פנימית" — <span class="m">B</span> — מופיעה בסוף הווקטור הראשון ובתחילת השני, ו"נעלמת" בסכום. למשל <span class="m"><span class="v">PQ</span> + <span class="v">QR</span> = <span class="v">PR</span></span>. אבל זהירות: ב־ <span class="m"><span class="v">PQ</span> + <span class="v">RQ</span></span> האותיות לא מסתדרות כך, ואי אפשר להשתמש בכלל ישירות.</div>
+</div>
+
+<!-- 2 -->
+<div class="screen" data-t="כלל המקבילית" data-w="w2">
+  <span class="badge cls">בכיתה</span>
+  <h2>ומה אם הווקטורים לא "מתחברים"?</h2>
+  <div class="step">
+    <div class="say"><div class="bub">חיבור מוגדר <b>רק</b> כאשר תחילת הווקטור השני נמצאת על סוף הראשון. אבל מה אם זה לא המצב? למשל, מה קורה כאשר שני הווקטורים <b>יוצאים מאותה נקודה</b>?</div></div>
+  </div>
+  <div class="step">
+    <p class="big1">הפתרון: <b>מזיזים</b> את אחד הווקטורים.</p>
+    <p>משיעור 1: הזזה מקבילה לא משנה וקטור. אז מזיזים את השני — ומחברים לפי ההגדרה.</p>
+  </div>
+  <div class="step">
+    <div class="widget" id="w2">
+      <div class="wt">עברו על השלבים לפי הסדר</div>
+      <div class="slot"></div>
+      <div class="ctl"><button class="b on" data-a="raw">1. מאותה נקודה</button><button class="b" data-a="tri1">2. מזיזים את <span class="v">v</span></button><button class="b" data-a="sum">3. הסכום</button><button class="b" data-a="par">4. המקבילית</button></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="def"><span class="t">כלל המקבילית</span>
+      שני וקטורים מאותה נקודה ← הסכום הוא <b>האלכסון</b> שיוצא מאותה נקודה.
+      <div class="ex"><span class="m"><span class="v c-vec">AB</span> + <span class="v c-vec2">AD</span> = <span class="v c-eq">AC</span></span> (במקבילית <span class="m">ABCD</span>)</div></div>
+  </div>
+  <div class="step">
+    <div class="say"><div class="bub">שאלה: ומה אם קודם הולכים לאורך <span class="v c-vec2">v</span>, ורק אחר כך לאורך <span class="v c-vec">u</span>? לאן נגיע?</div></div>
+  </div>
+  <div class="step">
+    <figure id="l2comm" style="margin:6px 0"></figure>
+    <p>מגיעים <b>לאותה נקודה</b> — הקודקוד הרביעי של המקבילית.</p>
+    <div class="def"><span class="t">חוק החילוף</span>
+      מכיוון שבשני הסדרים מגיעים לאותה נקודה, חוק החילוף עובד גם בווקטורים:
+      <div class="ex"><span class="m" style="font-size:18px"><span class="v c-vec">u</span> + <span class="v c-vec2">v</span> = <span class="v c-vec2">v</span> + <span class="v c-vec">u</span></span></div></div>
+  </div>
+  <div class="more">למה זה נכון? במקבילית <span class="m">ABCD</span> מתקיים <span class="m"><span class="v">AD</span> = <span class="v">BC</span></span>. לכן <span class="m"><span class="v">AB</span> + <span class="v">AD</span> = <span class="v">AB</span> + <span class="v">BC</span> = <span class="v">AC</span></span> — חזרנו להגדרה (כלל המשולש).</div>
+</div>
+
+<!-- 3 -->
+<div class="screen" data-t="שרשרת ווקטור האפס" data-w="w3,w3z">
+  <span class="badge cls">בכיתה</span>
+  <h2>חיבור של כמה וקטורים</h2>
+  <div class="step">
+    <div class="say"><div class="bub">אפשר לחבר כמה וקטורים <b>ברצף</b> — כל אחד מתחיל בסוף של הקודם. מה יהיה הסכום? חשבו, ורק אז לחצו.</div></div>
+    <div class="widget" id="w3">
+      <div class="wt">שרשרת של ארבעה וקטורים</div>
+      <div class="slot"></div>
+      <div class="ctl"><button class="b pri" data-a="sum">הצגת הסכום</button><button class="b" data-a="rnd">מסלול חדש</button></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="def"><span class="t">כלל המצולע</span>
+      הסכום: מ<b>תחילת השרשרת</b> אל <b>סוף השרשרת</b>.
+      <div class="ex"><span class="m"><span class="v">AB</span> + <span class="v">BC</span> + <span class="v">CD</span> + <span class="v">DE</span> = <span class="v c-eq">AE</span></span></div></div>
+  </div>
+  <div class="step">
+    <h3>ומה אם חוזרים להתחלה?</h3>
+    <div class="say"><div class="bub">כמה זה <span class="m"><span class="v">AB</span> + <span class="v">BC</span> + <span class="v">CA</span></span>? חשבו — ואז נלך לאורך המסלול ונראה לאן מגיעים.</div></div>
+    <div class="widget" id="w3z">
+      <div class="wt">הולכים לאורך המסלול</div>
+      <div class="slot"></div>
+      <div class="ctl"><button class="b pri" data-a="go">🚶 יוצאים לדרך</button><button class="b" data-a="reset">מההתחלה</button></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="def"><span class="t">וקטור האפס <span class="v">0</span></span>
+      וקטור שתחילתו וסופו <b>באותה נקודה</b>. האורך שלו 0, ואין לו כיוון.
+      <div class="ex"><span class="m"><span class="v">AB</span> + <span class="v">BC</span> + <span class="v">CA</span> = <span class="v">0</span></span> &nbsp;·&nbsp; <span class="m"><span class="v">u</span> + <span class="v">0</span> = <span class="v">u</span></span></div></div>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="screen" data-t="וקטור נגדי וחיסור" data-w="w4">
+  <span class="badge self">לבד</span>
+  <h2>וקטור נגדי וחיסור</h2>
+  <div class="step">
+    <div class="tiles" style="grid-template-columns:1fr 1fr">
+      <div><i>🔢</i><b>במספרים</b><span class="m" style="font-size:17px">5 + (−5) = 0</span><span>הנגדי מחזיר לאפס</span></div>
+      <div><i>❓</i><b>בווקטורים</b><span class="m" style="font-size:17px"><span class="v">u</span> + ? = <span class="v">0</span></span><span>מה צריך להוסיף?</span></div>
+    </div>
+    <figure id="l2neg" style="margin:8px 0"></figure>
+    <p class="small" style="text-align:center">הולכים מ־ <span class="m">A</span> אל <span class="m">B</span>, וחוזרים מ־ <span class="m">B</span> אל <span class="m">A</span>. איפה אנחנו בסוף?</p>
+  </div>
+  <div class="step">
+    <div class="say"><div class="bub">חזרנו להתחלה! אם <span class="m"><span class="v">u</span> = <span class="v">AB</span></span>, הווקטור שמחזיר אותנו הוא <span class="v">BA</span>: <span class="m"><span class="v">AB</span> + <span class="v">BA</span> = <span class="v">0</span></span>.</div></div>
+    <div class="def"><span class="t">וקטור נגדי</span>
+      <span class="m">−<span class="v">u</span></span> הוא הווקטור שמקיים <span class="m"><span class="v">u</span> + (−<span class="v">u</span>) = <span class="v">0</span></span>.
+      <div class="ex">בשרטוט: <b class="c-len">אותו אורך</b>, <b class="c-dir">כיוון הפוך</b>. למשל <span class="m">−<span class="v">AB</span> = <span class="v">BA</span></span>.</div></div>
+  </div>
+  <div class="step">
+    <div class="def"><span class="t">חיסור</span>
+      כמו במספרים: לחסר = להוסיף את הנגדי.
+      <div class="ex"><span class="m"><span class="v c-vec">u</span> − <span class="v c-vec2">v</span> = <span class="v c-vec">u</span> + (−<span class="v c-vec2">v</span>)</span></div></div>
+  </div>
+  <div class="step">
+    <div class="widget" id="w4">
+      <div class="wt">איך מחסרים — שלב אחר שלב</div>
+      <div class="slot"></div>
+      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
+      <div class="steplist"></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="note"><b>כלל שימושי:</b> <span class="m"><span class="v">AB</span> − <span class="v">AC</span> = <span class="v">CB</span></span><br>מסוף המחוסר (<span class="m">C</span>) אל סוף הראשון (<span class="m">B</span>).</div>
+  </div>
+  <div class="more">בדיקה בעזרת חיבור: אם <span class="m"><span class="v">u</span> − <span class="v">v</span> = <span class="v">w</span></span>, אז <span class="m"><span class="v">v</span> + <span class="v">w</span> = <span class="v">u</span></span>. בשרטוט: הולכים לאורך <span class="v">v</span> עד הסוף שלו, ומשם <span class="v">w</span> מוביל לסוף של <span class="v">u</span>. בדיוק כמו בכלל המשולש: <span class="m"><span class="v">AC</span> + <span class="v">CB</span> = <span class="v">AB</span></span>.</div>
+</div>
+
+<!-- 5 -->
+<div class="screen" data-t="כפל בסקלר" data-w="w5">
+  <span class="badge self">לבד</span>
+  <h2>כפל וקטור במספר</h2>
+  <div class="step">
+    <div class="say"><div class="bub">מה זה <span class="m"><span class="v">u</span> + <span class="v">u</span> + <span class="v">u</span></span>? שלוש פעמים אותה תזוזה!</div></div>
+    <p class="big1">מסמנים: <span class="m">3<span class="v">u</span></span> — אותו כיוון, ארוך פי 3.</p>
+  </div>
+  <div class="step">
+    <div class="widget" id="w5">
+      <div class="wt">הזיזו את <span class="m">k</span> וראו מה קורה</div>
+      <div class="slot"></div>
+      <div class="ctl"><span class="m">k =</span> <input type="range" dir="ltr" id="kRange" min="-3" max="3" step="0.5" value="2" style="flex:1;min-width:140px;accent-color:#6C63FF"> <b class="m" id="kVal">2</b><button class="b" data-a="other">וקטור אחר</button></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="step">
+    <h3>כפל בסקלר — שלושה כללים</h3>
+    <div class="keypt"><b>1</b><div><b>אורך:</b> <span class="m">|k<span class="v">u</span>| = |k| · |<span class="v">u</span>|</span><br>האורך של הווקטור <span class="m">k<span class="v">u</span></span> שווה לאורך של <span class="v">u</span>, כפול הערך המוחלט של <span class="m">k</span>.</div></div>
+    <div class="keypt"><b>2</b><div><b>כיוון:</b> אם <span class="m">k</span> חיובי, הווקטור <span class="m">k<span class="v">u</span></span> באותו כיוון כמו <span class="v">u</span>. אם <span class="m">k</span> שלילי, הוא בכיוון ההפוך.</div></div>
+    <div class="keypt"><b>3</b><div>אם <span class="m">k = 0</span>, מקבלים את וקטור האפס: <span class="m">0 · <span class="v">u</span> = <span class="v">0</span></span>.</div></div>
+  </div>
+  <div class="more">חשבו על <span class="m">k</span> כעל "מתיחה". אם <span class="m">k = 2</span> מותחים פי 2. אם <span class="m">k = ½</span> מכווצים לחצי. סימן המינוס "מסובב" את הווקטור בחצי סיבוב — הפוך לכיוון השני. למשל, הווקטור <span class="m">−3<span class="v">u</span></span> ארוך פי 3 מ־ <span class="v">u</span> ומצביע לכיוון ההפוך.</div>
+</div>
+
+<!-- 6 -->
+<div class="screen" data-t="וקטורים מקבילים">
+  <span class="badge self">לבד</span>
+  <h2>וקטורים מקבילים</h2>
+  <div class="step">
+    <div class="say"><div class="bub">כופלים וקטור במספר — והכיוון "נשאר על אותו קו". מה אפשר להסיק מזה?</div></div>
+    <div class="def"><span class="t">משפט</span>
+      <b>אם</b> <span class="m"><span class="v">v</span> = k<span class="v">u</span></span>,
+      <b>אז</b> <span class="v">u</span> ו־ <span class="v">v</span> מקבילים, או שהם נמצאים על אותו ישר.</div>
+  </div>
+  <div class="step">
+    <div class="def"><span class="t">וגם להפך</span>
+      <b>אם</b> <span class="v">u</span> ו־ <span class="v">v</span> (שאינם וקטור האפס) מקבילים או נמצאים על אותו ישר,
+      <b>אז</b> יש מספר <span class="m">k</span> כך ש־ <span class="m"><span class="v">v</span> = k<span class="v">u</span></span>.</div>
+  </div>
+  <div class="step">
+    <h3>אם <span class="m"><span class="v">AB</span> = k<span class="v">CD</span></span>, אז:</h3>
+    <div class="keypt"><b>1</b><div>הקטעים <span class="m">AB</span> ו־ <span class="m">CD</span> מקבילים, או שהם על אותו ישר.</div></div>
+    <div class="keypt"><b>2</b><div>האורך של <span class="m">AB</span> הוא <span class="m">|k|</span> פעמים האורך של <span class="m">CD</span>.</div></div>
+    <div class="keypt"><b>3</b><div>אם <span class="m">k</span> חיובי — הווקטורים באותו כיוון. אם <span class="m">k</span> שלילי — בכיוונים מנוגדים.</div></div>
+  </div>
+  <div class="step">
+    <div class="note"><b>דוגמה:</b> אם <span class="m"><span class="v">AB</span> = −3<span class="v">CD</span></span>, אז <span class="m">AB</span> ו־ <span class="m">CD</span> מקבילים (או על אותו ישר), <span class="m">AB</span> ארוך פי 3 מ־ <span class="m">CD</span>, והווקטורים בכיוונים מנוגדים.</div>
+  </div>
+  <div class="more">איך מוצאים את <span class="m">k</span>? משווים אורכים וכיוונים. אם <span class="m">AB = 6</span> ו־ <span class="m">CD = 3</span>, והווקטורים באותו כיוון — אז <span class="m">k = 2</span>. אם הם בכיוונים מנוגדים — <span class="m">k = −2</span>.</div>
+</div>
+
+<!-- 7 -->
+<div class="screen" data-t="חוקי הפעולות">
+  <span class="badge self">לבד</span>
+  <h2>חוקי הפעולות</h2>
+  <div class="step">
+    <div class="say"><div class="bub">חדשות טובות: עם וקטורים מחשבים <b>כמעט כמו באלגברה</b>.</div></div>
+    <div class="tbl">
+      <div><b>חילוף</b><span class="m"><span class="v">u</span> + <span class="v">v</span> = <span class="v">v</span> + <span class="v">u</span></span></div>
+      <div><b>קיבוץ</b><span class="m">(<span class="v">u</span> + <span class="v">v</span>) + <span class="v">w</span> = <span class="v">u</span> + (<span class="v">v</span> + <span class="v">w</span>)</span></div>
+      <div><b>פילוג</b><span class="m">k(<span class="v">u</span> + <span class="v">v</span>) = k<span class="v">u</span> + k<span class="v">v</span></span></div>
+      <div><b>פילוג</b><span class="m">(k + t)<span class="v">u</span> = k<span class="v">u</span> + t<span class="v">u</span></span></div>
+      <div><b>מקדמים</b><span class="m">k(t<span class="v">u</span>) = (kt)<span class="v">u</span></span></div>
+    </div>
+  </div>
+  <div class="step">
+    <h3>דוגמה: פישוט ביטוי</h3>
+    <div class="steps">
+      <span class="m">2(<span class="v">a</span> + 3<span class="v">b</span>) − 3(<span class="v">a</span> − <span class="v">b</span>)</span>
+      <span class="m">= 2<span class="v">a</span> + 6<span class="v">b</span> − 3<span class="v">a</span> + 3<span class="v">b</span></span>
+      <span class="m">= −<span class="v">a</span> + 9<span class="v">b</span></span>
+    </div>
+    <div class="say"><div class="bub">פותחים סוגריים, ואז מכנסים: <span class="v">a</span> עם <span class="v">a</span>, <span class="v">b</span> עם <span class="v">b</span>.</div></div>
+  </div>
+  <div class="step">
+    <div class="note"><b>אסור:</b> לחבר וקטור למספר. <span class="m"><span class="v">a</span> + 3</span> — חסר משמעות!</div>
+  </div>
+  <div class="step">
+  <details class="enrich"><summary>העשרה: למה החוקים האלה נכונים?</summary>
+    <p>החוקים לא "ברורים מאליהם" — וקטור הוא לא מספר, והפעולות הוגדרו בעזרת שרטוט. לכן צריך להוכיח אותם גאומטרית.</p>
+    <h4>חילוף</h4>
+    <p>בכלל המקבילית ראינו: "קודם <span class="v">u</span>" ו"קודם <span class="v">v</span>" — שתי דרכים לאורך צלעות המקבילית, ושתיהן מגיעות לאותו קודקוד.</p>
+    <h4>קיבוץ</h4>
+    <p>שימו את שלושת הווקטורים ברצף: <span class="m"><span class="v">u</span> = <span class="v">AB</span></span>, <span class="m"><span class="v">v</span> = <span class="v">BC</span></span>, <span class="m"><span class="v">w</span> = <span class="v">CD</span></span>.</p>
+    <div class="steps"><span class="m">(<span class="v">u</span> + <span class="v">v</span>) + <span class="v">w</span> = <span class="v">AC</span> + <span class="v">CD</span> = <span class="v">AD</span></span><span class="m"><span class="v">u</span> + (<span class="v">v</span> + <span class="v">w</span>) = <span class="v">AB</span> + <span class="v">BD</span> = <span class="v">AD</span></span></div>
+    <p>בשני המקרים — מתחילת השרשרת לסופה.</p>
+    <h4>פילוג (1): <span class="m">k(<span class="v">u</span> + <span class="v">v</span>) = k<span class="v">u</span> + k<span class="v">v</span></span></h4>
+    <p>המשולש שצלעותיו <span class="v">u</span>, <span class="v">v</span>, <span class="m"><span class="v">u</span> + <span class="v">v</span></span>, והמשולש שצלעותיו <span class="m">k<span class="v">u</span></span>, <span class="m">k<span class="v">v</span></span> — <b>דומים</b> (זווית שווה, ויחס הצלעות שסביבה <span class="ratio">k : 1</span>). לכן גם הצלע השלישית גדלה פי <span class="m">k</span>, ובאותו כיוון.</p>
+    <figure id="l2dist" style="margin:6px 0"></figure>
+    <h4>פילוג (2): <span class="m">(k + t)<span class="v">u</span> = k<span class="v">u</span> + t<span class="v">u</span></span></h4>
+    <p>כל הווקטורים על אותו ישר: הולכים <span class="m">k</span> "צעדים" של <span class="v">u</span>, ואז עוד <span class="m">t</span> — בסך הכול <span class="m">k + t</span> צעדים.</p>
+  </details>
+  </div>
+  <div class="more">עוד דוגמה, צעד אחר צעד:<div class="steps">
+    <span class="m">4<span class="v">u</span> − (<span class="v">u</span> − 2<span class="v">v</span>) + ½(2<span class="v">u</span> − 4<span class="v">v</span>)</span>
+    <span class="m">= 4<span class="v">u</span> − <span class="v">u</span> + 2<span class="v">v</span> + <span class="v">u</span> − 2<span class="v">v</span></span>
+    <span class="m">= 4<span class="v">u</span></span></div>
+    שימו לב למינוס לפני הסוגריים: הוא הופך את הסימן של <b>כל</b> איבר בתוכם.</div>
+</div>
+
+<!-- 8 -->
+<div class="screen" data-t="וקטורים בתוך צורות" data-w="w8">
+  <span class="badge self">לבד</span>
+  <h2>וקטורים בתוך מקבילית</h2>
+  <div class="step">
+    <p>במקבילית <span class="m">ABCD</span>: <span class="m"><span class="v c-vec">AB</span> = <span class="v c-vec">a</span></span>, <span class="m"><span class="v c-vec2">AD</span> = <span class="v c-vec2">b</span></span>. הנקודה <span class="m">M</span> — אמצע <span class="m">BC</span>.</p>
+    <div class="say"><div class="bub">עם <span class="v">a</span> ו־ <span class="v">b</span> בלבד אפשר לבנות <b>כל</b> וקטור בשרטוט!</div></div>
+  </div>
+  <div class="step">
+    <div class="widget" id="w8">
+      <div class="wt">בחרו וקטור — ונבנה אותו מ־ <span class="v">a</span> ו־ <span class="v">b</span></div>
+      <div class="slot"></div>
+      <div class="ctl" id="w8targets"></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="keypt"><b>1</b><div>הולכים מההתחלה אל הסוף <b>לאורך צלעות</b>.</div></div>
+    <div class="keypt"><b>2</b><div>כל צלע = <span class="v">a</span> או <span class="v">b</span> (או חלק מהם).</div></div>
+    <div class="keypt"><b>3</b><div>נגד הכיוון של <span class="v">a</span>? מקבלים <span class="m">−<span class="v">a</span></span>.</div></div>
+  </div>
+  <div class="more">טיפ: כשהולכים לאורך צלע "נגד הכיוון" של <span class="v">a</span> או של <span class="v">b</span>, מקבלים מינוס. למשל <span class="m"><span class="v">CD</span> = −<span class="v">a</span></span>, כי <span class="v">CD</span> מקביל ל־ <span class="v">AB</span>, באותו אורך, ומצביע לצד ההפוך.</div>
+</div>
+
+<!-- 9 -->
+<div class="screen" data-t="סיכום">
+  <h2>סיכום השיעור</h2>
+  <ul class="sumcards">
+    <li><b>וקטור אינו מספר</b> — לכן הגדרנו מחדש חיבור, חיסור וכפל במספר.</li>
+    <li><b>חיבור (כלל המשולש):</b> מוגדר כאשר תחילת הווקטור השני נמצאת על סוף הראשון; הסכום יוצא מתחילת הראשון ומגיע לסוף השני: <span class="m"><span class="v">AB</span> + <span class="v">BC</span> = <span class="v">AC</span></span>.</li>
+    <li><b>כלל המקבילית:</b> וקטורים שיוצאים מאותה נקודה — הסכום הוא האלכסון. במקבילית <span class="m">ABCD</span>: <span class="m"><span class="v">AB</span> + <span class="v">AD</span> = <span class="v">AC</span></span>.</li>
+    <li><b>כלל המצולע:</b> <span class="m"><span class="v">AB</span> + <span class="v">BC</span> + <span class="v">CD</span> = <span class="v">AD</span></span>.</li>
+    <li><b>וקטור האפס</b> <span class="v">0</span>: תחילתו וסופו באותה נקודה. <span class="m"><span class="v">AB</span> + <span class="v">BA</span> = <span class="v">0</span></span>.</li>
+    <li><b>וקטור נגדי:</b> <span class="m"><span class="v">u</span> + (−<span class="v">u</span>) = <span class="v">0</span></span>, ולכן <span class="m">−<span class="v">AB</span> = <span class="v">BA</span></span>.</li>
+    <li><b>חיסור:</b> <span class="m"><span class="v">u</span> − <span class="v">v</span> = <span class="v">u</span> + (−<span class="v">v</span>)</span>, ובפרט <span class="m"><span class="v">AB</span> − <span class="v">AC</span> = <span class="v">CB</span></span>.</li>
+    <li><b>כפל בסקלר:</b> האורך של <span class="m">k<span class="v">u</span></span> הוא <span class="m">|k| · |<span class="v">u</span>|</span>. הכיוון זהה ל־ <span class="v">u</span> כאשר <span class="m">k &gt; 0</span> והפוך כאשר <span class="m">k &lt; 0</span>.</li>
+    <li><b>מקבילות:</b> אם <span class="m"><span class="v">v</span> = k<span class="v">u</span></span>, אז הווקטורים מקבילים או על אותו ישר — וגם להפך.</li>
+    <li><b>חוקי הפעולות:</b> חילוף, קיבוץ ופילוג — מחשבים כמו באלגברה.</li>
+  </ul>
+  <p>עכשיו — לתרגול!</p>
+</div>
+
+<!-- 10 -->
+<div class="screen" data-t="תרגול בסיסי">
+  <span class="badge self">לבד</span>
+  <h2>תרגול בסיסי</h2>
+  <p class="small">אפשר לנסות שוב אחרי טעות. תשובה נכונה בניסיון הראשון — נקודה שלמה; בניסיון נוסף — חצי נקודה.</p>
+  <div class="scorebar"><span>ניקוד: <b id="scB">0</b> מתוך <b id="totB">0</b></span><span id="doneB"></span></div>
+  <div id="basicQ"></div>
+</div>
+
+<!-- 11 -->
+<div class="screen" data-t="תרגול מתקדם">
+  <span class="badge self">לבד</span>
+  <h2>תרגול מתקדם</h2>
+  <p class="small">בשאלות האלה יש רמז, ובחלקן אפשר לראות פתרון מלא — נסו קודם לבד!</p>
+  <div class="scorebar"><span>ניקוד: <b id="scA">0</b> מתוך <b id="totA">0</b></span><span id="doneA"></span></div>
+  <div id="advQ"></div>
+</div>
+
+<div class="navbtns" id="nav">
+  <button class="b" id="prev">→ הקודם</button>
+  <span class="gate" id="gate"></span>
+  <button class="b pri" id="next">הבא ←</button>
+</div>
+</main>

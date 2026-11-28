@@ -1,0 +1,224 @@
+<main id="app">
+<!-- 0 -->
+<div class="screen" data-t="פתיחה">
+  <h2>שיעור 3 · צירוף לינארי</h2>
+  <div class="step">
+    <div class="say"><div class="bub">בשיעור הקודם בנינו וקטורים במקבילית בעזרת <b>שני וקטורים בלבד</b>, <span class="v">a</span> ו־ <span class="v">b</span>. היום נבין <b>למה זה תמיד עובד</b>.</div></div>
+  </div>
+  <div class="step">
+    <h3>מה נלמד היום</h3>
+    <div class="tiles">
+      <div><i>🧩</i><b>צירוף לינארי</b><span>"מתכון" לבניית וקטור</span></div>
+      <div><i>🕸️</i><b>יחידות ההצגה</b><span>כל וקטור — בדרך אחת בלבד</span></div>
+      <div><i>⚖️</i><b>השוואת מקדמים</b><span>כלי חזק לפתרון</span></div>
+      <div><i>📦</i><b>בתיבה ובאמצע קטע</b><span>שלושה וקטורים, ונוסחת האמצע</span></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="plan">
+      <div class="cls"><b>בכיתה, יחד</b>מסכים 2–4</div>
+      <div class="self"><b>לבד</b>מסכים 5–6, הסיכום והתרגול</div>
+    </div>
+  </div>
+</div>
+
+<!-- 1 -->
+<div class="screen" data-t="מהו צירוף לינארי" data-w="w1">
+  <span class="badge cls">בכיתה</span>
+  <h2>מהו צירוף לינארי?</h2>
+  <div class="step">
+    <div class="say"><div class="bub">יש לנו שני וקטורים, <span class="v c-vec">a</span> ו־ <span class="v c-vec2">b</span>. כופלים כל אחד בסקלר (מתיחה של הווקטור) ומחברים ביניהם.</div></div>
+    <div class="def"><span class="t">צירוף לינארי</span>
+      <span class="m" style="font-size:20px">k<span class="v c-vec">a</span> + t<span class="v c-vec2">b</span></span>
+      <div class="ex">המספרים <span class="m">k</span>, <span class="m">t</span> נקראים <b>מקדמים</b>.</div></div>
+    <h3>דוגמאות לצירופים לינאריים</h3>
+    <div class="tiles">
+      <div><span class="m" style="font-size:18px">2<span class="v c-vec">a</span> + 3<span class="v c-vec2">b</span></span></div>
+      <div><span class="m" style="font-size:18px"><span class="v c-vec">a</span> − <span class="v c-vec2">b</span></span></div>
+      <div><span class="m" style="font-size:18px">½<span class="v c-vec2">b</span></span><span>(כאן <span class="m">k = 0</span>)</span></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="widget" id="w1">
+      <div class="wt">פגעו במטרה 🎯</div>
+      <div class="slot"></div>
+      <div class="ctl"><span class="m">k =</span><input type="range" dir="ltr" id="w1k" min="-2" max="2" step="0.5" value="0" style="flex:1;min-width:110px;accent-color:#2f5bea"><b class="m" id="w1kv">0</b></div>
+      <div class="ctl"><span class="m">t =</span><input type="range" dir="ltr" id="w1t" min="-2" max="2" step="0.5" value="0" style="flex:1;min-width:110px;accent-color:#d6336c"><b class="m" id="w1tv">0</b></div>
+      <div class="ctl"><button class="b pri" data-a="target">🎯 מטרה חדשה</button></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="more">איך חושבים על זה? <span class="m">k<span class="v c-vec">a</span> + t<span class="v c-vec2">b</span></span> הוא מסלול: הולכים <span class="m">k</span> "צעדים" בכיוון של <span class="v c-vec">a</span>, ואז <span class="m">t</span> צעדים בכיוון של <span class="v c-vec2">b</span>. מקדם שלילי פירושו ללכת אחורה. הווקטור הירוק הוא וקטור החיבור — התזוזה הכוללת.</div>
+</div>
+
+<!-- 2 -->
+<div class="screen" data-t="רשת של שני וקטורים" data-w="w2">
+  <span class="badge cls">בכיתה</span>
+  <h2>כל וקטור — צירוף של <span class="v">a</span> ו־ <span class="v">b</span></h2>
+  <div class="step">
+    <div class="say"><div class="bub">הקווים מקבילים ל־ <span class="v c-vec">a</span> ול־ <span class="v c-vec2">b</span> — כמו דף משבצות שהוטה. גררו את <span class="m">P</span> לכל מקום במסך!</div></div>
+    <div class="widget" id="w2">
+      <div class="wt">הרשת של <span class="v">a</span> ו־ <span class="v">b</span></div>
+      <div class="slot"></div>
+      <div class="ctl"><button class="b on" data-m="ok"><span class="v c-vec">a</span> ו־ <span class="v c-vec2">b</span> לא באותו כיוון</button><button class="b" data-m="same"><span class="v c-vec">a</span> ו־ <span class="v c-vec2">b</span> באותו כיוון</button></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="keypt"><b>💡</b><div><b>דבר חשוב:</b> צירוף לינארי של שני וקטורים נותן לנו אפשרות <b>להגיע לכל מקום במישור</b>.<br>התנאי: שני הווקטורים <b>לא באותו כיוון</b>.</div></div>
+  </div>
+  <div class="step">
+    <div class="def"><span class="t">משפט — יחידות ההצגה</span>
+      אם <span class="v c-vec">a</span> ו־ <span class="v c-vec2">b</span> <b>לא באותו כיוון</b>, אז כל וקטור במישור הוא צירוף לינארי שלהם —
+      <div class="ex"><b>ובדרך אחת בלבד.</b> (יש רק זוג מקדמים <span class="m">k</span>, <span class="m">t</span> אחד שמתאים — כמו שראיתם במשחק המטרה.)</div></div>
+  </div>
+  <div class="step">
+    <div class="note"><b>ואם הם באותו כיוון?</b> (או בכיוונים הפוכים — על אותו ישר) כל הצירופים נשארים על ישר אחד. לווקטור בכיוון אחר — אי אפשר להגיע. נסו בכפתור "באותו כיוון" למעלה.</div>
+  </div>
+  <div class="more">למה בדרך אחת בלבד? דרך הקצה של <span class="m">P</span> עובר קו אחד בדיוק שמקביל ל־ <span class="v c-vec2">b</span>. הוא חותך את הישר של <span class="v c-vec">a</span> בנקודה אחת — וזו קובעת את <span class="m">k</span>. באותו אופן נקבע <span class="m">t</span>.</div>
+</div>
+
+<!-- 3 -->
+<div class="screen" data-t="השוואת מקדמים">
+  <span class="badge cls">בכיתה</span>
+  <h2>השוואת מקדמים</h2>
+  <div class="step">
+    <div class="say"><div class="bub">ההצגה <b>יחידה</b> — יש רק דרך אחת. אז אם אותו וקטור נכתב בשתי דרכים, המקדמים חייבים להיות שווים!</div></div>
+    <h3>רגע — זה מוכר לנו ממשוואת הישר</h3>
+    <figure id="l3line" style="margin:6px 0"></figure>
+    <p>אם נתון שהישרים <span class="m">y = m₁x + b₁</span> ו־ <span class="m">y = m₂x + b₂</span> הם <b>אותו ישר</b>, אז בהכרח:</p>
+    <div class="keypt"><b>=</b><div><span class="eqs"><span>1) <span class="m">m₁ = m₂</span></span><span>2) <span class="m">b₁ = b₂</span></span></span></div></div>
+    <p class="small">משוואה 1: אותו שיפוע. משוואה 2: אותה נקודת חיתוך עם ציר <span class="m">y</span>.</p>
+    <p class="small">לישר יש רק שיפוע אחד ורק נקודת חיתוך אחת עם ציר <span class="m">y</span> — לכן מותר להשוות. בדיוק כך עם וקטורים.</p>
+  </div>
+  <div class="step">
+    <div class="def"><span class="t">השוואת מקדמים</span>
+      <span class="v c-vec">a</span>, <span class="v c-vec2">b</span> לא באותו כיוון, ו־ <span class="m">k₁<span class="v c-vec">a</span> + t₁<span class="v c-vec2">b</span> = k₂<span class="v c-vec">a</span> + t₂<span class="v c-vec2">b</span></span>
+      <div class="ex">← <span class="m">k₁ = k₂</span> וגם <span class="m">t₁ = t₂</span></div></div>
+  </div>
+  <div class="step">
+    <h3>דוגמה</h3>
+    <div class="steps"><span class="m">(x + 1)<span class="v c-vec">a</span> + 3<span class="v c-vec2">b</span> = 4<span class="v c-vec">a</span> + (y − 2)<span class="v c-vec2">b</span></span></div>
+    <p>משווים את המקדמים של <span class="v c-vec">a</span>, ואחר כך את המקדמים של <span class="v c-vec2">b</span>:</p>
+    <div class="steps"><span class="eqs"><span>1) <span class="m">x + 1 = 4</span></span><span>2) <span class="m">3 = y − 2</span></span></span></div>
+    <p>פותרים:</p>
+    <div class="steps"><span class="eqs"><span>1) <span class="m">x = 3</span></span><span>2) <span class="m">y = 5</span></span></span></div>
+  </div>
+  <div class="step">
+    <div class="note"><b>זהירות:</b> משווים מקדמים <b>רק</b> כש־ <span class="v c-vec">a</span>, <span class="v c-vec2">b</span> לא באותו כיוון.</div>
+    <div class="disc"><span class="t">לדיון בכיתה</span><br>ממשוואה <b>אחת</b> בין וקטורים קיבלנו <b>שתי</b> משוואות במספרים. למה זה כל כך שימושי?</div>
+  </div>
+  <div class="more">למה רק כשהם לא באותו כיוון? אם למשל <span class="m"><span class="v c-vec2">b</span> = 2<span class="v c-vec">a</span></span>, אז <span class="m">2<span class="v c-vec">a</span> + 0<span class="v c-vec2">b</span> = 0<span class="v c-vec">a</span> + 1<span class="v c-vec2">b</span></span> — אותו וקטור, אבל המקדמים שונים.</div>
+</div>
+
+<!-- 4 -->
+<div class="screen" data-t="צירוף במרחב">
+  <span class="badge self">לבד</span>
+  <h2>צירוף לינארי במרחב</h2>
+  <div class="step">
+    <div class="say"><div class="bub">במרחב, שני וקטורים לא מספיקים — כל הצירופים שלהם נמצאים <b>במישור אחד</b>. צריך וקטור שלישי!</div></div>
+    <div class="def"><span class="t">משפט</span>
+      <span class="v c-vec">a</span>, <span class="v c-vec2">b</span>, <span class="v c-dir">c</span> לא במישור אחד ← כל וקטור במרחב הוא <span class="m">k<span class="v c-vec">a</span> + t<span class="v c-vec2">b</span> + s<span class="v c-dir">c</span></span>, בדרך אחת בלבד.</div>
+  </div>
+  <div class="step">
+    <figure id="l3box" style="margin:8px 0"></figure>
+    <p style="text-align:center"><span class="m"><span class="v c-vec">AB</span> = <span class="v c-vec">a</span></span> &nbsp;·&nbsp; <span class="m"><span class="v c-vec2">AD</span> = <span class="v c-vec2">b</span></span> &nbsp;·&nbsp; <span class="m"><span class="v c-dir">AA'</span> = <span class="v c-dir">c</span></span></p>
+    <div class="say"><div class="bub">הולכים רק לאורך <b>מקצועות</b> התיבה (מקצוע = קו שבו נפגשות שתי פאות של התיבה; לתיבה יש 12 מקצועות). כל מקצוע הוא <span class="v c-vec">a</span>, <span class="v c-vec2">b</span> או <span class="v c-dir">c</span> — או הנגדי שלו.</div></div>
+  </div>
+  <div class="step">
+    <h3>דוגמה 1: <span class="v c-eq">AC'</span></h3>
+    <figure id="l3boxP1" style="margin:6px 0"></figure>
+    <div class="steps">
+      <span class="m"><span class="v c-eq">AC'</span> = <span class="v c-vec">AB</span> + <span class="v c-vec2">BC</span> + <span class="v c-dir">CC'</span></span>
+      <span class="m"><span class="v c-eq">AC'</span> = <span class="v c-vec">a</span> + <span class="v c-vec2">b</span> + <span class="v c-dir">c</span></span>
+    </div>
+  </div>
+  <div class="step">
+    <h3>דוגמה 2: <span class="v c-eq">BD'</span></h3>
+    <figure id="l3boxP2" style="margin:6px 0"></figure>
+    <div class="steps">
+      <span class="m"><span class="v c-eq">BD'</span> = <span class="v c-vec">BA</span> + <span class="v c-vec2">AD</span> + <span class="v c-dir">DD'</span></span>
+      <span class="m"><span class="v c-eq">BD'</span> = −<span class="v c-vec">a</span> + <span class="v c-vec2">b</span> + <span class="v c-dir">c</span></span>
+    </div>
+    <p class="small"><span class="v c-vec">BA</span> הולך נגד הכיוון של <span class="v c-vec">a</span>, ולכן הוא <span class="m">−<span class="v c-vec">a</span></span>.</p>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="screen" data-t="נוסחת האמצע" data-w="w6,w7">
+  <span class="badge self">לבד</span>
+  <h2>התיכון ונוסחת האמצע</h2>
+  <div class="step">
+    <p>נתון משולש <span class="m">ABC</span>, עם הווקטורים <span class="v c-vec">AB</span> ו־ <span class="v c-vec2">AC</span>.</p>
+    <figure id="l3tri" style="margin:6px 0"></figure>
+  </div>
+  <div class="step">
+    <p><span class="m">M</span> היא אמצע <span class="m">BC</span>. מעבירים את התיכון <span class="m">AM</span>:</p>
+    <figure id="l3med" style="margin:6px 0"></figure>
+    <div class="def"><span class="t">טענה</span>
+      <span class="m" style="font-size:20px"><span class="v c-eq">AM</span> = ½(<span class="v c-vec">AB</span> + <span class="v c-vec2">AC</span>)</span>
+      <div class="ex">וקטור התיכון הוא חצי מסכום שני הווקטורים שיוצאים מאותו קודקוד.</div></div>
+  </div>
+  <div class="step">
+    <h3>הוכחה 1: בעזרת מקבילית</h3>
+    <div class="widget" id="w6">
+      <div class="slot"></div>
+      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
+      <div class="steplist"></div>
+    </div>
+  </div>
+  <div class="step">
+    <h3>הוכחה 2: בעזרת שני מסלולים</h3>
+    <div class="widget" id="w7">
+      <div class="slot"></div>
+      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
+      <div class="steplist"></div>
+    </div>
+  </div>
+  <div class="step">
+    <h3>ובכלל: נוסחת האמצע</h3>
+    <p>אותה טענה, כשהקודקוד נקרא <span class="m">O</span> והקטע נקרא <span class="m">AB</span>:</p>
+    <div class="def"><span class="t">נוסחת האמצע</span>
+      <span class="m" style="font-size:20px"><span class="v c-eq">OM</span> = ½<span class="v c-vec">OA</span> + ½<span class="v c-vec2">OB</span></span>
+      <div class="ex"><span class="m">M</span> אמצע <span class="m">AB</span>, ו־ <span class="m">O</span> — כל נקודה שהיא.</div></div>
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="screen" data-t="סיכום">
+  <h2>סיכום השיעור</h2>
+  <ul class="sumcards">
+    <li><b>צירוף לינארי</b> של <span class="v c-vec">a</span> ו־ <span class="v c-vec2">b</span>: וקטור מהצורה <span class="m">k<span class="v c-vec">a</span> + t<span class="v c-vec2">b</span></span>.</li>
+    <li>אם <span class="v c-vec">a</span> ו־ <span class="v c-vec2">b</span> <b>לא באותו כיוון</b>, צירוף לינארי שלהם מגיע לכל מקום במישור.</li>
+    <li><b>יחידות ההצגה:</b> כל וקטור במישור הוא צירוף של <span class="v c-vec">a</span> ו־ <span class="v c-vec2">b</span> — בדרך אחת בלבד.</li>
+    <li><b>השוואת מקדמים:</b> אם <span class="m">k₁<span class="v c-vec">a</span> + t₁<span class="v c-vec2">b</span> = k₂<span class="v c-vec">a</span> + t₂<span class="v c-vec2">b</span></span> (ו־ <span class="v c-vec">a</span>, <span class="v c-vec2">b</span> לא באותו כיוון), אז <span class="m">k₁ = k₂</span> וגם <span class="m">t₁ = t₂</span>. כמו בישר: אותו ישר ← אותו שיפוע ואותה נקודת חיתוך.</li>
+    <li>במרחב צריך שלושה וקטורים שאינם במישור אחד. בתיבה הולכים לאורך המקצועות.</li>
+    <li><b>נוסחת האמצע:</b> <span class="m"><span class="v">OM</span> = ½<span class="v">OA</span> + ½<span class="v">OB</span></span>. בתיכון: <span class="m"><span class="v">AM</span> = ½<span class="v">AB</span> + ½<span class="v">AC</span></span>.</li>
+  </ul>
+  <p>עכשיו — לתרגול!</p>
+</div>
+
+<!-- 7 -->
+<div class="screen" data-t="תרגול בסיסי">
+  <span class="badge self">לבד</span>
+  <h2>תרגול בסיסי</h2>
+  <p class="small">אפשר לנסות שוב אחרי טעות. תשובה נכונה בניסיון הראשון — נקודה שלמה; בניסיון נוסף — חצי נקודה.</p>
+  <div class="scorebar"><span>ניקוד: <b id="scB">0</b> מתוך <b id="totB">0</b></span><span id="doneB"></span></div>
+  <div id="basicQ"></div>
+</div>
+
+<!-- 8 -->
+<div class="screen" data-t="תרגול מתקדם">
+  <span class="badge self">לבד</span>
+  <h2>תרגול מתקדם</h2>
+  <p class="small">בשאלות האלה יש רמז, ובחלקן אפשר לראות פתרון מלא — נסו קודם לבד!</p>
+  <div class="scorebar"><span>ניקוד: <b id="scA">0</b> מתוך <b id="totA">0</b></span><span id="doneA"></span></div>
+  <div id="advQ"></div>
+</div>
+
+<div class="navbtns" id="nav">
+  <button class="b" id="prev">→ הקודם</button>
+  <span class="gate" id="gate"></span>
+  <button class="b pri" id="next">הבא ←</button>
+</div>
+</main>

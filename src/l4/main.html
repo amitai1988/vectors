@@ -1,0 +1,228 @@
+<main id="app">
+<!-- 0 -->
+<div class="screen" data-t="פתיחה">
+  <h2>שיעור 4 · תלות לינארית</h2>
+  <div class="step">
+    <div class="say"><div class="bub">ראינו ששני וקטורים שאינם באותו כיוון (או בכיוונים מנוגדים) "בונים" את כל המישור. היום ניתן שם למצב שבו וקטור אחד <b>נבנה</b> מהאחרים — <b>תלות לינארית</b>.</div></div>
+  </div>
+  <div class="step">
+    <h3>מה נלמד היום</h3>
+    <div class="tiles">
+      <div><i>🔗</i><b>שני וקטורים תלויים</b><span>מתיחה או כיווץ</span></div>
+      <div><i>🧩</i><b>שלושה וקטורים</b><span>כשאחד נבנה מהאחרים</span></div>
+      <div><i>🧊</i><b>במישור ובמרחב</b><span>כמה וקטורים צריך?</span></div>
+      <div><i>📍</i><b>נקודות על ישר ובמישור</b><span>איך בודקים?</span></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="plan">
+      <div class="cls"><b>בכיתה, יחד</b>מסכים 2–4</div>
+      <div class="self"><b>לבד</b>מסכים 5–6, הסיכום והתרגול</div>
+    </div>
+  </div>
+</div>
+
+<!-- 1 -->
+<div class="screen" data-t="שני וקטורים" data-w="w1,w4">
+  <span class="badge cls">בכיתה</span>
+  <h2>מתי שני וקטורים תלויים?</h2>
+  <div class="step">
+    <div class="def"><span class="t">תלויים לינארית</span>
+      שני וקטורים נקראים <b>תלויים לינארית</b> אם אפשר להציג אחד מהם על ידי השני, בהכפלה בסקלר:
+      <div class="mline"><span class="m"><span class="v c-vec2">b</span> = k<span class="v c-vec">a</span></span></div></div>
+    <div class="say"><div class="bub">בפועל: אחד הווקטורים הוא <b>מתיחה</b> או <b>כיווץ</b> של השני — כמו שראינו בכפל בסקלר. (אם <span class="m">k</span> שלילי, גם הכיוון מתהפך.)</div></div>
+  </div>
+  <div class="step">
+    <div class="widget" id="w1">
+      <div class="wt">גררו את הראש של <span class="v c-vec2">b</span>. מתי הוא מתיחה או כיווץ של <span class="v c-vec">a</span>?</div>
+      <div class="slot"></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="step">
+    <h3>ואם הם לא תלויים?</h3>
+    <p>אם אי אפשר להציג אחד מהם על ידי השני, הם <b>אינם תלויים</b> (בלתי תלויים).</p>
+    <p>בשרטוט: הם <b>לא באותו כיוון</b> וגם <b>לא בכיוונים מנוגדים</b>.</p>
+    <div class="say"><div class="bub">זה בדיוק המצב משיעור 3: שני וקטורים כאלה בונים את כל המישור, וכל וקטור נבנה מהם בדרך אחת בלבד.</div></div>
+    <div class="note"><b>לכן:</b> אם <span class="v c-vec">a</span>, <span class="v c-vec2">b</span> אינם תלויים ומתקיים
+      <div class="mline"><span class="m">k<span class="v c-vec">a</span> + t<span class="v c-vec2">b</span> = <span class="v">0</span></span></div>
+      אז משווים מקדמים (כי <span class="m"><span class="v">0</span> = 0<span class="v c-vec">a</span> + 0<span class="v c-vec2">b</span></span>):
+      <div class="mline"><span class="eqs"><span>1) <span class="m">k = 0</span></span><span>2) <span class="m">t = 0</span></span></span></div></div>
+  </div>
+  <div class="step">
+    <h3>ומה עם נקודות?</h3>
+    <p>שלוש נקודות <span class="m">A, B, C</span> נמצאות על ישר אחד בדיוק כש־ <span class="v">AB</span> ו־ <span class="v">AC</span> תלויים:</p>
+    <div class="mline"><span class="m"><span class="v">AC</span> = k<span class="v">AB</span></span></div>
+    <div class="widget" id="w4">
+      <div class="wt">גררו את <span class="m">C</span></div>
+      <div class="slot"></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="more">למה גם וקטור האפס "תלוי" בכל וקטור? כי <span class="m"><span class="v">0</span> = 0 · <span class="v c-vec">a</span></span> — זה כיווץ עד אפס.</div>
+</div>
+
+<!-- 2 -->
+<div class="screen" data-t="יותר משני וקטורים" data-w="w2">
+  <span class="badge cls">בכיתה</span>
+  <h2>ויותר משני וקטורים?</h2>
+  <div class="step">
+    <div class="say"><div class="bub">אותו עיקרון בדיוק!</div></div>
+    <div class="def"><span class="t">תלויים לינארית</span>
+      כמה וקטורים נקראים <b>תלויים לינארית</b> אם אפשר להציג אחד מהם על ידי האחרים — כצירוף לינארי שלהם.</div>
+    <p>למשל, אם</p>
+    <div class="mline"><span class="m"><span class="v c-eq">c</span> = 2<span class="v c-vec">a</span> − <span class="v c-vec2">b</span></span></div>
+    <p>אז <span class="v c-vec">a</span>, <span class="v c-vec2">b</span>, <span class="v c-eq">c</span> תלויים: את <span class="v c-eq">c</span> בונים מ־ <span class="v c-vec">a</span> ומ־ <span class="v c-vec2">b</span>.</p>
+  </div>
+  <div class="step">
+    <div class="widget" id="w2">
+      <div class="wt">מישור שנבנה משני וקטורים</div>
+      <div class="slot"></div>
+      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
+      <div class="steplist"></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="keypt"><b>💡</b><div>שני וקטורים שאינם תלויים <b>פורשים מישור</b>: כל וקטור שנמצא במישור הזה נבנה מהם.<br>לכן וקטור שלישי <b>באותו מישור</b> — תלוי בהם.</div></div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="screen" data-t="שלושה וקטורים" data-w="w3">
+  <span class="badge cls">בכיתה</span>
+  <h2>כמה וקטורים צריך?</h2>
+  <div class="step">
+    <div class="tiles" style="grid-template-columns:1fr 1fr">
+      <div><i>📄</i><b>במישור</b><span>כל שלושה וקטורים — <b>תלויים</b></span></div>
+      <div><i>🧊</i><b>במרחב</b><span>שלושה וקטורים תלויים רק כשהם <b>במישור אחד</b></span></div>
+    </div>
+    <div class="say"><div class="bub">במישור צריך <b>שני</b> וקטורים כדי לבנות את המישור כולו. במרחב התלת־ממדי צריך <b>שלושה</b> וקטורים — כמו שגוף במרחב מתארים על ידי אורך, רוחב וגובה.</div></div>
+    <p>במישור, כל וקטור שלישי נבנה משני הראשונים:</p>
+    <div class="mline"><span class="m"><span class="v c-eq">c</span> = k<span class="v c-vec">a</span> + t<span class="v c-vec2">b</span></span></div>
+  </div>
+  <div class="step">
+    <div class="widget" id="w3">
+      <div class="wt">בחרו שלושה וקטורים בתיבה</div>
+      <div class="slot"></div>
+      <div class="ctl" id="w3t"></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="say"><div class="bub">איך בודקים? שואלים: האם אחד הווקטורים נמצא במישור של שני האחרים? אם כן — אפשר לבנות אותו מהם, והם תלויים.</div></div>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="screen" data-t="נקודה על ישר">
+  <span class="badge self">לבד</span>
+  <h2>נקודה על ישר — סכום המקדמים 1</h2>
+  <div class="step">
+    <p>נתונות נקודות <span class="m">A</span>, <span class="m">B</span>, ונקודה <span class="m">O</span> כלשהי. הנקודה <span class="m">P</span> נמצאת על הישר <span class="m">AB</span>.</p>
+    <figure id="l4line" style="margin:8px 0"></figure>
+    <div class="def"><span class="t">משפט</span>
+      נכתוב את <span class="v c-eq">OP</span> כצירוף של <span class="v c-vec">OA</span> ו־ <span class="v c-vec2">OB</span>:
+      <div class="mline"><span class="m"><span class="v c-eq">OP</span> = α<span class="v c-vec">OA</span> + β<span class="v c-vec2">OB</span></span></div>
+      <span class="m">P</span> על הישר <span class="m">AB</span> בדיוק כאשר סכום המקדמים הוא 1:
+      <div class="mline"><span class="m">α + β = 1</span></div></div>
+  </div>
+  <div class="step">
+    <h3>דוגמה</h3>
+    <div class="mline"><span class="m"><span class="v c-eq">OP</span> = ⅓<span class="v c-vec">OA</span> + ⅔<span class="v c-vec2">OB</span></span></div>
+    <p>כאן:</p>
+    <div class="mline"><span class="eqs"><span>1) <span class="m">α = ⅓</span></span><span>2) <span class="m">β = ⅔</span></span><span>3) <span class="m">α + β = 1</span></span></span></div>
+    <p>לכן <span class="m">P</span> על הישר <span class="m">AB</span>. ובנוסף, המקדם <span class="m">β</span> אומר איפה בדיוק:</p>
+    <div class="mline"><span class="m"><span class="v">AP</span> = β<span class="v">AB</span> = ⅔<span class="v">AB</span></span></div>
+    <p>ולכן <span class="ratio">AP : PB = 2 : 1</span> — כמו בשרטוט.</p>
+  </div>
+  <div class="step">
+    <div class="say"><div class="bub">לזכור: המקדם ה<b>גדול</b> שייך לנקודה ש־ <span class="m">P</span> <b>קרובה</b> אליה.</div></div>
+  </div>
+  <div class="more">הוכחה קצרה (<span class="m">P</span> על הישר, ולכן <span class="m"><span class="v">AP</span> = β<span class="v">AB</span></span>):<div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + <span class="v">AP</span></span></span><span>2) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + β<span class="v">AB</span></span></span><span>3) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + β(<span class="v c-vec2">OB</span> − <span class="v c-vec">OA</span>)</span></span><span>4) <span class="m"><span class="v c-eq">OP</span> = (1 − β)<span class="v c-vec">OA</span> + β<span class="v c-vec2">OB</span></span></span></span></div>המקדם של <span class="v c-vec">OA</span> הוא <span class="m">α = 1 − β</span>, ולכן <span class="m">α + β = 1</span>.</div>
+</div>
+
+<!-- 5 -->
+<div class="screen" data-t="ארבע נקודות במישור">
+  <span class="badge self">לבד</span>
+  <h2>ארבע נקודות במישור אחד</h2>
+  <div class="step">
+    <div class="say"><div class="bub">דרך כל שלוש נקודות (שאינן על ישר אחד) עובר מישור. אבל <b>ארבע</b> נקודות במרחב <b>לא חייבות</b> להיות במישור אחד!</div></div>
+    <p>מחברים את הנקודה הראשונה לשלוש האחרות, ומקבלים שלושה וקטורים. מכאן — בדיוק מה שלמדנו במסכים הקודמים:</p>
+    <div class="def"><span class="t">משפט (במרחב)</span>
+      ארבע הנקודות <span class="m">P, Q, R, S</span> במישור אחד בדיוק כאשר הווקטורים <span class="v">PQ</span>, <span class="v">PR</span>, <span class="v">PS</span> <b>תלויים לינארית</b> (ו־ <span class="v">PQ</span>, <span class="v">PR</span> אינם באותו כיוון). כלומר:
+      <div class="mline"><span class="m"><span class="v">PS</span> = k<span class="v">PQ</span> + t<span class="v">PR</span></span></div></div>
+  </div>
+  <div class="step">
+    <div class="note"><b>מתי צריך את זה?</b> לפעמים רואים מיד: ארבע נקודות על אותה פאה של תיבה — במישור אחד; נקודה שיוצאת מהבסיס — לא. הבדיקה בעזרת וקטורים נחוצה כשקשה לראות בעיניים, כמו בדוגמאות כאן.</div>
+    <p>בתיבה נסמן:</p>
+    <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v">AB</span> = <span class="v c-vec">a</span></span></span><span>2) <span class="m"><span class="v">AD</span> = <span class="v c-vec2">b</span></span></span><span>3) <span class="m"><span class="v">AA&#39;</span> = <span class="v c-dir">c</span></span></span></span></div>
+    <p><span class="m">K</span> אמצע <span class="m">AB</span>, <span class="m">L</span> אמצע <span class="m">BC</span>, <span class="m">M</span> אמצע <span class="m">CC'</span>, <span class="m">N</span> אמצע <span class="m">C'D'</span>.</p>
+    <figure id="l4box1" style="margin:6px 0"></figure>
+  </div>
+  <div class="step">
+    <h3>דוגמה 1: האם <span class="m">K, L, M, N</span> במישור אחד?</h3>
+    <p>קשה לראות! בודקים. מביעים את הווקטורים מ־ <span class="m">K</span>:</p>
+    <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v c-vec">KL</span> = ½<span class="v c-vec">a</span> + ½<span class="v c-vec2">b</span></span></span><span>2) <span class="m"><span class="v c-vec2">KM</span> = ½<span class="v c-vec">a</span> + <span class="v c-vec2">b</span> + ½<span class="v c-dir">c</span></span></span><span>3) <span class="m"><span class="v c-eq">KN</span> = <span class="v c-vec2">b</span> + <span class="v c-dir">c</span></span></span></span></div>
+    <p>מחפשים <span class="m">k</span>, <span class="m">t</span> כך ש־</p>
+    <div class="mline"><span class="m"><span class="v c-eq">KN</span> = k<span class="v c-vec">KL</span> + t<span class="v c-vec2">KM</span></span></div>
+    <p><b>קודם מסדרים</b> את אגף ימין — פותחים סוגריים ומקבצים לפי <span class="v c-vec">a</span>, <span class="v c-vec2">b</span>, <span class="v c-dir">c</span>:</p>
+    <div class="mline"><span class="m">k(½<span class="v c-vec">a</span> + ½<span class="v c-vec2">b</span>) + t(½<span class="v c-vec">a</span> + <span class="v c-vec2">b</span> + ½<span class="v c-dir">c</span>)</span></div>
+    <div class="mline"><span class="m">= (½k + ½t)<span class="v c-vec">a</span> + (½k + t)<span class="v c-vec2">b</span> + ½t<span class="v c-dir">c</span></span></div>
+    <p><b>ורק אז</b> משווים מקדמים, מול:</p>
+    <div class="mline"><span class="m"><span class="v c-eq">KN</span> = 0<span class="v c-vec">a</span> + 1<span class="v c-vec2">b</span> + 1<span class="v c-dir">c</span></span></div>
+    <div class="mline"><span class="eqs"><span>1) <span class="m">½k + ½t = 0</span></span><span>2) <span class="m">½k + t = 1</span></span><span>3) <span class="m">½t = 1</span></span></span></div>
+    <p>ממשוואה 3: <span class="m">t = 2</span>. ממשוואה 1: <span class="m">k = −2</span>. בודקים במשוואה 2:</p>
+    <div class="mline"><span class="m">½ · (−2) + 2 = 1 ✓</span></div>
+    <div class="say"><div class="bub">יש פתרון! לכן <span class="m">K, L, M, N</span> <b>במישור אחד</b> ✓ — המישור חותך את התיבה במשושה:</div></div>
+    <figure id="l4box2" style="margin:6px 0"></figure>
+  </div>
+  <div class="step">
+    <h3>דוגמה 2: האם <span class="m">K, L, M, D'</span> במישור אחד?</h3>
+    <div class="mline"><span class="m"><span class="v c-eq">KD&#39;</span> = −½<span class="v c-vec">a</span> + <span class="v c-vec2">b</span> + <span class="v c-dir">c</span></span></div>
+    <p>אגף ימין כבר מסודר מהדוגמה הקודמת. משווים מקדמים:</p>
+    <div class="mline"><span class="eqs"><span>1) <span class="m">½k + ½t = −½</span></span><span>2) <span class="m">½k + t = 1</span></span><span>3) <span class="m">½t = 1</span></span></span></div>
+    <p>ממשוואה 3: <span class="m">t = 2</span>. ממשוואה 1: <span class="m">k = −3</span>. בודקים במשוואה 2:</p>
+    <div class="mline"><span class="m">½ · (−3) + 2 = ½ ≠ 1 ✗</span></div>
+    <div class="say"><div class="bub">אין פתרון — <b>סתירה</b>. לכן <span class="m">K, L, M, D'</span> <b>לא</b> במישור אחד ✗</div></div>
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="screen" data-t="סיכום">
+  <h2>סיכום השיעור</h2>
+  <ul class="sumcards">
+    <li>שני וקטורים <b>תלויים לינארית</b> אם אחד מהם הוא מתיחה או כיווץ של השני:<div class="mline"><span class="m"><span class="v c-vec2">b</span> = k<span class="v c-vec">a</span></span></div>בשרטוט: הם באותו כיוון או בכיוונים מנוגדים.</li>
+    <li>שני וקטורים שאינם תלויים פורשים מישור — כל וקטור במישור נבנה מהם, ואפשר להשוות מקדמים.</li>
+    <li>כמה וקטורים תלויים אם אפשר לבנות אחד מהם מהאחרים.</li>
+    <li>במישור צריך שני וקטורים, ולכן כל שלושה וקטורים במישור תלויים. במרחב צריך שלושה: שלושה וקטורים תלויים רק כשהם במישור אחד.</li>
+    <li><span class="m">A, B, C</span> על ישר אחד בדיוק כאשר:<div class="mline"><span class="m"><span class="v">AC</span> = k<span class="v">AB</span></span></div></li>
+    <li><span class="m">P</span> על הישר <span class="m">AB</span> כשסכום המקדמים 1:<div class="mline"><span class="m"><span class="v">OP</span> = α<span class="v">OA</span> + β<span class="v">OB</span></span></div><div class="mline"><span class="m">α + β = 1</span></div></li>
+    <li>ארבע נקודות לא חייבות להיות במישור אחד. <span class="m">P, Q, R, S</span> במישור אחד בדיוק כאשר:<div class="mline"><span class="m"><span class="v">PS</span> = k<span class="v">PQ</span> + t<span class="v">PR</span></span></div></li>
+  </ul>
+  <p>עכשיו — לתרגול!</p>
+</div>
+
+<!-- 7 -->
+<div class="screen" data-t="תרגול בסיסי">
+  <span class="badge self">לבד</span>
+  <h2>תרגול בסיסי</h2>
+  <p class="small">אפשר לנסות שוב אחרי טעות. תשובה נכונה בניסיון הראשון — נקודה שלמה; בניסיון נוסף — חצי נקודה.</p>
+  <div class="scorebar"><span>ניקוד: <b id="scB">0</b> מתוך <b id="totB">0</b></span><span id="doneB"></span></div>
+  <div id="basicQ"></div>
+</div>
+
+<!-- 8 -->
+<div class="screen" data-t="תרגול מתקדם">
+  <span class="badge self">לבד</span>
+  <h2>תרגול מתקדם</h2>
+  <p class="small">בשאלות האלה יש רמז, ובחלקן אפשר לראות פתרון מלא — נסו קודם לבד!</p>
+  <div class="scorebar"><span>ניקוד: <b id="scA">0</b> מתוך <b id="totA">0</b></span><span id="doneA"></span></div>
+  <div id="advQ"></div>
+</div>
+
+<div class="navbtns" id="nav">
+  <button class="b" id="prev">→ הקודם</button>
+  <span class="gate" id="gate"></span>
+  <button class="b pri" id="next">הבא ←</button>
+</div>
+</main>
