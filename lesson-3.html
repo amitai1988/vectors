@@ -388,27 +388,42 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
 </div>
 
 <!-- 5 -->
-<div class="screen" data-t="נוסחת האמצע" data-w="w6">
+<div class="screen" data-t="נוסחת האמצע" data-w="w6,w7">
   <span class="badge self">לבד</span>
-  <h2>נוסחת האמצע</h2>
+  <h2>התיכון ונוסחת האמצע</h2>
   <div class="step">
-    <p><span class="m">M</span> אמצע <span class="m">AB</span>, ו־ <span class="m">O</span> — <b>כל נקודה שהיא</b>.</p>
-    <div class="def"><span class="t">נוסחת האמצע</span>
-      <span class="m" style="font-size:20px"><span class="v c-eq">OM</span> = ½<span class="v c-vec">OA</span> + ½<span class="v c-vec2">OB</span></span></div>
+    <p>נתון משולש <span class="m">ABC</span>, עם הווקטורים <span class="v c-vec">AB</span> ו־ <span class="v c-vec2">AC</span>.</p>
+    <figure id="l3tri" style="margin:6px 0"></figure>
   </div>
   <div class="step">
+    <p><span class="m">M</span> היא אמצע <span class="m">BC</span>. מעבירים את התיכון <span class="m">AM</span>:</p>
+    <figure id="l3med" style="margin:6px 0"></figure>
+    <div class="def"><span class="t">טענה</span>
+      <span class="m" style="font-size:20px"><span class="v c-eq">AM</span> = ½(<span class="v c-vec">AB</span> + <span class="v c-vec2">AC</span>)</span>
+      <div class="ex">וקטור התיכון הוא חצי מסכום שני הווקטורים שיוצאים מאותו קודקוד.</div></div>
+  </div>
+  <div class="step">
+    <h3>הוכחה 1: בעזרת מקבילית</h3>
     <div class="widget" id="w6">
-      <div class="wt">הוכחה — שלב אחר שלב</div>
       <div class="slot"></div>
       <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
       <div class="steplist"></div>
     </div>
   </div>
   <div class="step">
-    <h3>שימוש חשוב: התיכון במשולש</h3>
-    <figure id="l3med" style="margin:6px 0"></figure>
-    <p>במשולש <span class="m">ABC</span>, הנקודה <span class="m">M</span> היא אמצע <span class="m">BC</span> (ולכן <span class="m">AM</span> הוא תיכון).<br>בנוסחת האמצע בוחרים את <span class="m">A</span> בתפקיד של <span class="m">O</span>:</p>
-    <div class="def"><span class="t">התיכון</span><span class="m" style="font-size:19px"><span class="v c-eq">AM</span> = ½<span class="v c-vec">AB</span> + ½<span class="v c-vec2">AC</span></span></div>
+    <h3>הוכחה 2: בעזרת שני מסלולים</h3>
+    <div class="widget" id="w7">
+      <div class="slot"></div>
+      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
+      <div class="steplist"></div>
+    </div>
+  </div>
+  <div class="step">
+    <h3>ובכלל: נוסחת האמצע</h3>
+    <p>אותה טענה, כשהקודקוד נקרא <span class="m">O</span> והקטע נקרא <span class="m">AB</span>:</p>
+    <div class="def"><span class="t">נוסחת האמצע</span>
+      <span class="m" style="font-size:20px"><span class="v c-eq">OM</span> = ½<span class="v c-vec">OA</span> + ½<span class="v c-vec2">OB</span></span>
+      <div class="ex"><span class="m">M</span> אמצע <span class="m">AB</span>, ו־ <span class="m">O</span> — כל נקודה שהיא.</div></div>
   </div>
 </div>
 
@@ -679,39 +694,53 @@ const W2=(()=>{
   return {build};
 })();
 
-/* ---------- W6: proof of the midpoint formula, step by step ---------- */
-const W6=(()=>{
-  const O=[0,0],A=[4.5,4.2],Bq=[9,-.6],Mq=lerp(A,Bq,.5);
-  const base=(B,{oa=true,ob=true}={})=>{B.seg(A,Bq,'#c3cbd8',2);
-    if(oa){B.arrow(O,A,COL.vec,3.5);B.midLabel(O,A,'OA',{col:COL.vec,size:16,vec:true},-16)}
-    if(ob){B.arrow(O,Bq,COL.vec2,3.5);B.midLabel(O,Bq,'OB',{col:COL.vec2,size:16,vec:true},16)}};
-  const pts=B=>[['O',O,[-14,10]],['A',A,[-4,-16]],['B',Bq,[16,6]],['M',Mq,[14,-12]]].forEach(([n,p,o])=>{B.dot(p);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:19})});
-  const om=B=>{B.arrow(O,Mq,COL.eq,4.5);B.midLabel(O,Mq,'OM',{col:COL.eq,size:16,vec:true},-15)};
-  const vOM='<span class="v c-eq">OM</span>',vOA='<span class="v c-vec">OA</span>',vOB='<span class="v c-vec2">OB</span>',vAM='<span class="v c-len">AM</span>',vAB='<span class="v c-dir">AB</span>';
-  const steps=[
-    `הולכים מ־ <span class="m">O</span> אל <span class="m">A</span>, ומשם אל <span class="m">M</span>:<br><span class="m">${vOM} = ${vOA} + ${vAM}</span>`,
-    `את ${vAB} כותבים בעזרת ${vOA} ו־ ${vOB} (מסוף המחוסר אל סוף הראשון):<br><span class="m">${vAB} = ${vOB} − ${vOA}</span>`,
-    `<span class="m">M</span> אמצע <span class="m">AB</span>, ולכן ${vAM} הוא חצי מ־ ${vAB}:<br><span class="m">${vAM} = ½${vAB} = ½(${vOB} − ${vOA})</span>`,
-    `מציבים בשלב 1:<br><span class="m">${vOM} = ${vOA} + ½${vOB} − ½${vOA}</span>`,
-    `מכנסים: <span class="m">${vOA} − ½${vOA} = ½${vOA}</span><br><span class="m">${vOM} = ½${vOA} + ½${vOB}</span> &nbsp;✔`];
-  function draw(B,k){
-    if(k===0){base(B,{ob:false});B.arrow(A,Mq,COL.len,4.5);B.midLabel(A,Mq,'AM',{col:COL.len,size:16,vec:true},16);om(B)}
-    else if(k===1){base(B);B.arrow(A,Bq,COL.dir,4.5);B.midLabel(A,Bq,'AB',{col:COL.dir,size:16,vec:true},18)}
-    else if(k===2){base(B);B.arrow(A,Bq,COL.dir,2.5,{dash:'7 5',op:.6});B.arrow(A,Mq,COL.len,5);B.midLabel(A,Mq,'AM = ½AB',{col:COL.len,size:15},18)}
-    else if(k===3){base(B);B.arrow(A,Mq,COL.len,4.5);B.midLabel(A,Mq,'½OB − ½OA',{col:COL.len,size:15},20);om(B)}
-    else{const hA=lerp(O,A,.5);B.seg(A,Bq,'#c3cbd8',2);B.arrow(O,A,COL.vec,2,{op:.35});B.arrow(O,Bq,COL.vec2,2,{op:.35});
-      B.arrow(O,hA,COL.vec,4.5);B.midLabel(O,hA,'½OA',{col:COL.vec,size:15},-16);
-      B.arrow(hA,Mq,COL.vec2,4.5,{dash:'8 5'});B.midLabel(hA,Mq,'½OB',{col:COL.vec2,size:15},-16);om(B)}
-    pts(B);
-  }
-  return Stepper('w6',{box:{x0:-1,x1:10.4,y0:-1.6,y1:5.2},steps,draw,h:300});
-})();
-const WIDGETS={w1:W1,w2:W2,w6:W6};
+/* ---------- median: shared triangle ---------- */
+const TA_=[2.2,4.6],TB_=[0,0],TC_=[8.4,.6],TM_=lerp(TB_,TC_,.5),TD_=vdif(vsum(TB_,TC_),TA_);
+const triPts=(B,more=[])=>[['A',TA_,[0,-16]],['B',TB_,[-14,8]],['C',TC_,[14,8]],['M',TM_,[4,18]],...more].forEach(([n,p,o])=>{B.dot(p);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:19})});
+const triBase=(B,{ab=true,ac=true,op=1}={})=>{B.seg(TB_,TC_,'#9aa7bd',2);
+  if(ab){B.arrow(TA_,TB_,COL.vec,4,{op});B.midLabel(TA_,TB_,'AB',{col:COL.vec,size:16,vec:true},16)}
+  if(ac){B.arrow(TA_,TC_,COL.vec2,4,{op});B.midLabel(TA_,TC_,'AC',{col:COL.vec2,size:16,vec:true},-16)}};
+const ticksBC=B=>[lerp(TB_,TM_,.5),lerp(TM_,TC_,.5)].forEach(p=>{const [x,y]=B.P(p);el('line',{x1:x-2,y1:y-7,x2:x+2,y2:y+7,stroke:COL.navy,'stroke-width':2},B.dl)});
+const vAB='<span class="v c-vec">AB</span>',vAC='<span class="v c-vec2">AC</span>',vAM='<span class="v c-eq">AM</span>',vAD='<span class="v c-dir">AD</span>',
+      vBM='<span class="v c-len">BM</span>',vCM='<span class="v c-len">CM</span>';
+/* ---------- W6: proof with a parallelogram ---------- */
+const W6=Stepper('w6',{box:{x0:-1,x1:9.6,y0:-4.8,y1:5.4},h:330,
+  steps:[
+    `משלימים את המשולש למקבילית <span class="m">ABDC</span>.`,
+    `לפי כלל המקבילית, האלכסון מ־ <span class="m">A</span> הוא הסכום:<br><span class="m">${vAD} = ${vAB} + ${vAC}</span>`,
+    `האלכסונים של מקבילית חוצים זה את זה. <span class="m">M</span> אמצע <span class="m">BC</span>, ולכן היא גם אמצע <span class="m">AD</span>.`,
+    `לכן ${vAM} הוא חצי מ־ ${vAD}:<br><span class="m">${vAM} = ½${vAD} = ½(${vAB} + ${vAC})</span> &nbsp;✔`],
+  draw(B,k){
+    B.seg(TB_,TD_,'#9aa7bd',2,'7 5');B.seg(TC_,TD_,'#9aa7bd',2,'7 5');triBase(B);ticksBC(B);
+    if(k>=1){B.arrow(TA_,TD_,COL.dir,k>=3?2.5:4.5,{op:k>=3?.5:1});B.midLabel(TM_,TD_,'AD',{col:COL.dir,size:16,vec:true},-16)}
+    if(k>=2){[lerp(TA_,TM_,.5),lerp(TM_,TD_,.5)].forEach(p=>{const [x,y]=B.P(p);el('circle',{cx:x,cy:y,r:4.5,fill:'none',stroke:COL.dir,'stroke-width':2},B.dl)})}
+    if(k>=3){B.arrow(TA_,TM_,COL.eq,5);B.midLabel(TA_,TM_,'AM',{col:COL.eq,size:16,vec:true},-14)}
+    triPts(B,[['D',TD_,[14,10]]]);
+  }});
+/* ---------- W7: proof with two paths ---------- */
+const W7=Stepper('w7',{box:{x0:-1,x1:9.6,y0:-1,y1:5.4},h:250,
+  steps:[
+    `מסלול 1: מתחילים ב־ <span class="m">A</span>, הולכים ל־ <span class="m">B</span>, ומשם ל־ <span class="m">M</span>:<br><span class="m">${vAM} = ${vAB} + ${vBM}</span>`,
+    `מסלול 2: מתחילים ב־ <span class="m">A</span>, הולכים ל־ <span class="m">C</span>, ומשם ל־ <span class="m">M</span>:<br><span class="m">${vAM} = ${vAC} + ${vCM}</span>`,
+    `מחברים את שתי המשוואות:<br><span class="m">2${vAM} = ${vAB} + ${vAC} + ${vBM} + ${vCM}</span>`,
+    `<span class="m">M</span> אמצע <span class="m">BC</span>, ולכן ${vBM} ו־ ${vCM} נגדיים (אותו אורך, כיוונים הפוכים):<br><span class="m">${vBM} + ${vCM} = 0</span>`,
+    `נשאר:<br><span class="m">2${vAM} = ${vAB} + ${vAC}</span><br><span class="m">${vAM} = ½(${vAB} + ${vAC})</span> &nbsp;✔`],
+  draw(B,k){
+    const p1=k===0||k===2,p2=k===1||k===2;
+    triBase(B,{ab:true,ac:true,op:(k===0||k===1)?.25:1});ticksBC(B);
+    if(k===0){B.arrow(TA_,TB_,COL.vec,4.5);B.midLabel(TA_,TB_,'AB',{col:COL.vec,size:16,vec:true},16)}
+    if(k===1){B.arrow(TA_,TC_,COL.vec2,4.5);B.midLabel(TA_,TC_,'AC',{col:COL.vec2,size:16,vec:true},-16)}
+    if(p1||k>=3){B.arrow(TB_,TM_,COL.len,4.5);B.midLabel(TB_,TM_,'BM',{col:COL.len,size:16,vec:true},-16)}
+    if(p2||k>=3){B.arrow(TC_,TM_,COL.len,4.5);B.midLabel(TC_,TM_,'CM',{col:COL.len,size:16,vec:true},16)}
+    if(k!==3){B.arrow(TA_,TM_,COL.eq,4.5);B.midLabel(TA_,TM_,'AM',{col:COL.eq,size:16,vec:true},-14)}
+    triPts(B);
+  }});
+const WIDGETS={w1:W1,w2:W2,w6:W6,w7:W7};
 
 // static figures
 (()=>{
   document.getElementById('l3box').appendChild(boxFig({vecs:true}));
-  document.getElementById('l3boxP1').appendChild(boxFig({path:[['A','B',COL.vec,'a',[0,16]],['B','C',COL.vec2,'b',[16,6]],['C',"C'",COL.dir,'c',[16,0]]],hl:['A',"C'",'',null]}));
+  document.getElementById('l3boxP1').appendChild(boxFig({path:[['A','B',COL.vec,'a',[0,22]],['B','C',COL.vec2,'b',[16,6]],['C',"C'",COL.dir,'c',[16,0]]],hl:['A',"C'",'',null]}));
   document.getElementById('l3boxP2').appendChild(boxFig({path:[['B','A',COL.vec,'−a',[0,16]],['A','D',COL.vec2,'b',[-14,6]],['D',"D'",COL.dir,'c',[-14,0]]],hl:['B',"D'",'',null]}));
   // the same line twice: y = m x + b
   {const f=document.getElementById('l3line');const svg=el('svg',{viewBox:'0 0 420 200',style:'max-width:440px;width:100%;display:block;margin:auto'});
@@ -722,14 +751,13 @@ const WIDGETS={w1:W1,w2:W2,w6:W6};
    B.dot([0,1.5],COL.vec2,6);B.text(B.X(0)-18,B.Y(1.5)-14,'b',{size:17,col:COL.vec2});
    B.text(B.X(-1.2),B.Y(f1(4.2))-6,'y = mx + b',{size:17,col:COL.vec});
    f.appendChild(svg)}
-  // median of a triangle
-  {const f=document.getElementById('l3med');const svg=el('svg',{viewBox:'0 0 420 230',style:'max-width:440px;width:100%;display:block;margin:auto'});
-   const B=new Board(svg,{x0:-.8,x1:9,y0:-1,y1:5.4,grid:false});const A=[2.2,4.6],Bq=[0,0],C=[8.4,.6],Mq=lerp(Bq,C,.5);
-   B.seg(Bq,C,'#9aa7bd',2);B.arrow(A,Bq,COL.vec,4);B.arrow(A,C,COL.vec2,4);B.arrow(A,Mq,COL.eq,4.5);
-   B.midLabel(A,Bq,'AB',{col:COL.vec,size:16,vec:true},16);B.midLabel(A,C,'AC',{col:COL.vec2,size:16,vec:true},-16);B.midLabel(A,Mq,'AM',{col:COL.eq,size:16,vec:true},-14);
-   [lerp(Bq,Mq,.5),lerp(Mq,C,.5)].forEach(p=>{const [x,y]=B.P(p);el('line',{x1:x-2,y1:y-7,x2:x+2,y2:y+7,stroke:COL.navy,'stroke-width':2},B.dl)});
-   [['A',A,[0,-16]],['B',Bq,[-14,8]],['C',C,[14,8]],['M',Mq,[0,18]]].forEach(([n,p,o])=>{B.dot(p);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:19})});
-   f.appendChild(svg)}
+  // the triangle, then the median
+  const mkTri=(id,withMed)=>{const f=document.getElementById(id);const svg=el('svg',{viewBox:'0 0 420 230',style:'max-width:440px;width:100%;display:block;margin:auto'});
+   const B=new Board(svg,{x0:-1,x1:9.6,y0:-1,y1:5.4,grid:false});triBase(B);
+   if(withMed){ticksBC(B);B.arrow(TA_,TM_,COL.eq,4.5);B.midLabel(TA_,TM_,'AM',{col:COL.eq,size:16,vec:true},-14);triPts(B)}
+   else [['A',TA_,[0,-16]],['B',TB_,[-14,8]],['C',TC_,[14,8]]].forEach(([n,p,o])=>{B.dot(p);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:19})});
+   f.appendChild(svg)};
+  mkTri('l3tri',false);mkTri('l3med',true);
 })();
 
 // סדר התשובות מעורבב לכל תלמיד
@@ -935,8 +963,11 @@ function boxFig(opt={}){
       el('polygon',{points:`${x2},${y2} ${x2-ux*15-uy*7},${y2-uy*15+ux*7} ${x2-ux*15+uy*7},${y2-uy*15-ux*7}`,fill:col},svg);
       if(!lb)return;
       if(!lo){const cx=(x1+x2)/2,cy=(y1+y2)/2;let nx=-uy,ny=ux;const bc=[250,160];if((cx-bc[0])*nx+(cy-bc[1])*ny<0){nx=-nx;ny=-ny}lo=[nx*17,ny*17]}
-      const t=el('text',{x:(x1+x2)/2+lo[0],y:(y1+y2)/2+lo[1],'font-size':19,'font-weight':700,'text-anchor':'middle','dominant-baseline':'middle','font-family':'Rubik, Arial, sans-serif',fill:col,direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=lb.length===1?lb+'\u20D7':lb};
-  if(opt.vecs){ar('A','B',COL.vec,'a',[0,16]);ar('A','D',COL.vec2,'b',[-14,6]);ar('A',"A'",COL.dir,'c',[-14,0])}
+      const t=el('text',{x:(x1+x2)/2+lo[0],y:(y1+y2)/2+lo[1],'font-size':19,'font-weight':700,'text-anchor':'middle','dominant-baseline':'middle','font-family':'Rubik, Arial, sans-serif',fill:col,direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=lb;
+      if(lb.length===1){const tx=(x1+x2)/2+lo[0],ty=(y1+y2)/2+lo[1],wd=11,yy=ty-13;   // arrow drawn above the letter (no combining character)
+        el('line',{x1:tx-wd/2,y1:yy,x2:tx+wd/2-2,y2:yy,stroke:col,'stroke-width':1.9},svg);
+        el('polygon',{points:`${tx+wd/2+3},${yy} ${tx+wd/2-4},${yy-3.6} ${tx+wd/2-4},${yy+3.6}`,fill:col},svg)}};
+  if(opt.vecs){ar('A','B',COL.vec,'a',[0,22]);ar('A','D',COL.vec2,'b',[18,8]);ar('A',"A'",COL.dir,'c',[-14,0])}
   (opt.path||[]).forEach(([p,q,col,lb,lo])=>ar(p,q,col,lb,lo));
   if(opt.hl){const [p,q,lb,lo]=opt.hl;ar(p,q,COL.eq,lb===undefined?'?':lb,lo,'9 6')}
   const off={A:[-14,12],B:[10,15],C:[17,6],D:[-17,-4],"A'":[-17,-6],"B'":[6,-14],"C'":[17,-8],"D'":[-6,-15]};

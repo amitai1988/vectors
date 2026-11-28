@@ -1150,8 +1150,11 @@ function boxFig(opt={}){
       el('polygon',{points:`${x2},${y2} ${x2-ux*15-uy*7},${y2-uy*15+ux*7} ${x2-ux*15+uy*7},${y2-uy*15-ux*7}`,fill:col},svg);
       if(!lb)return;
       if(!lo){const cx=(x1+x2)/2,cy=(y1+y2)/2;let nx=-uy,ny=ux;const bc=[250,160];if((cx-bc[0])*nx+(cy-bc[1])*ny<0){nx=-nx;ny=-ny}lo=[nx*17,ny*17]}
-      const t=el('text',{x:(x1+x2)/2+lo[0],y:(y1+y2)/2+lo[1],'font-size':19,'font-weight':700,'text-anchor':'middle','dominant-baseline':'middle','font-family':'Rubik, Arial, sans-serif',fill:col,direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=lb.length===1?lb+'\u20D7':lb};
-  if(opt.vecs){ar('A','B',COL.vec,'a',[0,16]);ar('A','D',COL.vec2,'b',[-14,6]);ar('A',"A'",COL.dir,'c',[-14,0])}
+      const t=el('text',{x:(x1+x2)/2+lo[0],y:(y1+y2)/2+lo[1],'font-size':19,'font-weight':700,'text-anchor':'middle','dominant-baseline':'middle','font-family':'Rubik, Arial, sans-serif',fill:col,direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=lb;
+      if(lb.length===1){const tx=(x1+x2)/2+lo[0],ty=(y1+y2)/2+lo[1],wd=11,yy=ty-13;   // arrow drawn above the letter (no combining character)
+        el('line',{x1:tx-wd/2,y1:yy,x2:tx+wd/2-2,y2:yy,stroke:col,'stroke-width':1.9},svg);
+        el('polygon',{points:`${tx+wd/2+3},${yy} ${tx+wd/2-4},${yy-3.6} ${tx+wd/2-4},${yy+3.6}`,fill:col},svg)}};
+  if(opt.vecs){ar('A','B',COL.vec,'a',[0,22]);ar('A','D',COL.vec2,'b',[18,8]);ar('A',"A'",COL.dir,'c',[-14,0])}
   (opt.path||[]).forEach(([p,q,col,lb,lo])=>ar(p,q,col,lb,lo));
   if(opt.hl){const [p,q,lb,lo]=opt.hl;ar(p,q,COL.eq,lb===undefined?'?':lb,lo,'9 6')}
   const off={A:[-14,12],B:[10,15],C:[17,6],D:[-17,-4],"A'":[-17,-6],"B'":[6,-14],"C'":[17,-8],"D'":[-6,-15]};
