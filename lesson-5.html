@@ -577,12 +577,17 @@ function PathW(id,{pts,poly,base,targets,box,extraDots=[],h=330}){
 
 /* Stepper widget: a figure that develops step by step, with the written step under it */
 function Stepper(id,{box,steps,draw,h=320}){
-  const w=document.getElementById(id),st=w.querySelector('.status'),list=w.querySelector('.steplist');let B,k=0;
+  const w=document.getElementById(id),st=w.querySelector('.status'),list=w.querySelector('.steplist');let B,k=0,all=false;
   const nb=w.querySelector('[data-a=next]'),pb=w.querySelector('[data-a=prev]'),rb=w.querySelector('[data-a=reset]');
+  // "show all steps" toggle (by default only the current step is shown, in place of the previous one)
+  const ab=document.createElement('button');ab.className='b';ab.dataset.a='all';ab.textContent='📜 כל השלבים';rb.after(ab);
   function render(){B.clear();draw(B,k);
-    list.innerHTML=steps.slice(0,k+1).map((s,i)=>`<div class="stp ${i===k?'cur':''}"><b>${i+1}</b><div>${s}</div></div>`).join('');
-    nb.disabled=k>=steps.length-1;pb.disabled=k<=0;st.textContent=`שלב ${k+1} מתוך ${steps.length}`}
+    const one=(s,i)=>`<div class="stp ${i===k?'cur':''}"><b>${i+1}</b><div>${s}</div></div>`;
+    list.innerHTML=all?steps.map(one).join(''):one(steps[k],k);
+    nb.disabled=k>=steps.length-1;pb.disabled=k<=0;st.textContent=`שלב ${k+1} מתוך ${steps.length}`;
+    ab.textContent=all?'רק השלב הנוכחי':'📜 כל השלבים';ab.classList.toggle('on',all)}
   nb.onclick=()=>{if(k<steps.length-1){k++;render()}};pb.onclick=()=>{if(k>0){k--;render()}};rb.onclick=()=>{k=0;render()};
+  ab.onclick=()=>{all=!all;render()};
   function build(slot){const W=slot.clientWidth;const svg=mkSvg(slot,Math.min(h,W*.72));B=new Board(svg,{...box,grid:false});render()}
   return {build};
 }
