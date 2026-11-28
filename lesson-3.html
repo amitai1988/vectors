@@ -226,6 +226,7 @@ details.enrich>summary{cursor:pointer;padding:8px 0;font-weight:500;color:#8A5A0
 details.enrich>summary::before{content:"✦ "}
 details.enrich[open]>summary{border-bottom:1px dashed #F2D9A8;margin-bottom:6px}
 /* numbered equations, one per line, no Hebrew in between */
+.mline{text-align:center;margin:8px 0;font-size:19px;line-height:1.6}
 .eqs{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;direction:ltr;unicode-bidi:isolate;font-family:Rubik,Arial,sans-serif;text-align:left}
 .eqs>span{white-space:nowrap}
 .w1q{margin:8px 14px 12px;padding:10px 12px;background:#FFF9EC;border-radius:14px;box-shadow:inset 4px 0 0 0 #FFB547;line-height:1.8}
@@ -955,6 +956,7 @@ function boxFig(opt={}){
   const a=6.2,b=3,h=3.6;
   const P={A:pr(0,0,0),B:pr(a,0,0),C:pr(a,b,0),D:pr(0,b,0),"A'":pr(0,0,h),"B'":pr(a,0,h),"C'":pr(a,b,h),"D'":pr(0,b,h)};
   const XP=opt.pts||{};for(const n in XP){const [x,y,z]=XP[n][0];P[n]=pr(x*a,y*b,z*h)}
+  if(opt.plane)el('polygon',{points:opt.plane.map(n=>P[n].join(',')).join(' '),fill:opt.planeCol||'rgba(22,147,90,.15)',stroke:'#16935a','stroke-width':1.5},svg);
   const ln=(p,q,dash)=>el('line',{x1:P[p][0],y1:P[p][1],x2:P[q][0],y2:P[q][1],stroke:dash?'#9aa7bd':'#172230','stroke-width':dash?1.5:2,'stroke-dasharray':dash?'6 5':''},svg);
   [['A','B'],['B','C'],["A'","B'"],["B'","C'"],["C'","D'"],["D'","A'"],['A',"A'"],['B',"B'"],['C',"C'"]].forEach(e=>ln(...e));
   [['C','D'],['D','A'],['D',"D'"]].forEach(e=>ln(...e,true));

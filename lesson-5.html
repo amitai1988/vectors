@@ -226,6 +226,7 @@ details.enrich>summary{cursor:pointer;padding:8px 0;font-weight:500;color:#8A5A0
 details.enrich>summary::before{content:"✦ "}
 details.enrich[open]>summary{border-bottom:1px dashed #F2D9A8;margin-bottom:6px}
 /* numbered equations, one per line, no Hebrew in between */
+.mline{text-align:center;margin:8px 0;font-size:19px;line-height:1.6}
 .eqs{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;direction:ltr;unicode-bidi:isolate;font-family:Rubik,Arial,sans-serif;text-align:left}
 .eqs>span{white-space:nowrap}
 .w1q{margin:8px 14px 12px;padding:10px 12px;background:#FFF9EC;border-radius:14px;box-shadow:inset 4px 0 0 0 #FFB547;line-height:1.8}
@@ -313,7 +314,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
       <div class="steplist"></div>
     </div>
   </div>
-  <div class="more">למה מותר להשוות מקדמים? כי <span class="v">a</span> ו־ <span class="v">b</span> בלתי תלויים (אינם מקבילים). בלי זה, אותו וקטור היה יכול להיכתב בכמה דרכים.</div>
+  <div class="more">למה מותר להשוות מקדמים? כי <span class="v">a</span> ו־ <span class="v">b</span> אינם תלויים (לא באותו כיוון וגם לא בכיוונים מנוגדים). בלי זה, אותו וקטור היה יכול להיכתב בכמה דרכים.</div>
 </div>
 
 <!-- 3 -->
@@ -626,7 +627,7 @@ const W1=(()=>{
 const W2=(()=>{
   const A=[0,0],Bp=[6,0],C=[8,4],D=[2,4],E=[7,2],K=lerp(A,E,2/3);
   const steps=[
-    `<b>בסיס:</b> ${SS(V('AB'),'=',av)}, ${SS(V('AD'),'=',bv)}. הם לא מקבילים — בלתי תלויים.`,
+    `<b>בסיס:</b> ${SS(V('AB'),'=',av)}, ${SS(V('AD'),'=',bv)}. הם לא באותו כיוון וגם לא בכיוונים מנוגדים — אינם תלויים.`,
     `<b>דרך ראשונה — לאורך ${M('AE')}:</b> ${M('K')} על ${M('AE')}, ולכן ${SS(V('AK'),'=','λ'+V('AE'))}.<br>${SS(V('AE'),'=',V('AB'),'+',V('BE'),'=',av,'+','½'+bv)}<br>${SS(V('AK'),'=','λ'+av,'+','½λ'+bv)}`,
     `<b>דרך שנייה — לאורך ${M('BD')}:</b> ${M('K')} על ${M('BD')}, ולכן ${SS(V('BK'),'=','μ'+V('BD'))}.<br>${SS(V('AK'),'=',V('AB'),'+','μ'+V('BD'),'=',av,'+','μ('+bv,'−',av+')')}<br>${SS(V('AK'),'=','(1 − μ)'+av,'+','μ'+bv)}`,
     `<b>משווים מקדמים</b> (מותר — ${av} ו־ ${bv} בלתי תלויים):<br>המקדמים של ${av}: ${M('λ = 1 − μ')}<br>המקדמים של ${bv}: ${M('½λ = μ')}`,
@@ -861,6 +862,7 @@ function boxFig(opt={}){
   const a=6.2,b=3,h=3.6;
   const P={A:pr(0,0,0),B:pr(a,0,0),C:pr(a,b,0),D:pr(0,b,0),"A'":pr(0,0,h),"B'":pr(a,0,h),"C'":pr(a,b,h),"D'":pr(0,b,h)};
   const XP=opt.pts||{};for(const n in XP){const [x,y,z]=XP[n][0];P[n]=pr(x*a,y*b,z*h)}
+  if(opt.plane)el('polygon',{points:opt.plane.map(n=>P[n].join(',')).join(' '),fill:opt.planeCol||'rgba(22,147,90,.15)',stroke:'#16935a','stroke-width':1.5},svg);
   const ln=(p,q,dash)=>el('line',{x1:P[p][0],y1:P[p][1],x2:P[q][0],y2:P[q][1],stroke:dash?'#9aa7bd':'#172230','stroke-width':dash?1.5:2,'stroke-dasharray':dash?'6 5':''},svg);
   [['A','B'],['B','C'],["A'","B'"],["B'","C'"],["C'","D'"],["D'","A'"],['A',"A'"],['B',"B'"],['C',"C'"]].forEach(e=>ln(...e));
   [['C','D'],['D','A'],['D',"D'"]].forEach(e=>ln(...e,true));
