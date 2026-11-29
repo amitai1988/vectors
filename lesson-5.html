@@ -460,6 +460,13 @@ function ptLab(B,p,n,others,dist=20){const [x,y]=B.P(p);let dx=0,dy=0;others.for
   let L=Math.hypot(dx,dy);if(L<.3){dx=-.7;dy=-.7;L=1}B.text(x+dx/L*dist,y+dy/L*dist,n,{size:19})}
 // a stacked fraction: numerator centred above the bar
 const F=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+// a ratio of segments, written as a fraction (the teacher's rule): RFR('AP','PB',1,3) → AP/PB = 1/3; n = 1 → a whole number
+const RFR=(p,q,m,n)=>M(F(p,q)+(m===undefined?'':' = '+(n===undefined||n===1||n==='1'?m:F(m,n))));
+// the same from a string: 'AP : PB = 1 : 3', 'AK : KC' (no value) — a bare '2 : 1' (no segments) stays as it is
+function RSTR(t){const un=s=>s.replace(/^\((.*)\)$/,'$1');
+  let m=t.match(/^\s*([A-Z]+)\s*:\s*([A-Z]+)\s*=\s*(.+?)\s*:\s*(.+?)\s*$/);if(m)return RFR(m[1],m[2],un(m[3]),un(m[4]));
+  m=t.match(/^\s*([A-Z]+)\s*:\s*([A-Z]+)\s*$/);if(m)return RFR(m[1],m[2]);
+  return `<span class="ratio">${t}</span>`}
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
 // exact rational → HTML (stacked fraction when needed)
 function Q(num,den=1){if(den<0){num=-num;den=-den}const g=gcd(Math.abs(num),den)||1;num/=g;den/=g;
@@ -627,7 +634,7 @@ const shuffled=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(
 const S=(...p)=>M(p.join(' '));
 const a_=V('a'),b_=V('b'),c_=V('c');
 const ML=t=>`<div class="mline">${M(t)}</div>`;
-const RT=t=>`<div class="mline"><span class="ratio">${t}</span></div>`;
+const RT=t=>`<div class="mline">${RSTR(t)}</div>`;
 const CHECKS={
   1:{q:'שלושה וקטורים במרחב <b>אינם תלויים</b> בדיוק כאשר:',o:['הם אינם נמצאים במישור אחד','אף שניים מהם אינם באותו כיוון','אף אחד מהם אינו וקטור האפס'],a:0,ok:`נכון! שימו לב: גם שלושה וקטורים שאף שניים מהם לא באותו כיוון יכולים להיות במישור אחד — למשל ${V('AB')}, ${V('AD')}, ${V('AC')} בבסיס של תיבה.`},
   2:{fig:()=>boxFig({pts:{M:[[.5,1,1],[0,-15]]},path:[['A','B',COL.vec,'AB',[0,20]],['A',"D'",COL.vec2,"AD'",[-24,0]],['A','M',COL.dir,'AM',[14,4]]]}),q:`בתיבה, הנקודה ${M('M')} היא אמצע המקצוע ${M("D'C'")}. נתון:<div class="mline">${EQS(V('AB')+' = '+a_,V("AD'")+' = '+b_+' + '+c_,V('AM')+' = ½'+a_+' + '+b_+' + '+c_)}</div>האם ${M("A, B, D', M")} במישור אחד?`,

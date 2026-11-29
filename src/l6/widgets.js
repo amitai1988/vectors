@@ -2,7 +2,7 @@
 const av=`<span class="v c-vec">a</span>`,bv=`<span class="v c-vec2">b</span>`;
 const SS=(...p)=>M(p.join(' '));
 const ML=t=>`<div class="mline">${M(t)}</div>`;
-const RT=t=>`<div class="mline"><span class="ratio">${t}</span></div>`;
+const RT=t=>`<div class="mline">${RSTR(t)}</div>`;
 const vv=(t,c)=>`<span class="v ${c||''}">${t}</span>`;
 // figure helpers (also used by the practice)
 const vecsOn=list=>B=>list.forEach(([p,q,lb,c,off])=>{B.arrow(p,q,c,4.2);B.midLabel(p,q,lb,{col:c,size:18,vec:true},off||18)});

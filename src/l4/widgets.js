@@ -42,7 +42,7 @@ const W4=(()=>{
     else if(n===0)m+=`${M('P')} בדיוק על ${M('A')}.`;
     else if(n>12)m+=`<b>k גדול מ־1:</b> ${M('P')} אחרי ${M('B')}. זו מתיחה.`;
     else if(n===12)m+=`${M('P')} בדיוק על ${M('B')}.`;
-    else{const g=gcd(n,12-n);m+=`${M('P')} בין ${M('A')} ל־${M('B')}, ${n<6?`קרובה יותר ל־${M('A')}`:n>6?`קרובה יותר ל־${M('B')}`:'בדיוק באמצע'}.<br>היחס: <span class="ratio">AP : PB = ${n/g} : ${(12-n)/g}</span>`}
+    else{const g=gcd(n,12-n);m+=`${M('P')} בין ${M('A')} ל־${M('B')}, ${n<6?`קרובה יותר ל־${M('A')}`:n>6?`קרובה יותר ל־${M('B')}`:'בדיוק באמצע'}.<br>היחס: ${RFR('AP','PB',n/g,(12-n)/g)}`}
     st.innerHTML=m;
   }
   kr.addEventListener('input',()=>{n=+kr.value;draw()});
@@ -89,7 +89,44 @@ const W2=(()=>{
       B.dot(O);B.text(B.X(O[0])-12,B.Y(O[1])+14,'O',{size:17});
     }});
 })();
-const WIDGETS={w1:W1,w2:W2,w4:W4,w6:W6};
+/* ---------- W7: worked proof — in triangle ABC, B, G, N on one line ---------- */
+const TA=[2,5],TB=[0,0],TC=[8,1],TM=[4,.5],TN=[5,3],TG=[10/3,2];
+// the triangle with its points (shared by the problem figure and the stepper)
+function triBGN(B,{showG=true}={}){
+  el('polygon',{points:[TA,TB,TC].map(p=>B.P(p).join(',')).join(' '),fill:'rgba(43,68,160,.04)',stroke:'#172230','stroke-width':2},B.dl);
+  B.seg(TA,TM,'#9aa7bd',1.6,'6 5');
+  const cen=[10/3,2];[['A',TA],['B',TB],['C',TC]].forEach(([n,p])=>{B.dot(p);lab(B,p,n,cen,18,20)});
+  B.dot(TM);B.text(B.X(TM[0]),B.Y(TM[1])+20,'M',{size:19});
+  B.dot(TN);B.text(B.X(TN[0])+16,B.Y(TN[1])-8,'N',{size:19});
+  if(showG){B.dot(TG,'#c92a2a',6);B.text(B.X(TG[0])-24,B.Y(TG[1])-14,'G',{size:19,col:'#c92a2a'})}
+}
+const W7=(()=>{
+  const av=V('a','c-vec'),bv=V('b','c-vec2'),ML=t=>`<div class="mline">${M(t)}</div>`;
+  const steps=[
+    `<b>בוחרים וקטורים:</b>${ML(V('AB','c-vec')+' = '+av)}${ML(V('AC','c-vec2')+' = '+bv)}${av} ו־ ${bv} לא באותו כיוון, ולכן הם אינם תלויים.<br>צריך להביע את ${V('BG','c-eq')} ואת ${V('BN','c-eq')} (בירוק, עם "?").`,
+    `<b>מגיעים ל־ ${M('M')}:</b> הולכים מ־ ${M('A')} ל־ ${M('B')}, ואז חצי מ־ ${M('BC')}.${ML(V('BC')+' = '+bv+' − '+av)}${ML(V('AM','c-eq')+' = '+V('AB','c-vec')+' + '+V('BM','c-dir'))}${ML(V('AM','c-eq')+' = '+av+' + '+Q(1,2)+'('+bv+' − '+av+')')}${ML(V('AM','c-eq')+' = '+Q(1,2)+av+' + '+Q(1,2)+bv)}`,
+    `<b>מגיעים ל־ ${M('G')}:</b> ${RFR('AG','GM',2)}<br>לכן ${M('AM')} מחולק ל־ 3 חלקים, ו־ ${M('AG')} הוא 2 מהם:${ML(V('AG','c-eq')+' = '+Q(2,3)+V('AM'))}${ML(V('AG','c-eq')+' = '+Q(1,3)+av+' + '+Q(1,3)+bv)}`,
+    `<b>מביעים את ${V('BG','c-eq')}:</b> חוזרים מ־ ${M('B')} ל־ ${M('A')}, ומשם ל־ ${M('G')}.${ML(V('BA','c-vec')+' = −'+av)}${ML(V('BG','c-eq')+' = '+V('BA','c-vec')+' + '+V('AG','c-dir'))}${ML(V('BG','c-eq')+' = −'+av+' + '+Q(1,3)+av+' + '+Q(1,3)+bv)}${ML(V('BG','c-eq')+' = −'+Q(2,3)+av+' + '+Q(1,3)+bv)}`,
+    `<b>מביעים את ${V('BN','c-eq')}:</b> חוזרים מ־ ${M('B')} ל־ ${M('A')}, ומשם חצי מ־ ${M('AC')}.${ML(V('BN','c-eq')+' = '+V('BA','c-vec')+' + '+V('AN','c-vec2'))}${ML(V('BN','c-eq')+' = −'+av+' + '+Q(1,2)+bv)}`,
+    `<b>משווים:</b> מוציאים ${Q(2,3)} כגורם משותף.${ML(V('BG','c-eq')+' = '+Q(2,3)+'(−'+av+' + '+Q(1,2)+bv+')')}${ML(V('BG','c-eq')+' = '+Q(2,3)+V('BN','c-eq'))}${V('BG')} ו־ ${V('BN')} תלויים, ושניהם יוצאים מאותה נקודה ${M('B')}.<br><b>לכן ${M('B, G, N')} על ישר אחד.</b>`,
+  ];
+  function draw(B,k){
+    triBGN(B,{showG:k!==1});
+    const base=()=>{B.arrow(TA,TB,COL.vec,4.5);B.midLabel(TA,TB,'a',{col:COL.vec,size:19,vec:true},18);B.arrow(TA,TC,COL.vec2,4.5);B.midLabel(TA,lerp(TA,TC,.55),'b',{col:COL.vec2,size:19,vec:true},-18)};
+    if(k===0){base();B.arrow(TB,TG,COL.eq,3.5,{dash:'8 6'});B.midLabel(TB,TG,'?',{col:COL.eq,size:19},-16);B.arrow(TB,TN,COL.eq,3.5,{dash:'8 6'});B.midLabel(lerp(TB,TN,.55),TN,'?',{col:COL.eq,size:19},-16)}
+    if(k===1){B.arrow(TA,TB,COL.vec,4.5);B.midLabel(TA,TB,'a',{col:COL.vec,size:19,vec:true},18);B.arrow(TB,TM,COL.dir,4.5);B.midLabel(TB,TM,'BM',{col:COL.dir,size:16,vec:true},18);
+      B.arrow(TA,TM,COL.eq,5);B.midLabel(lerp(TA,TM,.35),TM,'AM',{col:COL.eq,size:16,vec:true},-18)}
+    if(k===2){base();B.arrow(TA,TG,COL.eq,5.5);B.midLabel(TA,TG,'AG',{col:COL.eq,size:16,vec:true},-18);B.midLabel(TA,TG,'2',{col:COL.navy,size:15},16);B.midLabel(TG,TM,'1',{col:COL.navy,size:15},16)}
+    if(k===3){B.arrow(TB,TA,COL.vec,4.5);B.midLabel(TB,TA,'BA',{col:COL.vec,size:16,vec:true},-18);B.arrow(TA,TG,COL.dir,4.5);B.midLabel(TA,TG,'AG',{col:COL.dir,size:16,vec:true},-18);
+      B.arrow(TB,TG,COL.eq,5.5);B.midLabel(TB,TG,'BG',{col:COL.eq,size:16,vec:true},18)}
+    if(k===4){B.arrow(TB,TA,COL.vec,4.5);B.midLabel(TB,TA,'BA',{col:COL.vec,size:16,vec:true},-18);B.arrow(TA,TN,COL.vec2,4.5);B.midLabel(TA,TN,'AN',{col:COL.vec2,size:16,vec:true},-18);
+      B.arrow(TB,TN,COL.eq,5.5);B.midLabel(lerp(TB,TN,.55),TN,'BN',{col:COL.eq,size:16,vec:true},18)}
+    if(k===5){B.seg(vsum(TB,vmul(-.15,TN)),vsum(TB,vmul(1.25,TN)),'#7fd1a8',2.5,'7 5');B.arrow(TB,TN,COL.eq,3.5);B.arrow(TB,TG,COL.eq,6);
+      B.midLabel(lerp(TB,TN,.55),TN,'BN',{col:COL.eq,size:16,vec:true},18);B.midLabel(TB,TG,'BG',{col:COL.eq,size:16,vec:true},18)}
+  }
+  return Stepper('w7',{box:{x0:-1,x1:9,y0:-.9,y1:5.9},steps,draw,h:320});
+})();
+const WIDGETS={w1:W1,w2:W2,w4:W4,w6:W6,w7:W7};
 
 // static figures
 (()=>{
@@ -100,6 +137,9 @@ const WIDGETS={w1:W1,w2:W2,w4:W4,w6:W6};
      pts.forEach(([n,q])=>{B.dot(q,COL.navy,5);B.text(B.X(q[0]),B.Y(q[1])+20,n,{size:17})});f.appendChild(svg)};
    mk('l4c1',[['A',[.5,1]],['B',[3.5,2.5]],['C',[7.5,4.5]]],true);
    mk('l4c2',[['A',[.5,1]],['B',[4,4.5]],['C',[7.5,1.5]]],false)}
+  // the worked proof: the problem figure (no answer drawn)
+  {const f=document.getElementById('l4g0');const svg=el('svg',{viewBox:'0 0 420 250',style:'max-width:440px;width:100%;display:block;margin:auto;background:#fff'});
+   const B=new Board(svg,{x0:-1,x1:9,y0:-.9,y1:5.9,grid:false});triBGN(B);f.appendChild(svg)}
   // P on the line, AP = k·AB
   {const f=document.getElementById('l4kfig');const svg=el('svg',{viewBox:'0 0 420 190',style:'max-width:440px;width:100%;display:block;margin:auto'});
    const B=new Board(svg,{x0:-1.5,x1:9.5,y0:-.6,y1:4.6,grid:false});const A=[0,.6],Bq=[6,2.6],P=lerp(A,Bq,1.35);
