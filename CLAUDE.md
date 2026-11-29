@@ -20,6 +20,9 @@
   - במחשב המורה (Windows): `python3` הוא קיצור של ה-Store – להריץ את Python לפי הנתיב המלא, עם `PYTHONUTF8=1`.
   - הבנייה צריכה `pip install python-docx`, `npm install playwright`, `npx playwright install chromium` (פעם אחת).
 - בדיקה: להריץ את כל השיעורים בדפדפן headless (מעבר מלא על כל הבדיקות והתרגול), ולצלם את המסכים ששונו ולהסתכל עליהם.
+  - `node tools/test-lessons.js` – מעבר מלא על שיעורים 2–6 (אפשר לתת מספרים: `node tools/test-lessons.js 4`): כל מסך, כל Stepper עד הסוף, כל בדיקת הבנה וכל שאלה/סעיף עם התשובה הנכונה; נכשל על שגיאת JS או על תשובה שלא מתקבלת.
+  - `node tools/shots.js N <תיקייה>` – צילום כל מסכי שיעור N ברוחב טלפון (390px), כל השלבים פתוחים. התיקייה – בתיקייה זמנית, לא בריפו.
+  - `python tools/word-diff.py orig.docx word/lesson-N.docx` – מה המורה שינה בקובץ ה-Word: שינויי ניסוח (מול הגרסה ב-git: `git show HEAD:word/lesson-N.docx > orig.docx`) והערות עם הטקסט שהן מסמנות. החלפת − ב-- היא של Word, לא של המורה.
 - נעילות: המורה יכול לנעול שיעור או לעצור לפני מסך מדף המורה (`action=setlock`).
 
 ## כללי תוכן של המורה (חובה!)
