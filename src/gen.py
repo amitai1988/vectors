@@ -17,8 +17,9 @@ head = re.sub(r'<title>[^<]*</title>', f'<title>שיעור {N} · {TITLE} · ש�
 head = head.replace('<span class="stn">תחנה 2</span> חיבור, חיסור וכפל בסקלר', f'<span class="stn">תחנה {N}</span> {TITLE}')
 assert f'תחנה {N}' in head
 css = '''
-.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.82em;margin:0 .12em}
-.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .18em}
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;line-height:1.05;font-size:.82em;margin:0 .22em}
+.fr>span{display:block;text-align:center}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .18em 1px}
 .fr>span:last-child{padding:0 .18em}
 .steplist{display:flex;flex-direction:column;gap:6px;padding:10px 14px 14px}
 .stp{display:flex;gap:10px;align-items:flex-start;background:#F7F8FC;border-radius:14px;padding:8px 12px;opacity:.75}
