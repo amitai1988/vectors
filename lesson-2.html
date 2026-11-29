@@ -1275,7 +1275,7 @@ h3.exh::before{content:'✏️ '}
     // a dash right after / right before math looks like a minus sign
     if(s.indexOf('—')>=0){
       if(isMath(t.previousSibling)&&/^\s*—\s*/.test(s)){s=s.replace(/^\s*—\s*/,', ');ch=true}
-      if(isMath(t.nextSibling)&&/\s*—\s*$/.test(s)){s=s.replace(/\s*—\s*$/,': ');ch=true}
+      if(isMath(t.nextSibling)&&/\s*—\s*$/.test(s)){s=s.replace(/\s*—\s*$/,', ');ch=true}
     }
     const frac=VFRE.test(s)||(inM(t)&&/\b\d+\/\d+\b/.test(s));
     if(!frac){if(ch)t.nodeValue=s;return}

@@ -169,11 +169,12 @@ const WIDGETS={w1:W1,w2:W2,w3:W3,w4:W4,w6:W6,w8:W8,w9:W9};
   document.getElementById('l4e1').appendChild(boxFig({pts:{},path:[['A','B',COL.vec,'',null],['A','D',COL.vec2,'',null],['A',"A'",COL.len,'',null]]}));
   document.getElementById('l4e2').appendChild(boxFig({plane:['A','B',"C'","D'"]}));
   // P on the line, AP = k·AB
-  {const f=document.getElementById('l4kfig');const svg=el('svg',{viewBox:'0 0 420 170',style:'max-width:440px;width:100%;display:block;margin:auto'});
-   const B=new Board(svg,{x0:-1.5,x1:9.5,y0:-.6,y1:4,grid:false});const A=[0,.6],Bq=[6,2.6],P=lerp(A,Bq,1.35);
+  {const f=document.getElementById('l4kfig');const svg=el('svg',{viewBox:'0 0 420 190',style:'max-width:440px;width:100%;display:block;margin:auto'});
+   const B=new Board(svg,{x0:-1.5,x1:9.5,y0:-.6,y1:4.6,grid:false});const A=[0,.6],Bq=[6,2.6],P=lerp(A,Bq,1.35);
    B.seg(vsum(A,vmul(-.25,vdif(Bq,A))),vsum(A,vmul(1.55,vdif(Bq,A))),'#c3cbd8',2);
-   B.arrow(A,Bq,COL.vec,4);B.midLabel(A,Bq,'AB',{col:COL.vec,size:16,vec:true},20);B.arrow(A,P,COL.eq,3,{dash:'8 6'});B.midLabel(lerp(A,P,.85),P,'AP',{col:COL.eq,size:16,vec:true},-16);
-   [['A',A,[0,22]],['B',Bq,[0,22]]].forEach(([n,p,o])=>{B.dot(p);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:19})});B.dot(P,'#c92a2a',6);B.text(B.X(P[0]),B.Y(P[1])-20,'P',{size:19,col:'#c92a2a'});
+   B.arrow(A,Bq,COL.vec,4);B.midLabel(A,Bq,'AB',{col:COL.vec,size:16,vec:true},20);B.arrow(A,P,COL.eq,3,{dash:'8 6'});B.midLabel(lerp(A,P,.8),P,'AP',{col:COL.eq,size:16,vec:true},22);
+   [['A',A,[0,22]],['B',Bq,[0,22]]].forEach(([n,p,o])=>{B.dot(p);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:19})});
+   {const [px,py]=B.P(P);el('circle',{cx:px,cy:py,r:12,fill:'rgba(201,42,42,.15)'},B.dl);el('circle',{cx:px,cy:py,r:7,fill:'#c92a2a',stroke:'#fff','stroke-width':2.5},B.dl);B.text(px+4,py-28,'P',{size:22,col:'#c92a2a'})}
    f.appendChild(svg)}
   // a segment in 5 equal parts, AP : PB = 2 : 3
   {const f=document.getElementById('l4seg');const svg=el('svg',{viewBox:'0 0 420 80',style:'max-width:440px;width:100%;display:block;margin:auto'});

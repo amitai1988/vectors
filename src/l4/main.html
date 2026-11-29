@@ -3,7 +3,7 @@
 <div class="screen" data-t="פתיחה">
   <h2>שיעור 4 · תלות לינארית</h2>
   <div class="step">
-    <div class="recall"><span class="t">תזכורת משיעור 3</span>שני וקטורים שאינם באותו כיוון (או בכיוונים מנוגדים) "בונים" את כל המישור.</div>
+    <div class="recall"><span class="t">תזכורת משיעור 3</span>שני וקטורים שאינם באותו כיוון (או בכיוונים מנוגדים) "בונים" את כל המישור, כלומר ניתן להגיע לכל נקודה במישור הנפרש על ידי שני הווקטורים האלה.</div>
     <div class="say"><div class="bub">היום ניתן שם למצב שבו וקטור אחד <b>נבנה</b> מהאחרים: <b>תלות לינארית</b>.</div></div>
   </div>
   <div class="step">
@@ -59,13 +59,13 @@
     <div class="disc"><span class="t">חשבו לפני שממשיכים</span>
       <div style="margin-top:6px">1. אם <span class="m"><span class="v">AP</span> = ⅓<span class="v">AB</span></span>, לאיזו נקודה <span class="m">P</span> קרובה יותר, <span class="m">A</span> או <span class="m">B</span>?</div>
       <div>2. ואם <span class="ratio">AP : PB = 1 : 3</span>?</div>
-      <div>3. אם <span class="m">k</span> <b>שלילי</b>, למשל <span class="m"><span class="v">AP</span> = −½<span class="v">AB</span></span>: איפה תהיה <span class="m">P</span>?</div>
+      <div>3. אם <span class="m">k</span> <b>שלילי</b>, למשל<div class="mline"><span class="m"><span class="v">AP</span> = −½<span class="v">AB</span></span></div>איפה תהיה <span class="m">P</span>?</div>
       <div>4. ואם <span class="m">k = 2</span>?</div></div>
   </div>
   <div class="step">
     <p>בדקו את התשובות! בסליידר למטה בוחרים את <span class="m">k</span>, ורואים היכן <span class="m">P</span> ממוקמת עבורו.</p>
     <div class="widget" id="w4">
-      <div class="wt">הזיזו את <span class="m">k</span>:<span class="m"> <span class="v">AP</span> = k<span class="v">AB</span></span></div>
+      <div class="wt">הזיזו את <span class="m">k</span> בסליידר <span class="m" style="margin-inline-start:10px"><span class="v">AP</span> = k<span class="v">AB</span></span></div>
       <div class="slot"></div>
       <div class="ctl"><span class="m">k =</span><input type="range" dir="ltr" id="w4k" min="-12" max="24" step="1" value="4" style="flex:1;min-width:140px;accent-color:#16935a"><b class="m" id="w4kv"></b></div>
       <div class="status"></div>
@@ -89,15 +89,15 @@
   <span class="badge cls">בכיתה</span>
   <h2>שלוש נקודות על ישר אחד</h2>
   <div class="step">
-    <p>האם שלוש נקודות נמצאות על ישר אחד? לפעמים רואים בעין:</p>
+    <p>האם שלוש נקודות נמצאות על ישר אחד?</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center">
       <div><figure id="l4c1" style="margin:0"></figure><b>כן</b>, על ישר אחד ✓</div>
       <div><figure id="l4c2" style="margin:0"></figure><b>לא</b>, הן יוצרות משולש ✗</div>
     </div>
   </div>
   <div class="step">
-    <div class="disc"><span class="t">חשבו</span><br>ואם הנקודות נתונות רק בעזרת וקטורים, או שהשרטוט לא מדויק? <b>איך נדע?</b></div>
-    <div class="recall"><span class="t">תזכורת מהמסך הקודם</span><span class="m">P</span> על הישר <span class="m">AB</span> בדיוק כאשר <span class="v">AB</span> ו־<span class="v">AP</span> תלויים.</div>
+    <div class="disc"><span class="t">חשבו</span><br>ואם אנחנו לא בטוחים אם הנקודות נמצאות על ישר אחד? <b>איך נוכל לדעת בעזרת וקטורים?</b></div>
+    <div class="recall"><span class="t">תזכורת מהמסך הקודם</span>הנקודה <span class="m">P</span> נמצאת על הישר <span class="m">AB</span> אם הווקטור <span class="v">AP</span> תלוי בווקטור <span class="v">AB</span> (הכפלה שלו בסקלר).</div>
     <div class="def"><span class="t">משפט</span>
       שלוש הנקודות <span class="m">A, B, C</span> נמצאות על ישר אחד בדיוק כאשר <span class="v">AB</span> ו־<span class="v">AC</span> <b>תלויים</b>, כלומר יש מספר <span class="m">k</span> כך ש:
       <div class="mline"><span class="m"><span class="v">AC</span> = k<span class="v">AB</span></span></div></div>
@@ -114,14 +114,14 @@
     <h3>דוגמה 1: בלי שרטוט</h3>
     <p><span class="v c-vec">a</span> ו־<span class="v c-vec2">b</span> אינם תלויים, ונתון:</p>
     <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v">AB</span> = <span class="v c-vec">a</span> + 2<span class="v c-vec2">b</span></span></span><span>2) <span class="m"><span class="v">AC</span> = 3<span class="v c-vec">a</span> + 6<span class="v c-vec2">b</span></span></span></span></div>
-    <p>האם <span class="m">A, B, C</span> על ישר אחד? בודקים אם <span class="v">AC</span> הוא כפולה של <span class="v">AB</span>:</p>
+    <p>האם <span class="m">A, B, C</span> על ישר אחד? בודקים אם <span class="v">AC</span> הוא כפולה של <span class="v">AB</span>.</p>
     <div class="mline"><span class="m">3<span class="v c-vec">a</span> + 6<span class="v c-vec2">b</span> = 3(<span class="v c-vec">a</span> + 2<span class="v c-vec2">b</span>)</span></div>
     <div class="mline"><span class="m"><span class="v">AC</span> = 3<span class="v">AB</span></span></div>
     <p><b>כן</b>, על ישר אחד ✓ (ו־<span class="m">k = 3</span>, לכן <span class="m">C</span> אחרי <span class="m">B</span>.)</p>
   </div>
   <div class="step">
     <h3>דוגמה 2: נקודה נוספת</h3>
-    <p>עכשיו נתונה גם נקודה <span class="m">D</span>:</p>
+    <p>עכשיו נתונה גם נקודה <span class="m">D</span>.</p>
     <div class="mline"><span class="m"><span class="v">AD</span> = 2<span class="v c-vec">a</span> + 3<span class="v c-vec2">b</span></span></div>
     <p>האם <span class="m">A, B, D</span> על ישר אחד? מחפשים <span class="m">k</span> כך ש:</p>
     <div class="mline"><span class="m">2<span class="v c-vec">a</span> + 3<span class="v c-vec2">b</span> = k(<span class="v c-vec">a</span> + 2<span class="v c-vec2">b</span>)</span></div>
