@@ -257,8 +257,8 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   </div>
   <div class="step">
     <div class="plan">
-      <div class="cls"><b>בכיתה, יחד</b>מסכים 2–6</div>
-      <div class="self"><b>לבד</b>מסך 7, הסיכום והתרגול</div>
+      <div class="cls"><b>בכיתה, יחד</b>מסכים 2–7</div>
+      <div class="self"><b>לבד</b>הסיכום והתרגול</div>
     </div>
   </div>
 </div>
@@ -428,7 +428,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
 
 <!-- 6 -->
 <div class="screen" data-t="ארבע נקודות במישור">
-  <span class="badge self">לבד</span>
+  <span class="badge cls">בכיתה</span>
   <h2>ארבע נקודות במישור אחד</h2>
   <div class="step">
     <p>האם כל ארבע נקודות במרחב נמצאות במישור אחד? נתחיל בתיבה, במקרים שרואים בעין.</p>
@@ -449,34 +449,32 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <div class="step">
     <p>בתיבה נסמן:</p>
     <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v">AB</span> = <span class="v c-vec">a</span></span></span><span>2) <span class="m"><span class="v">AD</span> = <span class="v c-vec2">b</span></span></span><span>3) <span class="m"><span class="v">AA&#39;</span> = <span class="v c-dir">c</span></span></span></span></div>
-    <p><span class="m">K</span> אמצע <span class="m">AB</span>, <span class="m">L</span> אמצע <span class="m">BC</span>, <span class="m">M</span> אמצע <span class="m">CC'</span>, <span class="m">N</span> אמצע <span class="m">C'D'</span>.</p>
-    <figure id="l4box1" style="margin:6px 0"></figure>
   </div>
   <div class="step">
-    <h3>דוגמה 1: האם <span class="m">K, L, M, N</span> במישור אחד?</h3>
-    <p>קשה לראות! בודקים. מביעים את הווקטורים מ־ <span class="m">K</span>:</p>
-    <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v c-vec">KL</span> = ½<span class="v c-vec">a</span> + ½<span class="v c-vec2">b</span></span></span><span>2) <span class="m"><span class="v c-vec2">KM</span> = ½<span class="v c-vec">a</span> + <span class="v c-vec2">b</span> + ½<span class="v c-dir">c</span></span></span><span>3) <span class="m"><span class="v c-eq">KN</span> = <span class="v c-vec2">b</span> + <span class="v c-dir">c</span></span></span></span></div>
-    <p>מחפשים <span class="m">k</span>, <span class="m">t</span> כך ש־</p>
-    <div class="mline"><span class="m"><span class="v c-eq">KN</span> = k<span class="v c-vec">KL</span> + t<span class="v c-vec2">KM</span></span></div>
-    <p><b>קודם מסדרים</b> את אגף ימין — פותחים סוגריים ומקבצים לפי <span class="v c-vec">a</span>, <span class="v c-vec2">b</span>, <span class="v c-dir">c</span>:</p>
-    <div class="mline"><span class="m">k(½<span class="v c-vec">a</span> + ½<span class="v c-vec2">b</span>) + t(½<span class="v c-vec">a</span> + <span class="v c-vec2">b</span> + ½<span class="v c-dir">c</span>)</span></div>
-    <div class="mline"><span class="m">= (½k + ½t)<span class="v c-vec">a</span> + (½k + t)<span class="v c-vec2">b</span> + ½t<span class="v c-dir">c</span></span></div>
-    <p><b>ורק אז</b> משווים מקדמים, מול:</p>
-    <div class="mline"><span class="m"><span class="v c-eq">KN</span> = 0<span class="v c-vec">a</span> + 1<span class="v c-vec2">b</span> + 1<span class="v c-dir">c</span></span></div>
-    <div class="mline"><span class="eqs"><span>1) <span class="m">½k + ½t = 0</span></span><span>2) <span class="m">½k + t = 1</span></span><span>3) <span class="m">½t = 1</span></span></span></div>
-    <p>ממשוואה 3: <span class="m">t = 2</span>. ממשוואה 1: <span class="m">k = −2</span>. בודקים במשוואה 2:</p>
-    <div class="mline"><span class="m">½ · (−2) + 2 = 1 ✓</span></div>
-    <div class="say"><div class="bub">יש פתרון! לכן <span class="m">K, L, M, N</span> <b>במישור אחד</b> ✓ — המישור חותך את התיבה במשושה:</div></div>
-    <figure id="l4box2" style="margin:6px 0"></figure>
+    <h3>דוגמה 1: האם <span class="m">A, C, B', D'</span> במישור אחד?</h3>
+    <p>ארבעה קודקודים של התיבה. מהשרטוט קשה לדעת.</p>
+    <div class="widget" id="w8">
+      <div class="slot"></div>
+      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
+      <div class="steplist"></div>
+    </div>
   </div>
   <div class="step">
-    <h3>דוגמה 2: האם <span class="m">K, L, M, D'</span> במישור אחד?</h3>
-    <div class="mline"><span class="m"><span class="v c-eq">KD&#39;</span> = −½<span class="v c-vec">a</span> + <span class="v c-vec2">b</span> + <span class="v c-dir">c</span></span></div>
-    <p>אגף ימין כבר מסודר מהדוגמה הקודמת. משווים מקדמים:</p>
-    <div class="mline"><span class="eqs"><span>1) <span class="m">½k + ½t = −½</span></span><span>2) <span class="m">½k + t = 1</span></span><span>3) <span class="m">½t = 1</span></span></span></div>
-    <p>ממשוואה 3: <span class="m">t = 2</span>. ממשוואה 1: <span class="m">k = −3</span>. בודקים במשוואה 2:</p>
-    <div class="mline"><span class="m">½ · (−3) + 2 = ½ ≠ 1 ✗</span></div>
-    <div class="say"><div class="bub">אין פתרון — <b>סתירה</b>. לכן <span class="m">K, L, M, D'</span> <b>לא</b> במישור אחד ✗</div></div>
+    <h3>דוגמה 2: האם <span class="m">A, M, C', N</span> במישור אחד?</h3>
+    <p><span class="m">M</span> אמצע המקצוע <span class="m">BB'</span>, ו־<span class="m">N</span> אמצע המקצוע <span class="m">DD'</span>.</p>
+    <div class="widget" id="w9">
+      <div class="slot"></div>
+      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
+      <div class="steplist"></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="method"><span class="t">איך בודקים אם ארבע נקודות במישור אחד</span>
+      <div class="keypt"><b>1</b><div>מביעים שלושה וקטורים מאותה נקודה בעזרת <span class="v c-vec">a</span>, <span class="v c-vec2">b</span>, <span class="v c-dir">c</span>.</div></div>
+      <div class="keypt"><b>2</b><div>מנסים לבנות את השלישי משני האחרים, עם <span class="m">k</span> ו־<span class="m">t</span>.</div></div>
+      <div class="keypt"><b>3</b><div>מסדרים לפי <span class="v c-vec">a</span>, <span class="v c-vec2">b</span>, <span class="v c-dir">c</span> ומשווים מקדמים. מקבלים <b>שלוש</b> משוואות.</div></div>
+      <div class="keypt"><b>4</b><div>פותרים שתיים, ו<b>בודקים את השלישית</b>: מתקיימת? במישור אחד. סתירה? לא במישור אחד.</div></div>
+    </div>
   </div>
 </div>
 
@@ -786,7 +784,37 @@ const W2=(()=>{
       B.dot(O);B.text(B.X(O[0])-12,B.Y(O[1])+14,'O',{size:17});
     }});
 })();
-const WIDGETS={w1:W1,w2:W2,w3:W3,w4:W4,w6:W6};
+/* ---------- box steppers: one step at a time, the box redrawn for each step ---------- */
+function BoxSteps(id,steps){
+  const w=document.getElementById(id),st=w.querySelector('.status'),list=w.querySelector('.steplist'),slot=w.querySelector('.slot');let k=0,all=false;
+  const nb=w.querySelector('[data-a=next]'),pb=w.querySelector('[data-a=prev]'),rb=w.querySelector('[data-a=reset]');
+  const ab=document.createElement('button');ab.className='b';rb.after(ab);
+  function render(){slot.innerHTML='';slot.appendChild(boxFig(steps[k].fig));
+    const one=(s,i)=>`<div class="stp ${i===k?'cur':''}"><b>${i+1}</b><div>${s.t}</div></div>`;
+    list.innerHTML=all?steps.map(one).join(''):one(steps[k],k);
+    nb.disabled=k>=steps.length-1;pb.disabled=k<=0;st.textContent=`שלב ${k+1} מתוך ${steps.length}`;ab.textContent=all?'רק השלב הנוכחי':'📜 כל השלבים'}
+  nb.onclick=()=>{if(k<steps.length-1){k++;render()}};pb.onclick=()=>{if(k>0){k--;render()}};rb.onclick=()=>{k=0;render()};ab.onclick=()=>{all=!all;render()};
+  render();
+  return {build(){render()}};
+}
+const vA='<span class="v c-vec">a</span>',vB='<span class="v c-vec2">b</span>',vC='<span class="v c-dir">c</span>';
+const ML4=t=>`<div class="mline"><span class="m">${t}</span></div>`;
+const EQ4=(...l)=>`<div class="mline">${EQS(...l)}</div>`;
+const W8=BoxSteps('w8',(()=>{const P=[['A','C',COL.vec,'AC',[12,14]],['A',"B'",COL.vec2,"AB'",[-4,-16]],['A',"D'",COL.dir,"AD'",[-24,0]]];return [
+  {t:`מביעים את הווקטורים מ־${M('A')}:${EQ4(V('AC')+' = '+vA+' + '+vB,V("AB'")+' = '+vA+' + '+vC,V("AD'")+' = '+vB+' + '+vC)}`,fig:{path:P}},
+  {t:`מנסים לבנות את ${V("AD'")} מ־${V('AC')} ומ־${V("AB'")}:${ML4(V("AD'")+' = k'+V('AC')+' + t'+V("AB'"))}`,fig:{path:P}},
+  {t:`מסדרים את אגף ימין לפי ${vA}, ${vB}, ${vC}:${ML4('k('+vA+' + '+vB+') + t('+vA+' + '+vC+')')}${ML4('= (k + t)'+vA+' + k'+vB+' + t'+vC)}`,fig:{path:P}},
+  {t:`משווים מקדמים מול:${ML4(V("AD'")+' = 0'+vA+' + 1'+vB+' + 1'+vC)}${EQ4('k + t = 0','k = 1','t = 1')}`,fig:{path:P}},
+  {t:`ממשוואות 2 ו־3: ${M('k = 1')}, ${M('t = 1')}. בודקים במשוואה 1:${ML4('1 + 1 = 2 ≠ 0 ✗')}סתירה, ולכן ${M("A, C, B', D'")} <b>לא</b> במישור אחד.<br>(${M("D'")} מחוץ למישור של המשולש הצבוע.)`,fig:{path:P,plane:['A','C',"B'"],planeCol:'rgba(255,107,107,.14)'}},
+]})());
+const W9=BoxSteps('w9',(()=>{const pts={M:[[1,0,.5],[16,4]],N:[[0,1,.5],[-16,0]]};const P=[['A','M',COL.vec,'AM',[10,14]],['A','N',COL.vec2,'AN',[-22,4]],['A',"C'",COL.dir,"AC'",[-4,-16]]];return [
+  {t:`מביעים את הווקטורים מ־${M('A')}:${EQ4(V('AM')+' = '+vA+' + ½'+vC,V('AN')+' = '+vB+' + ½'+vC,V("AC'")+' = '+vA+' + '+vB+' + '+vC)}`,fig:{pts,path:P}},
+  {t:`מנסים לבנות את ${V("AC'")} מ־${V('AM')} ומ־${V('AN')}:${ML4(V("AC'")+' = k'+V('AM')+' + t'+V('AN'))}`,fig:{pts,path:P}},
+  {t:`מסדרים את אגף ימין:${ML4('k('+vA+' + ½'+vC+') + t('+vB+' + ½'+vC+')')}${ML4('= k'+vA+' + t'+vB+' + (½k + ½t)'+vC)}`,fig:{pts,path:P}},
+  {t:`משווים מקדמים מול:${ML4(V("AC'")+' = 1'+vA+' + 1'+vB+' + 1'+vC)}${EQ4('k = 1','t = 1','½k + ½t = 1')}`,fig:{pts,path:P}},
+  {t:`ממשוואות 1 ו־2: ${M('k = 1')}, ${M('t = 1')}. בודקים במשוואה 3:${ML4('½ + ½ = 1 ✓')}מתקיים! לכן ${M("A, M, C', N")} <b>במישור אחד</b>: מעוין שחותך את התיבה באלכסון.`,fig:{pts,plane:['A','M',"C'",'N'],path:P}},
+]})());
+const WIDGETS={w1:W1,w2:W2,w3:W3,w4:W4,w6:W6,w8:W8,w9:W9};
 
 // static figures
 (()=>{
@@ -799,9 +827,6 @@ const WIDGETS={w1:W1,w2:W2,w3:W3,w4:W4,w6:W6};
    mk('l4c2',[['A',[.5,1]],['B',[4,4.5]],['C',[7.5,1.5]]],false)}
   document.getElementById('l4e1').appendChild(boxFig({pts:{},path:[['A','B',COL.vec,'',null],['A','D',COL.vec2,'',null],['A',"A'",COL.len,'',null]]}));
   document.getElementById('l4e2').appendChild(boxFig({plane:['A','B',"C'","D'"]}));
-  const MID={K:[[.5,0,0],[0,16]],L:[[1,.5,0],[16,4]],M:[[1,1,.5],[16,0]],N:[[.5,1,1],[0,-15]]};
-  document.getElementById('l4box1').appendChild(boxFig({pts:MID,path:[['K','L',COL.vec,'',null],['K','M',COL.vec2,'',null],['K','N',COL.eq,'',null]]}));
-  document.getElementById('l4box2').appendChild(boxFig({pts:{...MID,P:[[0,.5,1],[-4,-15]],Q:[[0,0,.5],[-16,0]]},plane:['K','L','M','N','P','Q']}));
   // P on the line, AP = k·AB
   {const f=document.getElementById('l4kfig');const svg=el('svg',{viewBox:'0 0 420 170',style:'max-width:440px;width:100%;display:block;margin:auto'});
    const B=new Board(svg,{x0:-1.5,x1:9.5,y0:-.6,y1:4,grid:false});const A=[0,.6],Bq=[6,2.6],P=lerp(A,Bq,1.35);
@@ -836,9 +861,9 @@ const CHECKS={
     ok:`נכון!${ML(V('AC')+' = −2'+V('AB'))}המקדם שלילי, ולכן ${M('B')} ו־${M('C')} בצדדים שונים של ${M('A')}.`},
   4:{q:`נתון:${ML(c_+' = '+a_+' + 4'+b_)}מה נכון?`,o:[`${a_}, ${b_}, ${c_} תלויים לינארית`,`${a_}, ${b_}, ${c_} אינם תלויים`,'אי אפשר לדעת'],a:0,ok:`נכון! את ${c_} בונים מ־ ${a_} ומ־ ${b_}, ולכן השלושה תלויים.`},
   5:{q:'שלושה וקטורים במרחב <b>אינם תלויים</b> בדיוק כאשר:',o:['הם אינם נמצאים במישור אחד','אף שניים מהם אינם באותו כיוון','אף אחד מהם אינו וקטור האפס'],a:0,ok:`נכון! שימו לב: גם שלושה וקטורים שאף שניים מהם לא באותו כיוון יכולים להיות במישור אחד — למשל ${V('AB')}, ${V('AD')}, ${V('AC')} בבסיס של תיבה.`},
-  6:{fig:()=>boxFig({pts:{K:[[.5,0,0],[0,16]],L:[[1,.5,0],[16,4]],N:[[.5,1,1],[0,-15]],P:[[0,.5,1],[-4,-15]]}}),q:`בתיבה: ${M('K')} אמצע ${M('AB')}, ${M('L')} אמצע ${M('BC')}, ${M('N')} אמצע ${M("C'D'")}, ${M('P')} אמצע ${M("D'A'")}.<br>נתון:${EQS(V('KL')+' = ½'+a_+' + ½'+b_,V('KN')+' = '+b_+' + '+c_,V('KP')+' = −½'+a_+' + ½'+b_+' + '+c_)}<br>האם ${M('K, L, N, P')} במישור אחד?`,
-    o:[`כן, כי ${S(V('KP'),'=','−'+V('KL'),'+',V('KN'))}`,`לא, כי אי אפשר לבנות את ${V('KP')} מ־ ${V('KL')} ומ־ ${V('KN')}`,'אי אפשר לדעת בלי מידות התיבה'],a:0,
-    ok:`נכון!${ML('−'+V('KL')+' + '+V('KN')+' = −½'+a_+' − ½'+b_+' + '+b_+' + '+c_)}${ML('= −½'+a_+' + ½'+b_+' + '+c_+' = '+V('KP'))}`},
+  6:{fig:()=>boxFig({pts:{M:[[.5,1,1],[0,-15]]},path:[['A','B',COL.vec,'AB',[0,20]],['A',"D'",COL.vec2,"AD'",[-24,0]],['A','M',COL.dir,'AM',[14,4]]]}),q:`בתיבה: ${M('M')} אמצע המקצוע ${M("D'C'")}. נתון:${EQS(V('AB')+' = '+a_,V("AD'")+' = '+b_+' + '+c_,V('AM')+' = ½'+a_+' + '+b_+' + '+c_)}<br>האם ${M("A, B, D', M")} במישור אחד?`,
+    o:[`כן, כי ${S(V('AM'),'=','½'+V('AB'),'+',V("AD'"))}`,`לא, כי אי אפשר לבנות את ${V('AM')} מ־${V('AB')} ומ־${V("AD'")}`,'אי אפשר לדעת בלי מידות התיבה'],a:0,
+    ok:`נכון!${ML('½'+V('AB')+' + '+V("AD'")+' = ½'+a_+' + '+b_+' + '+c_+' = '+V('AM'))}`},
 };
 
 /* ================= practice (lesson 4) ================= */
@@ -881,6 +906,11 @@ const ADV=[
     ask:`עבור איזה ${M('t')} הנקודה ${M('P')} נמצאת במישור ${M("AB'D'")}?`,a:2,
     hint:`${M('P')} במישור ⇔ ${S(V('AP'),'=','x'+V("AB'"),'+','y'+V("AD'"))}. הביעו את ${V("AB'")} ואת ${V("AD'")}.`,
     sol:[S(V("AB'"),'=',a_,'+',c_),S(V("AD'"),'=',b_,'+',c_),S(a_,'+',b_,'+','t'+c_,'=','x('+a_,'+',c_+')','+','y('+b_,'+',c_+')'),'משווים מקדמים של a, של b ושל c:',EQS('x = 1','y = 1','t = x + y = 2')]},
+  {t:'mc',fig:()=>boxFig({pts:{K:[[.5,0,0],[0,16]],L:[[1,.5,0],[16,4]],M:[[1,1,.5],[16,0]],N:[[.5,1,1],[0,-15]]}}),given:`בתיבה ${M("ABCDA'B'C'D'")}: ${S(V('AB'),'=',a_)}, ${S(V('AD'),'=',b_)}, ${S(V("AA'"),'=',c_)}.<br>${M('K')} אמצע ${M('AB')}, ${M('L')} אמצע ${M('BC')}, ${M('M')} אמצע ${M("CC'")}, ${M('N')} אמצע ${M("C'D'")}.`,
+    ask:`האם ${M('K, L, M, N')} במישור אחד?`,opts:['כן','לא','אי אפשר לדעת בלי מידות התיבה'],a:0,
+    hint:`הביעו מ־${M('K')}: ${V('KL')}, ${V('KM')}, ${V('KN')}. נסו לבנות את ${V('KN')} מ־${V('KL')} ומ־${V('KM')}.`,
+    solFig:()=>boxFig({pts:{K:[[.5,0,0],[0,16]],L:[[1,.5,0],[16,4]],M:[[1,1,.5],[16,0]],N:[[.5,1,1],[0,-15]],P:[[0,.5,1],[-4,-15]],Q:[[0,0,.5],[-16,0]]},plane:['K','L','M','N','P','Q']}),
+    sol:[S(V('KL'),'=','½'+a_,'+','½'+b_),S(V('KM'),'=','½'+a_,'+',b_,'+','½'+c_),S(V('KN'),'=',b_,'+',c_),'מנסים:',S(V('KN'),'=','k'+V('KL'),'+','t'+V('KM')),'מסדרים את אגף ימין:',S('(½k + ½t)'+a_,'+','(½k + t)'+b_,'+','½t'+c_),'משווים מקדמים:',EQS('½k + ½t = 0','½k + t = 1','½t = 1'),'ממשוואה 3: '+M('t = 2')+'. ממשוואה 1: '+M('k = −2')+'.','בודקים במשוואה 2:',M('−1 + 2 = 1 ✓'),'לכן כן, במישור אחד. המישור חותך את התיבה במשושה.']},
 ];
 
 const LESSON_NO=4;

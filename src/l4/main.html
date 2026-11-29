@@ -12,8 +12,8 @@
   </div>
   <div class="step">
     <div class="plan">
-      <div class="cls"><b>בכיתה, יחד</b>מסכים 2–6</div>
-      <div class="self"><b>לבד</b>מסך 7, הסיכום והתרגול</div>
+      <div class="cls"><b>בכיתה, יחד</b>מסכים 2–7</div>
+      <div class="self"><b>לבד</b>הסיכום והתרגול</div>
     </div>
   </div>
 </div>
@@ -183,7 +183,7 @@
 
 <!-- 6 -->
 <div class="screen" data-t="ארבע נקודות במישור">
-  <span class="badge self">לבד</span>
+  <span class="badge cls">בכיתה</span>
   <h2>ארבע נקודות במישור אחד</h2>
   <div class="step">
     <p>האם כל ארבע נקודות במרחב נמצאות במישור אחד? נתחיל בתיבה, במקרים שרואים בעין.</p>
@@ -204,34 +204,32 @@
   <div class="step">
     <p>בתיבה נסמן:</p>
     <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v">AB</span> = <span class="v c-vec">a</span></span></span><span>2) <span class="m"><span class="v">AD</span> = <span class="v c-vec2">b</span></span></span><span>3) <span class="m"><span class="v">AA&#39;</span> = <span class="v c-dir">c</span></span></span></span></div>
-    <p><span class="m">K</span> אמצע <span class="m">AB</span>, <span class="m">L</span> אמצע <span class="m">BC</span>, <span class="m">M</span> אמצע <span class="m">CC'</span>, <span class="m">N</span> אמצע <span class="m">C'D'</span>.</p>
-    <figure id="l4box1" style="margin:6px 0"></figure>
   </div>
   <div class="step">
-    <h3>דוגמה 1: האם <span class="m">K, L, M, N</span> במישור אחד?</h3>
-    <p>קשה לראות! בודקים. מביעים את הווקטורים מ־ <span class="m">K</span>:</p>
-    <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v c-vec">KL</span> = ½<span class="v c-vec">a</span> + ½<span class="v c-vec2">b</span></span></span><span>2) <span class="m"><span class="v c-vec2">KM</span> = ½<span class="v c-vec">a</span> + <span class="v c-vec2">b</span> + ½<span class="v c-dir">c</span></span></span><span>3) <span class="m"><span class="v c-eq">KN</span> = <span class="v c-vec2">b</span> + <span class="v c-dir">c</span></span></span></span></div>
-    <p>מחפשים <span class="m">k</span>, <span class="m">t</span> כך ש־</p>
-    <div class="mline"><span class="m"><span class="v c-eq">KN</span> = k<span class="v c-vec">KL</span> + t<span class="v c-vec2">KM</span></span></div>
-    <p><b>קודם מסדרים</b> את אגף ימין — פותחים סוגריים ומקבצים לפי <span class="v c-vec">a</span>, <span class="v c-vec2">b</span>, <span class="v c-dir">c</span>:</p>
-    <div class="mline"><span class="m">k(½<span class="v c-vec">a</span> + ½<span class="v c-vec2">b</span>) + t(½<span class="v c-vec">a</span> + <span class="v c-vec2">b</span> + ½<span class="v c-dir">c</span>)</span></div>
-    <div class="mline"><span class="m">= (½k + ½t)<span class="v c-vec">a</span> + (½k + t)<span class="v c-vec2">b</span> + ½t<span class="v c-dir">c</span></span></div>
-    <p><b>ורק אז</b> משווים מקדמים, מול:</p>
-    <div class="mline"><span class="m"><span class="v c-eq">KN</span> = 0<span class="v c-vec">a</span> + 1<span class="v c-vec2">b</span> + 1<span class="v c-dir">c</span></span></div>
-    <div class="mline"><span class="eqs"><span>1) <span class="m">½k + ½t = 0</span></span><span>2) <span class="m">½k + t = 1</span></span><span>3) <span class="m">½t = 1</span></span></span></div>
-    <p>ממשוואה 3: <span class="m">t = 2</span>. ממשוואה 1: <span class="m">k = −2</span>. בודקים במשוואה 2:</p>
-    <div class="mline"><span class="m">½ · (−2) + 2 = 1 ✓</span></div>
-    <div class="say"><div class="bub">יש פתרון! לכן <span class="m">K, L, M, N</span> <b>במישור אחד</b> ✓ — המישור חותך את התיבה במשושה:</div></div>
-    <figure id="l4box2" style="margin:6px 0"></figure>
+    <h3>דוגמה 1: האם <span class="m">A, C, B', D'</span> במישור אחד?</h3>
+    <p>ארבעה קודקודים של התיבה. מהשרטוט קשה לדעת.</p>
+    <div class="widget" id="w8">
+      <div class="slot"></div>
+      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
+      <div class="steplist"></div>
+    </div>
   </div>
   <div class="step">
-    <h3>דוגמה 2: האם <span class="m">K, L, M, D'</span> במישור אחד?</h3>
-    <div class="mline"><span class="m"><span class="v c-eq">KD&#39;</span> = −½<span class="v c-vec">a</span> + <span class="v c-vec2">b</span> + <span class="v c-dir">c</span></span></div>
-    <p>אגף ימין כבר מסודר מהדוגמה הקודמת. משווים מקדמים:</p>
-    <div class="mline"><span class="eqs"><span>1) <span class="m">½k + ½t = −½</span></span><span>2) <span class="m">½k + t = 1</span></span><span>3) <span class="m">½t = 1</span></span></span></div>
-    <p>ממשוואה 3: <span class="m">t = 2</span>. ממשוואה 1: <span class="m">k = −3</span>. בודקים במשוואה 2:</p>
-    <div class="mline"><span class="m">½ · (−3) + 2 = ½ ≠ 1 ✗</span></div>
-    <div class="say"><div class="bub">אין פתרון — <b>סתירה</b>. לכן <span class="m">K, L, M, D'</span> <b>לא</b> במישור אחד ✗</div></div>
+    <h3>דוגמה 2: האם <span class="m">A, M, C', N</span> במישור אחד?</h3>
+    <p><span class="m">M</span> אמצע המקצוע <span class="m">BB'</span>, ו־<span class="m">N</span> אמצע המקצוע <span class="m">DD'</span>.</p>
+    <div class="widget" id="w9">
+      <div class="slot"></div>
+      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
+      <div class="steplist"></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="method"><span class="t">איך בודקים אם ארבע נקודות במישור אחד</span>
+      <div class="keypt"><b>1</b><div>מביעים שלושה וקטורים מאותה נקודה בעזרת <span class="v c-vec">a</span>, <span class="v c-vec2">b</span>, <span class="v c-dir">c</span>.</div></div>
+      <div class="keypt"><b>2</b><div>מנסים לבנות את השלישי משני האחרים, עם <span class="m">k</span> ו־<span class="m">t</span>.</div></div>
+      <div class="keypt"><b>3</b><div>מסדרים לפי <span class="v c-vec">a</span>, <span class="v c-vec2">b</span>, <span class="v c-dir">c</span> ומשווים מקדמים. מקבלים <b>שלוש</b> משוואות.</div></div>
+      <div class="keypt"><b>4</b><div>פותרים שתיים, ו<b>בודקים את השלישית</b>: מתקיימת? במישור אחד. סתירה? לא במישור אחד.</div></div>
+    </div>
   </div>
 </div>
 

@@ -125,7 +125,37 @@ const W2=(()=>{
       B.dot(O);B.text(B.X(O[0])-12,B.Y(O[1])+14,'O',{size:17});
     }});
 })();
-const WIDGETS={w1:W1,w2:W2,w3:W3,w4:W4,w6:W6};
+/* ---------- box steppers: one step at a time, the box redrawn for each step ---------- */
+function BoxSteps(id,steps){
+  const w=document.getElementById(id),st=w.querySelector('.status'),list=w.querySelector('.steplist'),slot=w.querySelector('.slot');let k=0,all=false;
+  const nb=w.querySelector('[data-a=next]'),pb=w.querySelector('[data-a=prev]'),rb=w.querySelector('[data-a=reset]');
+  const ab=document.createElement('button');ab.className='b';rb.after(ab);
+  function render(){slot.innerHTML='';slot.appendChild(boxFig(steps[k].fig));
+    const one=(s,i)=>`<div class="stp ${i===k?'cur':''}"><b>${i+1}</b><div>${s.t}</div></div>`;
+    list.innerHTML=all?steps.map(one).join(''):one(steps[k],k);
+    nb.disabled=k>=steps.length-1;pb.disabled=k<=0;st.textContent=`שלב ${k+1} מתוך ${steps.length}`;ab.textContent=all?'רק השלב הנוכחי':'📜 כל השלבים'}
+  nb.onclick=()=>{if(k<steps.length-1){k++;render()}};pb.onclick=()=>{if(k>0){k--;render()}};rb.onclick=()=>{k=0;render()};ab.onclick=()=>{all=!all;render()};
+  render();
+  return {build(){render()}};
+}
+const vA='<span class="v c-vec">a</span>',vB='<span class="v c-vec2">b</span>',vC='<span class="v c-dir">c</span>';
+const ML4=t=>`<div class="mline"><span class="m">${t}</span></div>`;
+const EQ4=(...l)=>`<div class="mline">${EQS(...l)}</div>`;
+const W8=BoxSteps('w8',(()=>{const P=[['A','C',COL.vec,'AC',[12,14]],['A',"B'",COL.vec2,"AB'",[-4,-16]],['A',"D'",COL.dir,"AD'",[-24,0]]];return [
+  {t:`מביעים את הווקטורים מ־${M('A')}:${EQ4(V('AC')+' = '+vA+' + '+vB,V("AB'")+' = '+vA+' + '+vC,V("AD'")+' = '+vB+' + '+vC)}`,fig:{path:P}},
+  {t:`מנסים לבנות את ${V("AD'")} מ־${V('AC')} ומ־${V("AB'")}:${ML4(V("AD'")+' = k'+V('AC')+' + t'+V("AB'"))}`,fig:{path:P}},
+  {t:`מסדרים את אגף ימין לפי ${vA}, ${vB}, ${vC}:${ML4('k('+vA+' + '+vB+') + t('+vA+' + '+vC+')')}${ML4('= (k + t)'+vA+' + k'+vB+' + t'+vC)}`,fig:{path:P}},
+  {t:`משווים מקדמים מול:${ML4(V("AD'")+' = 0'+vA+' + 1'+vB+' + 1'+vC)}${EQ4('k + t = 0','k = 1','t = 1')}`,fig:{path:P}},
+  {t:`ממשוואות 2 ו־3: ${M('k = 1')}, ${M('t = 1')}. בודקים במשוואה 1:${ML4('1 + 1 = 2 ≠ 0 ✗')}סתירה, ולכן ${M("A, C, B', D'")} <b>לא</b> במישור אחד.<br>(${M("D'")} מחוץ למישור של המשולש הצבוע.)`,fig:{path:P,plane:['A','C',"B'"],planeCol:'rgba(255,107,107,.14)'}},
+]})());
+const W9=BoxSteps('w9',(()=>{const pts={M:[[1,0,.5],[16,4]],N:[[0,1,.5],[-16,0]]};const P=[['A','M',COL.vec,'AM',[10,14]],['A','N',COL.vec2,'AN',[-22,4]],['A',"C'",COL.dir,"AC'",[-4,-16]]];return [
+  {t:`מביעים את הווקטורים מ־${M('A')}:${EQ4(V('AM')+' = '+vA+' + ½'+vC,V('AN')+' = '+vB+' + ½'+vC,V("AC'")+' = '+vA+' + '+vB+' + '+vC)}`,fig:{pts,path:P}},
+  {t:`מנסים לבנות את ${V("AC'")} מ־${V('AM')} ומ־${V('AN')}:${ML4(V("AC'")+' = k'+V('AM')+' + t'+V('AN'))}`,fig:{pts,path:P}},
+  {t:`מסדרים את אגף ימין:${ML4('k('+vA+' + ½'+vC+') + t('+vB+' + ½'+vC+')')}${ML4('= k'+vA+' + t'+vB+' + (½k + ½t)'+vC)}`,fig:{pts,path:P}},
+  {t:`משווים מקדמים מול:${ML4(V("AC'")+' = 1'+vA+' + 1'+vB+' + 1'+vC)}${EQ4('k = 1','t = 1','½k + ½t = 1')}`,fig:{pts,path:P}},
+  {t:`ממשוואות 1 ו־2: ${M('k = 1')}, ${M('t = 1')}. בודקים במשוואה 3:${ML4('½ + ½ = 1 ✓')}מתקיים! לכן ${M("A, M, C', N")} <b>במישור אחד</b>: מעוין שחותך את התיבה באלכסון.`,fig:{pts,plane:['A','M',"C'",'N'],path:P}},
+]})());
+const WIDGETS={w1:W1,w2:W2,w3:W3,w4:W4,w6:W6,w8:W8,w9:W9};
 
 // static figures
 (()=>{
@@ -138,9 +168,6 @@ const WIDGETS={w1:W1,w2:W2,w3:W3,w4:W4,w6:W6};
    mk('l4c2',[['A',[.5,1]],['B',[4,4.5]],['C',[7.5,1.5]]],false)}
   document.getElementById('l4e1').appendChild(boxFig({pts:{},path:[['A','B',COL.vec,'',null],['A','D',COL.vec2,'',null],['A',"A'",COL.len,'',null]]}));
   document.getElementById('l4e2').appendChild(boxFig({plane:['A','B',"C'","D'"]}));
-  const MID={K:[[.5,0,0],[0,16]],L:[[1,.5,0],[16,4]],M:[[1,1,.5],[16,0]],N:[[.5,1,1],[0,-15]]};
-  document.getElementById('l4box1').appendChild(boxFig({pts:MID,path:[['K','L',COL.vec,'',null],['K','M',COL.vec2,'',null],['K','N',COL.eq,'',null]]}));
-  document.getElementById('l4box2').appendChild(boxFig({pts:{...MID,P:[[0,.5,1],[-4,-15]],Q:[[0,0,.5],[-16,0]]},plane:['K','L','M','N','P','Q']}));
   // P on the line, AP = k·AB
   {const f=document.getElementById('l4kfig');const svg=el('svg',{viewBox:'0 0 420 170',style:'max-width:440px;width:100%;display:block;margin:auto'});
    const B=new Board(svg,{x0:-1.5,x1:9.5,y0:-.6,y1:4,grid:false});const A=[0,.6],Bq=[6,2.6],P=lerp(A,Bq,1.35);
