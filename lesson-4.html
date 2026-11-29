@@ -255,19 +255,19 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
       <div><i>🔗</i><b>שני וקטורים תלויים</b><span>מתיחה או כיווץ</span></div>
       <div><i>🧩</i><b>שלושה וקטורים</b><span>כשאחד נבנה מהאחרים</span></div>
       <div><i>🧊</i><b>במישור ובמרחב</b><span>כמה וקטורים צריך?</span></div>
-      <div><i>📍</i><b>נקודות על ישר ובמישור</b><span>איך בודקים?</span></div>
+      <div><i>📍</i><b>נקודות על ישר ובמישור</b><span>יחסים, ואיך בודקים</span></div>
     </div>
   </div>
   <div class="step">
     <div class="plan">
-      <div class="cls"><b>בכיתה, יחד</b>מסכים 2–4</div>
-      <div class="self"><b>לבד</b>מסכים 5–6, הסיכום והתרגול</div>
+      <div class="cls"><b>בכיתה, יחד</b>מסכים 2–5</div>
+      <div class="self"><b>לבד</b>מסך 6, הסיכום והתרגול</div>
     </div>
   </div>
 </div>
 
 <!-- 1 -->
-<div class="screen" data-t="שני וקטורים" data-w="w1,w4">
+<div class="screen" data-t="שני וקטורים" data-w="w1">
   <span class="badge cls">בכיתה</span>
   <h2>מתי שני וקטורים תלויים?</h2>
   <div class="step">
@@ -293,20 +293,49 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
       אז משווים מקדמים (כי <span class="m"><span class="v">0</span> = 0<span class="v c-vec">a</span> + 0<span class="v c-vec2">b</span></span>):
       <div class="mline"><span class="eqs"><span>1) <span class="m">k = 0</span></span><span>2) <span class="m">t = 0</span></span></span></div></div>
   </div>
-  <div class="step">
-    <h3>ומה עם נקודות?</h3>
-    <p>שלוש נקודות <span class="m">A, B, C</span> נמצאות על ישר אחד בדיוק כש־ <span class="v">AB</span> ו־ <span class="v">AC</span> תלויים:</p>
-    <div class="mline"><span class="m"><span class="v">AC</span> = k<span class="v">AB</span></span></div>
-    <div class="widget" id="w4">
-      <div class="wt">גררו את <span class="m">C</span></div>
-      <div class="slot"></div>
-      <div class="status"></div>
-    </div>
-  </div>
   <div class="more">למה גם וקטור האפס "תלוי" בכל וקטור? כי <span class="m"><span class="v">0</span> = 0 · <span class="v c-vec">a</span></span> — זה כיווץ עד אפס.</div>
 </div>
 
 <!-- 2 -->
+<div class="screen" data-t="נקודות על ישר" data-w="w4">
+  <span class="badge cls">בכיתה</span>
+  <h2>נקודה על ישר</h2>
+  <div class="step">
+    <p>הנקודה <span class="m">P</span> נמצאת על הישר <span class="m">AB</span>. אז <span class="v c-eq">AP</span> ו־ <span class="v c-vec">AB</span> תלויים — אחד הוא מתיחה או כיווץ של השני:</p>
+    <div class="mline"><span class="m"><span class="v c-eq">AP</span> = k<span class="v c-vec">AB</span></span></div>
+    <figure id="l4kfig" style="margin:6px 0"></figure>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span>
+      <div style="margin-top:6px">1. אם <span class="m"><span class="v">AP</span> = ⅓<span class="v">AB</span></span> — לאיזו נקודה <span class="m">P</span> קרובה יותר, <span class="m">A</span> או <span class="m">B</span>?</div>
+      <div>2. ואם <span class="ratio">AP : PB = 1 : 3</span>?</div>
+      <div>3. אם <span class="m">k</span> <b>שלילי</b>, למשל <span class="m"><span class="v">AP</span> = −½<span class="v">AB</span></span> — איפה תהיה <span class="m">P</span>?</div>
+      <div>4. ואם <span class="m">k = 2</span>?</div></div>
+  </div>
+  <div class="step">
+    <p>בדקו את התשובות! בלחצנים למטה בוחרים את <span class="m">k</span>, ורואים היכן <span class="m">P</span> ממוקמת עבורו.</p>
+    <div class="widget" id="w4">
+      <div class="wt">בחרו את <span class="m">k</span> ב־ <span class="m"><span class="v">AP</span> = k<span class="v">AB</span></span></div>
+      <div class="slot"></div>
+      <div class="ctl" id="w4k"></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="step">
+    <h3>וכשנתון יחס?</h3>
+    <p>אם <span class="m">P</span> על הקטע <span class="m">AB</span> ו־</p>
+    <div class="mline"><span class="ratio">AP : PB = m : n</span></div>
+    <p>אז הקטע מחולק ל־ <span class="m">m + n</span> חלקים שווים, ו־ <span class="m">P</span> אחרי <span class="m">m</span> מהם:</p>
+    <div class="mline" style="font-size:20px"><span class="m"><span class="v">AP</span> = <span class="fr"><span>m</span><span>m + n</span></span><span class="v">AB</span></span></div>
+    <p>למשל:</p>
+    <div class="mline"><span class="ratio">AP : PB = 2 : 3</span></div>
+    <figure id="l4seg" style="margin:4px 0"></figure>
+    <div class="mline" style="font-size:20px"><span class="m"><span class="v">AP</span> = <span class="fr"><span>2</span><span>5</span></span><span class="v">AB</span></span></div>
+  </div>
+  <div class="step">
+    <div class="keypt"><b>💡</b><div>שלוש נקודות <span class="m">A, B, C</span> נמצאות על ישר אחד בדיוק כאשר <span class="v">AB</span> ו־ <span class="v">AC</span> תלויים:<div class="mline"><span class="m"><span class="v">AC</span> = k<span class="v">AB</span></span></div></div></div>
+  </div>
+</div>
+
+<!-- 3 -->
 <div class="screen" data-t="יותר משני וקטורים" data-w="w2">
   <span class="badge cls">בכיתה</span>
   <h2>ויותר משני וקטורים?</h2>
@@ -331,7 +360,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   </div>
 </div>
 
-<!-- 3 -->
+<!-- 4 -->
 <div class="screen" data-t="שלושה וקטורים" data-w="w3">
   <span class="badge cls">בכיתה</span>
   <h2>כמה וקטורים צריך?</h2>
@@ -355,34 +384,6 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <div class="step">
     <div class="say"><div class="bub">איך בודקים? שואלים: האם אחד הווקטורים נמצא במישור של שני האחרים? אם כן — אפשר לבנות אותו מהם, והם תלויים.</div></div>
   </div>
-</div>
-
-<!-- 4 -->
-<div class="screen" data-t="נקודה על ישר">
-  <span class="badge self">לבד</span>
-  <h2>נקודה על ישר — סכום המקדמים 1</h2>
-  <div class="step">
-    <p>נתונות נקודות <span class="m">A</span>, <span class="m">B</span>, ונקודה <span class="m">O</span> כלשהי. הנקודה <span class="m">P</span> נמצאת על הישר <span class="m">AB</span>.</p>
-    <figure id="l4line" style="margin:8px 0"></figure>
-    <div class="def"><span class="t">משפט</span>
-      נכתוב את <span class="v c-eq">OP</span> כצירוף של <span class="v c-vec">OA</span> ו־ <span class="v c-vec2">OB</span>:
-      <div class="mline"><span class="m"><span class="v c-eq">OP</span> = α<span class="v c-vec">OA</span> + β<span class="v c-vec2">OB</span></span></div>
-      <span class="m">P</span> על הישר <span class="m">AB</span> בדיוק כאשר סכום המקדמים הוא 1:
-      <div class="mline"><span class="m">α + β = 1</span></div></div>
-  </div>
-  <div class="step">
-    <h3>דוגמה</h3>
-    <div class="mline"><span class="m"><span class="v c-eq">OP</span> = ⅓<span class="v c-vec">OA</span> + ⅔<span class="v c-vec2">OB</span></span></div>
-    <p>כאן:</p>
-    <div class="mline"><span class="eqs"><span>1) <span class="m">α = ⅓</span></span><span>2) <span class="m">β = ⅔</span></span><span>3) <span class="m">α + β = 1</span></span></span></div>
-    <p>לכן <span class="m">P</span> על הישר <span class="m">AB</span>. ובנוסף, המקדם <span class="m">β</span> אומר איפה בדיוק:</p>
-    <div class="mline"><span class="m"><span class="v">AP</span> = β<span class="v">AB</span> = ⅔<span class="v">AB</span></span></div>
-    <p>ולכן <span class="ratio">AP : PB = 2 : 1</span> — כמו בשרטוט.</p>
-  </div>
-  <div class="step">
-    <div class="say"><div class="bub">לזכור: המקדם ה<b>גדול</b> שייך לנקודה ש־ <span class="m">P</span> <b>קרובה</b> אליה.</div></div>
-  </div>
-  <div class="more">הוכחה קצרה (<span class="m">P</span> על הישר, ולכן <span class="m"><span class="v">AP</span> = β<span class="v">AB</span></span>):<div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + <span class="v">AP</span></span></span><span>2) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + β<span class="v">AB</span></span></span><span>3) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + β(<span class="v c-vec2">OB</span> − <span class="v c-vec">OA</span>)</span></span><span>4) <span class="m"><span class="v c-eq">OP</span> = (1 − β)<span class="v c-vec">OA</span> + β<span class="v c-vec2">OB</span></span></span></span></div>המקדם של <span class="v c-vec">OA</span> הוא <span class="m">α = 1 − β</span>, ולכן <span class="m">α + β = 1</span>.</div>
 </div>
 
 <!-- 5 -->
@@ -439,9 +440,9 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     <li>שני וקטורים שאינם תלויים פורשים מישור — כל וקטור במישור נבנה מהם, ואפשר להשוות מקדמים.</li>
     <li>כמה וקטורים תלויים אם אפשר לבנות אחד מהם מהאחרים.</li>
     <li>במישור צריך שני וקטורים, ולכן כל שלושה וקטורים במישור תלויים. במרחב צריך שלושה: שלושה וקטורים תלויים רק כשהם במישור אחד.</li>
+    <li>אם <span class="ratio">AP : PB = m : n</span>, אז:<div class="mline"><span class="m"><span class="v">AP</span> = <span class="fr"><span>m</span><span>m + n</span></span><span class="v">AB</span></span></div></li>
     <li><span class="m">A, B, C</span> על ישר אחד בדיוק כאשר:<div class="mline"><span class="m"><span class="v">AC</span> = k<span class="v">AB</span></span></div></li>
-    <li><span class="m">P</span> על הישר <span class="m">AB</span> כשסכום המקדמים 1:<div class="mline"><span class="m"><span class="v">OP</span> = α<span class="v">OA</span> + β<span class="v">OB</span></span></div><div class="mline"><span class="m">α + β = 1</span></div></li>
-    <li>ארבע נקודות לא חייבות להיות במישור אחד. <span class="m">P, Q, R, S</span> במישור אחד בדיוק כאשר:<div class="mline"><span class="m"><span class="v">PS</span> = k<span class="v">PQ</span> + t<span class="v">PR</span></span></div></li>
+        <li>ארבע נקודות לא חייבות להיות במישור אחד. <span class="m">P, Q, R, S</span> במישור אחד בדיוק כאשר:<div class="mline"><span class="m"><span class="v">PS</span> = k<span class="v">PQ</span> + t<span class="v">PR</span></span></div></li>
   </ul>
   <p>עכשיו — לתרגול!</p>
 </div>
@@ -668,25 +669,29 @@ const W3=(()=>{
   return {build};
 })();
 
-/* ---------- W4: three points on a line ---------- */
+/* ---------- W4: P on the line AB, AP = k·AB ---------- */
+const LA=[1.5,1],LB=[5.5,2.6];
 const W4=(()=>{
-  const w=document.getElementById('w4'),st=w.querySelector('.status');let B,box,A,Bp,C,h;
+  const w=document.getElementById('w4'),st=w.querySelector('.status'),kb=document.getElementById('w4k');
+  const KS=[[-1,'−1'],[-.5,'−½'],[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[1,'1'],[2,'2']];let ki=3,B;
+  kb.innerHTML=KS.map(([k,t],i)=>`<button class="b ${i===ki?'on':''}" data-i="${i}"><span class="m">k = ${t}</span></button>`).join('');
+  kb.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;ki=+b.dataset.i;kb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+  const ratio={.25:'1 : 3',[1/3]:'1 : 2',.5:'1 : 1',[2/3]:'2 : 1'};
   function draw(){
-    B.clear();const ab=vdif(Bp,A),ac=vdif(C,A),cr=ab[0]*ac[1]-ab[1]*ac[0];
-    longLine(B,A,ab);
-    B.arrow(A,Bp,COL.vec,4.5);{const m=B.P(lerp(A,Bp,.5));B.text(m[0]+8,m[1]+22,'AB',{col:COL.vec,size:17,vec:true})}
-    if(!same(C,A)){B.arrow(A,C,cr===0?COL.eq:COL.vec2,3.5,{dash:'8 6'});B.midLabel(A,C,'AC',{col:cr===0?COL.eq:COL.vec2,size:17,vec:true},cr>0?-20:20)}
-    [['A',A],['B',Bp]].forEach(([n,p])=>{B.dot(p);B.text(B.X(p[0]),B.Y(p[1])+22,n,{size:19})});
-    B.text(B.X(C[0])+18,B.Y(C[1])-16,'C',{size:19});h.place();
-    if(same(C,A)){st.innerHTML=`<span class="m">C</span> נמצאת על <span class="m">A</span>.`;return}
-    if(cr!==0){st.innerHTML=`<span class="m">${V('AC')}</span> אינו כפולה של <span class="m">${V('AB')}</span>, ולכן <span class="m">A, B, C</span> <b>לא</b> על ישר אחד.`;return}
-    const k=ac[0]/ab[0],kk=Q(ac[0],ab[0]);
-    const where=k>1?'<span class="m">C</span> אחרי <span class="m">B</span>':k===1?'<span class="m">C = B</span>':k>0?'<span class="m">C</span> בין <span class="m">A</span> ל־ <span class="m">B</span>':'<span class="m">C</span> בצד השני של <span class="m">A</span>';
-    st.innerHTML=`<b class="c-eq">על ישר אחד!</b> <span class="m">${V('AC')} = ${kk} · ${V('AB')}</span>, ולכן ${where}.`;
+    B.clear();const [k,t]=KS[ki],ab=vdif(LB,LA),P=vsum(LA,vmul(k,ab));
+    B.seg(vsum(LA,vmul(-1.35,ab)),vsum(LA,vmul(2.3,ab)),'#c3cbd8',2);
+    B.arrow(LA,LB,COL.vec,4);B.midLabel(LA,LB,'AB',{col:COL.vec,size:16,vec:true},20);
+    B.arrow(LA,P,COL.eq,5.5);B.midLabel(LA,P,'AP',{col:COL.eq,size:16,vec:true},-18);
+    [['A',LA,[0,22]],['B',LB,[0,22]]].forEach(([n,p,o])=>{B.dot(p);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:19})});
+    B.dot(P,'#c92a2a',6);B.text(B.X(P[0]),B.Y(P[1])-22,'P',{size:19,col:'#c92a2a'});
+    let m=`<span class="m"><span class="v c-eq">AP</span> = ${t==='1'?'':t}<span class="v c-vec">AB</span></span><br>`;
+    if(k<0)m+=`<b>k שלילי:</b> ${M('P')} בצד השני של ${M('A')} — הכיוון מתהפך.`;
+    else if(k>1)m+=`<b>k גדול מ־ 1:</b> ${M('P')} אחרי ${M('B')} — מתיחה.`;
+    else if(k===1)m+=`${M('P')} בדיוק על ${M('B')}.`;
+    else m+=`${M('P')} בין ${M('A')} ל־ ${M('B')}, ${k<.5?`קרובה יותר ל־ ${M('A')}`:k>.5?`קרובה יותר ל־ ${M('B')}`:'בדיוק באמצע'}.<br>היחס: <span class="ratio">AP : PB = ${ratio[k]}</span>`;
+    st.innerHTML=m;
   }
-  function build(slot){const g=gBox(slot);box=g.box;const svg=mkSvg(slot,g.H);B=new Board(svg,box);
-    if(g.ph){A=[1,3];Bp=[4,4]}else{A=[3,2];Bp=[6,3]};C=C&&C[0]<=box.x1-.5?C:vsum(A,[5,4]);
-    h=B.handle(()=>C,p=>{C=clampBox(p,box,.5).map(Math.round);draw()},{snap:true});draw()}
+  function build(slot){const W=slot.clientWidth;const svg=mkSvg(slot,Math.min(260,W*.62));B=new Board(svg,{x0:-4.5,x1:11,y0:-2.4,y1:6.4,grid:false});draw()}
   return {build};
 })();
 /* ---------- W2: two vectors span a plane ---------- */
@@ -717,12 +722,20 @@ const WIDGETS={w1:W1,w2:W2,w3:W3,w4:W4};
   const MID={K:[[.5,0,0],[0,16]],L:[[1,.5,0],[16,4]],M:[[1,1,.5],[16,0]],N:[[.5,1,1],[0,-15]]};
   document.getElementById('l4box1').appendChild(boxFig({pts:MID,path:[['K','L',COL.vec,'',null],['K','M',COL.vec2,'',null],['K','N',COL.eq,'',null]]}));
   document.getElementById('l4box2').appendChild(boxFig({pts:{...MID,P:[[0,.5,1],[-4,-15]],Q:[[0,0,.5],[-16,0]]},plane:['K','L','M','N','P','Q']}));
-  const f=document.getElementById('l4line');const svg=el('svg',{viewBox:'0 0 420 220',style:'max-width:460px;width:100%;display:block;margin:auto'});
-  const B=new Board(svg,{x0:-.8,x1:10,y0:-1.4,y1:5,grid:false});const O=[0,0],A=[2,4],Bq=[9,2],P=lerp(A,Bq,2/3);
-  B.seg(vsum(A,vmul(-.3,vdif(Bq,A))),vsum(A,vmul(1.25,vdif(Bq,A))),'#9aa7bd',2);
-  B.arrow(O,A,COL.vec,3.5);B.arrow(O,Bq,COL.vec2,3.5);B.arrow(O,P,COL.eq,4.5);B.midLabel(O,A,'OA',{col:COL.vec,size:16,vec:true},16);B.midLabel(O,Bq,'OB',{col:COL.vec2,size:16,vec:true},16);B.midLabel(O,P,'OP',{col:COL.eq,size:16,vec:true},-16);
-  [['O',O,[-12,12]],['A',A,[-6,-18]],['B',Bq,[12,-16]],['P',P,[4,-20]]].forEach(([n,p,o])=>{B.dot(p);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:19})});
-  f.appendChild(svg)})();
+  // P on the line, AP = k·AB
+  {const f=document.getElementById('l4kfig');const svg=el('svg',{viewBox:'0 0 420 170',style:'max-width:440px;width:100%;display:block;margin:auto'});
+   const B=new Board(svg,{x0:-1.5,x1:9.5,y0:-.6,y1:4,grid:false});const A=[0,.6],Bq=[6,2.6],P=lerp(A,Bq,1.35);
+   B.seg(vsum(A,vmul(-.25,vdif(Bq,A))),vsum(A,vmul(1.55,vdif(Bq,A))),'#c3cbd8',2);
+   B.arrow(A,Bq,COL.vec,4);B.midLabel(A,Bq,'AB',{col:COL.vec,size:16,vec:true},20);B.arrow(A,P,COL.eq,3,{dash:'8 6'});B.midLabel(lerp(A,P,.85),P,'AP',{col:COL.eq,size:16,vec:true},-16);
+   [['A',A,[0,22]],['B',Bq,[0,22]]].forEach(([n,p,o])=>{B.dot(p);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:19})});B.dot(P,'#c92a2a',6);B.text(B.X(P[0]),B.Y(P[1])-20,'P',{size:19,col:'#c92a2a'});
+   f.appendChild(svg)}
+  // a segment in 5 equal parts, AP : PB = 2 : 3
+  {const f=document.getElementById('l4seg');const svg=el('svg',{viewBox:'0 0 420 80',style:'max-width:440px;width:100%;display:block;margin:auto'});
+   const B=new Board(svg,{x0:-.8,x1:10.8,y0:-1,y1:1.2,grid:false});B.seg([0,0],[10,0],'#9aa7bd',3);B.arrow([0,0],[4,0],COL.eq,5);
+   for(let i=1;i<5;i++){const [x,y]=B.P([2*i,0]);el('line',{x1:x,y1:y-7,x2:x,y2:y+7,stroke:'#9aa7bd','stroke-width':2},B.dl)}
+   [['A',[0,0]],['B',[10,0]]].forEach(([n,p])=>{B.dot(p);B.text(B.X(p[0]),B.Y(p[1])+20,n,{size:18})});B.dot([4,0],'#c92a2a',6);B.text(B.X(4),B.Y(0)+20,'P',{size:18,col:'#c92a2a'});
+   f.appendChild(svg)}
+})();
 
 // סדר התשובות מעורבב לכל תלמיד
 const shuffled=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -730,11 +743,16 @@ const shuffled=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(
 const S=(...p)=>M(p.join(' '));
 const a_=V('a'),b_=V('b'),c_=V('c');
 const ML=t=>`<div class="mline">${M(t)}</div>`;
+const segF=(m,n)=>{const svg=el('svg',{viewBox:'0 0 420 80',style:'max-width:440px;width:100%;display:block;margin:auto;background:#fff'});
+  const B=new Board(svg,{x0:-.8,x1:10.8,y0:-1,y1:1.2,grid:false});B.seg([0,0],[10,0],'#9aa7bd',3);
+  for(let i=1;i<m+n;i++){const [x,y]=B.P([10*i/(m+n),0]);el('line',{x1:x,y1:y-7,x2:x,y2:y+7,stroke:'#9aa7bd','stroke-width':2},B.dl)}
+  const P=[10*m/(m+n),0];[['A',[0,0]],['B',[10,0]]].forEach(([n_,p])=>{B.dot(p);B.text(B.X(p[0]),B.Y(p[1])+20,n_,{size:18})});B.dot(P,'#c92a2a',6);B.text(B.X(P[0]),B.Y(0)-18,'P',{size:18,col:'#c92a2a'});return svg};
+const RT=t=>`<div class="mline"><span class="ratio">${t}</span></div>`;
 const CHECKS={
   1:{q:`נתון:${ML(b_+' = −3'+a_)}האם ${a_} ו־ ${b_} תלויים לינארית?`,o:['כן. הם בכיוונים מנוגדים, ו־ b הוא מתיחה של a פי 3','לא, כי הכיוונים שלהם מנוגדים','לא, כי האורכים שלהם שונים'],a:0,ok:`נכון! ${b_} הוא מתיחה של ${a_} (פי 3, עם היפוך כיוון). הכיוון ההפוך לא משנה.`},
-  2:{q:`נתון:${ML(c_+' = '+a_+' + 4'+b_)}מה נכון?`,o:[`${a_}, ${b_}, ${c_} תלויים לינארית`,`${a_}, ${b_}, ${c_} אינם תלויים`,'אי אפשר לדעת'],a:0,ok:`נכון! את ${c_} בונים מ־ ${a_} ומ־ ${b_}, ולכן השלושה תלויים.`},
-  3:{q:'שלושה וקטורים במרחב <b>אינם תלויים</b> בדיוק כאשר:',o:['הם אינם נמצאים במישור אחד','אף שניים מהם אינם באותו כיוון','אף אחד מהם אינו וקטור האפס'],a:0,ok:`נכון! שימו לב: גם שלושה וקטורים שאף שניים מהם לא באותו כיוון יכולים להיות במישור אחד — למשל ${V('AB')}, ${V('AD')}, ${V('AC')} בבסיס של תיבה.`},
-  4:{q:`נתון:${ML(V('OP')+' = ¼'+V('OA')+' + ¾'+V('OB'))}מה נכון?`,o:[`${M('P')} על הקטע ${M('AB')}, ו־ <span class="ratio">AP : PB = 3 : 1</span>`,`${M('P')} על הקטע ${M('AB')}, ו־ <span class="ratio">AP : PB = 1 : 3</span>`,`${M('P')} לא על הישר ${M('AB')}`],a:0,ok:`נכון! סכום המקדמים 1, ו־ ${M('β = ¾')}:${ML(V('AP')+' = ¾'+V('AB'))}${M('P')} קרובה ל־ ${M('B')}.`},
+  2:{fig:()=>segF(2,3),q:`הנקודה ${M('P')} על הקטע ${M('AB')}, ומתקיים:${RT('AP : PB = 2 : 3')}מהו ${V('AP')}?`,o:[M(Q(2,5)+V('AB')),M(Q(2,3)+V('AB')),M(Q(3,5)+V('AB')),M(Q(3,2)+V('AB'))],a:0,ok:`נכון! הקטע מחולק ל־ ${M('2 + 3 = 5')} חלקים, ו־ ${V('AP')} הוא 2 מהם.`},
+  3:{q:`נתון:${ML(c_+' = '+a_+' + 4'+b_)}מה נכון?`,o:[`${a_}, ${b_}, ${c_} תלויים לינארית`,`${a_}, ${b_}, ${c_} אינם תלויים`,'אי אפשר לדעת'],a:0,ok:`נכון! את ${c_} בונים מ־ ${a_} ומ־ ${b_}, ולכן השלושה תלויים.`},
+  4:{q:'שלושה וקטורים במרחב <b>אינם תלויים</b> בדיוק כאשר:',o:['הם אינם נמצאים במישור אחד','אף שניים מהם אינם באותו כיוון','אף אחד מהם אינו וקטור האפס'],a:0,ok:`נכון! שימו לב: גם שלושה וקטורים שאף שניים מהם לא באותו כיוון יכולים להיות במישור אחד — למשל ${V('AB')}, ${V('AD')}, ${V('AC')} בבסיס של תיבה.`},
   5:{fig:()=>boxFig({pts:{K:[[.5,0,0],[0,16]],L:[[1,.5,0],[16,4]],N:[[.5,1,1],[0,-15]],P:[[0,.5,1],[-4,-15]]}}),q:`בתיבה: ${M('K')} אמצע ${M('AB')}, ${M('L')} אמצע ${M('BC')}, ${M('N')} אמצע ${M("C'D'")}, ${M('P')} אמצע ${M("D'A'")}.<br>נתון:${EQS(V('KL')+' = ½'+a_+' + ½'+b_,V('KN')+' = '+b_+' + '+c_,V('KP')+' = −½'+a_+' + ½'+b_+' + '+c_)}<br>האם ${M('K, L, N, P')} במישור אחד?`,
     o:[`כן, כי ${S(V('KP'),'=','−'+V('KL'),'+',V('KN'))}`,`לא, כי אי אפשר לבנות את ${V('KP')} מ־ ${V('KL')} ומ־ ${V('KN')}`,'אי אפשר לדעת בלי מידות התיבה'],a:0,
     ok:`נכון!${ML('−'+V('KL')+' + '+V('KN')+' = −½'+a_+' − ½'+b_+' + '+b_+' + '+c_)}${ML('= −½'+a_+' + ½'+b_+' + '+c_+' = '+V('KP'))}`},
@@ -742,6 +760,8 @@ const CHECKS={
 
 /* ================= practice (lesson 4) ================= */
 const BASIC=[
+  {t:'num',fig:()=>segF(1,3),given:`הנקודה ${M('P')} על הקטע ${M('AB')}, ומתקיים:${RT('AP : PB = 1 : 3')}`,ask:`מצאו ${M('k')} שעבורו ${S(V('AP'),'=','k'+V('AB'))}. (אפשר לכתוב שבר.)`,a:.25,exp:`<br>הקטע מחולק ל־ 4 חלקים, ו־ ${V('AP')} הוא אחד מהם:${ML('k = 1/4')}`},
+  {t:'num',fig:()=>segF(3,2),given:`${M('P')} על הקטע ${M('AB')}, ומתקיים:${ML(V('AP')+' = '+Q(3,5)+V('AB'))}${RT('AP : PB = 3 : n')}`,ask:`מהו ${M('n')}?`,a:2,exp:`<br>${V('PB')} הוא ${Q(2,5)} מהקטע, ולכן היחס הוא <span class="ratio">3 : 2</span>.`},
   {t:'tf',given:`הטענה:<br>הווקטורים ${a_} ו־ ${S('2'+a_)} תלויים לינארית.`,ask:'',a:true,exp:`${S('2'+a_)} הוא כפולה של ${a_}.`},
   {t:'tf',given:`הטענה:<br>אם ${a_} ו־ ${b_} אינם באותו כיוון (וגם לא בכיוונים מנוגדים), ושניהם שונים מ־ ${V('0')}, אז הם אינם תלויים.`,ask:'',a:true,exp:'שני וקטורים תלויים רק כשאחד הוא מתיחה או כיווץ של השני — כלומר כשהם באותו כיוון או בכיוונים מנוגדים (או שאחד מהם הוא וקטור האפס).'},
   {t:'mc',given:`${a_} ו־ ${b_} אינם תלויים.`,ask:'איזה זוג של וקטורים <b>תלוי</b> לינארית?',opts:[`${S(a_,'+',b_)} ו־ ${S('2'+a_,'+','2'+b_)}`,`${S(a_,'+',b_)} ו־ ${S(a_,'−',b_)}`,`${S('2'+a_)} ו־ ${S('3'+b_)}`,`${S(a_,'+','2'+b_)} ו־ ${S('2'+a_,'+',b_)}`],a:0,
@@ -750,8 +770,6 @@ const BASIC=[
   {t:'num',given:`${a_} ו־ ${b_} אינם תלויים, ונתון:<br>${EQS(V('AB')+' = '+a_+' − 2'+b_,V('AC')+' = 3'+a_+' + k'+b_)}`,ask:`עבור איזה ${M('k')} הנקודות ${M('A, B, C')} על ישר אחד?`,a:-6,
     exp:`<br>צריך:${ML(V('AC')+' = m'+V('AB'))}מהמקדמים של ${a_}:${ML('m = 3')}לכן:${ML('k = 3 · (−2) = −6')}`},
   {t:'tf',given:'הטענה:<br>כל שלושה וקטורים <b>במישור</b> תלויים לינארית.',ask:'',a:true,exp:'במישור, שני וקטורים שאינם תלויים כבר "בונים" כל וקטור — כולל השלישי. (ואם השניים תלויים — עוד יותר.)'},
-  {t:'mc',given:`נתון:${ML(V('OP')+' = ½'+V('OA')+' + ½'+V('OB'))}`,ask:`מהי הנקודה ${M('P')}?`,opts:[`אמצע הקטע ${M('AB')}`,M('O'),`נקודה שאינה על הישר ${M('AB')}`,M('A')],a:0,exp:'זו נוסחת האמצע משיעור 3.'},
-  {t:'tf',given:`נתון:${ML(V('OP')+' = 2'+V('OA')+' − '+V('OB'))}הטענה:<br>${M('P')} נמצאת על הישר ${M('AB')}.`,ask:'',a:true,exp:`<br>סכום המקדמים:${ML('2 + (−1) = 1')}כאן ${M('β = −1')}, ולכן ${M('P')} נמצאת מעבר ל־ ${M('A')}.`},
   {t:'mc',given:`הנקודות ${M('A, B, C')} על ישר אחד, ומתקיים:${ML(V('AC')+' = −2'+V('AB'))}`,ask:'איזו נקודה נמצאת בין שתי האחרות?',opts:[M('A'),M('B'),M('C')],a:0,
     exp:`המקדם שלילי, ולכן ${M('C')} ו־ ${M('B')} נמצאות משני הצדדים של ${M('A')}.`},
   {t:'mc',fig:()=>boxFig(),given:`נתונה תיבה ${M("ABCDA'B'C'D'")}.`,ask:'איזו שלישייה של וקטורים תלויה לינארית?',
@@ -769,8 +787,6 @@ const ADV=[
     ask:`הוכיחו:<br>${M('B, G, N')} נמצאות על ישר אחד.`,
     hint:`סמנו ${S(V('AB'),'=',a_)}, ${S(V('AC'),'=',b_)}. הביעו את ${V('BG')} ואת ${V('BN')}, וחפשו מספר ${M('k')} שעבורו ${S(V('BG'),'=','k'+V('BN'))}.`,
     sol:[`נסמן ${S(V('AB'),'=',a_)}, ${S(V('AC'),'=',b_)}.`,S(V('AM'),'=','½'+a_,'+','½'+b_),S(V('AG'),'=',Q(2,3)+V('AM'),'=',Q(1,3)+a_,'+',Q(1,3)+b_),S(V('BG'),'=',V('AG'),'−',V('AB'),'=','−'+Q(2,3)+a_,'+',Q(1,3)+b_),S(V('BN'),'=',V('AN'),'−',V('AB'),'=','−'+a_,'+','½'+b_),S(V('BG'),'=',Q(2,3)+V('BN')),`הווקטורים ${V('BG')} ו־ ${V('BN')} תלויים ויוצאים מאותה נקודה ${M('B')}.`,`לכן ${M('B, G, N')} על ישר אחד.`]},
-  {t:'mc',given:`נתון:${ML(V('OP')+' = 3'+V('OA')+' − 2'+V('OB'))}`,ask:`איפה נמצאת ${M('P')}?`,opts:[`על הישר ${M('AB')}, ו־ ${M('A')} בין ${M('B')} ל־ ${M('P')}`,`על הקטע ${M('AB')}`,`על הישר ${M('AB')}, ו־ ${M('B')} בין ${M('A')} ל־ ${M('P')}`,`לא על הישר ${M('AB')}`],a:0,
-    hint:`מה סכום המקדמים? ומה ${M('β')}?`,exp:`סכום המקדמים ${M('3 − 2 = 1')}, ולכן ${M('P')} על הישר. ${M('β = −2')}: ${S(V('AP'),'=','−2'+V('AB'))} — ${M('P')} בצד של ${M('A')} שרחוק מ־ ${M('B')}.`},
   {t:'num',given:`${a_} ו־ ${b_} אינם תלויים, ונתון:<br>${EQS(V('AB')+' = 2'+a_+' + 3'+b_,V('BC')+' = k'+a_+' − 6'+b_)}`,ask:`עבור איזה ${M('k')} הנקודות ${M('A, B, C')} על ישר אחד?`,a:-4,
     hint:`אם הנקודות על ישר אחד, ${V('AB')} ו־ ${V('BC')} צריכים להיות תלויים.`,sol:[S(V('BC'),'=','m'+V('AB')),'מהמקדמים של b:',M('−6 = 3m'),M('m = −2'),'מהמקדמים של a:',M('k = 2m = −4')]},
   {t:'tf',fig:()=>boxFig({path:[['A','B',COL.vec,'AB',[0,20]],['A','D',COL.vec2,'AD',[18,8]],['A',"C'",COL.eq,"AC'",[16,12]]]}),given:`נתונה תיבה ${M("ABCDA'B'C'D'")}.<br>הטענה:<br>הווקטורים ${V('AB')}, ${V('AD')}, ${V("AC'")} אינם תלויים.`,ask:'',a:true,

@@ -13,25 +13,6 @@ const polyBg=(B,pts)=>el('polygon',{points:pts.map(p=>B.P(p).join(',')).join(' '
 const labsAt=(B,list)=>list.forEach(([n,p,o,c])=>{B.dot(p,c||COL.navy,c?6:4.5);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:19,col:c||COL.navy})});
 
 
-/* ---------- W1: dividing a segment ---------- */
-const W1=(()=>{
-  const w=document.getElementById('w1'),st=w.querySelector('.status'),rb=document.getElementById('w1r');
-  const R=[[1,1],[1,2],[2,1],[1,3],[3,2],[2,3]];let ri=1,B;const O=[1,0],A=[0,4],Bq=[9,3];
-  rb.innerHTML=R.map((r,i)=>`<button class="b ${i===ri?'on':''}" data-i="${i}"><span class="ratio">${r[0]} : ${r[1]}</span></button>`).join('');
-  rb.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;ri=+b.dataset.i;rb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()});
-  function draw(){
-    B.clear();const [m,n]=R[ri],P=lerp(A,Bq,m/(m+n));
-    B.seg(A,Bq,'#9aa7bd',2.5);
-    for(let i=1;i<m+n;i++){const p=lerp(A,Bq,i/(m+n));const [x,y]=B.P(p);el('circle',{cx:x,cy:y,r:3,fill:'#9aa7bd'},B.dl)}
-    B.arrow(O,A,COL.vec,3.2,{op:.8});B.arrow(O,Bq,COL.vec2,3.2,{op:.8});B.arrow(A,P,COL.dir,4.5);B.arrow(O,P,COL.eq,4.5);
-    [['O',O,[0,18]],['A',A,[-14,-12]],['B',Bq,[14,-12]],['P',P,[0,-20]]].forEach(([nm,p,o])=>{B.dot(p);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],nm,{size:19})});
-    st.innerHTML=`<span class="ratio">AP : PB = ${m} : ${n}</span>: הקטע מחולק ל־ ${m+n} חלקים שווים, ו־ <span class="m">P</span> אחרי ${m} מהם.<br>`+
-      `${SS(`<span class="v c-dir">AP</span>`,'=',Q(m,m+n)+V('AB'))}<br>${SS(`<span class="v c-eq">OP</span>`,'=',Q(n,m+n)+`<span class="v c-vec">OA</span>`,'+',Q(m,m+n)+`<span class="v c-vec2">OB</span>`)}`;
-  }
-  function build(slot){const W=slot.clientWidth;const svg=mkSvg(slot,Math.min(260,W*.62));B=new Board(svg,{x0:-.8,x1:9.8,y0:-1,y1:5,grid:false});draw()}
-  return {build};
-})();
-
 /* ---------- W2: parallelogram, AE ∩ BD ---------- */
 const PA=[0,0],PB=[6,0],PC=[8,4],PD=[2,4];
 const W2=(()=>{
@@ -133,7 +114,7 @@ const W7=(()=>{
   }
   return Stepper('w7',{box:{x0:-.8,x1:8.8,y0:-1,y1:4.9},steps,draw,h:280});
 })();
-const WIDGETS={w1:W1,w2:W2,w3:W3,w5:W5,w7:W7};
+const WIDGETS={w2:W2,w3:W3,w5:W5,w7:W7};
 
 // static figures
 (()=>{
@@ -142,6 +123,22 @@ const WIDGETS={w1:W1,w2:W2,w3:W3,w5:W5,w7:W7};
   fig('l5recipe',[['A',PA],['B',PB],['C',PC],['D',PD]],[B=>{const E=[7,2],K=lerp(PA,E,2/3);B.seg(PA,E,'#9aa7bd',2,'7 5');B.seg(PB,PD,'#9aa7bd',2,'7 5');
     B.arrow(PA,K,COL.eq,5);B.midLabel(PA,K,'λAE',{col:COL.eq,size:15},-16);B.arrow(PA,PB,COL.vec,4.5);B.midLabel(PA,PB,'a',{col:COL.vec,size:18,vec:true},18);
     B.arrow(PB,K,COL.dir,4.5);B.midLabel(PB,K,'μBD',{col:COL.dir,size:15},16);labsAt(B,[['E',E,[18,0]],['K',K,[0,22],'#c92a2a']])}]);
+  // P on the line AB, seen from O
+  {const f=document.getElementById('l4line');const svg=el('svg',{viewBox:'0 0 420 220',style:'max-width:460px;width:100%;display:block;margin:auto'});
+   const B=new Board(svg,{x0:-.8,x1:10,y0:-1.4,y1:5,grid:false});const O=[0,0],A=[2,4],Bq=[9,2],P=lerp(A,Bq,2/3);
+   B.seg(vsum(A,vmul(-.3,vdif(Bq,A))),vsum(A,vmul(1.25,vdif(Bq,A))),'#9aa7bd',2);
+   B.arrow(O,A,COL.vec,3.5);B.arrow(O,Bq,COL.vec2,3.5);B.arrow(O,P,COL.eq,4.5);B.midLabel(O,A,'OA',{col:COL.vec,size:16,vec:true},16);B.midLabel(O,Bq,'OB',{col:COL.vec2,size:16,vec:true},16);B.midLabel(O,P,'OP',{col:COL.eq,size:16,vec:true},-16);
+   [['O',O,[-12,12]],['A',A,[-6,-18]],['B',Bq,[12,-16]],['P',P,[4,-20]]].forEach(([n,p,o])=>{B.dot(p);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:19})});
+   f.appendChild(svg)}
+  // the problems, before the solutions (no answers in the figure)
+  fig('l5q1',[['A',PA],['B',PB],['C',PC],['D',PD]],[B=>{const E=[7,2],K=lerp(PA,E,2/3);B.seg(PA,E,COL.navy,2.5);B.seg(PB,PD,COL.navy,2.5);labsAt(B,[['E',E,[18,0]],['K',K,[0,22],'#c92a2a']])}]);
+  fig('l5q2',[['A',TA],['B',TB],['C',TC]],[B=>{const Mm=lerp(TB,TC,.5),N=lerp(TA,TC,.5),G=lerp(TA,Mm,2/3);B.seg(TA,Mm,COL.navy,2.5);B.seg(TB,N,COL.navy,2.5);
+    [lerp(TB,Mm,.5),lerp(Mm,TC,.5)].forEach(p=>{const [x,y]=B.P(p);el('line',{x1:x-2,y1:y-7,x2:x+2,y2:y+7,stroke:COL.navy,'stroke-width':2},B.dl)});
+    [lerp(TA,N,.5),lerp(N,TC,.5)].forEach(p=>{const [x,y]=B.P(p);el('circle',{cx:x,cy:y,r:3.5,fill:'none',stroke:COL.navy,'stroke-width':2},B.dl)});
+    labsAt(B,[['M',Mm,[0,20]],['N',N,[16,-8]],['G',G,[-18,-6],'#c92a2a']])}]);
+  fig('l5q4',[['A',PA],['B',PB],['C',PC],['D',PD]],[B=>{B.seg(PA,PC,COL.navy,2.5);B.seg(PB,PD,COL.navy,2.5);labsAt(B,[['K',[4,2],[0,22],'#c92a2a']])}]);
+  fig('l5q5',[['A',TA],['B',TB],['C',TC]],[B=>{const m=lerp(TA,TB,.5),n=lerp(TA,TC,.5);B.seg(m,n,COL.navy,2.5);labsAt(B,[['M',m,[-18,0]],['N',n,[16,-8]]])}]);
+  fig('l5q6',[['A',ZA],['B',ZB],['C',ZC],['D',ZD]],[B=>{const K=lerp(ZA,ZC,2/3);B.seg(ZA,ZC,COL.navy,2.5);B.seg(ZB,ZD,COL.navy,2.5);labsAt(B,[['K',K,[0,-18],'#c92a2a']])}],190);
   // midsegment
   fig('l5mid',[['A',TA],['B',TB],['C',TC]],[B=>{const m=lerp(TA,TB,.5),n=lerp(TA,TC,.5);
     B.arrow(TA,TB,COL.vec,3.5);B.arrow(TA,TC,COL.vec2,3.5);B.midLabel(TA,m,'½AB',{col:COL.vec,size:14},-20);B.midLabel(TA,n,'½AC',{col:COL.vec2,size:14},16);

@@ -11,19 +11,19 @@
       <div><i>🔗</i><b>שני וקטורים תלויים</b><span>מתיחה או כיווץ</span></div>
       <div><i>🧩</i><b>שלושה וקטורים</b><span>כשאחד נבנה מהאחרים</span></div>
       <div><i>🧊</i><b>במישור ובמרחב</b><span>כמה וקטורים צריך?</span></div>
-      <div><i>📍</i><b>נקודות על ישר ובמישור</b><span>איך בודקים?</span></div>
+      <div><i>📍</i><b>נקודות על ישר ובמישור</b><span>יחסים, ואיך בודקים</span></div>
     </div>
   </div>
   <div class="step">
     <div class="plan">
-      <div class="cls"><b>בכיתה, יחד</b>מסכים 2–4</div>
-      <div class="self"><b>לבד</b>מסכים 5–6, הסיכום והתרגול</div>
+      <div class="cls"><b>בכיתה, יחד</b>מסכים 2–5</div>
+      <div class="self"><b>לבד</b>מסך 6, הסיכום והתרגול</div>
     </div>
   </div>
 </div>
 
 <!-- 1 -->
-<div class="screen" data-t="שני וקטורים" data-w="w1,w4">
+<div class="screen" data-t="שני וקטורים" data-w="w1">
   <span class="badge cls">בכיתה</span>
   <h2>מתי שני וקטורים תלויים?</h2>
   <div class="step">
@@ -49,20 +49,49 @@
       אז משווים מקדמים (כי <span class="m"><span class="v">0</span> = 0<span class="v c-vec">a</span> + 0<span class="v c-vec2">b</span></span>):
       <div class="mline"><span class="eqs"><span>1) <span class="m">k = 0</span></span><span>2) <span class="m">t = 0</span></span></span></div></div>
   </div>
-  <div class="step">
-    <h3>ומה עם נקודות?</h3>
-    <p>שלוש נקודות <span class="m">A, B, C</span> נמצאות על ישר אחד בדיוק כש־ <span class="v">AB</span> ו־ <span class="v">AC</span> תלויים:</p>
-    <div class="mline"><span class="m"><span class="v">AC</span> = k<span class="v">AB</span></span></div>
-    <div class="widget" id="w4">
-      <div class="wt">גררו את <span class="m">C</span></div>
-      <div class="slot"></div>
-      <div class="status"></div>
-    </div>
-  </div>
   <div class="more">למה גם וקטור האפס "תלוי" בכל וקטור? כי <span class="m"><span class="v">0</span> = 0 · <span class="v c-vec">a</span></span> — זה כיווץ עד אפס.</div>
 </div>
 
 <!-- 2 -->
+<div class="screen" data-t="נקודות על ישר" data-w="w4">
+  <span class="badge cls">בכיתה</span>
+  <h2>נקודה על ישר</h2>
+  <div class="step">
+    <p>הנקודה <span class="m">P</span> נמצאת על הישר <span class="m">AB</span>. אז <span class="v c-eq">AP</span> ו־ <span class="v c-vec">AB</span> תלויים — אחד הוא מתיחה או כיווץ של השני:</p>
+    <div class="mline"><span class="m"><span class="v c-eq">AP</span> = k<span class="v c-vec">AB</span></span></div>
+    <figure id="l4kfig" style="margin:6px 0"></figure>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span>
+      <div style="margin-top:6px">1. אם <span class="m"><span class="v">AP</span> = ⅓<span class="v">AB</span></span> — לאיזו נקודה <span class="m">P</span> קרובה יותר, <span class="m">A</span> או <span class="m">B</span>?</div>
+      <div>2. ואם <span class="ratio">AP : PB = 1 : 3</span>?</div>
+      <div>3. אם <span class="m">k</span> <b>שלילי</b>, למשל <span class="m"><span class="v">AP</span> = −½<span class="v">AB</span></span> — איפה תהיה <span class="m">P</span>?</div>
+      <div>4. ואם <span class="m">k = 2</span>?</div></div>
+  </div>
+  <div class="step">
+    <p>בדקו את התשובות! בלחצנים למטה בוחרים את <span class="m">k</span>, ורואים היכן <span class="m">P</span> ממוקמת עבורו.</p>
+    <div class="widget" id="w4">
+      <div class="wt">בחרו את <span class="m">k</span> ב־ <span class="m"><span class="v">AP</span> = k<span class="v">AB</span></span></div>
+      <div class="slot"></div>
+      <div class="ctl" id="w4k"></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="step">
+    <h3>וכשנתון יחס?</h3>
+    <p>אם <span class="m">P</span> על הקטע <span class="m">AB</span> ו־</p>
+    <div class="mline"><span class="ratio">AP : PB = m : n</span></div>
+    <p>אז הקטע מחולק ל־ <span class="m">m + n</span> חלקים שווים, ו־ <span class="m">P</span> אחרי <span class="m">m</span> מהם:</p>
+    <div class="mline" style="font-size:20px"><span class="m"><span class="v">AP</span> = <span class="fr"><span>m</span><span>m + n</span></span><span class="v">AB</span></span></div>
+    <p>למשל:</p>
+    <div class="mline"><span class="ratio">AP : PB = 2 : 3</span></div>
+    <figure id="l4seg" style="margin:4px 0"></figure>
+    <div class="mline" style="font-size:20px"><span class="m"><span class="v">AP</span> = <span class="fr"><span>2</span><span>5</span></span><span class="v">AB</span></span></div>
+  </div>
+  <div class="step">
+    <div class="keypt"><b>💡</b><div>שלוש נקודות <span class="m">A, B, C</span> נמצאות על ישר אחד בדיוק כאשר <span class="v">AB</span> ו־ <span class="v">AC</span> תלויים:<div class="mline"><span class="m"><span class="v">AC</span> = k<span class="v">AB</span></span></div></div></div>
+  </div>
+</div>
+
+<!-- 3 -->
 <div class="screen" data-t="יותר משני וקטורים" data-w="w2">
   <span class="badge cls">בכיתה</span>
   <h2>ויותר משני וקטורים?</h2>
@@ -87,7 +116,7 @@
   </div>
 </div>
 
-<!-- 3 -->
+<!-- 4 -->
 <div class="screen" data-t="שלושה וקטורים" data-w="w3">
   <span class="badge cls">בכיתה</span>
   <h2>כמה וקטורים צריך?</h2>
@@ -111,34 +140,6 @@
   <div class="step">
     <div class="say"><div class="bub">איך בודקים? שואלים: האם אחד הווקטורים נמצא במישור של שני האחרים? אם כן — אפשר לבנות אותו מהם, והם תלויים.</div></div>
   </div>
-</div>
-
-<!-- 4 -->
-<div class="screen" data-t="נקודה על ישר">
-  <span class="badge self">לבד</span>
-  <h2>נקודה על ישר — סכום המקדמים 1</h2>
-  <div class="step">
-    <p>נתונות נקודות <span class="m">A</span>, <span class="m">B</span>, ונקודה <span class="m">O</span> כלשהי. הנקודה <span class="m">P</span> נמצאת על הישר <span class="m">AB</span>.</p>
-    <figure id="l4line" style="margin:8px 0"></figure>
-    <div class="def"><span class="t">משפט</span>
-      נכתוב את <span class="v c-eq">OP</span> כצירוף של <span class="v c-vec">OA</span> ו־ <span class="v c-vec2">OB</span>:
-      <div class="mline"><span class="m"><span class="v c-eq">OP</span> = α<span class="v c-vec">OA</span> + β<span class="v c-vec2">OB</span></span></div>
-      <span class="m">P</span> על הישר <span class="m">AB</span> בדיוק כאשר סכום המקדמים הוא 1:
-      <div class="mline"><span class="m">α + β = 1</span></div></div>
-  </div>
-  <div class="step">
-    <h3>דוגמה</h3>
-    <div class="mline"><span class="m"><span class="v c-eq">OP</span> = ⅓<span class="v c-vec">OA</span> + ⅔<span class="v c-vec2">OB</span></span></div>
-    <p>כאן:</p>
-    <div class="mline"><span class="eqs"><span>1) <span class="m">α = ⅓</span></span><span>2) <span class="m">β = ⅔</span></span><span>3) <span class="m">α + β = 1</span></span></span></div>
-    <p>לכן <span class="m">P</span> על הישר <span class="m">AB</span>. ובנוסף, המקדם <span class="m">β</span> אומר איפה בדיוק:</p>
-    <div class="mline"><span class="m"><span class="v">AP</span> = β<span class="v">AB</span> = ⅔<span class="v">AB</span></span></div>
-    <p>ולכן <span class="ratio">AP : PB = 2 : 1</span> — כמו בשרטוט.</p>
-  </div>
-  <div class="step">
-    <div class="say"><div class="bub">לזכור: המקדם ה<b>גדול</b> שייך לנקודה ש־ <span class="m">P</span> <b>קרובה</b> אליה.</div></div>
-  </div>
-  <div class="more">הוכחה קצרה (<span class="m">P</span> על הישר, ולכן <span class="m"><span class="v">AP</span> = β<span class="v">AB</span></span>):<div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + <span class="v">AP</span></span></span><span>2) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + β<span class="v">AB</span></span></span><span>3) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + β(<span class="v c-vec2">OB</span> − <span class="v c-vec">OA</span>)</span></span><span>4) <span class="m"><span class="v c-eq">OP</span> = (1 − β)<span class="v c-vec">OA</span> + β<span class="v c-vec2">OB</span></span></span></span></div>המקדם של <span class="v c-vec">OA</span> הוא <span class="m">α = 1 − β</span>, ולכן <span class="m">α + β = 1</span>.</div>
 </div>
 
 <!-- 5 -->
@@ -195,9 +196,9 @@
     <li>שני וקטורים שאינם תלויים פורשים מישור — כל וקטור במישור נבנה מהם, ואפשר להשוות מקדמים.</li>
     <li>כמה וקטורים תלויים אם אפשר לבנות אחד מהם מהאחרים.</li>
     <li>במישור צריך שני וקטורים, ולכן כל שלושה וקטורים במישור תלויים. במרחב צריך שלושה: שלושה וקטורים תלויים רק כשהם במישור אחד.</li>
+    <li>אם <span class="ratio">AP : PB = m : n</span>, אז:<div class="mline"><span class="m"><span class="v">AP</span> = <span class="fr"><span>m</span><span>m + n</span></span><span class="v">AB</span></span></div></li>
     <li><span class="m">A, B, C</span> על ישר אחד בדיוק כאשר:<div class="mline"><span class="m"><span class="v">AC</span> = k<span class="v">AB</span></span></div></li>
-    <li><span class="m">P</span> על הישר <span class="m">AB</span> כשסכום המקדמים 1:<div class="mline"><span class="m"><span class="v">OP</span> = α<span class="v">OA</span> + β<span class="v">OB</span></span></div><div class="mline"><span class="m">α + β = 1</span></div></li>
-    <li>ארבע נקודות לא חייבות להיות במישור אחד. <span class="m">P, Q, R, S</span> במישור אחד בדיוק כאשר:<div class="mline"><span class="m"><span class="v">PS</span> = k<span class="v">PQ</span> + t<span class="v">PR</span></span></div></li>
+        <li>ארבע נקודות לא חייבות להיות במישור אחד. <span class="m">P, Q, R, S</span> במישור אחד בדיוק כאשר:<div class="mline"><span class="m"><span class="v">PS</span> = k<span class="v">PQ</span> + t<span class="v">PR</span></span></div></li>
   </ul>
   <p>עכשיו — לתרגול!</p>
 </div>

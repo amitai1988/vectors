@@ -244,73 +244,59 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
 
 <main id="app">
 <!-- 0 -->
-<div class="screen" data-t="פתיחה">
-  <h2>שיעור 5 · יחסי קטעים והוכחות</h2>
+<div class="screen" data-t="נקודה על ישר">
+  <span class="badge cls">בכיתה</span>
+  <h2>נקודה על ישר — מבט מנקודה O</h2>
   <div class="step">
-    <div class="say"><div class="bub">יש לנו כבר ארגז כלים: צירוף לינארי, השוואת מקדמים ותלות לינארית. <b>היום נשתמש בהם!</b></div></div>
+    <div class="say"><div class="bub">נזכרים (שיעור 4): <span class="m">P</span> על הישר <span class="m">AB</span> בדיוק כאשר <span class="m"><span class="v">AP</span> = k<span class="v">AB</span></span>. היום נסתכל על אותה נקודה <b>מנקודה <span class="m">O</span> אחרת</b>.</div></div>
   </div>
   <div class="step">
-    <h3>מה נלמד היום</h3>
-    <div class="tiles">
-      <div><i>✂️</i><b>חלוקת קטע</b><span>ביחס נתון</span></div>
-      <div><i>🔀</i><b>שיטת שתי הדרכים</b><span>מציאת נקודת חיתוך</span></div>
-      <div><i>🔺</i><b>משפטים מוכרים</b><span>תיכונים, אלכסונים, קטע אמצעים</span></div>
-      <div><i>📋</i><b>מתכון</b><span>פתרון צעד אחר צעד</span></div>
-    </div>
+    <p>נתונות נקודות <span class="m">A</span>, <span class="m">B</span>, ונקודה <span class="m">O</span> כלשהי. הנקודה <span class="m">P</span> נמצאת על הישר <span class="m">AB</span>.</p>
+    <figure id="l4line" style="margin:8px 0"></figure>
+    <div class="def"><span class="t">משפט</span>
+      נכתוב את <span class="v c-eq">OP</span> כצירוף של <span class="v c-vec">OA</span> ו־ <span class="v c-vec2">OB</span>:
+      <div class="mline"><span class="m"><span class="v c-eq">OP</span> = α<span class="v c-vec">OA</span> + β<span class="v c-vec2">OB</span></span></div>
+      <span class="m">P</span> על הישר <span class="m">AB</span> בדיוק כאשר סכום המקדמים הוא 1:
+      <div class="mline"><span class="m">α + β = 1</span></div></div>
   </div>
   <div class="step">
-    <div class="plan">
-      <div class="cls"><b>בכיתה, יחד</b>מסכים 2–4</div>
-      <div class="self"><b>לבד</b>מסכים 5–8, הסיכום והתרגול</div>
-    </div>
+    <h3>דוגמה</h3>
+    <div class="mline"><span class="m"><span class="v c-eq">OP</span> = ⅓<span class="v c-vec">OA</span> + ⅔<span class="v c-vec2">OB</span></span></div>
+    <p>כאן:</p>
+    <div class="mline"><span class="eqs"><span>1) <span class="m">α = ⅓</span></span><span>2) <span class="m">β = ⅔</span></span><span>3) <span class="m">α + β = 1</span></span></span></div>
+    <p>לכן <span class="m">P</span> על הישר <span class="m">AB</span>. ובנוסף, המקדם <span class="m">β</span> אומר איפה בדיוק:</p>
+    <div class="mline"><span class="m"><span class="v">AP</span> = β<span class="v">AB</span> = ⅔<span class="v">AB</span></span></div>
+    <p>ולכן <span class="ratio">AP : PB = 2 : 1</span> — כמו בשרטוט.</p>
   </div>
+  <div class="step">
+    <div class="say"><div class="bub">לזכור: המקדם ה<b>גדול</b> שייך לנקודה ש־ <span class="m">P</span> <b>קרובה</b> אליה.</div></div>
+  </div>
+  <div class="step">
+    <h3>ועם יחס נתון</h3>
+    <p>אם <span class="m">P</span> על הקטע <span class="m">AB</span> ו־</p>
+    <div class="mline"><span class="ratio">AP : PB = m : n</span></div>
+    <p>אז <span class="m">β = <span class="fr"><span>m</span><span>m + n</span></span></span> ו־ <span class="m">α = <span class="fr"><span>n</span><span>m + n</span></span></span>:</p>
+    <div class="mline" style="font-size:20px"><span class="m"><span class="v c-eq">OP</span> = <span class="fr"><span>n</span><span>m + n</span></span><span class="v c-vec">OA</span> + <span class="fr"><span>m</span><span>m + n</span></span><span class="v c-vec2">OB</span></span></div>
+    <div class="say"><div class="bub">שימו לב ל<b>הצלבה</b>: <span class="m">n</span> הולך ל־ <span class="v c-vec">OA</span>. ככה <span class="m">P</span> "נמשכת" לנקודה הקרובה אליה.</div></div>
+  </div>
+  <div class="more">הוכחה קצרה (<span class="m">P</span> על הישר, ולכן <span class="m"><span class="v">AP</span> = β<span class="v">AB</span></span>):<div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + <span class="v">AP</span></span></span><span>2) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + β<span class="v">AB</span></span></span><span>3) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + β(<span class="v c-vec2">OB</span> − <span class="v c-vec">OA</span>)</span></span><span>4) <span class="m"><span class="v c-eq">OP</span> = (1 − β)<span class="v c-vec">OA</span> + β<span class="v c-vec2">OB</span></span></span></span></div>המקדם של <span class="v c-vec">OA</span> הוא <span class="m">α = 1 − β</span>, ולכן <span class="m">α + β = 1</span>.</div>
 </div>
 
 <!-- 1 -->
-<div class="screen" data-t="חלוקת קטע ביחס" data-w="w1">
+<div class="screen" data-t="נקודת חיתוך במקבילית" data-w="w2">
   <span class="badge cls">בכיתה</span>
-  <h2>חלוקת קטע ביחס נתון</h2>
+  <h2>נקודת חיתוך במקבילית</h2>
   <div class="step">
-    <div class="say"><div class="bub">הנקודה <span class="m">P</span> על הקטע <span class="m">AB</span>. בחרו יחס, וראו איפה היא.</div></div>
-    <div class="widget" id="w1">
-      <div class="wt">בחרו את היחס <span class="ratio">AP : PB</span></div>
-      <div class="slot"></div>
-      <div class="ctl" id="w1r"></div>
-      <div class="status"></div>
-    </div>
-  </div>
-  <div class="step">
-    <div class="def"><span class="t">חלוקת קטע</span>
-      אם <span class="m">P</span> על הקטע <span class="m">AB</span> ו־
-      <div class="mline"><span class="ratio">AP : PB = m : n</span></div>
-      אז הקטע מחולק ל־ <span class="m">m + n</span> חלקים שווים, ו־ <span class="m">P</span> אחרי <span class="m">m</span> מהם:
-      <div class="mline" style="font-size:20px"><span class="m"><span class="v c-dir">AP</span> = <span class="fr"><span>m</span><span>m + n</span></span><span class="v">AB</span></span></div></div>
-  </div>
-  <div class="step">
-    <p>ולכל נקודה <span class="m">O</span>:</p>
-    <div class="mline" style="font-size:20px"><span class="m"><span class="v c-eq">OP</span> = <span class="fr"><span>n</span><span>m + n</span></span><span class="v c-vec">OA</span> + <span class="fr"><span>m</span><span>m + n</span></span><span class="v c-vec2">OB</span></span></div>
-    <div class="say"><div class="bub">שימו לב ל<b>הצלבה</b>: <span class="m">n</span> הולך ל־ <span class="v c-vec">OA</span>. ככה <span class="m">P</span> "נמשכת" לנקודה הקרובה אליה.</div></div>
-    <p class="small">זה בדיוק "סכום המקדמים 1" משיעור 4: <span class="m">α = <span class="fr"><span>n</span><span>m + n</span></span></span>, <span class="m">β = <span class="fr"><span>m</span><span>m + n</span></span></span>.</p>
-  </div>
-</div>
-
-<!-- 2 -->
-<div class="screen" data-t="שיטת שתי הדרכים" data-w="w2">
-  <span class="badge cls">בכיתה</span>
-  <h2>שיטת שתי הדרכים</h2>
-  <div class="step">
+    <figure id="l5q1" style="margin:6px 0"></figure>
     <p>מקבילית <span class="m">ABCD</span>. <span class="m">E</span> אמצע <span class="m">BC</span>.<br>הקטעים <span class="m">AE</span> ו־ <span class="m">BD</span> נחתכים ב־ <span class="m">K</span>.</p>
-    <div class="say"><div class="bub"><b>באיזה יחס <span class="m">K</span> מחלקת כל קטע?</b></div></div>
+    <div class="say"><div class="bub"><b>באיזה יחס <span class="m">K</span> מחלקת את <span class="m">AE</span>? ואת <span class="m">BD</span>?</b><br>נסו לחשוב לפני שממשיכים.</div></div>
   </div>
   <div class="step">
-    <p class="big1">הרעיון: מגיעים אל <span class="m">K</span> <b>בשתי דרכים</b>.</p>
-    <div class="keypt"><b>1</b><div>פעם לאורך <span class="m">AE</span></div></div>
-    <div class="keypt"><b>2</b><div>פעם לאורך <span class="m">BD</span></div></div>
-    <div class="keypt"><b>=</b><div>זה אותו וקטור ← משווים מקדמים</div></div>
+    <div class="note"><b>רמז:</b> אל <span class="m">K</span> אפשר להגיע פעם לאורך <span class="m">AE</span>, ופעם דרך <span class="m">B</span> לאורך <span class="m">BD</span>. זה <b>אותו וקטור</b> — ואז משווים מקדמים.</div>
   </div>
   <div class="step">
     <div class="widget" id="w2">
-      <div class="wt">פתרון שלב אחר שלב</div>
+      <div class="wt">הפתרון</div>
       <div class="slot"></div>
       <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
       <div class="steplist"></div>
@@ -319,34 +305,35 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <div class="more">למה מותר להשוות מקדמים? כי <span class="v c-vec">a</span> ו־ <span class="v c-vec2">b</span> אינם תלויים (לא באותו כיוון וגם לא בכיוונים מנוגדים). זו יחידות ההצגה משיעור 3.</div>
 </div>
 
-<!-- 3 -->
+<!-- 2 -->
 <div class="screen" data-t="חיתוך התיכונים" data-w="w3">
   <span class="badge cls">בכיתה</span>
   <h2>חיתוך התיכונים</h2>
   <div class="step">
+    <figure id="l5q2" style="margin:6px 0"></figure>
     <p>במשולש <span class="m">ABC</span>: <span class="m">M</span> אמצע <span class="m">BC</span>, <span class="m">N</span> אמצע <span class="m">AC</span>.<br>התיכונים <span class="m">AM</span> ו־ <span class="m">BN</span> נחתכים ב־ <span class="m">G</span>.</p>
-    <div class="def"><span class="t">נוכיח</span>
-      <span class="m">G</span> מחלקת כל תיכון, מהקודקוד, ביחס:
-      <div class="mline"><span class="ratio">2 : 1</span></div></div>
+    <div class="say"><div class="bub"><b>באיזה יחס <span class="m">G</span> מחלקת כל תיכון?</b><br>נסו לחשוב לפני שממשיכים.</div></div>
   </div>
   <div class="step">
     <div class="widget" id="w3">
-      <div class="wt">הוכחה שלב אחר שלב</div>
+      <div class="wt">הפתרון</div>
       <div class="slot"></div>
       <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
       <div class="steplist"></div>
     </div>
   </div>
   <div class="step">
+    <div class="def"><span class="t">משפט</span>התיכונים במשולש נחתכים בנקודה אחת, שמחלקת כל תיכון, מהקודקוד, ביחס:<div class="mline"><span class="ratio">2 : 1</span></div></div>
     <div class="disc"><span class="t">לדיון בכיתה</span><br>למה מכאן נובע שגם התיכון <b>השלישי</b> עובר דרך <span class="m">G</span>?</div>
   </div>
 </div>
 
-<!-- 4 -->
-<div class="screen" data-t="המתכון">
-  <span class="badge self">לבד</span>
-  <h2>📋 המתכון לשאלת יחסים</h2>
+<!-- 3 -->
+<div class="screen" data-t="איך פותרים">
+  <span class="badge cls">בכיתה</span>
+  <h2>📋 איך פותרים שאלת יחסים?</h2>
   <div class="step">
+    <p>סיכום של מה שעשינו בשני המסכים הקודמים:</p>
     <figure id="l5recipe" style="margin:6px 0"></figure>
     <p class="small" style="text-align:center">שתי הדרכים אל <span class="m">K</span>: בירוק — לאורך <span class="m">AE</span>. בכחול ואז בסגול — דרך <span class="m">B</span>, לאורך <span class="m">BD</span>.</p>
   </div>
@@ -368,17 +355,18 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <div class="more">טעות נפוצה: לשכוח מאיפה הפרמטר "מודד". <span class="m"><span class="v">BK</span> = μ<span class="v">BD</span></span> מודד מ־ <span class="m">B</span>. אם כתבתם <span class="m"><span class="v">DK</span> = μ<span class="v">DB</span></span>, היחס יוצא הפוך.</div>
 </div>
 
-<!-- 5 -->
+<!-- 4 -->
 <div class="screen" data-t="אלכסוני מקבילית" data-w="w5">
   <span class="badge self">לבד</span>
   <h2>אלכסוני מקבילית</h2>
   <div class="step">
+    <figure id="l5q4" style="margin:6px 0"></figure>
     <p>מקבילית <span class="m">ABCD</span>. האלכסונים נחתכים ב־ <span class="m">K</span>.</p>
-    <div class="say"><div class="bub">נוכיח לפי המתכון: האלכסונים <b>חוצים זה את זה</b>.</div></div>
+    <div class="say"><div class="bub"><b>הוכיחו: האלכסונים חוצים זה את זה.</b><br>נסו לבד לפני שממשיכים.</div></div>
   </div>
   <div class="step">
     <div class="widget" id="w5">
-      <div class="wt">הוכחה שלב אחר שלב</div>
+      <div class="wt">ההוכחה</div>
       <div class="slot"></div>
       <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
       <div class="steplist"></div>
@@ -386,15 +374,17 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   </div>
 </div>
 
-<!-- 6 -->
+<!-- 5 -->
 <div class="screen" data-t="קטע אמצעים">
   <span class="badge self">לבד</span>
   <h2>קטע אמצעים במשולש</h2>
   <div class="step">
-    <p><span class="m">M</span> אמצע <span class="m">AB</span>, <span class="m">N</span> אמצע <span class="m">AC</span>.</p>
-    <figure id="l5mid" style="margin:8px 0"></figure>
+    <figure id="l5q5" style="margin:8px 0"></figure>
+    <p>במשולש <span class="m">ABC</span>: <span class="m">M</span> אמצע <span class="m">AB</span>, <span class="m">N</span> אמצע <span class="m">AC</span>.</p>
+    <div class="say"><div class="bub"><b>מה הקשר בין <span class="m">MN</span> ל־ <span class="m">BC</span>?</b><br>נסו לחשוב לפני שממשיכים.</div></div>
   </div>
   <div class="step">
+    <figure id="l5mid" style="margin:8px 0"></figure>
     <p>הולכים מ־ <span class="m">M</span> ל־ <span class="m">N</span> דרך <span class="m">A</span>:</p>
     <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v c-eq">MN</span> = <span class="v">MA</span> + <span class="v c-vec2">AN</span></span></span><span>2) <span class="m"><span class="v c-eq">MN</span> = −½<span class="v c-vec">AB</span> + ½<span class="v c-vec2">AC</span></span></span><span>3) <span class="m"><span class="v c-eq">MN</span> = ½(<span class="v c-vec2">AC</span> − <span class="v c-vec">AB</span>)</span></span><span>4) <span class="m"><span class="v c-eq">MN</span> = ½<span class="v">BC</span></span></span></span></div>
   </div>
@@ -407,19 +397,20 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   </div>
 </div>
 
-<!-- 7 -->
+<!-- 6 -->
 <div class="screen" data-t="אלכסוני טרפז" data-w="w7">
   <span class="badge self">לבד</span>
   <h2>אלכסוני טרפז</h2>
   <div class="step">
+    <figure id="l5q6" style="margin:6px 0"></figure>
     <p>טרפז <span class="m">ABCD</span> (<span class="m">AB ∥ DC</span>), ונתון:</p>
     <div class="mline"><span class="m"><span class="v">DC</span> = ½<span class="v">AB</span></span></div>
     <p>האלכסונים נחתכים ב־ <span class="m">K</span>.</p>
-    <div class="say"><div class="bub">מה היחס <span class="ratio">AK : KC</span>?</div></div>
+    <div class="say"><div class="bub"><b>מה היחס <span class="ratio">AK : KC</span>?</b><br>נסו לחשוב לפני שממשיכים.</div></div>
   </div>
   <div class="step">
     <div class="widget" id="w7">
-      <div class="wt">פתרון שלב אחר שלב</div>
+      <div class="wt">הפתרון</div>
       <div class="slot"></div>
       <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
       <div class="steplist"></div>
@@ -430,12 +421,13 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   </div>
 </div>
 
-<!-- 8 -->
+<!-- 7 -->
 <div class="screen" data-t="סיכום">
   <h2>סיכום השיעור</h2>
   <ul class="sumcards">
-    <li>אם <span class="ratio">AP : PB = m : n</span>, אז:<div class="mline"><span class="m"><span class="v">AP</span> = <span class="fr"><span>m</span><span>m + n</span></span><span class="v">AB</span></span></div><div class="mline"><span class="m"><span class="v">OP</span> = <span class="fr"><span>n</span><span>m + n</span></span><span class="v">OA</span> + <span class="fr"><span>m</span><span>m + n</span></span><span class="v">OB</span></span></div></li>
-    <li><b>שיטת שתי הדרכים:</b> מביעים את הווקטור אל נקודת החיתוך פעמיים (עם <span class="m">λ</span> ועם <span class="m">μ</span>), מסדרים, ומשווים מקדמים.</li>
+    <li><span class="m">P</span> על הישר <span class="m">AB</span> בדיוק כאשר סכום המקדמים 1:<div class="mline"><span class="m"><span class="v">OP</span> = α<span class="v">OA</span> + β<span class="v">OB</span></span></div><div class="mline"><span class="m">α + β = 1</span></div></li>
+    <li>אם <span class="ratio">AP : PB = m : n</span>, אז:<div class="mline"><span class="m"><span class="v">OP</span> = <span class="fr"><span>n</span><span>m + n</span></span><span class="v">OA</span> + <span class="fr"><span>m</span><span>m + n</span></span><span class="v">OB</span></span></div></li>
+    <li><b>נקודת חיתוך:</b> מביעים את הווקטור אליה פעמיים — לאורך כל אחד מהקטעים (עם <span class="m">λ</span> ועם <span class="m">μ</span>), מסדרים, ומשווים מקדמים.</li>
     <li>אם <span class="m"><span class="v">AK</span> = λ<span class="v">AE</span></span>, אז:<div class="mline"><span class="ratio">AK : KE = λ : (1 − λ)</span></div></li>
     <li>התיכונים נחתכים ביחס <span class="ratio">2 : 1</span> מהקודקוד.</li>
     <li>האלכסונים של מקבילית חוצים זה את זה. בטרפז הם מתחלקים ביחס הבסיסים.</li>
@@ -444,7 +436,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <p>עכשיו — לתרגול!</p>
 </div>
 
-<!-- 9 -->
+<!-- 8 -->
 <div class="screen" data-t="תרגול בסיסי">
   <span class="badge self">לבד</span>
   <h2>תרגול בסיסי</h2>
@@ -453,7 +445,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <div id="basicQ"></div>
 </div>
 
-<!-- 10 -->
+<!-- 9 -->
 <div class="screen" data-t="תרגול מתקדם">
   <span class="badge self">לבד</span>
   <h2>תרגול מתקדם</h2>
@@ -623,25 +615,6 @@ const polyBg=(B,pts)=>el('polygon',{points:pts.map(p=>B.P(p).join(',')).join(' '
 const labsAt=(B,list)=>list.forEach(([n,p,o,c])=>{B.dot(p,c||COL.navy,c?6:4.5);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:19,col:c||COL.navy})});
 
 
-/* ---------- W1: dividing a segment ---------- */
-const W1=(()=>{
-  const w=document.getElementById('w1'),st=w.querySelector('.status'),rb=document.getElementById('w1r');
-  const R=[[1,1],[1,2],[2,1],[1,3],[3,2],[2,3]];let ri=1,B;const O=[1,0],A=[0,4],Bq=[9,3];
-  rb.innerHTML=R.map((r,i)=>`<button class="b ${i===ri?'on':''}" data-i="${i}"><span class="ratio">${r[0]} : ${r[1]}</span></button>`).join('');
-  rb.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;ri=+b.dataset.i;rb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()});
-  function draw(){
-    B.clear();const [m,n]=R[ri],P=lerp(A,Bq,m/(m+n));
-    B.seg(A,Bq,'#9aa7bd',2.5);
-    for(let i=1;i<m+n;i++){const p=lerp(A,Bq,i/(m+n));const [x,y]=B.P(p);el('circle',{cx:x,cy:y,r:3,fill:'#9aa7bd'},B.dl)}
-    B.arrow(O,A,COL.vec,3.2,{op:.8});B.arrow(O,Bq,COL.vec2,3.2,{op:.8});B.arrow(A,P,COL.dir,4.5);B.arrow(O,P,COL.eq,4.5);
-    [['O',O,[0,18]],['A',A,[-14,-12]],['B',Bq,[14,-12]],['P',P,[0,-20]]].forEach(([nm,p,o])=>{B.dot(p);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],nm,{size:19})});
-    st.innerHTML=`<span class="ratio">AP : PB = ${m} : ${n}</span>: הקטע מחולק ל־ ${m+n} חלקים שווים, ו־ <span class="m">P</span> אחרי ${m} מהם.<br>`+
-      `${SS(`<span class="v c-dir">AP</span>`,'=',Q(m,m+n)+V('AB'))}<br>${SS(`<span class="v c-eq">OP</span>`,'=',Q(n,m+n)+`<span class="v c-vec">OA</span>`,'+',Q(m,m+n)+`<span class="v c-vec2">OB</span>`)}`;
-  }
-  function build(slot){const W=slot.clientWidth;const svg=mkSvg(slot,Math.min(260,W*.62));B=new Board(svg,{x0:-.8,x1:9.8,y0:-1,y1:5,grid:false});draw()}
-  return {build};
-})();
-
 /* ---------- W2: parallelogram, AE ∩ BD ---------- */
 const PA=[0,0],PB=[6,0],PC=[8,4],PD=[2,4];
 const W2=(()=>{
@@ -743,7 +716,7 @@ const W7=(()=>{
   }
   return Stepper('w7',{box:{x0:-.8,x1:8.8,y0:-1,y1:4.9},steps,draw,h:280});
 })();
-const WIDGETS={w1:W1,w2:W2,w3:W3,w5:W5,w7:W7};
+const WIDGETS={w2:W2,w3:W3,w5:W5,w7:W7};
 
 // static figures
 (()=>{
@@ -752,6 +725,22 @@ const WIDGETS={w1:W1,w2:W2,w3:W3,w5:W5,w7:W7};
   fig('l5recipe',[['A',PA],['B',PB],['C',PC],['D',PD]],[B=>{const E=[7,2],K=lerp(PA,E,2/3);B.seg(PA,E,'#9aa7bd',2,'7 5');B.seg(PB,PD,'#9aa7bd',2,'7 5');
     B.arrow(PA,K,COL.eq,5);B.midLabel(PA,K,'λAE',{col:COL.eq,size:15},-16);B.arrow(PA,PB,COL.vec,4.5);B.midLabel(PA,PB,'a',{col:COL.vec,size:18,vec:true},18);
     B.arrow(PB,K,COL.dir,4.5);B.midLabel(PB,K,'μBD',{col:COL.dir,size:15},16);labsAt(B,[['E',E,[18,0]],['K',K,[0,22],'#c92a2a']])}]);
+  // P on the line AB, seen from O
+  {const f=document.getElementById('l4line');const svg=el('svg',{viewBox:'0 0 420 220',style:'max-width:460px;width:100%;display:block;margin:auto'});
+   const B=new Board(svg,{x0:-.8,x1:10,y0:-1.4,y1:5,grid:false});const O=[0,0],A=[2,4],Bq=[9,2],P=lerp(A,Bq,2/3);
+   B.seg(vsum(A,vmul(-.3,vdif(Bq,A))),vsum(A,vmul(1.25,vdif(Bq,A))),'#9aa7bd',2);
+   B.arrow(O,A,COL.vec,3.5);B.arrow(O,Bq,COL.vec2,3.5);B.arrow(O,P,COL.eq,4.5);B.midLabel(O,A,'OA',{col:COL.vec,size:16,vec:true},16);B.midLabel(O,Bq,'OB',{col:COL.vec2,size:16,vec:true},16);B.midLabel(O,P,'OP',{col:COL.eq,size:16,vec:true},-16);
+   [['O',O,[-12,12]],['A',A,[-6,-18]],['B',Bq,[12,-16]],['P',P,[4,-20]]].forEach(([n,p,o])=>{B.dot(p);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:19})});
+   f.appendChild(svg)}
+  // the problems, before the solutions (no answers in the figure)
+  fig('l5q1',[['A',PA],['B',PB],['C',PC],['D',PD]],[B=>{const E=[7,2],K=lerp(PA,E,2/3);B.seg(PA,E,COL.navy,2.5);B.seg(PB,PD,COL.navy,2.5);labsAt(B,[['E',E,[18,0]],['K',K,[0,22],'#c92a2a']])}]);
+  fig('l5q2',[['A',TA],['B',TB],['C',TC]],[B=>{const Mm=lerp(TB,TC,.5),N=lerp(TA,TC,.5),G=lerp(TA,Mm,2/3);B.seg(TA,Mm,COL.navy,2.5);B.seg(TB,N,COL.navy,2.5);
+    [lerp(TB,Mm,.5),lerp(Mm,TC,.5)].forEach(p=>{const [x,y]=B.P(p);el('line',{x1:x-2,y1:y-7,x2:x+2,y2:y+7,stroke:COL.navy,'stroke-width':2},B.dl)});
+    [lerp(TA,N,.5),lerp(N,TC,.5)].forEach(p=>{const [x,y]=B.P(p);el('circle',{cx:x,cy:y,r:3.5,fill:'none',stroke:COL.navy,'stroke-width':2},B.dl)});
+    labsAt(B,[['M',Mm,[0,20]],['N',N,[16,-8]],['G',G,[-18,-6],'#c92a2a']])}]);
+  fig('l5q4',[['A',PA],['B',PB],['C',PC],['D',PD]],[B=>{B.seg(PA,PC,COL.navy,2.5);B.seg(PB,PD,COL.navy,2.5);labsAt(B,[['K',[4,2],[0,22],'#c92a2a']])}]);
+  fig('l5q5',[['A',TA],['B',TB],['C',TC]],[B=>{const m=lerp(TA,TB,.5),n=lerp(TA,TC,.5);B.seg(m,n,COL.navy,2.5);labsAt(B,[['M',m,[-18,0]],['N',n,[16,-8]]])}]);
+  fig('l5q6',[['A',ZA],['B',ZB],['C',ZC],['D',ZD]],[B=>{const K=lerp(ZA,ZC,2/3);B.seg(ZA,ZC,COL.navy,2.5);B.seg(ZB,ZD,COL.navy,2.5);labsAt(B,[['K',K,[0,-18],'#c92a2a']])}],190);
   // midsegment
   fig('l5mid',[['A',TA],['B',TB],['C',TC]],[B=>{const m=lerp(TA,TB,.5),n=lerp(TA,TC,.5);
     B.arrow(TA,TB,COL.vec,3.5);B.arrow(TA,TC,COL.vec2,3.5);B.midLabel(TA,m,'½AB',{col:COL.vec,size:14},-20);B.midLabel(TA,n,'½AC',{col:COL.vec2,size:14},16);
@@ -781,27 +770,27 @@ const baseT=vecsOn([[TA,TB,'a',COL.vec,18],[TA,TC,'b',COL.vec2,-18]]);
 const medF=(extra=[])=>triF([sg(TA,lerp(TB,TC,.5)),sg(TB,lerp(TA,TC,.5)),pt(lerp(TB,TC,.5),'M',[0,20]),pt(lerp(TA,TC,.5),'N',[16,-8]),...extra]);
 
 const CHECKS={
-  1:{fig:()=>segF(2,3),q:`הנקודה ${M('P')} על הקטע ${M('AB')}, ומתקיים:${RT('AP : PB = 2 : 3')}מהו ${V('AP')}?`,o:[S(Q(2,5)+V('AB')),S(Q(2,3)+V('AB')),S(Q(3,5)+V('AB')),S(Q(3,2)+V('AB'))],a:0,ok:`נכון! הקטע מחולק ל־ ${M('2 + 3 = 5')} חלקים, ו־ ${V('AP')} הוא 2 מהם.`},
-  2:{q:'בשלב "משווים מקדמים" — למה מותר להשוות?',o:[`כי ${a_} ו־ ${b_} אינם תלויים (לא באותו כיוון וגם לא בכיוונים מנוגדים)`,`כי ${M('λ = μ')}`,`כי ${M('K')} נמצאת על שני הקטעים`],a:0,ok:'נכון! זו יחידות ההצגה: אם הם אינם תלויים, לכל וקטור יש רק דרך אחת להיכתב.'},
-  3:{fig:()=>medF([pt(lerp(TA,lerp(TB,TC,.5),2/3),'G',[-18,-6],'#c92a2a')]),q:'נקודת החיתוך של התיכונים מחלקת כל תיכון, מהקודקוד, ביחס:',o:[R(2,1),R(1,2),R(1,1),R(3,1)],a:0,ok:'נכון! שני שלישים מהתיכון — מהקודקוד ועד נקודת החיתוך.'},
-  4:{q:'מה השלב הראשון במתכון?',o:['בוחרים שני וקטורים שאינם תלויים, מאותה נקודה (בסיס)','משווים מקדמים','מוצאים את λ'],a:0,ok:'נכון! בלי בסיס אין במה להביע את הווקטורים.'},
-  5:{fig:()=>parF([sg(PA,PC),sg(PB,PD),askV(PA,[4,2],-14),pt([4,2],'K',[0,22],'#c92a2a')]),q:`במקבילית ${M('ABCD')} האלכסונים נחתכים ב־ ${M('K')}.<br>מהו ${V('AK')}?`,o:[S('½'+V('AC')),S(Q(1,3)+V('AC')),S(Q(2,3)+V('AC')),V('AC')],a:0,ok:'נכון! האלכסונים חוצים זה את זה.'},
-  6:{fig:()=>triF([askV(lerp(TA,TB,.5),lerp(TA,TC,.5),-14),pt(lerp(TA,TB,.5),'M',[-18,0]),pt(lerp(TA,TC,.5),'N',[16,-8])]),q:`במשולש ${M('ABC')}: ${M('M')} אמצע ${M('AB')}, ${M('N')} אמצע ${M('AC')}.<br>מהו ${V('MN')}?`,o:[S('½'+V('BC')),S('½'+V('CB')),S('2'+V('BC')),V('BC')],a:0,ok:`נכון!${ML(V('MN')+' = ½'+V('AC')+' − ½'+V('AB')+' = ½'+V('BC'))}`},
-  7:{fig:()=>trapF([['A',[0,0]],['B',[9,0]],['C',[6,3]],['D',[3,3]]],[sg([0,0],[6,3]),sg([9,0],[3,3]),pt([4.5,2.25],'K',[0,-18],'#c92a2a')]),q:`בטרפז ${M('ABCD')} (${M('AB ∥ DC')}) נתון:${ML(V('DC')+' = '+Q(1,3)+V('AB'))}האלכסונים נחתכים ב־ ${M('K')}.<br>מהו היחס <span class="ratio">AK : KC</span>?`,o:[R(3,1),R(1,3),R(2,1),R(1,1)],a:0,ok:'נכון! היחס בין הבסיסים הוא 3 : 1.'},
+  0:{q:`נתון:${ML(V('OP')+' = ¼'+V('OA')+' + ¾'+V('OB'))}מה נכון?`,o:[`${M('P')} על הקטע ${M('AB')}, ו־ <span class="ratio">AP : PB = 3 : 1</span>`,`${M('P')} על הקטע ${M('AB')}, ו־ <span class="ratio">AP : PB = 1 : 3</span>`,`${M('P')} לא על הישר ${M('AB')}`],a:0,ok:`נכון! סכום המקדמים 1, ו־ ${M('β = ¾')}:${ML(V('AP')+' = ¾'+V('AB'))}${M('P')} קרובה ל־ ${M('B')}.`},
+  1:{q:'בשלב "משווים מקדמים" — למה מותר להשוות?',o:[`כי ${a_} ו־ ${b_} אינם תלויים (לא באותו כיוון וגם לא בכיוונים מנוגדים)`,`כי ${M('λ = μ')}`,`כי ${M('K')} נמצאת על שני הקטעים`],a:0,ok:'נכון! זו יחידות ההצגה: אם הם אינם תלויים, לכל וקטור יש רק דרך אחת להיכתב.'},
+  2:{fig:()=>medF([pt(lerp(TA,lerp(TB,TC,.5),2/3),'G',[-18,-6],'#c92a2a')]),q:'נקודת החיתוך של התיכונים מחלקת כל תיכון, מהקודקוד, ביחס:',o:[R(2,1),R(1,2),R(1,1),R(3,1)],a:0,ok:'נכון! שני שלישים מהתיכון — מהקודקוד ועד נקודת החיתוך.'},
+  3:{q:'מה השלב הראשון בפתרון שאלת יחסים?',o:['בוחרים שני וקטורים שאינם תלויים, מאותה נקודה (בסיס)','משווים מקדמים','מוצאים את λ'],a:0,ok:'נכון! בלי בסיס אין במה להביע את הווקטורים.'},
+  4:{fig:()=>parF([sg(PA,PC),sg(PB,PD),askV(PA,[4,2],-14),pt([4,2],'K',[0,22],'#c92a2a')]),q:`במקבילית ${M('ABCD')} האלכסונים נחתכים ב־ ${M('K')}.<br>מהו ${V('AK')}?`,o:[S('½'+V('AC')),S(Q(1,3)+V('AC')),S(Q(2,3)+V('AC')),V('AC')],a:0,ok:'נכון! האלכסונים חוצים זה את זה.'},
+  5:{fig:()=>triF([askV(lerp(TA,TB,.5),lerp(TA,TC,.5),-14),pt(lerp(TA,TB,.5),'M',[-18,0]),pt(lerp(TA,TC,.5),'N',[16,-8])]),q:`במשולש ${M('ABC')}: ${M('M')} אמצע ${M('AB')}, ${M('N')} אמצע ${M('AC')}.<br>מהו ${V('MN')}?`,o:[S('½'+V('BC')),S('½'+V('CB')),S('2'+V('BC')),V('BC')],a:0,ok:`נכון!${ML(V('MN')+' = ½'+V('AC')+' − ½'+V('AB')+' = ½'+V('BC'))}`},
+  6:{fig:()=>trapF([['A',[0,0]],['B',[9,0]],['C',[6,3]],['D',[3,3]]],[sg([0,0],[6,3]),sg([9,0],[3,3]),pt([4.5,2.25],'K',[0,-18],'#c92a2a')]),q:`בטרפז ${M('ABCD')} (${M('AB ∥ DC')}) נתון:${ML(V('DC')+' = '+Q(1,3)+V('AB'))}האלכסונים נחתכים ב־ ${M('K')}.<br>מהו היחס <span class="ratio">AK : KC</span>?`,o:[R(3,1),R(1,3),R(2,1),R(1,1)],a:0,ok:'נכון! היחס בין הבסיסים הוא 3 : 1.'},
 };
 
 /* ================= practice (lesson 5) ================= */
 const BASIC=[
-  {t:'num',fig:()=>segF(1,3),given:`הנקודה ${M('P')} על הקטע ${M('AB')}, ומתקיים:${RT('AP : PB = 1 : 3')}`,ask:`מצאו ${M('k')} שעבורו ${S(V('AP'),'=','k'+V('AB'))}. (אפשר לכתוב שבר.)`,a:.25,exp:`<br>הקטע מחולק ל־ 4 חלקים, ו־ ${V('AP')} הוא אחד מהם:${ML('k = 1/4')}`},
+  {t:'mc',fig:()=>OABfig(.5,false),given:`נתון:${ML(V('OP')+' = ½'+V('OA')+' + ½'+V('OB'))}`,ask:`מהי הנקודה ${M('P')}?`,opts:[`אמצע הקטע ${M('AB')}`,M('O'),`נקודה שאינה על הישר ${M('AB')}`,M('A')],a:0,exp:'זו נוסחת האמצע משיעור 3.'},
+  {t:'tf',given:`נתון:${ML(V('OP')+' = 2'+V('OA')+' − '+V('OB'))}הטענה:<br>${M('P')} נמצאת על הישר ${M('AB')}.`,ask:'',a:true,exp:`<br>סכום המקדמים:${ML('2 + (−1) = 1')}כאן ${M('β = −1')}, ולכן ${M('P')} נמצאת מעבר ל־ ${M('A')}.`},
   {t:'mc',fig:()=>OABfig(1/3),given:`הנקודה ${M('P')} על הקטע ${M('AB')}, ומתקיים:${RT('AP : PB = 1 : 2')}`,ask:`מהו ${V('OP')}?`,opts:[S(Q(2,3)+V('OA'),'+',Q(1,3)+V('OB')),S(Q(1,3)+V('OA'),'+',Q(2,3)+V('OB')),S('½'+V('OA'),'+','½'+V('OB')),S(V('OA'),'+',Q(1,3)+V('OB'))],a:0,
     exp:`<br>${M('P')} קרובה ל־ ${M('A')}, ולכן המקדם הגדול שייך ל־ ${V('OA')}.`},
-  {t:'num',fig:()=>segF(3,2),given:`${M('P')} על הקטע ${M('AB')}, ומתקיים:${ML(V('AP')+' = '+Q(3,5)+V('AB'))}${RT('AP : PB = 3 : n')}`,ask:`מהו ${M('n')}?`,a:2,exp:`<br>${V('PB')} הוא ${Q(2,5)} מהקטע, ולכן היחס הוא ${R(3,2)}.`},
   {t:'tf',fig:()=>OABfig(3/5,false),given:`נתון:${ML(V('OP')+' = '+Q(2,5)+V('OA')+' + '+Q(3,5)+V('OB'))}הטענה:${RT('AP : PB = 3 : 2')}`,ask:'',a:true,exp:`<br>${ML(V('AP')+' = '+Q(3,5)+V('AB'))}המקדם של ${V('OB')} הוא החלק שהלכנו מ־ ${M('A')}.`},
   {t:'num',given:`מתוך השוואת מקדמים התקבלו המשוואות:<div class="mline">${EQS('λ = 1 − μ','λ = 2μ')}</div>`,ask:`מהו ${M('μ')}? (אפשר לכתוב שבר.)`,a:1/3,exp:`<br>מציבים את משוואה 2 במשוואה 1:${ML('2μ = 1 − μ')}${ML('μ = 1/3')}`},
-  {t:'tf',fig:()=>medF([pt(lerp(TA,lerp(TB,TC,.5),2/3),'G',[-18,-6],'#c92a2a')]),given:'הטענה:<br>נקודת החיתוך של התיכונים במשולש מחלקת כל תיכון, מהקודקוד, ביחס '+R(2,1)+'.',ask:'',a:true,exp:'זה המשפט שהוכחנו במסך 4.'},
+  {t:'tf',fig:()=>medF([pt(lerp(TA,lerp(TB,TC,.5),2/3),'G',[-18,-6],'#c92a2a')]),given:'הטענה:<br>נקודת החיתוך של התיכונים במשולש מחלקת כל תיכון, מהקודקוד, ביחס '+R(2,1)+'.',ask:'',a:true,exp:'זה המשפט שהוכחנו במסך 3.'},
   {t:'mc',fig:()=>medF([baseT,askV(TA,lerp(TA,lerp(TB,TC,.5),2/3),-14),pt(lerp(TA,lerp(TB,TC,.5),2/3),'G',[-18,-6],'#c92a2a')]),given:`במשולש ${M('ABC')}: ${S(V('AB'),'=',a_)}, ${S(V('AC'),'=',b_)}.<br>הנקודה ${M('G')} היא נקודת החיתוך של התיכונים.`,ask:`מהו ${V('AG')}?`,
     opts:[S(Q(1,3)+a_,'+',Q(1,3)+b_),S('½'+a_,'+','½'+b_),S(Q(2,3)+a_,'+',Q(2,3)+b_),S(Q(1,3)+a_,'+',Q(2,3)+b_)],a:0,exp:`${ML(V('AG')+' = '+Q(2,3)+V('AM'))}${ML(V('AG')+' = '+Q(2,3)+'(½'+a_+' + ½'+b_+')')}${ML(V('AG')+' = '+Q(1,3)+a_+' + '+Q(1,3)+b_)}`},
-  {t:'tf',fig:()=>parF([sg(PA,PC),sg(PB,PD),pt([4,2],'K',[0,22],'#c92a2a')]),given:'הטענה:<br>בכל מקבילית, האלכסונים חוצים זה את זה.',ask:'',a:true,exp:'הוכחנו את זה במסך 6, עבור מקבילית כלשהי.'},
+  {t:'tf',fig:()=>parF([sg(PA,PC),sg(PB,PD),pt([4,2],'K',[0,22],'#c92a2a')]),given:'הטענה:<br>בכל מקבילית, האלכסונים חוצים זה את זה.',ask:'',a:true,exp:'הוכחנו את זה במסך 5, עבור מקבילית כלשהי.'},
   {t:'mc',fig:()=>triF([sg(lerp(TA,TB,.5),lerp(TA,TC,.5)),pt(lerp(TA,TB,.5),'M',[-18,0]),pt(lerp(TA,TC,.5),'N',[16,-8])]),given:`במשולש ${M('ABC')}: ${M('M')} אמצע ${M('AB')}, ${M('N')} אמצע ${M('AC')}.`,ask:'מה נכון?',opts:[`${M('MN ∥ BC')} וגם ${M('MN = ½BC')}`,`${M('MN ∥ BC')} וגם ${M('MN = BC')}`,`${M('MN ⊥ BC')}`,`${M('MN = ½AB')}`],a:0,exp:ML(V('MN')+' = ½'+V('BC'))},
   {t:'num',fig:()=>trapF([['A',[0,0]],['B',[9,0]],['C',[6,3]],['D',[3,3]]],[sg([0,0],[6,3]),sg([9,0],[3,3]),pt([4.5,2.25],'K',[0,-18],'#c92a2a')]),given:`בטרפז ${M('ABCD')} (${M('AB ∥ DC')}) נתון:${ML(V('AB')+' = 3'+V('DC'))}האלכסונים נחתכים ב־ ${M('K')}, ו־${RT('AK : KC = k : 1')}`,ask:`מהו ${M('k')}?`,a:3,exp:'היחס בין הבסיסים הוא 3 : 1.'},
 ];
@@ -843,6 +832,8 @@ const ADV=[
     hint:`${S(V('AK'),'=',a_,'+','μ'+V('BQ'))}<br>וגם ${S(V('AK'),'=',b_,'+','λ'+V('CM'))}.`,
     solFig:()=>triF([sg(TB,Q7),sg(TC,M7),pathOn([[TA,TB,COL.vec,'a',18],[TB,K7,COL.dir,'μBQ',16]]),pathOn([[TA,TC,COL.vec2,'b',-18],[TC,K7,COL.len,'λCM',-16]]),pt(M7,'M',[-16,0]),pt(Q7,'Q',[14,-6]),pt(K7,'K',[0,20],'#c92a2a')]),
     sol:['דרך ראשונה, דרך B (בכחול ובסגול):',S(V('BQ'),'=',Q(2,3)+b_,'−',a_),S(V('AK'),'=',a_,'+','μ'+V('BQ')),S(V('AK'),'=','(1 − μ)'+a_,'+',Q(2,3)+'μ'+b_),'דרך שנייה, דרך C (בוורוד ובכתום):',S(V('CM'),'=','½'+a_,'−',b_),S(V('AK'),'=',b_,'+','λ'+V('CM')),S(V('AK'),'=','½λ'+a_,'+','(1 − λ)'+b_),'משווים מקדמים:',EQS('1 − μ = ½λ','⅔μ = 1 − λ'),'ממשוואה 2:',M('λ = 1 − ⅔μ'),'מציבים במשוואה 1:',M('1 − μ = ½ − ⅓μ'),M('μ = ¾'),'לכן '+R('BK : KQ = 3','1')]},
+  {t:'mc',given:`נתון:${ML(V('OP')+' = 3'+V('OA')+' − 2'+V('OB'))}`,ask:`איפה נמצאת ${M('P')}?`,opts:[`על הישר ${M('AB')}, ו־ ${M('A')} בין ${M('B')} ל־ ${M('P')}`,`על הקטע ${M('AB')}`,`על הישר ${M('AB')}, ו־ ${M('B')} בין ${M('A')} ל־ ${M('P')}`,`לא על הישר ${M('AB')}`],a:0,
+    hint:`מה סכום המקדמים? ומה ${M('β')}?`,exp:`סכום המקדמים ${M('3 − 2 = 1')}, ולכן ${M('P')} על הישר. ${M('β = −2')}: ${S(V('AP'),'=','−2'+V('AB'))} — ${M('P')} בצד של ${M('A')} שרחוק מ־ ${M('B')}.`},
 ];
 
 const LESSON_NO=5;
@@ -1041,7 +1032,7 @@ function mountPractice(list,root,scId,totId,doneId,endHTML,sec){
   upd();
 }
 
-mountPractice(BASIC,document.getElementById('basicQ'),'scB','totB','doneB',`<button class="b pri" onclick="show(10)">לתרגול המתקדם ←</button>`,'basic');
+mountPractice(BASIC,document.getElementById('basicQ'),'scB','totB','doneB',`<button class="b pri" onclick="show(9)">לתרגול המתקדם ←</button>`,'basic');
 mountPractice(ADV,document.getElementById('advQ'),'scA','totA','doneA',`<div style="margin-top:6px">כבשתם את תחנה 5! 🚩 הדמות שלכם כבר מחכה לצאת לתחנה הבאה.</div><a class="b pri" style="display:inline-block;text-decoration:none;margin-top:10px" href="index.html">חזרה לשביל ←</a>`,'adv');
 CourseAPI.start(5,(prog,resetAt)=>{
   KEY=keyFor();loadLocal();

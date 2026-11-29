@@ -56,25 +56,29 @@ const W3=(()=>{
   return {build};
 })();
 
-/* ---------- W4: three points on a line ---------- */
+/* ---------- W4: P on the line AB, AP = k·AB ---------- */
+const LA=[1.5,1],LB=[5.5,2.6];
 const W4=(()=>{
-  const w=document.getElementById('w4'),st=w.querySelector('.status');let B,box,A,Bp,C,h;
+  const w=document.getElementById('w4'),st=w.querySelector('.status'),kb=document.getElementById('w4k');
+  const KS=[[-1,'−1'],[-.5,'−½'],[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[1,'1'],[2,'2']];let ki=3,B;
+  kb.innerHTML=KS.map(([k,t],i)=>`<button class="b ${i===ki?'on':''}" data-i="${i}"><span class="m">k = ${t}</span></button>`).join('');
+  kb.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;ki=+b.dataset.i;kb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+  const ratio={.25:'1 : 3',[1/3]:'1 : 2',.5:'1 : 1',[2/3]:'2 : 1'};
   function draw(){
-    B.clear();const ab=vdif(Bp,A),ac=vdif(C,A),cr=ab[0]*ac[1]-ab[1]*ac[0];
-    longLine(B,A,ab);
-    B.arrow(A,Bp,COL.vec,4.5);{const m=B.P(lerp(A,Bp,.5));B.text(m[0]+8,m[1]+22,'AB',{col:COL.vec,size:17,vec:true})}
-    if(!same(C,A)){B.arrow(A,C,cr===0?COL.eq:COL.vec2,3.5,{dash:'8 6'});B.midLabel(A,C,'AC',{col:cr===0?COL.eq:COL.vec2,size:17,vec:true},cr>0?-20:20)}
-    [['A',A],['B',Bp]].forEach(([n,p])=>{B.dot(p);B.text(B.X(p[0]),B.Y(p[1])+22,n,{size:19})});
-    B.text(B.X(C[0])+18,B.Y(C[1])-16,'C',{size:19});h.place();
-    if(same(C,A)){st.innerHTML=`<span class="m">C</span> נמצאת על <span class="m">A</span>.`;return}
-    if(cr!==0){st.innerHTML=`<span class="m">${V('AC')}</span> אינו כפולה של <span class="m">${V('AB')}</span>, ולכן <span class="m">A, B, C</span> <b>לא</b> על ישר אחד.`;return}
-    const k=ac[0]/ab[0],kk=Q(ac[0],ab[0]);
-    const where=k>1?'<span class="m">C</span> אחרי <span class="m">B</span>':k===1?'<span class="m">C = B</span>':k>0?'<span class="m">C</span> בין <span class="m">A</span> ל־ <span class="m">B</span>':'<span class="m">C</span> בצד השני של <span class="m">A</span>';
-    st.innerHTML=`<b class="c-eq">על ישר אחד!</b> <span class="m">${V('AC')} = ${kk} · ${V('AB')}</span>, ולכן ${where}.`;
+    B.clear();const [k,t]=KS[ki],ab=vdif(LB,LA),P=vsum(LA,vmul(k,ab));
+    B.seg(vsum(LA,vmul(-1.35,ab)),vsum(LA,vmul(2.3,ab)),'#c3cbd8',2);
+    B.arrow(LA,LB,COL.vec,4);B.midLabel(LA,LB,'AB',{col:COL.vec,size:16,vec:true},20);
+    B.arrow(LA,P,COL.eq,5.5);B.midLabel(LA,P,'AP',{col:COL.eq,size:16,vec:true},-18);
+    [['A',LA,[0,22]],['B',LB,[0,22]]].forEach(([n,p,o])=>{B.dot(p);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:19})});
+    B.dot(P,'#c92a2a',6);B.text(B.X(P[0]),B.Y(P[1])-22,'P',{size:19,col:'#c92a2a'});
+    let m=`<span class="m"><span class="v c-eq">AP</span> = ${t==='1'?'':t}<span class="v c-vec">AB</span></span><br>`;
+    if(k<0)m+=`<b>k שלילי:</b> ${M('P')} בצד השני של ${M('A')} — הכיוון מתהפך.`;
+    else if(k>1)m+=`<b>k גדול מ־ 1:</b> ${M('P')} אחרי ${M('B')} — מתיחה.`;
+    else if(k===1)m+=`${M('P')} בדיוק על ${M('B')}.`;
+    else m+=`${M('P')} בין ${M('A')} ל־ ${M('B')}, ${k<.5?`קרובה יותר ל־ ${M('A')}`:k>.5?`קרובה יותר ל־ ${M('B')}`:'בדיוק באמצע'}.<br>היחס: <span class="ratio">AP : PB = ${ratio[k]}</span>`;
+    st.innerHTML=m;
   }
-  function build(slot){const g=gBox(slot);box=g.box;const svg=mkSvg(slot,g.H);B=new Board(svg,box);
-    if(g.ph){A=[1,3];Bp=[4,4]}else{A=[3,2];Bp=[6,3]};C=C&&C[0]<=box.x1-.5?C:vsum(A,[5,4]);
-    h=B.handle(()=>C,p=>{C=clampBox(p,box,.5).map(Math.round);draw()},{snap:true});draw()}
+  function build(slot){const W=slot.clientWidth;const svg=mkSvg(slot,Math.min(260,W*.62));B=new Board(svg,{x0:-4.5,x1:11,y0:-2.4,y1:6.4,grid:false});draw()}
   return {build};
 })();
 /* ---------- W2: two vectors span a plane ---------- */
@@ -105,9 +109,17 @@ const WIDGETS={w1:W1,w2:W2,w3:W3,w4:W4};
   const MID={K:[[.5,0,0],[0,16]],L:[[1,.5,0],[16,4]],M:[[1,1,.5],[16,0]],N:[[.5,1,1],[0,-15]]};
   document.getElementById('l4box1').appendChild(boxFig({pts:MID,path:[['K','L',COL.vec,'',null],['K','M',COL.vec2,'',null],['K','N',COL.eq,'',null]]}));
   document.getElementById('l4box2').appendChild(boxFig({pts:{...MID,P:[[0,.5,1],[-4,-15]],Q:[[0,0,.5],[-16,0]]},plane:['K','L','M','N','P','Q']}));
-  const f=document.getElementById('l4line');const svg=el('svg',{viewBox:'0 0 420 220',style:'max-width:460px;width:100%;display:block;margin:auto'});
-  const B=new Board(svg,{x0:-.8,x1:10,y0:-1.4,y1:5,grid:false});const O=[0,0],A=[2,4],Bq=[9,2],P=lerp(A,Bq,2/3);
-  B.seg(vsum(A,vmul(-.3,vdif(Bq,A))),vsum(A,vmul(1.25,vdif(Bq,A))),'#9aa7bd',2);
-  B.arrow(O,A,COL.vec,3.5);B.arrow(O,Bq,COL.vec2,3.5);B.arrow(O,P,COL.eq,4.5);B.midLabel(O,A,'OA',{col:COL.vec,size:16,vec:true},16);B.midLabel(O,Bq,'OB',{col:COL.vec2,size:16,vec:true},16);B.midLabel(O,P,'OP',{col:COL.eq,size:16,vec:true},-16);
-  [['O',O,[-12,12]],['A',A,[-6,-18]],['B',Bq,[12,-16]],['P',P,[4,-20]]].forEach(([n,p,o])=>{B.dot(p);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:19})});
-  f.appendChild(svg)})();
+  // P on the line, AP = k·AB
+  {const f=document.getElementById('l4kfig');const svg=el('svg',{viewBox:'0 0 420 170',style:'max-width:440px;width:100%;display:block;margin:auto'});
+   const B=new Board(svg,{x0:-1.5,x1:9.5,y0:-.6,y1:4,grid:false});const A=[0,.6],Bq=[6,2.6],P=lerp(A,Bq,1.35);
+   B.seg(vsum(A,vmul(-.25,vdif(Bq,A))),vsum(A,vmul(1.55,vdif(Bq,A))),'#c3cbd8',2);
+   B.arrow(A,Bq,COL.vec,4);B.midLabel(A,Bq,'AB',{col:COL.vec,size:16,vec:true},20);B.arrow(A,P,COL.eq,3,{dash:'8 6'});B.midLabel(lerp(A,P,.85),P,'AP',{col:COL.eq,size:16,vec:true},-16);
+   [['A',A,[0,22]],['B',Bq,[0,22]]].forEach(([n,p,o])=>{B.dot(p);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:19})});B.dot(P,'#c92a2a',6);B.text(B.X(P[0]),B.Y(P[1])-20,'P',{size:19,col:'#c92a2a'});
+   f.appendChild(svg)}
+  // a segment in 5 equal parts, AP : PB = 2 : 3
+  {const f=document.getElementById('l4seg');const svg=el('svg',{viewBox:'0 0 420 80',style:'max-width:440px;width:100%;display:block;margin:auto'});
+   const B=new Board(svg,{x0:-.8,x1:10.8,y0:-1,y1:1.2,grid:false});B.seg([0,0],[10,0],'#9aa7bd',3);B.arrow([0,0],[4,0],COL.eq,5);
+   for(let i=1;i<5;i++){const [x,y]=B.P([2*i,0]);el('line',{x1:x,y1:y-7,x2:x,y2:y+7,stroke:'#9aa7bd','stroke-width':2},B.dl)}
+   [['A',[0,0]],['B',[10,0]]].forEach(([n,p])=>{B.dot(p);B.text(B.X(p[0]),B.Y(p[1])+20,n,{size:18})});B.dot([4,0],'#c92a2a',6);B.text(B.X(4),B.Y(0)+20,'P',{size:18,col:'#c92a2a'});
+   f.appendChild(svg)}
+})();
