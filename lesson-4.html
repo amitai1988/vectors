@@ -257,8 +257,8 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   </div>
   <div class="step">
     <div class="plan">
-      <div class="cls"><b>בכיתה, יחד</b>מסכים 2–5</div>
-      <div class="self"><b>לבד</b>מסך 6, הסיכום והתרגול</div>
+      <div class="cls"><b>בכיתה, יחד</b>מסכים 2–6</div>
+      <div class="self"><b>לבד</b>מסך 7, הסיכום והתרגול</div>
     </div>
   </div>
 </div>
@@ -327,12 +327,54 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     <figure id="l4seg" style="margin:4px 0"></figure>
     <div class="mline" style="font-size:20px"><span class="m"><span class="v">AP</span> = <span class="fr"><span>2</span><span>5</span></span><span class="v">AB</span></span></div>
   </div>
-  <div class="step">
-    <div class="keypt"><b>💡</b><div>שלוש נקודות <span class="m">A, B, C</span> נמצאות על ישר אחד בדיוק כאשר <span class="v">AB</span> ו־ <span class="v">AC</span> תלויים:<div class="mline"><span class="m"><span class="v">AC</span> = k<span class="v">AB</span></span></div></div></div>
-  </div>
 </div>
 
 <!-- 3 -->
+<div class="screen" data-t="שלוש נקודות על ישר" data-w="w6">
+  <span class="badge cls">בכיתה</span>
+  <h2>שלוש נקודות על ישר אחד</h2>
+  <div class="step">
+    <p>האם שלוש נקודות נמצאות על ישר אחד? לפעמים רואים בעין:</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center">
+      <div><figure id="l4c1" style="margin:0"></figure><b>כן</b>, על ישר אחד ✓</div>
+      <div><figure id="l4c2" style="margin:0"></figure><b>לא</b>, הן יוצרות משולש ✗</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="disc"><span class="t">חשבו</span><br>ואם הנקודות נתונות רק בעזרת וקטורים, או שהשרטוט לא מדויק? <b>איך נדע?</b></div>
+    <div class="recall"><span class="t">תזכורת מהמסך הקודם</span><span class="m">P</span> על הישר <span class="m">AB</span> בדיוק כאשר <span class="v">AB</span> ו־<span class="v">AP</span> תלויים.</div>
+    <div class="def"><span class="t">משפט</span>
+      שלוש הנקודות <span class="m">A, B, C</span> נמצאות על ישר אחד בדיוק כאשר <span class="v">AB</span> ו־<span class="v">AC</span> <b>תלויים</b>, כלומר יש מספר <span class="m">k</span> כך ש:
+      <div class="mline"><span class="m"><span class="v">AC</span> = k<span class="v">AB</span></span></div></div>
+  </div>
+  <div class="step">
+    <p>נסו בעצמכם: גררו את <span class="m">C</span>, ובדקו מתי היא על הישר <span class="m">AB</span> ומה <span class="m">k</span>.</p>
+    <div class="widget" id="w6">
+      <div class="wt">גררו את <span class="m">C</span></div>
+      <div class="slot"></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="step">
+    <h3>דוגמה: בלי שרטוט</h3>
+    <p><span class="v c-vec">a</span> ו־<span class="v c-vec2">b</span> אינם תלויים, ונתון:</p>
+    <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v">AB</span> = <span class="v c-vec">a</span> + 2<span class="v c-vec2">b</span></span></span><span>2) <span class="m"><span class="v">AC</span> = 3<span class="v c-vec">a</span> + 6<span class="v c-vec2">b</span></span></span><span>3) <span class="m"><span class="v">AD</span> = 2<span class="v c-vec">a</span> + 3<span class="v c-vec2">b</span></span></span></span></div>
+    <p>האם <span class="m">A, B, C</span> על ישר אחד? בודקים אם <span class="v">AC</span> הוא כפולה של <span class="v">AB</span>:</p>
+    <div class="mline"><span class="m">3<span class="v c-vec">a</span> + 6<span class="v c-vec2">b</span> = 3(<span class="v c-vec">a</span> + 2<span class="v c-vec2">b</span>)</span></div>
+    <div class="mline"><span class="m"><span class="v">AC</span> = 3<span class="v">AB</span></span></div>
+    <p><b>כן</b>, על ישר אחד ✓ (ו־<span class="m">k = 3</span>, לכן <span class="m">C</span> אחרי <span class="m">B</span>.)</p>
+    <p>והאם <span class="m">A, B, D</span> על ישר אחד? מחפשים <span class="m">k</span> כך ש:</p>
+    <div class="mline"><span class="m">2<span class="v c-vec">a</span> + 3<span class="v c-vec2">b</span> = k(<span class="v c-vec">a</span> + 2<span class="v c-vec2">b</span>)</span></div>
+    <p>משווים מקדמים:</p>
+    <div class="mline"><span class="eqs"><span>1) <span class="m">k = 2</span></span><span>2) <span class="m">2k = 3</span></span></span></div>
+    <p>מהמשוואה הראשונה <span class="m">k = 2</span>, ואז <span class="m">2k = 4 ≠ 3</span>. סתירה, ולכן <b>לא</b> על ישר אחד ✗</p>
+  </div>
+  <div class="step">
+    <div class="note"><b>לזכור:</b> הכלי הזה ישמש אותנו הרבה בהמשך, למשל כדי להוכיח ששלוש נקודות על ישר אחד.</div>
+  </div>
+</div>
+
+<!-- 4 -->
 <div class="screen" data-t="יותר משני וקטורים" data-w="w2">
   <span class="badge cls">בכיתה</span>
   <h2>ויותר משני וקטורים?</h2>
@@ -357,7 +399,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   </div>
 </div>
 
-<!-- 4 -->
+<!-- 5 -->
 <div class="screen" data-t="שלושה וקטורים" data-w="w3">
   <span class="badge cls">בכיתה</span>
   <h2>כמה וקטורים צריך?</h2>
@@ -383,7 +425,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   </div>
 </div>
 
-<!-- 5 -->
+<!-- 6 -->
 <div class="screen" data-t="ארבע נקודות במישור">
   <span class="badge self">לבד</span>
   <h2>ארבע נקודות במישור אחד</h2>
@@ -437,7 +479,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   </div>
 </div>
 
-<!-- 6 -->
+<!-- 7 -->
 <div class="screen" data-t="סיכום">
   <h2>סיכום השיעור</h2>
   <ul class="sumcards">
@@ -452,7 +494,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <p>עכשיו — לתרגול!</p>
 </div>
 
-<!-- 7 -->
+<!-- 8 -->
 <div class="screen" data-t="תרגול בסיסי">
   <span class="badge self">לבד</span>
   <h2>תרגול בסיסי</h2>
@@ -461,7 +503,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <div id="basicQ"></div>
 </div>
 
-<!-- 8 -->
+<!-- 9 -->
 <div class="screen" data-t="תרגול מתקדם">
   <span class="badge self">לבד</span>
   <h2>תרגול מתקדם</h2>
@@ -701,6 +743,27 @@ const W4=(()=>{
   function build(slot){const W=slot.clientWidth;const svg=mkSvg(slot,Math.min(260,W*.62));B=new Board(svg,{x0:-4.5,x1:11,y0:-2.4,y1:6.4,grid:false});draw()}
   return {build};
 })();
+/* ---------- W6: drag C — are A, B, C on one line? ---------- */
+const W6=(()=>{
+  const w=document.getElementById('w6'),st=w.querySelector('.status');let B,box,A,Bp,C,h;
+  function draw(){
+    B.clear();const ab=vdif(Bp,A),ac=vdif(C,A),cr=ab[0]*ac[1]-ab[1]*ac[0];
+    longLine(B,A,ab);
+    B.arrow(A,Bp,COL.vec,4.5);{const m=B.P(lerp(A,Bp,.5));B.text(m[0]+8,m[1]+22,'AB',{col:COL.vec,size:17,vec:true})}
+    if(!same(C,A)){B.arrow(A,C,cr===0?COL.eq:COL.vec2,3.5,{dash:'8 6'});B.midLabel(A,C,'AC',{col:cr===0?COL.eq:COL.vec2,size:17,vec:true},cr>0?-20:20)}
+    [['A',A],['B',Bp]].forEach(([n,p])=>{B.dot(p);B.text(B.X(p[0]),B.Y(p[1])+22,n,{size:19})});
+    B.text(B.X(C[0])+18,B.Y(C[1])-16,'C',{size:19});h.place();
+    if(same(C,A)){st.innerHTML=`<span class="m">C</span> נמצאת על <span class="m">A</span>.`;return}
+    if(cr!==0){st.innerHTML=`<span class="m">${V('AC')}</span> אינו כפולה של <span class="m">${V('AB')}</span>, ולכן <span class="m">A, B, C</span> <b>לא</b> על ישר אחד.`;return}
+    const k=ac[0]/ab[0],kk=Q(ac[0],ab[0]);
+    const where=k>1?'<span class="m">C</span> אחרי <span class="m">B</span>':k===1?'<span class="m">C = B</span>':k>0?'<span class="m">C</span> בין <span class="m">A</span> ל־ <span class="m">B</span>':'<span class="m">C</span> בצד השני של <span class="m">A</span>';
+    st.innerHTML=`<b class="c-eq">על ישר אחד!</b><br> <span class="m">${V('AC')} = ${kk} · ${V('AB')}</span>, ולכן ${where}.`;
+  }
+  function build(slot){const g=gBox(slot);box=g.box;const svg=mkSvg(slot,g.H);B=new Board(svg,box);
+    if(g.ph){A=[1,3];Bp=[4,4]}else{A=[3,2];Bp=[6,3]};C=C&&C[0]<=box.x1-.5?C:vsum(A,[5,4]);
+    h=B.handle(()=>C,p=>{C=clampBox(p,box,.5).map(Math.round);draw()},{snap:true});draw()}
+  return {build};
+})();
 /* ---------- W2: two vectors span a plane ---------- */
 const W2=(()=>{
   const pr=(u,v)=>[u+.62*v,.42*v];              // oblique view of a horizontal plane
@@ -722,10 +785,17 @@ const W2=(()=>{
       B.dot(O);B.text(B.X(O[0])-12,B.Y(O[1])+14,'O',{size:17});
     }});
 })();
-const WIDGETS={w1:W1,w2:W2,w3:W3,w4:W4};
+const WIDGETS={w1:W1,w2:W2,w3:W3,w4:W4,w6:W6};
 
 // static figures
 (()=>{
+  // three points: by eye
+  {const mk=(id,pts,line)=>{const f=document.getElementById(id);const svg=el('svg',{viewBox:'0 0 200 140',style:'width:100%;max-width:220px;display:block;margin:auto'});
+     const B=new Board(svg,{x0:-.5,x1:8.5,y0:-.5,y1:5.5,grid:false});if(line)B.seg(vsum(pts[0][1],vmul(-.4,vdif(pts[2][1],pts[0][1]))),vsum(pts[0][1],vmul(1.3,vdif(pts[2][1],pts[0][1]))),'#c3cbd8',2,'6 5');
+     else el('polygon',{points:pts.map(q=>B.P(q[1]).join(',')).join(' '),fill:'rgba(255,107,107,.08)',stroke:'#f5a3a3','stroke-width':1.5,'stroke-dasharray':'5 4'},B.dl);
+     pts.forEach(([n,q])=>{B.dot(q,COL.navy,5);B.text(B.X(q[0]),B.Y(q[1])+20,n,{size:17})});f.appendChild(svg)};
+   mk('l4c1',[['A',[.5,1]],['B',[3.5,2.5]],['C',[7.5,4.5]]],true);
+   mk('l4c2',[['A',[.5,1]],['B',[4,4.5]],['C',[7.5,1.5]]],false)}
   document.getElementById('l4e1').appendChild(boxFig({pts:{},path:[['A','B',COL.vec,'',null],['A','D',COL.vec2,'',null],['A',"A'",COL.len,'',null]]}));
   document.getElementById('l4e2').appendChild(boxFig({plane:['A','B',"C'","D'"]}));
   const MID={K:[[.5,0,0],[0,16]],L:[[1,.5,0],[16,4]],M:[[1,1,.5],[16,0]],N:[[.5,1,1],[0,-15]]};
@@ -760,9 +830,12 @@ const RT=t=>`<div class="mline"><span class="ratio">${t}</span></div>`;
 const CHECKS={
   1:{q:`נתון:${ML(b_+' = −3'+a_)}האם ${a_} ו־ ${b_} תלויים לינארית?`,o:['כן. הם בכיוונים מנוגדים, ו־ b הוא מתיחה של a פי 3','לא, כי הכיוונים שלהם מנוגדים','לא, כי האורכים שלהם שונים'],a:0,ok:`נכון! ${b_} הוא מתיחה של ${a_} (פי 3, עם היפוך כיוון). הכיוון ההפוך לא משנה.`},
   2:{fig:()=>segF(3,1),q:`הנקודה ${M('P')} על הקטע ${M('AB')}, ומתקיים:${RT('AP : PB = 3 : 1')}מהו ${V('AP')}?`,o:[M(Q(3,4)+V('AB')),M(Q(1,4)+V('AB')),M(Q(3,1)+V('AB')),M(Q(1,3)+V('AB'))],a:0,ok:`נכון! הקטע מחולק ל־${M('3 + 1 = 4')} חלקים, ו־${V('AP')} הוא 3 מהם.`},
-  3:{q:`נתון:${ML(c_+' = '+a_+' + 4'+b_)}מה נכון?`,o:[`${a_}, ${b_}, ${c_} תלויים לינארית`,`${a_}, ${b_}, ${c_} אינם תלויים`,'אי אפשר לדעת'],a:0,ok:`נכון! את ${c_} בונים מ־ ${a_} ומ־ ${b_}, ולכן השלושה תלויים.`},
-  4:{q:'שלושה וקטורים במרחב <b>אינם תלויים</b> בדיוק כאשר:',o:['הם אינם נמצאים במישור אחד','אף שניים מהם אינם באותו כיוון','אף אחד מהם אינו וקטור האפס'],a:0,ok:`נכון! שימו לב: גם שלושה וקטורים שאף שניים מהם לא באותו כיוון יכולים להיות במישור אחד — למשל ${V('AB')}, ${V('AD')}, ${V('AC')} בבסיס של תיבה.`},
-  5:{fig:()=>boxFig({pts:{K:[[.5,0,0],[0,16]],L:[[1,.5,0],[16,4]],N:[[.5,1,1],[0,-15]],P:[[0,.5,1],[-4,-15]]}}),q:`בתיבה: ${M('K')} אמצע ${M('AB')}, ${M('L')} אמצע ${M('BC')}, ${M('N')} אמצע ${M("C'D'")}, ${M('P')} אמצע ${M("D'A'")}.<br>נתון:${EQS(V('KL')+' = ½'+a_+' + ½'+b_,V('KN')+' = '+b_+' + '+c_,V('KP')+' = −½'+a_+' + ½'+b_+' + '+c_)}<br>האם ${M('K, L, N, P')} במישור אחד?`,
+  3:{q:`${a_} ו־${b_} אינם תלויים, ונתון:<div class="mline">${EQS(V('AB')+' = 2'+a_+' + '+b_,V('AC')+' = −4'+a_+' − 2'+b_)}</div>מה נכון?`,
+    o:[`${M('A, B, C')} על ישר אחד, ו־${M('A')} בין ${M('B')} ל־${M('C')}`,`${M('A, B, C')} על ישר אחד, ו־${M('B')} בין ${M('A')} ל־${M('C')}`,`${M('A, B, C')} לא על ישר אחד`],a:0,
+    ok:`נכון!${ML(V('AC')+' = −2'+V('AB'))}המקדם שלילי, ולכן ${M('B')} ו־${M('C')} בצדדים שונים של ${M('A')}.`},
+  4:{q:`נתון:${ML(c_+' = '+a_+' + 4'+b_)}מה נכון?`,o:[`${a_}, ${b_}, ${c_} תלויים לינארית`,`${a_}, ${b_}, ${c_} אינם תלויים`,'אי אפשר לדעת'],a:0,ok:`נכון! את ${c_} בונים מ־ ${a_} ומ־ ${b_}, ולכן השלושה תלויים.`},
+  5:{q:'שלושה וקטורים במרחב <b>אינם תלויים</b> בדיוק כאשר:',o:['הם אינם נמצאים במישור אחד','אף שניים מהם אינם באותו כיוון','אף אחד מהם אינו וקטור האפס'],a:0,ok:`נכון! שימו לב: גם שלושה וקטורים שאף שניים מהם לא באותו כיוון יכולים להיות במישור אחד — למשל ${V('AB')}, ${V('AD')}, ${V('AC')} בבסיס של תיבה.`},
+  6:{fig:()=>boxFig({pts:{K:[[.5,0,0],[0,16]],L:[[1,.5,0],[16,4]],N:[[.5,1,1],[0,-15]],P:[[0,.5,1],[-4,-15]]}}),q:`בתיבה: ${M('K')} אמצע ${M('AB')}, ${M('L')} אמצע ${M('BC')}, ${M('N')} אמצע ${M("C'D'")}, ${M('P')} אמצע ${M("D'A'")}.<br>נתון:${EQS(V('KL')+' = ½'+a_+' + ½'+b_,V('KN')+' = '+b_+' + '+c_,V('KP')+' = −½'+a_+' + ½'+b_+' + '+c_)}<br>האם ${M('K, L, N, P')} במישור אחד?`,
     o:[`כן, כי ${S(V('KP'),'=','−'+V('KL'),'+',V('KN'))}`,`לא, כי אי אפשר לבנות את ${V('KP')} מ־ ${V('KL')} ומ־ ${V('KN')}`,'אי אפשר לדעת בלי מידות התיבה'],a:0,
     ok:`נכון!${ML('−'+V('KL')+' + '+V('KN')+' = −½'+a_+' − ½'+b_+' + '+b_+' + '+c_)}${ML('= −½'+a_+' + ½'+b_+' + '+c_+' = '+V('KP'))}`},
 };
@@ -1005,7 +1078,7 @@ function mountPractice(list,root,scId,totId,doneId,endHTML,sec){
   upd();
 }
 
-mountPractice(BASIC,document.getElementById('basicQ'),'scB','totB','doneB',`<button class="b pri" onclick="show(8)">לתרגול המתקדם ←</button>`,'basic');
+mountPractice(BASIC,document.getElementById('basicQ'),'scB','totB','doneB',`<button class="b pri" onclick="show(9)">לתרגול המתקדם ←</button>`,'basic');
 mountPractice(ADV,document.getElementById('advQ'),'scA','totA','doneA',`<div style="margin-top:6px">כבשתם את תחנה 4! 🚩 הדמות שלכם כבר מחכה לצאת לתחנה הבאה.</div><a class="b pri" style="display:inline-block;text-decoration:none;margin-top:10px" href="index.html">חזרה לשביל ←</a>`,'adv');
 CourseAPI.start(4,(prog,resetAt)=>{
   KEY=keyFor();loadLocal();

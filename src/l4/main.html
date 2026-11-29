@@ -12,8 +12,8 @@
   </div>
   <div class="step">
     <div class="plan">
-      <div class="cls"><b>בכיתה, יחד</b>מסכים 2–5</div>
-      <div class="self"><b>לבד</b>מסך 6, הסיכום והתרגול</div>
+      <div class="cls"><b>בכיתה, יחד</b>מסכים 2–6</div>
+      <div class="self"><b>לבד</b>מסך 7, הסיכום והתרגול</div>
     </div>
   </div>
 </div>
@@ -82,12 +82,54 @@
     <figure id="l4seg" style="margin:4px 0"></figure>
     <div class="mline" style="font-size:20px"><span class="m"><span class="v">AP</span> = <span class="fr"><span>2</span><span>5</span></span><span class="v">AB</span></span></div>
   </div>
-  <div class="step">
-    <div class="keypt"><b>💡</b><div>שלוש נקודות <span class="m">A, B, C</span> נמצאות על ישר אחד בדיוק כאשר <span class="v">AB</span> ו־ <span class="v">AC</span> תלויים:<div class="mline"><span class="m"><span class="v">AC</span> = k<span class="v">AB</span></span></div></div></div>
-  </div>
 </div>
 
 <!-- 3 -->
+<div class="screen" data-t="שלוש נקודות על ישר" data-w="w6">
+  <span class="badge cls">בכיתה</span>
+  <h2>שלוש נקודות על ישר אחד</h2>
+  <div class="step">
+    <p>האם שלוש נקודות נמצאות על ישר אחד? לפעמים רואים בעין:</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center">
+      <div><figure id="l4c1" style="margin:0"></figure><b>כן</b>, על ישר אחד ✓</div>
+      <div><figure id="l4c2" style="margin:0"></figure><b>לא</b>, הן יוצרות משולש ✗</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="disc"><span class="t">חשבו</span><br>ואם הנקודות נתונות רק בעזרת וקטורים, או שהשרטוט לא מדויק? <b>איך נדע?</b></div>
+    <div class="recall"><span class="t">תזכורת מהמסך הקודם</span><span class="m">P</span> על הישר <span class="m">AB</span> בדיוק כאשר <span class="v">AB</span> ו־<span class="v">AP</span> תלויים.</div>
+    <div class="def"><span class="t">משפט</span>
+      שלוש הנקודות <span class="m">A, B, C</span> נמצאות על ישר אחד בדיוק כאשר <span class="v">AB</span> ו־<span class="v">AC</span> <b>תלויים</b>, כלומר יש מספר <span class="m">k</span> כך ש:
+      <div class="mline"><span class="m"><span class="v">AC</span> = k<span class="v">AB</span></span></div></div>
+  </div>
+  <div class="step">
+    <p>נסו בעצמכם: גררו את <span class="m">C</span>, ובדקו מתי היא על הישר <span class="m">AB</span> ומה <span class="m">k</span>.</p>
+    <div class="widget" id="w6">
+      <div class="wt">גררו את <span class="m">C</span></div>
+      <div class="slot"></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="step">
+    <h3>דוגמה: בלי שרטוט</h3>
+    <p><span class="v c-vec">a</span> ו־<span class="v c-vec2">b</span> אינם תלויים, ונתון:</p>
+    <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v">AB</span> = <span class="v c-vec">a</span> + 2<span class="v c-vec2">b</span></span></span><span>2) <span class="m"><span class="v">AC</span> = 3<span class="v c-vec">a</span> + 6<span class="v c-vec2">b</span></span></span><span>3) <span class="m"><span class="v">AD</span> = 2<span class="v c-vec">a</span> + 3<span class="v c-vec2">b</span></span></span></span></div>
+    <p>האם <span class="m">A, B, C</span> על ישר אחד? בודקים אם <span class="v">AC</span> הוא כפולה של <span class="v">AB</span>:</p>
+    <div class="mline"><span class="m">3<span class="v c-vec">a</span> + 6<span class="v c-vec2">b</span> = 3(<span class="v c-vec">a</span> + 2<span class="v c-vec2">b</span>)</span></div>
+    <div class="mline"><span class="m"><span class="v">AC</span> = 3<span class="v">AB</span></span></div>
+    <p><b>כן</b>, על ישר אחד ✓ (ו־<span class="m">k = 3</span>, לכן <span class="m">C</span> אחרי <span class="m">B</span>.)</p>
+    <p>והאם <span class="m">A, B, D</span> על ישר אחד? מחפשים <span class="m">k</span> כך ש:</p>
+    <div class="mline"><span class="m">2<span class="v c-vec">a</span> + 3<span class="v c-vec2">b</span> = k(<span class="v c-vec">a</span> + 2<span class="v c-vec2">b</span>)</span></div>
+    <p>משווים מקדמים:</p>
+    <div class="mline"><span class="eqs"><span>1) <span class="m">k = 2</span></span><span>2) <span class="m">2k = 3</span></span></span></div>
+    <p>מהמשוואה הראשונה <span class="m">k = 2</span>, ואז <span class="m">2k = 4 ≠ 3</span>. סתירה, ולכן <b>לא</b> על ישר אחד ✗</p>
+  </div>
+  <div class="step">
+    <div class="note"><b>לזכור:</b> הכלי הזה ישמש אותנו הרבה בהמשך, למשל כדי להוכיח ששלוש נקודות על ישר אחד.</div>
+  </div>
+</div>
+
+<!-- 4 -->
 <div class="screen" data-t="יותר משני וקטורים" data-w="w2">
   <span class="badge cls">בכיתה</span>
   <h2>ויותר משני וקטורים?</h2>
@@ -112,7 +154,7 @@
   </div>
 </div>
 
-<!-- 4 -->
+<!-- 5 -->
 <div class="screen" data-t="שלושה וקטורים" data-w="w3">
   <span class="badge cls">בכיתה</span>
   <h2>כמה וקטורים צריך?</h2>
@@ -138,7 +180,7 @@
   </div>
 </div>
 
-<!-- 5 -->
+<!-- 6 -->
 <div class="screen" data-t="ארבע נקודות במישור">
   <span class="badge self">לבד</span>
   <h2>ארבע נקודות במישור אחד</h2>
@@ -192,7 +234,7 @@
   </div>
 </div>
 
-<!-- 6 -->
+<!-- 7 -->
 <div class="screen" data-t="סיכום">
   <h2>סיכום השיעור</h2>
   <ul class="sumcards">
@@ -207,7 +249,7 @@
   <p>עכשיו — לתרגול!</p>
 </div>
 
-<!-- 7 -->
+<!-- 8 -->
 <div class="screen" data-t="תרגול בסיסי">
   <span class="badge self">לבד</span>
   <h2>תרגול בסיסי</h2>
@@ -216,7 +258,7 @@
   <div id="basicQ"></div>
 </div>
 
-<!-- 8 -->
+<!-- 9 -->
 <div class="screen" data-t="תרגול מתקדם">
   <span class="badge self">לבד</span>
   <h2>תרגול מתקדם</h2>
