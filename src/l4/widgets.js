@@ -56,28 +56,30 @@ const W3=(()=>{
   return {build};
 })();
 
-/* ---------- W4: P on the line AB, AP = k·AB ---------- */
+/* ---------- W4: P on the line AB, AP = k·AB (slider) ---------- */
 const LA=[1.5,1],LB=[5.5,2.6];
 const W4=(()=>{
-  const w=document.getElementById('w4'),st=w.querySelector('.status'),kb=document.getElementById('w4k');
-  const KS=[[-1,'−1'],[-.5,'−½'],[.25,'¼'],[1/3,'⅓'],[.5,'½'],[2/3,'⅔'],[1,'1'],[2,'2']];let ki=3,B;
-  kb.innerHTML=KS.map(([k,t],i)=>`<button class="b ${i===ki?'on':''}" data-i="${i}"><span class="m">k = ${t}</span></button>`).join('');
-  kb.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;ki=+b.dataset.i;kb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()});
-  const ratio={.25:'1 : 3',[1/3]:'1 : 2',.5:'1 : 1',[2/3]:'2 : 1'};
+  const w=document.getElementById('w4'),st=w.querySelector('.status'),kr=document.getElementById('w4k'),kv=document.getElementById('w4kv');let B,n=4;   // k = n/12
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+  const frac=(p,q)=>{if(p===0)return '0';const g=gcd(Math.abs(p),q);p/=g;q/=g;const sg=p<0?'−':'';p=Math.abs(p);return q===1?sg+p:`${sg}<span class="fr"><span>${p}</span><span>${q}</span></span>`};
   function draw(){
-    B.clear();const [k,t]=KS[ki],ab=vdif(LB,LA),P=vsum(LA,vmul(k,ab));
+    B.clear();const k=n/12,ab=vdif(LB,LA),P=vsum(LA,vmul(k,ab));kv.innerHTML=frac(n,12);
     B.seg(vsum(LA,vmul(-1.35,ab)),vsum(LA,vmul(2.3,ab)),'#c3cbd8',2);
-    B.arrow(LA,LB,COL.vec,4);B.midLabel(LA,LB,'AB',{col:COL.vec,size:16,vec:true},20);
-    B.arrow(LA,P,COL.eq,5.5);B.midLabel(LA,P,'AP',{col:COL.eq,size:16,vec:true},-18);
-    [['A',LA,[0,22]],['B',LB,[0,22]]].forEach(([n,p,o])=>{B.dot(p);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:19})});
-    B.dot(P,'#c92a2a',6);B.text(B.X(P[0]),B.Y(P[1])-22,'P',{size:19,col:'#c92a2a'});
-    let m=`<span class="m"><span class="v c-eq">AP</span> = ${t==='1'?'':t}<span class="v c-vec">AB</span></span><br>`;
-    if(k<0)m+=`<b>k שלילי:</b> ${M('P')} בצד השני של ${M('A')} — הכיוון מתהפך.`;
-    else if(k>1)m+=`<b>k גדול מ־ 1:</b> ${M('P')} אחרי ${M('B')} — מתיחה.`;
-    else if(k===1)m+=`${M('P')} בדיוק על ${M('B')}.`;
-    else m+=`${M('P')} בין ${M('A')} ל־ ${M('B')}, ${k<.5?`קרובה יותר ל־ ${M('A')}`:k>.5?`קרובה יותר ל־ ${M('B')}`:'בדיוק באמצע'}.<br>היחס: <span class="ratio">AP : PB = ${ratio[k]}</span>`;
+    B.arrow(LA,LB,COL.vec,4);B.midLabel(LA,LB,'AB',{col:COL.vec,size:16,vec:true},22);
+    if(n!==0){B.arrow(LA,P,COL.eq,5.5);B.midLabel(LA,P,'AP',{col:COL.eq,size:16,vec:true},-20)}
+    [['A',LA,[0,24]],['B',LB,[0,24]]].forEach(([nm,p,o])=>{B.dot(p);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],nm,{size:19})});
+    // P: big, with a white halo, label above
+    const [px,py]=B.P(P);el('circle',{cx:px,cy:py,r:11,fill:'rgba(201,42,42,.15)'},B.dl);el('circle',{cx:px,cy:py,r:7,fill:'#c92a2a',stroke:'#fff','stroke-width':2.5},B.dl);
+    B.text(px,py-26,'P',{size:22,col:'#c92a2a'});
+    let m=`<span class="m"><span class="v c-eq">AP</span> = ${n===12?'':frac(n,12)}<span class="v c-vec">AB</span></span><br>`;
+    if(n<0)m+=`<b>k שלילי:</b> ${M('P')} בצד השני של ${M('A')}. הכיוון מתהפך.`;
+    else if(n===0)m+=`${M('P')} בדיוק על ${M('A')}.`;
+    else if(n>12)m+=`<b>k גדול מ־1:</b> ${M('P')} אחרי ${M('B')}. זו מתיחה.`;
+    else if(n===12)m+=`${M('P')} בדיוק על ${M('B')}.`;
+    else{const g=gcd(n,12-n);m+=`${M('P')} בין ${M('A')} ל־${M('B')}, ${n<6?`קרובה יותר ל־${M('A')}`:n>6?`קרובה יותר ל־${M('B')}`:'בדיוק באמצע'}.<br>היחס: <span class="ratio">AP : PB = ${n/g} : ${(12-n)/g}</span>`}
     st.innerHTML=m;
   }
+  kr.addEventListener('input',()=>{n=+kr.value;draw()});
   function build(slot){const W=slot.clientWidth;const svg=mkSvg(slot,Math.min(260,W*.62));B=new Board(svg,{x0:-4.5,x1:11,y0:-2.4,y1:6.4,grid:false});draw()}
   return {build};
 })();
@@ -106,6 +108,8 @@ const WIDGETS={w1:W1,w2:W2,w3:W3,w4:W4};
 
 // static figures
 (()=>{
+  document.getElementById('l4e1').appendChild(boxFig({pts:{},path:[['A','B',COL.vec,'',null],['A','D',COL.vec2,'',null],['A',"A'",COL.len,'',null]]}));
+  document.getElementById('l4e2').appendChild(boxFig({plane:['A','B',"C'","D'"]}));
   const MID={K:[[.5,0,0],[0,16]],L:[[1,.5,0],[16,4]],M:[[1,1,.5],[16,0]],N:[[.5,1,1],[0,-15]]};
   document.getElementById('l4box1').appendChild(boxFig({pts:MID,path:[['K','L',COL.vec,'',null],['K','M',COL.vec2,'',null],['K','N',COL.eq,'',null]]}));
   document.getElementById('l4box2').appendChild(boxFig({pts:{...MID,P:[[0,.5,1],[-4,-15]],Q:[[0,0,.5],[-16,0]]},plane:['K','L','M','N','P','Q']}));
