@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 6 · יחסי קטעים והוכחות · שביל הווקטורים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#172230;--blue:#2B44A0;--blue-l:#EEF2F8;--gray:#8A96A5;--bg:#F4F6FA;
+  --vec:#2f5bea;--vec2:#d6336c;--len:#e8590c;--dir:#7b3fe4;--eq:#16935a;--bad:#c92a2a;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Rubik",system-ui,sans-serif;background:var(--bg);color:var(--navy);line-height:1.9;font-size:17px}
+.credit{background:var(--navy);color:#fff;text-align:center;font-size:13.5px;padding:5px 10px}
+.topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid var(--blue);box-shadow:0 2px 8px rgba(23,34,48,.06)}
+.topbar .wrap{max-width:860px;margin:0 auto;padding:8px 14px 8px}
+.topbar .row1{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.topbar .ttl{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl a{color:var(--blue);text-decoration:none;font-weight:500}
+.topbar .cnt{font-size:13.5px;color:var(--gray);white-space:nowrap}
+.dots{display:flex;gap:4px;margin-top:6px}
+.dots button{flex:1;height:7px;border:0;border-radius:4px;background:#e1e6ef;padding:0;cursor:pointer}
+.dots button.done{background:#9fb0dd}
+.dots button.cur{background:var(--blue)}
+.dots button:disabled{cursor:default}
+main{max-width:860px;margin:0 auto;padding:14px 14px 40px}
+.screen{display:none;background:#fff;border:1px solid #dde3ec;border-radius:16px;padding:20px 22px;animation:fade .25s}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.screen h2{margin:0 0 4px;font-size:24px;color:var(--blue);line-height:1.4}
+.badge{display:inline-block;font-size:12.5px;border-radius:10px;padding:1px 10px;margin-bottom:8px;font-weight:600}
+.badge.cls{background:#FFF0C2;color:#8a6400}.badge.self{background:#DDF2E3;color:#1c6b3a}
+h3{font-size:19px;margin:16px 0 4px}
+p{margin:8px 0}
+.m{direction:ltr;unicode-bidi:isolate;font-style:normal;white-space:nowrap}
+.v{display:inline-block;position:relative;direction:ltr;unicode-bidi:isolate;font-weight:600;font-style:normal;padding-top:.28em;line-height:1;white-space:nowrap}
+.v::before{content:"";position:absolute;left:1px;right:4px;top:.06em;border-top:1.6px solid currentColor}
+.v::after{content:"";position:absolute;right:0;top:calc(.06em - 3.2px);border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:6px solid currentColor}
+.c-vec{color:var(--vec)}.c-vec2{color:var(--vec2)}.c-len{color:var(--len)}.c-dir{color:var(--dir)}.c-eq{color:var(--eq)}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.plan div{border-radius:10px;padding:10px 14px;font-size:15.5px;line-height:1.75}
+.plan .cls{background:#FFF6DC;border:1px solid #f0d58a}
+.plan .self{background:#E8F5EC;border:1px solid #a9d8b8}
+.plan b{display:block}
+.goals li{margin-bottom:4px}
+.def{background:var(--blue-l);border-right:5px solid var(--blue);border-radius:8px;padding:12px 16px;margin:12px 0}
+.def .t{font-weight:700;color:var(--blue);display:block}
+.ex{color:#4a5566;font-size:15.5px;margin-top:4px}
+.note{background:#FFF8E6;border-right:5px solid #f0b400;border-radius:8px;padding:10px 16px;margin:12px 0}
+.disc{background:#FFF1F5;border-right:5px solid var(--vec2);border-radius:8px;padding:10px 16px;margin:12px 0}
+.disc .t{font-weight:700;color:var(--vec2)}
+.widget{border:1px solid #c9d3e6;border-radius:12px;margin:14px 0;background:#fbfcfe;overflow:hidden}
+.widget .wt{background:var(--blue-l);padding:7px 14px;font-weight:600;font-size:15px;color:var(--blue);border-bottom:1px solid #dbe2ef}
+.widget .slot{background:#fff;line-height:0}
+.widget svg,.widget canvas{display:block;width:100%;touch-action:none;background:#fff}
+.widget .ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;border-top:1px solid #e3e8f1}
+.widget .status{padding:8px 14px;font-size:15.5px;border-top:1px solid #e3e8f1;line-height:1.8;min-height:44px}
+.widget .legend{padding:4px 14px 8px;font-size:13px;color:#5b6575;display:flex;gap:14px;flex-wrap:wrap;align-items:center;line-height:1.6}
+.legend .hd{display:inline-block;width:12px;height:12px;border-radius:50%;background:#FFD43B;border:2px solid #172230;vertical-align:middle;margin-left:4px}
+.legend .fx{display:inline-block;width:8px;height:8px;border-radius:50%;background:#172230;vertical-align:middle;margin-left:4px}
+button.b{font:inherit;font-size:14.5px;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:8px;padding:7px 12px;cursor:pointer;line-height:1.5}
+button.b.pri{background:var(--blue);color:#fff}
+button.b:disabled{opacity:.45;cursor:default}
+button.b.on{background:var(--blue);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:10px 0}
+.card{border:1px solid #d5ddea;border-radius:10px;padding:8px 12px;background:#fff;font-size:15.5px;line-height:1.6}
+.card .opts{display:flex;gap:6px;margin-top:6px}
+.card .opts button{flex:1;font:inherit;font-size:14px;border:1px solid #c9d3e6;background:#fff;border-radius:7px;padding:5px;cursor:pointer}
+.card .opts button.sel{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card.ok{border-color:var(--eq);background:#EEF8F1}
+.card.no{border-color:var(--bad);background:#FDEEEE}
+.card .why{font-size:13.5px;color:#4a5566;margin-top:4px;display:none}
+.card.ok .why,.card.no .why{display:block}
+/* check box */
+.check{margin-top:18px;border:2px solid #c9d3e6;border-radius:12px;padding:12px 16px;background:#FAFBFE}
+.check.done{border-color:var(--eq);background:#F2FAF4}
+.check .h{font-weight:700;color:var(--blue);font-size:15px}
+.check .cq{margin:4px 0 8px}
+.check .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.check .opts button{font:inherit;font-size:16px;border:1px solid #c9d3e6;background:#fff;border-radius:9px;padding:7px;cursor:pointer;color:var(--navy)}
+.check .opts button.ok{background:#E3F3E8;border-color:var(--eq);color:var(--eq)}
+.check .opts button.no{background:#FBE6E6;border-color:var(--bad);color:var(--bad)}
+.check .fb{margin-top:8px;font-size:15.5px;line-height:1.8}
+.check .fb.ok{color:var(--eq)}.check .fb.no{color:var(--bad)}
+.more{display:none;margin-top:10px;background:#FFF8E6;border:1px solid #f3dc9b;border-radius:10px;padding:10px 14px;font-size:15.5px}
+.more.on{display:block}
+.navbtns{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px;flex-wrap:wrap}
+.navbtns .gate{font-size:13.5px;color:var(--gray)}
+.summary li{margin-bottom:8px}
+/* practice */
+.q{border:1px solid #dde3ec;border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
+.q .qh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.q .qn{font-weight:700;color:var(--navy);font-size:17px}
+.q .tag{font-size:12.5px;color:var(--gray)}
+.q .given{margin:6px 0 2px}
+.q .ask{margin:4px 0 8px}
+.q .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.q .opts button{font:inherit;font-size:17px;border:1px solid #c9d3e6;background:#fff;border-radius:9px;padding:7px;cursor:pointer;color:var(--navy)}
+.q .opts button:hover:not(:disabled){border-color:var(--blue)}
+.q .opts button.ok{background:#E3F3E8;border-color:var(--eq);color:var(--eq)}
+.q .opts button.no{background:#FBE6E6;border-color:var(--bad);color:var(--bad)}
+.q input.num{font:inherit;width:120px;padding:5px 8px;border:1px solid #b9c4d6;border-radius:7px;direction:ltr;text-align:center}
+.q .fb{margin-top:8px;font-size:15.5px;line-height:1.8}
+.q .fb.ok{color:var(--eq)}.q .fb.no{color:var(--bad)}
+.q .hint,.q .sol{display:none;margin-top:8px;padding:9px 13px;border-radius:8px;font-size:15.5px;line-height:1.85}
+.q .hint{background:#FFF8E6;border:1px solid #f3dc9b}
+.q .sol{background:#F3F8F4;border:1px solid #b9dcc4}
+.q .sol .ln{display:block;margin:3px 0}
+.q .tools{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.q figure{margin:8px 0}
+.scorebar{background:var(--blue-l);border-radius:10px;padding:6px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:15px;margin:10px 0}
+.small{font-size:14.5px;color:#5b6575}
+.endbox{margin-top:16px;border:2px solid var(--eq);background:#F2FAF4;border-radius:14px;padding:16px;text-align:center;line-height:1.9;animation:fade .4s}
+.endbox .big{font-size:20px;font-weight:700;color:var(--eq)}
+.endbox .b{margin-top:10px;font-size:16px;padding:9px 18px}
+.endbox a.b{background:var(--blue);color:#fff;border-radius:8px}
+footer{text-align:center;color:var(--gray);font-size:13px;padding:10px 20px 24px}
+a.home{color:var(--blue)}
+@media (max-width:600px){
+  body{font-size:16px}
+  .screen{padding:16px 14px;border-radius:12px}
+  .screen h2{font-size:21px}
+  .plan{grid-template-columns:1fr}
+  main{padding:10px 8px 30px}
+  .widget{margin:12px -6px}
+}
+
+/* ===== עיצוב "שביל הפסגה" ===== */
+:root{--blue:#5149D6;--blue-l:#ECEAFF;--navy:#26324A;--bg:#EEF6FF;--cor:#FF6B6B;--vio:#6C63FF;--grn:#4CB782}
+body{background:linear-gradient(180deg,#DDF0FF 0,#EEF6FF 260px,#F4F8FD 100%) fixed}
+.credit{background:transparent;color:#7D8BA6;font-size:12px;padding:4px}
+.screen h2,.topbar .ttl,.check .h,.endbox .big,.widget .wt,h3{font-family:'Varela Round',Rubik,sans-serif;font-weight:400}
+.screen h2{color:var(--navy);font-size:26px}
+.topbar{background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:0;box-shadow:0 4px 18px rgba(40,60,90,.08);border-radius:0 0 22px 22px}
+.topbar .ttl{font-size:16.5px}
+.topbar .ttl a{color:var(--vio);background:var(--blue-l);border-radius:999px;padding:2px 10px;font-weight:400}
+.topbar .stn{color:var(--vio)}
+/* פס ההתקדמות כשביל עם תחנות */
+.dots{position:relative;gap:0;margin:8px 4px 2px;align-items:center;height:18px}
+.dots::before{content:"";position:absolute;left:6px;right:6px;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:repeating-linear-gradient(90deg,#D5DCE8 0 8px,transparent 8px 13px)}
+.dots button{position:relative;flex:1;height:18px;background:transparent;border-radius:0}
+.dots button::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #D5DCE8;transition:all .2s}
+.dots button.done{background:transparent}
+.dots button.done::after{background:var(--grn);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--grn)}
+.dots button.cur{background:transparent}
+.dots button.cur::after{width:18px;height:18px;margin:-9px 0 0 -9px;background:var(--vio);box-shadow:0 0 0 3px #fff,0 2px 8px rgba(108,99,255,.5)}
+.screen{border:0;border-radius:26px;box-shadow:0 10px 30px rgba(40,60,90,.09);padding:22px 24px}
+.badge{border-radius:999px;padding:2px 12px;font-weight:500}
+.def{background:#F1F0FF;border-right:0;border-radius:18px;box-shadow:inset 4px 0 0 0 var(--vio)}
+.def .t{color:var(--blue)}
+.note{background:#FFF6E2;border-right:0;border-radius:18px;box-shadow:inset 4px 0 0 0 #FFB547}
+.disc{border-right:0;border-radius:18px;box-shadow:inset 4px 0 0 0 var(--vec2)}
+.plan div{border-radius:18px}
+.widget{border:0;border-radius:20px;box-shadow:0 4px 16px rgba(40,60,90,.08);background:#fff}
+.widget .wt{background:#F1F0FF;color:var(--blue);border-bottom:0}
+button.b{border-radius:999px;padding:7px 15px;border-color:#CFCBFF;color:var(--blue)}
+button.b.pri,.endbox a.b{background:var(--cor);border-color:var(--cor);color:#fff;box-shadow:0 5px 12px rgba(255,107,107,.3)}
+button.b.on{background:var(--vio);border-color:var(--vio)}
+.navbtns button.b{font-size:16px;padding:9px 20px}
+.card{border-radius:16px;border-color:#E2E7F0}
+.card .opts button{border-radius:999px}
+.card .opts button.sel{background:var(--vio);border-color:var(--vio)}
+.check{border:0;border-radius:20px;background:#F6F5FF;box-shadow:inset 0 0 0 2px #E3E0FF}
+.check.done{background:#EFF9F2;box-shadow:inset 0 0 0 2px #BFE5CC}
+.check .opts button,.q .opts button{border-radius:14px}
+.more{border-radius:16px}
+.q{border:0;border-radius:20px;box-shadow:0 3px 14px rgba(40,60,90,.07)}
+.q .hint,.q .sol{border-radius:14px}
+.scorebar{background:#F1F0FF;border-radius:999px;padding:6px 18px}
+.endbox{border:0;border-radius:22px;background:linear-gradient(135deg,#EFF9F2,#FFF6E2);box-shadow:0 8px 24px rgba(76,183,130,.18)}
+.endbox .big{font-size:22px}
+footer a.home{color:var(--vio)}
+@media (max-width:600px){.screen{border-radius:20px;padding:16px 14px}.topbar{border-radius:0 0 18px 18px}.topbar .row1{flex-wrap:wrap;row-gap:0}.topbar .ttl{flex:1 1 100%}.topbar .cnt{font-size:12.5px}}
+
+.tbl{display:grid;gap:6px;margin:10px 0}
+.tbl div{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#F7F8FC;border-radius:14px;padding:8px 14px;flex-wrap:wrap}
+.tbl b{color:var(--blue);font-weight:500}
+.steps{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:#F7F8FC;border-radius:14px;padding:10px 16px;margin:8px 0}
+.steps .m{direction:ltr}
+
+/* ===== reading in small steps ===== */
+.screen .step{display:none}
+.screen .step.shown{display:block;animation:stepIn .35s ease}
+@keyframes stepIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.screen.chunked:not(.allshown) .check{display:none}
+.screen.chunked:not(.allshown) .navbtns #next{opacity:.35;pointer-events:none}
+.stepmore{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 4px;background:#6C63FF;color:#fff;border:0;border-radius:999px;padding:10px 26px;font:inherit;font-size:16px;cursor:pointer;box-shadow:0 5px 14px rgba(108,99,255,.3)}
+.stepmore small{opacity:.75;font-size:12.5px}
+.say{display:flex;gap:10px;align-items:flex-end;margin:10px 0}
+.say .who{flex:none;width:46px;height:46px}
+.say .who svg{width:46px;height:46px;border-radius:50%;background:#E6F4FF;display:block}
+.say .bub{position:relative;background:#fff;border-radius:18px 18px 4px 18px;padding:10px 14px;box-shadow:0 3px 12px rgba(40,60,90,.1);font-size:16.5px;line-height:1.7}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+.tiles>div{background:#fff;border-radius:18px;padding:12px;text-align:center;box-shadow:0 2px 10px rgba(40,60,90,.07)}
+.tiles>div>i{display:block;font-style:normal;font-size:28px;line-height:1.2;margin-bottom:4px}
+.tiles>div>b{display:block;font-weight:500;color:#26324A}
+.tiles>div>span{display:block;font-size:13.5px;color:#5B6680;line-height:1.5;margin-top:2px}
+.ill{display:block;width:100%;max-width:420px;margin:8px auto}
+.big1{font-family:'Varela Round',Rubik,sans-serif;font-size:21px;line-height:1.5;margin:6px 0;color:#26324A}
+.keypt{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:16px;padding:10px 14px;margin:8px 0;box-shadow:0 2px 10px rgba(40,60,90,.07)}
+.keypt>b{flex:none;width:28px;height:28px;border-radius:50%;background:#6C63FF;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:500}
+.keynote{margin-top:10px;background:#FFF6E2;border-radius:14px;padding:10px 14px;box-shadow:inset 4px 0 0 0 #FFB547;font-weight:500}
+.q.gaveup{opacity:.92}
+.tools button.warn{background:#FFF0F0;border-color:#FF6B6B;color:#c92a2a}
+#lockov{position:fixed;inset:0;z-index:90;background:rgba(238,246,255,.96);display:flex;align-items:center;justify-content:center;padding:20px}
+#lockov .lockbox{background:#fff;border-radius:26px;padding:26px 22px;max-width:380px;text-align:center;box-shadow:0 12px 34px rgba(40,60,90,.14)}
+#lockov h2{margin:6px 0;font-family:'Varela Round',Rubik,sans-serif;font-weight:400}
+
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;line-height:1.05;font-size:.82em;margin:0 .22em}
+.fr>span{display:block;text-align:center}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .18em 1px}
+.fr>span:last-child{padding:0 .18em}
+.steplist{display:flex;flex-direction:column;gap:6px;padding:10px 14px 14px}
+.stp{display:flex;gap:10px;align-items:flex-start;background:#F7F8FC;border-radius:14px;padding:8px 12px;opacity:.75}
+.stp.cur{opacity:1;background:#F1F0FF;box-shadow:inset 0 0 0 2px #E3E0FF}
+.stp>b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--vio);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500}
+.widget .ctl .status{border:0;padding:0 6px;font-size:13px;color:var(--mut)}
+.ratio{direction:ltr;unicode-bidi:isolate;display:inline-block}
+ul.sumcards{list-style:none;padding:0;margin:12px 0;display:flex;flex-direction:column;gap:12px}
+ul.sumcards li{background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 2px 10px rgba(40,60,90,.08),inset 4px 0 0 0 #6C63FF;line-height:1.9}
+details.enrich{margin:12px 0;background:#FFF9EC;border-radius:18px;padding:4px 16px;box-shadow:inset 4px 0 0 0 #FFB547}
+details.enrich>summary{cursor:pointer;padding:8px 0;font-weight:500;color:#8A5A00;list-style:none}
+details.enrich>summary::before{content:"✦ "}
+details.enrich[open]>summary{border-bottom:1px dashed #F2D9A8;margin-bottom:6px}
+/* numbered equations, one per line, no Hebrew in between */
+.mline{text-align:center;margin:8px 0;font-size:19px;line-height:1.6}
+.eqs{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;direction:ltr;unicode-bidi:isolate;font-family:Rubik,Arial,sans-serif;text-align:left}
+.eqs>span{white-space:nowrap}
+.w1q{margin:8px 14px 12px;padding:10px 12px;background:#FFF9EC;border-radius:14px;box-shadow:inset 4px 0 0 0 #FFB547;line-height:1.8}
+.w1q .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:500}
+</style>
+</head>
+<body>
+<div class="credit">פותח על ידי אמתי צוברי · © כל הזכויות שמורות</div>
+<div class="topbar"><div class="wrap">
+  <div class="row1"><span class="ttl"><a href="index.html">⛰ השביל שלי</a> · <span class="stn">תחנה 6</span> יחסי קטעים והוכחות</span><span class="cnt" id="cnt"></span></div>
+  <div class="dots" id="dots"></div>
+  <div id="who" style="text-align:left;line-height:1.4;margin-top:3px"></div>
+</div></div>
+
+<main id="app">
+<!-- 0 -->
+<div class="screen" data-t="נקודה על ישר">
+  <span class="badge cls">בכיתה</span>
+  <h2>נקודה על ישר — מבט מנקודה O</h2>
+  <div class="step">
+    <div class="recall"><span class="t">תזכורת משיעור 4</span><span class="m">P</span> על הישר <span class="m">AB</span> בדיוק כאשר <span class="m"><span class="v">AP</span> = k<span class="v">AB</span></span>.</div>
+    <div class="say"><div class="bub">היום נסתכל על אותה נקודה <b>מנקודה <span class="m">O</span> אחרת</b>.</div></div>
+  </div>
+  <div class="step">
+    <p>נתונות נקודות <span class="m">A</span>, <span class="m">B</span>, ונקודה <span class="m">O</span> כלשהי. הנקודה <span class="m">P</span> נמצאת על הישר <span class="m">AB</span>.</p>
+    <figure id="l4line" style="margin:8px 0"></figure>
+    <div class="def"><span class="t">משפט</span>
+      נכתוב את <span class="v c-eq">OP</span> כצירוף של <span class="v c-vec">OA</span> ו־ <span class="v c-vec2">OB</span>:
+      <div class="mline"><span class="m"><span class="v c-eq">OP</span> = α<span class="v c-vec">OA</span> + β<span class="v c-vec2">OB</span></span></div>
+      <span class="m">P</span> על הישר <span class="m">AB</span> בדיוק כאשר סכום המקדמים הוא 1:
+      <div class="mline"><span class="m">α + β = 1</span></div></div>
+  </div>
+  <div class="step">
+    <h3>דוגמה</h3>
+    <div class="mline"><span class="m"><span class="v c-eq">OP</span> = ⅓<span class="v c-vec">OA</span> + ⅔<span class="v c-vec2">OB</span></span></div>
+    <p>כאן:</p>
+    <div class="mline"><span class="eqs"><span>1) <span class="m">α = ⅓</span></span><span>2) <span class="m">β = ⅔</span></span><span>3) <span class="m">α + β = 1</span></span></span></div>
+    <p>לכן <span class="m">P</span> על הישר <span class="m">AB</span>. ובנוסף, המקדם <span class="m">β</span> אומר איפה בדיוק:</p>
+    <div class="mline"><span class="m"><span class="v">AP</span> = β<span class="v">AB</span> = ⅔<span class="v">AB</span></span></div>
+    <p>ולכן <span class="ratio">AP : PB = 2 : 1</span> — כמו בשרטוט.</p>
+  </div>
+  <div class="step">
+    <div class="say"><div class="bub">לזכור: המקדם ה<b>גדול</b> שייך לנקודה ש־ <span class="m">P</span> <b>קרובה</b> אליה.</div></div>
+  </div>
+  <div class="step">
+    <h3>ועם יחס נתון</h3>
+    <p>אם <span class="m">P</span> על הקטע <span class="m">AB</span> ו־</p>
+    <div class="mline"><span class="ratio">AP : PB = m : n</span></div>
+    <p>אז <span class="m">β = <span class="fr"><span>m</span><span>m + n</span></span></span> ו־ <span class="m">α = <span class="fr"><span>n</span><span>m + n</span></span></span>:</p>
+    <div class="mline" style="font-size:20px"><span class="m"><span class="v c-eq">OP</span> = <span class="fr"><span>n</span><span>m + n</span></span><span class="v c-vec">OA</span> + <span class="fr"><span>m</span><span>m + n</span></span><span class="v c-vec2">OB</span></span></div>
+    <div class="say"><div class="bub">שימו לב ל<b>הצלבה</b>: <span class="m">n</span> הולך ל־ <span class="v c-vec">OA</span>. ככה <span class="m">P</span> "נמשכת" לנקודה הקרובה אליה.</div></div>
+  </div>
+  <div class="more">הוכחה קצרה (<span class="m">P</span> על הישר, ולכן <span class="m"><span class="v">AP</span> = β<span class="v">AB</span></span>):<div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + <span class="v">AP</span></span></span><span>2) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + β<span class="v">AB</span></span></span><span>3) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + β(<span class="v c-vec2">OB</span> − <span class="v c-vec">OA</span>)</span></span><span>4) <span class="m"><span class="v c-eq">OP</span> = (1 − β)<span class="v c-vec">OA</span> + β<span class="v c-vec2">OB</span></span></span></span></div>המקדם של <span class="v c-vec">OA</span> הוא <span class="m">α = 1 − β</span>, ולכן <span class="m">α + β = 1</span>.</div>
+</div>
+
+<!-- 1 -->
+<div class="screen" data-t="נקודת חיתוך במקבילית" data-w="w2">
+  <span class="badge cls">בכיתה</span>
+  <h2>נקודת חיתוך במקבילית</h2>
+  <div class="step">
+    <figure id="l5q1" style="margin:6px 0"></figure>
+    <p>מקבילית <span class="m">ABCD</span>. <span class="m">E</span> אמצע <span class="m">BC</span>.<br>הקטעים <span class="m">AE</span> ו־ <span class="m">BD</span> נחתכים ב־ <span class="m">K</span>.</p>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br><b>באיזה יחס <span class="m">K</span> מחלקת את <span class="m">AE</span>? ואת <span class="m">BD</span>?</b></div>
+  </div>
+  <div class="step">
+    <div class="note"><b>רמז:</b> אל <span class="m">K</span> אפשר להגיע פעם לאורך <span class="m">AE</span>, ופעם דרך <span class="m">B</span> לאורך <span class="m">BD</span>. זה <b>אותו וקטור</b> — ואז משווים מקדמים.</div>
+  </div>
+  <div class="step">
+    <div class="widget" id="w2">
+      <div class="wt">הפתרון</div>
+      <div class="slot"></div>
+      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
+      <div class="steplist"></div>
+    </div>
+  </div>
+  <div class="more">למה מותר להשוות מקדמים? כי <span class="v c-vec">a</span> ו־ <span class="v c-vec2">b</span> אינם תלויים (לא באותו כיוון וגם לא בכיוונים מנוגדים). זו יחידות ההצגה משיעור 3.</div>
+</div>
+
+<!-- 2 -->
+<div class="screen" data-t="חיתוך התיכונים" data-w="w3">
+  <span class="badge cls">בכיתה</span>
+  <h2>חיתוך התיכונים</h2>
+  <div class="step">
+    <figure id="l5q2" style="margin:6px 0"></figure>
+    <p>במשולש <span class="m">ABC</span>: <span class="m">M</span> אמצע <span class="m">BC</span>, <span class="m">N</span> אמצע <span class="m">AC</span>.<br>התיכונים <span class="m">AM</span> ו־ <span class="m">BN</span> נחתכים ב־ <span class="m">G</span>.</p>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br><b>באיזה יחס <span class="m">G</span> מחלקת כל תיכון?</b></div>
+  </div>
+  <div class="step">
+    <div class="widget" id="w3">
+      <div class="wt">הפתרון</div>
+      <div class="slot"></div>
+      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
+      <div class="steplist"></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="def"><span class="t">משפט</span>התיכונים במשולש נחתכים בנקודה אחת, שמחלקת כל תיכון, מהקודקוד, ביחס:<div class="mline"><span class="ratio">2 : 1</span></div></div>
+    <div class="disc"><span class="t">לדיון בכיתה</span><br>למה מכאן נובע שגם התיכון <b>השלישי</b> עובר דרך <span class="m">G</span>?</div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="screen" data-t="איך פותרים">
+  <span class="badge cls">בכיתה</span>
+  <h2>📋 איך פותרים שאלת יחסים?</h2>
+  <div class="step">
+    <p>סיכום של מה שעשינו בשני המסכים הקודמים:</p>
+    <figure id="l5recipe" style="margin:6px 0"></figure>
+    <p class="small" style="text-align:center">שתי הדרכים אל <span class="m">K</span>: בירוק — לאורך <span class="m">AE</span>. בכחול ואז בסגול — דרך <span class="m">B</span>, לאורך <span class="m">BD</span>.</p>
+  </div>
+  <div class="step">
+    <div class="method"><span class="t">איך פותרים שאלת יחסים</span>
+    <div class="keypt"><b>1</b><div><b>בסיס:</b> שני וקטורים שאינם תלויים, מאותה נקודה (<span class="v c-vec">a</span>, <span class="v c-vec2">b</span>).</div></div>
+    <div class="keypt"><b>2</b><div><b>פרמטרים:</b> <span class="m">λ</span> על קטע אחד, <span class="m">μ</span> על השני.</div></div>
+    <div class="keypt"><b>3</b><div><b>דרך ראשונה:</b> הווקטור אל נקודת החיתוך, עם <span class="m">λ</span>.</div></div>
+    <div class="keypt"><b>4</b><div><b>דרך שנייה:</b> <b>אותו</b> וקטור, עם <span class="m">μ</span>.</div></div>
+    <div class="keypt"><b>5</b><div>מסדרים כל צד לפי <span class="v c-vec">a</span> ו־ <span class="v c-vec2">b</span>, ורק אז <b>משווים מקדמים</b>.</div></div>
+    <div class="keypt"><b>6</b><div><b>פותרים</b> ומתרגמים ליחסים.</div></div></div>
+  </div>
+  <div class="step">
+    <div class="note"><b>תרגום ליחס:</b> אם
+      <div class="mline"><span class="m"><span class="v">AK</span> = λ<span class="v">AE</span></span></div>
+      אז
+      <div class="mline"><span class="ratio">AK : KE = λ : (1 − λ)</span></div>
+      למשל, <span class="m">λ = ⅔</span> נותן <span class="ratio">2 : 1</span>.</div>
+  </div>
+  <div class="more">טעות נפוצה: לשכוח מאיפה הפרמטר "מודד". <span class="m"><span class="v">BK</span> = μ<span class="v">BD</span></span> מודד מ־ <span class="m">B</span>. אם כתבתם <span class="m"><span class="v">DK</span> = μ<span class="v">DB</span></span>, היחס יוצא הפוך.</div>
+</div>
+
+<!-- 4 -->
+<div class="screen" data-t="אלכסוני מקבילית" data-w="w5">
+  <span class="badge self">לבד</span>
+  <h2>אלכסוני מקבילית</h2>
+  <div class="step">
+    <figure id="l5q4" style="margin:6px 0"></figure>
+    <p>מקבילית <span class="m">ABCD</span>. האלכסונים נחתכים ב־ <span class="m">K</span>.</p>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br><b>הוכיחו: האלכסונים חוצים זה את זה.</b></div>
+  </div>
+  <div class="step">
+    <div class="widget" id="w5">
+      <div class="wt">ההוכחה</div>
+      <div class="slot"></div>
+      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
+      <div class="steplist"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="screen" data-t="קטע אמצעים">
+  <span class="badge self">לבד</span>
+  <h2>קטע אמצעים במשולש</h2>
+  <div class="step">
+    <figure id="l5q5" style="margin:8px 0"></figure>
+    <p>במשולש <span class="m">ABC</span>: <span class="m">M</span> אמצע <span class="m">AB</span>, <span class="m">N</span> אמצע <span class="m">AC</span>.</p>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br><b>מה הקשר בין <span class="m">MN</span> ל־ <span class="m">BC</span>?</b></div>
+  </div>
+  <div class="step">
+    <figure id="l5mid" style="margin:8px 0"></figure>
+    <p>הולכים מ־ <span class="m">M</span> ל־ <span class="m">N</span> דרך <span class="m">A</span>:</p>
+    <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v c-eq">MN</span> = <span class="v">MA</span> + <span class="v c-vec2">AN</span></span></span><span>2) <span class="m"><span class="v c-eq">MN</span> = −½<span class="v c-vec">AB</span> + ½<span class="v c-vec2">AC</span></span></span><span>3) <span class="m"><span class="v c-eq">MN</span> = ½(<span class="v c-vec2">AC</span> − <span class="v c-vec">AB</span>)</span></span><span>4) <span class="m"><span class="v c-eq">MN</span> = ½<span class="v">BC</span></span></span></span></div>
+  </div>
+  <div class="step">
+    <div class="say"><div class="bub">משוויון <b>אחד</b> — <b>שתי</b> מסקנות:</div></div>
+    <div class="tiles" style="grid-template-columns:1fr 1fr">
+      <div><i>∥</i><b>כיוון</b><span class="m">MN ∥ BC</span></div>
+      <div><i>📏</i><b>אורך</b><span class="m">MN = ½BC</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="screen" data-t="אלכסוני טרפז" data-w="w7">
+  <span class="badge self">לבד</span>
+  <h2>אלכסוני טרפז</h2>
+  <div class="step">
+    <figure id="l5q6" style="margin:6px 0"></figure>
+    <p>טרפז <span class="m">ABCD</span> (<span class="m">AB ∥ DC</span>), ונתון:</p>
+    <div class="mline"><span class="m"><span class="v">DC</span> = ½<span class="v">AB</span></span></div>
+    <p>האלכסונים נחתכים ב־ <span class="m">K</span>.</p>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br><b>מה היחס <span class="ratio">AK : KC</span>?</b></div>
+  </div>
+  <div class="step">
+    <div class="widget" id="w7">
+      <div class="wt">הפתרון</div>
+      <div class="slot"></div>
+      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
+      <div class="steplist"></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="note"><b>באופן כללי:</b> בטרפז, האלכסונים מתחלקים ביחס שבין הבסיסים.</div>
+  </div>
+</div>
+
+<!-- 7 -->
+<div class="screen" data-t="סיכום">
+  <h2>סיכום השיעור</h2>
+  <ul class="sumcards">
+    <li><span class="m">P</span> על הישר <span class="m">AB</span> בדיוק כאשר סכום המקדמים 1:<div class="mline"><span class="m"><span class="v">OP</span> = α<span class="v">OA</span> + β<span class="v">OB</span></span></div><div class="mline"><span class="m">α + β = 1</span></div></li>
+    <li>אם <span class="ratio">AP : PB = m : n</span>, אז:<div class="mline"><span class="m"><span class="v">OP</span> = <span class="fr"><span>n</span><span>m + n</span></span><span class="v">OA</span> + <span class="fr"><span>m</span><span>m + n</span></span><span class="v">OB</span></span></div></li>
+    <li><b>נקודת חיתוך:</b> מביעים את הווקטור אליה פעמיים — לאורך כל אחד מהקטעים (עם <span class="m">λ</span> ועם <span class="m">μ</span>), מסדרים, ומשווים מקדמים.</li>
+    <li>אם <span class="m"><span class="v">AK</span> = λ<span class="v">AE</span></span>, אז:<div class="mline"><span class="ratio">AK : KE = λ : (1 − λ)</span></div></li>
+    <li>התיכונים נחתכים ביחס <span class="ratio">2 : 1</span> מהקודקוד.</li>
+    <li>האלכסונים של מקבילית חוצים זה את זה. בטרפז הם מתחלקים ביחס הבסיסים.</li>
+    <li>קטע אמצעים:<div class="mline"><span class="m"><span class="v">MN</span> = ½<span class="v">BC</span></span></div>ולכן הוא מקביל לצלע השלישית ושווה לחציה.</li>
+  </ul>
+  <p>עכשיו — לתרגול!</p>
+</div>
+
+<!-- 8 -->
+<div class="screen" data-t="תרגול בסיסי">
+  <span class="badge self">לבד</span>
+  <h2>תרגול בסיסי</h2>
+  <p class="small">אפשר לנסות שוב אחרי טעות. תשובה נכונה בניסיון הראשון — נקודה שלמה; בניסיון נוסף — חצי נקודה.</p>
+  <div class="scorebar"><span>ניקוד: <b id="scB">0</b> מתוך <b id="totB">0</b></span><span id="doneB"></span></div>
+  <div id="basicQ"></div>
+</div>
+
+<!-- 9 -->
+<div class="screen" data-t="תרגול מתקדם">
+  <span class="badge self">לבד</span>
+  <h2>תרגול מתקדם</h2>
+  <p class="small">בשאלות האלה יש רמז, ובחלקן אפשר לראות פתרון מלא — נסו קודם לבד!</p>
+  <div class="scorebar"><span>ניקוד: <b id="scA">0</b> מתוך <b id="totA">0</b></span><span id="doneA"></span></div>
+  <div id="advQ"></div>
+</div>
+
+<div class="navbtns" id="nav">
+  <button class="b" id="prev">→ הקודם</button>
+  <span class="gate" id="gate"></span>
+  <button class="b pri" id="next">הבא ←</button>
+</div>
+</main>
+
+<footer>פותח על ידי אמתי צוברי · © כל הזכויות שמורות · <a class="home" href="index.html">חזרה לשביל</a></footer>
+<script src="course-api.js"></script>
+<script>
+/* ================= helpers ================= */
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+const COL={vec:'#2f5bea',vec2:'#d6336c',len:'#e8590c',dir:'#7b3fe4',eq:'#16935a',bad:'#c92a2a',navy:'#172230',grid:'#e3e8f1'};
+const COARSE=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+const HR=COARSE?13:10;
+const fmt=(x,d=2)=>String(+(+x).toFixed(d));
+const vecHTML=(t,cls='c-vec')=>`<span class="v ${cls}">${t}</span>`;
+const clampBox=(p,b,m=.35)=>[Math.max(b.x0+m,Math.min(b.x1-m,p[0])),Math.max(b.y0+m,Math.min(b.y1-m,p[1]))];
+function mkSvg(slot,H){slot.innerHTML='';const W=Math.max(260,slot.clientWidth||600);H=Math.round(H);return el('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H},slot)}
+
+class Board{
+  constructor(svg,{x0,x1,y0,y1,grid=true}){
+    this.svg=svg;const vb=svg.viewBox.baseVal;this.W=vb.width;this.H=vb.height;
+    this.x0=x0;this.x1=x1;this.y0=y0;this.y1=y1;this.s=Math.min(this.W/(x1-x0),this.H/(y1-y0));
+    this.ox=(this.W-(x1-x0)*this.s)/2;this.oy=(this.H-(y1-y0)*this.s)/2;
+    this.gl=el('g',{},svg);this.dl=el('g',{},svg);this.hl=el('g',{},svg);
+    if(grid){for(let x=Math.ceil(x0);x<=x1;x++)el('line',{x1:this.X(x),y1:this.Y(y0),x2:this.X(x),y2:this.Y(y1),stroke:COL.grid,'stroke-width':1},this.gl);
+      for(let y=Math.ceil(y0);y<=y1;y++)el('line',{x1:this.X(x0),y1:this.Y(y),x2:this.X(x1),y2:this.Y(y),stroke:COL.grid,'stroke-width':1},this.gl);}
+  }
+  X(x){return this.ox+(x-this.x0)*this.s}Y(y){return this.oy+(this.y1-y)*this.s}
+  P(p){return [this.X(p[0]),this.Y(p[1])]}
+  toWorld(e){const pt=this.svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(this.svg.getScreenCTM().inverse());return [(q.x-this.ox)/this.s+this.x0,this.y1-(q.y-this.oy)/this.s]}
+  clear(){this.dl.innerHTML=''}
+  arrow(p,q,col,w=4,opt={}){
+    const [x1,y1]=this.P(p),[x2,y2]=this.P(q);const L=Math.hypot(x2-x1,y2-y1);if(L<1)return;
+    const ux=(x2-x1)/L,uy=(y2-y1)/L,h=Math.min(16,L*.45),hw=h*.5;
+    const g=el('g',{opacity:opt.op??1},this.dl);
+    el('line',{x1,y1,x2:x2-ux*h*.8,y2:y2-uy*h*.8,stroke:col,'stroke-width':w,'stroke-linecap':'round','stroke-dasharray':opt.dash||''},g);
+    el('polygon',{points:`${x2},${y2} ${x2-ux*h-uy*hw},${y2-uy*h+ux*hw} ${x2-ux*h+uy*hw},${y2-uy*h-ux*hw}`,fill:col},g);
+    return g;
+  }
+  seg(p,q,col,w=2,dash=''){const [x1,y1]=this.P(p),[x2,y2]=this.P(q);return el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w,'stroke-dasharray':dash,'stroke-linecap':'round'},this.dl)}
+  dot(p,col=COL.navy,r=4){const [x,y]=this.P(p);return el('circle',{cx:x,cy:y,r,fill:col},this.dl)}
+  text(px,py,t,{col=COL.navy,size=18,w=700,anchor='middle',vec=false,halo=true}={}){
+    const g=el('g',{},this.dl);
+    const tx=el('text',{x:px,y:py,'font-size':size,'font-weight':w,fill:col,'text-anchor':anchor,'dominant-baseline':'middle','font-family':'Rubik, Arial, sans-serif',direction:'ltr',...(halo?{stroke:'#fff','stroke-width':4,'paint-order':'stroke'}:{})},g);
+    tx.textContent=t;
+    if(vec){let bb=tx.getBBox();if(!bb.width){const wd=t.length*size*.58;bb={x:anchor==='middle'?px-wd/2:(anchor==='end'?px-wd:px),y:py-size*.55,width:wd}}
+      const yy=bb.y-1.5;el('line',{x1:bb.x+1,y1:yy,x2:bb.x+bb.width-2,y2:yy,stroke:col,'stroke-width':1.8},g);
+      el('polygon',{points:`${bb.x+bb.width+2},${yy} ${bb.x+bb.width-5},${yy-3.6} ${bb.x+bb.width-5},${yy+3.6}`,fill:col},g)}
+    return g;
+  }
+  midLabel(p,q,t,opt={},off=18){
+    const [x1,y1]=this.P(p),[x2,y2]=this.P(q);const L=Math.hypot(x2-x1,y2-y1)||1;let nx=-(y2-y1)/L,ny=(x2-x1)/L;
+    if(off<0){nx=-nx;ny=-ny;off=-off}
+    return this.text((x1+x2)/2+nx*off,(y1+y2)/2+ny*off,t,opt);
+  }
+  handle(getP,setP,{snap=false,onTap=null}={}){
+    const c=el('circle',{r:HR,fill:'#FFD43B',stroke:COL.navy,'stroke-width':2.2,style:'cursor:grab'},this.hl);
+    const place=()=>{const [x,y]=this.P(getP());c.setAttribute('cx',x);c.setAttribute('cy',y)};place();
+    let drag=null;
+    c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,m:0};e.preventDefault()});
+    c.addEventListener('pointermove',e=>{if(!drag)return;drag.m+=Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y);drag.x=e.clientX;drag.y=e.clientY;
+      if(drag.m<4)return;let w=this.toWorld(e);if(snap)w=w.map(Math.round);setP(w)});
+    c.addEventListener('pointerup',()=>{if(!drag)return;const tap=drag.m<4;drag=null;if(tap&&onTap)onTap()});
+    c.addEventListener('pointercancel',()=>{drag=null});
+    return {el:c,place};
+  }
+}
+const lab=(B,p,n,center,dist=20,size=19)=>{const [x,y]=B.P(p),[cx,cy]=B.P(center);const L=Math.hypot(x-cx,y-cy)||1;B.text(x+(x-cx)/L*dist,y+(y-cy)/L*dist,n,{size})};
+
+const V=(t,c='')=>`<span class="v ${c}">${t}</span>`;
+const M=s=>`<span class="m">${s}</span>`;
+const EQ=(...a)=>M(a.join(' = '));
+/* ================= shared helpers (lessons 3+) ================= */
+const vsum=(p,q)=>[p[0]+q[0],p[1]+q[1]],vdif=(p,q)=>[p[0]-q[0],p[1]-q[1]],vmul=(k,p)=>[k*p[0],k*p[1]];
+const same=(p,q)=>Math.abs(p[0]-q[0])<1e-9&&Math.abs(p[1]-q[1])<1e-9;
+const lerp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+function ptLab(B,p,n,others,dist=20){const [x,y]=B.P(p);let dx=0,dy=0;others.forEach(o=>{const [ox,oy]=B.P(o);const L=Math.hypot(x-ox,y-oy)||1;dx+=(x-ox)/L;dy+=(y-oy)/L});
+  let L=Math.hypot(dx,dy);if(L<.3){dx=-.7;dy=-.7;L=1}B.text(x+dx/L*dist,y+dy/L*dist,n,{size:19})}
+// a stacked fraction: numerator centred above the bar
+const F=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+// exact rational → HTML (stacked fraction when needed)
+function Q(num,den=1){if(den<0){num=-num;den=-den}const g=gcd(Math.abs(num),den)||1;num/=g;den/=g;
+  if(den===1)return (num<0?'−':'')+Math.abs(num);return (num<0?'−':'')+F(Math.abs(num),den)}
+// coefficient in front of a vector: 1 → '', −1 → '−'
+function coef(num,den=1,first=false){if(num===0)return null;const neg=num<0;const a=Math.abs(num);
+  let body=(a===den)?'':Q(a,den);return (neg?(first?'−':'− '):(first?'':'+ '))+body}
+// k·a + t·b as HTML, with exact rationals given as [num,den]
+function combo(terms){let out=[];terms.forEach(([n,d,vec])=>{const c=coef(n,d,!out.length);if(c!==null)out.push(c+vec)});return out.length?out.join(' '):V('0')}
+
+/* Path widget: a figure with base vectors; choosing a target shows a path along known segments */
+function PathW(id,{pts,poly,base,targets,box,extraDots=[],h=330}){
+  const w=document.getElementById(id),st=w.querySelector('.status'),tb=w.querySelector('.targets');let B,ti=-1;
+  function renderT(){tb.innerHTML=targets.map((t,i)=>`<button class="b ${i===ti?'on':''}" data-t="${i}">${V(t.n)}</button>`).join('')}
+  tb.addEventListener('click',e=>{const bt=e.target.closest('[data-t]');if(!bt)return;ti=+bt.dataset.t;renderT();draw()});
+  const cen=()=>{const ps=poly.map(n=>pts[n]);return [ps.reduce((a,p)=>a+p[0],0)/ps.length,ps.reduce((a,p)=>a+p[1],0)/ps.length]};
+  function draw(){
+    B.clear();
+    el('polygon',{points:poly.map(n=>B.P(pts[n]).join(',')).join(' '),fill:'rgba(108,99,255,.05)',stroke:'#9aa7bd','stroke-width':2},B.dl);
+    if(ti<0)base.forEach(([p,q,lb,c,off])=>{B.arrow(pts[p],pts[q],c,4.5);B.midLabel(pts[p],pts[q],lb,{col:c,size:19,vec:true},off||18)});
+    else{const t=targets[ti];
+      t.path.forEach(([p,q,lb,c,off])=>{B.arrow(pts[p],pts[q],c,4,{dash:'9 6'});B.midLabel(pts[p],pts[q],lb,{col:c,size:16},off||18)});
+      B.arrow(pts[t.n[0]],pts[t.n.slice(1)],COL.eq,5.5)}
+    const C=cen();
+    poly.forEach(n=>{B.dot(pts[n]);lab(B,pts[n],n,C,18,20)});
+    extraDots.forEach(([n,off])=>{B.dot(pts[n],COL.navy,5);const p=B.P(pts[n]);B.text(p[0]+off[0],p[1]+off[1],n,{size:19})});
+    st.innerHTML=ti<0?'בחרו וקטור. הוא יופיע בירוק, והדרך לאורך הקטעים — במקווקו.':targets[ti].txt;
+  }
+  function build(slot){const W=slot.clientWidth;const svg=mkSvg(slot,Math.min(h,W*.72));B=new Board(svg,{...box,grid:false});draw()}
+  renderT();
+  return {build};
+}
+
+/* Stepper widget: a figure that develops step by step, with the written step under it */
+function Stepper(id,{box,steps,draw,h=320}){
+  const w=document.getElementById(id),st=w.querySelector('.status'),list=w.querySelector('.steplist');let B,k=0,all=false;
+  const nb=w.querySelector('[data-a=next]'),pb=w.querySelector('[data-a=prev]'),rb=w.querySelector('[data-a=reset]');
+  // "show all steps" toggle (by default only the current step is shown, in place of the previous one)
+  const ab=document.createElement('button');ab.className='b';ab.dataset.a='all';ab.textContent='📜 כל השלבים';rb.after(ab);
+  function render(){B.clear();draw(B,k);
+    const one=(s,i)=>`<div class="stp ${i===k?'cur':''}"><b>${i+1}</b><div>${s}</div></div>`;
+    list.innerHTML=all?steps.map(one).join(''):one(steps[k],k);
+    nb.disabled=k>=steps.length-1;pb.disabled=k<=0;st.textContent=`שלב ${k+1} מתוך ${steps.length}`;
+    ab.textContent=all?'רק השלב הנוכחי':'📜 כל השלבים';ab.classList.toggle('on',all)}
+  nb.onclick=()=>{if(k<steps.length-1){k++;render()}};pb.onclick=()=>{if(k>0){k--;render()}};rb.onclick=()=>{k=0;render()};
+  ab.onclick=()=>{all=!all;render()};
+  function build(slot){const W=slot.clientWidth;const svg=mkSvg(slot,Math.min(h,W*.72));B=new Board(svg,{...box,grid:false});render()}
+  return {build};
+}
+
+/* confetti burst from an element (success feedback) */
+function confetti(fromEl,n=70){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const r=fromEl.getBoundingClientRect(),x0=r.left+r.width/2,y0=r.top+r.height*.4;
+  const cols=['#6C63FF','#FF6B6B','#FFB547','#16935a','#2f5bea','#d6336c','#FFD43B'];
+  for(let i=0;i<n;i++){const p=document.createElement('span');const s=6+Math.random()*6;
+    p.style.cssText=`position:fixed;left:${x0}px;top:${y0}px;width:${s}px;height:${s*.6}px;background:${cols[i%cols.length]};border-radius:2px;pointer-events:none;z-index:9999`;
+    document.body.appendChild(p);const a=Math.random()*Math.PI*2,v=120+Math.random()*220,dx=Math.cos(a)*v,dy=Math.sin(a)*v-160;
+    p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${dx}px,${dy+260}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:1100+Math.random()*600,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>p.remove()}
+}
+// numbered equations, each on its own line: EQS('x + 1 = 3','y − 3 = 7')
+const EQS=(...l)=>'<span class="eqs">'+l.map((x,i)=>`<span>${i+1}) <span class="m">${x}</span></span>`).join('')+'</span>';
+
+/* ================= lesson 5 widgets ================= */
+const av=`<span class="v c-vec">a</span>`,bv=`<span class="v c-vec2">b</span>`;
+const SS=(...p)=>M(p.join(' '));
+const ML=t=>`<div class="mline">${M(t)}</div>`;
+const RT=t=>`<div class="mline"><span class="ratio">${t}</span></div>`;
+const vv=(t,c)=>`<span class="v ${c||''}">${t}</span>`;
+// figure helpers (also used by the practice)
+const vecsOn=list=>B=>list.forEach(([p,q,lb,c,off])=>{B.arrow(p,q,c,4.2);B.midLabel(p,q,lb,{col:c,size:18,vec:true},off||18)});
+const askV=(p,q,off=16,lb='?')=>B=>{B.arrow(p,q,COL.eq,4,{dash:'9 6'});if(lb)B.midLabel(p,q,lb,{col:COL.eq,size:19},off)};
+const pathOn=(steps,res)=>B=>{steps.forEach(([p,q,c,lb,off])=>{B.arrow(p,q,c,4.5);if(lb)B.midLabel(p,q,lb,{col:c,size:15,vec:lb.length===1},off||16)});
+  if(res){B.arrow(res[0],res[1],COL.eq,5);if(res[2])B.midLabel(res[0],res[1],res[2],{col:COL.eq,size:15,vec:res[2].length<=3},res[3]||-16)}};
+const polyBg=(B,pts)=>el('polygon',{points:pts.map(p=>B.P(p).join(',')).join(' '),fill:'rgba(108,99,255,.05)',stroke:'#9aa7bd','stroke-width':2},B.dl);
+const labsAt=(B,list)=>list.forEach(([n,p,o,c])=>{B.dot(p,c||COL.navy,c?6:4.5);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:19,col:c||COL.navy})});
+
+
+/* ---------- W2: parallelogram, AE ∩ BD ---------- */
+const PA=[0,0],PB=[6,0],PC=[8,4],PD=[2,4];
+const W2=(()=>{
+  const E=[7,2],K=lerp(PA,E,2/3);
+  const steps=[
+    `<b>בסיס:</b>${ML(vv('AB')+' = '+av)}${ML(vv('AD')+' = '+bv)}${av} ו־ ${bv} לא באותו כיוון וגם לא בכיוונים מנוגדים — הם אינם תלויים.`,
+    `<b>דרך ראשונה — לאורך ${M('AE')}:</b> ${M('K')} על ${M('AE')}, ולכן:${ML(vv('AK','c-eq')+' = λ'+vv('AE'))}בונים את ${vv('AE')} חץ אחרי חץ:${ML(vv('AE')+' = '+vv('AB','c-vec')+' + '+vv('BE','c-vec2')+' = '+av+' + ½'+bv)}${ML(vv('AK','c-eq')+' = λ'+av+' + ½λ'+bv)}`,
+    `<b>דרך שנייה — דרך ${M('B')}, לאורך ${M('BD')}:</b> ${M('K')} על ${M('BD')}, ולכן:${ML(vv('BK','c-dir')+' = μ'+vv('BD'))}${ML(vv('AK','c-eq')+' = '+vv('AB','c-vec')+' + '+vv('BK','c-dir'))}${ML(vv('AK','c-eq')+' = '+av+' + μ('+bv+' − '+av+')')}${ML(vv('AK','c-eq')+' = (1 − μ)'+av+' + μ'+bv)}`,
+    `<b>משווים מקדמים</b> של ${av} ושל ${bv}:${'<div class="mline">'+EQS('λ = 1 − μ','½λ = μ')+'</div>'}`,
+    `<b>פותרים:</b> מציבים את משוואה 2 במשוואה 1:${ML('λ = 1 − ½λ')}${ML('λ = ⅔')}${ML('μ = ⅓')}`,
+    `<b>מתרגמים ליחסים:</b>${ML(vv('AK')+' = ⅔'+vv('AE'))}${RT('AK : KE = 2 : 1')}${ML(vv('BK')+' = ⅓'+vv('BD'))}${RT('BK : KD = 1 : 2')}`,
+  ];
+  function draw(B,k){
+    polyBg(B,[PA,PB,PC,PD]);
+    if(k<=0||k>=3){B.arrow(PA,PB,COL.vec,4);B.arrow(PA,PD,COL.vec2,4);B.midLabel(PA,PB,'a',{col:COL.vec,size:18,vec:true},18);B.midLabel(PA,PD,'b',{col:COL.vec2,size:18,vec:true},-18)}
+    if(k>=1)B.seg(PA,E,'#9aa7bd',2,'7 5');
+    if(k>=2)B.seg(PB,PD,'#9aa7bd',2,'7 5');
+    if(k===1){pathOn([[PA,PB,COL.vec,'a',18],[PB,E,COL.vec2,'½b',16]])(B);B.arrow(PA,K,COL.eq,5);B.midLabel(PA,K,'λAE',{col:COL.eq,size:15},-16)}
+    if(k===2){B.arrow(PA,PB,COL.vec,4.5);B.midLabel(PA,PB,'a',{col:COL.vec,size:18,vec:true},18);B.arrow(PB,K,COL.dir,4.5);B.midLabel(PB,K,'μBD',{col:COL.dir,size:15},16);B.arrow(PA,K,COL.eq,3,{dash:'7 5'})}
+    if(k>=5){B.seg(PA,K,COL.eq,5);B.seg(K,E,'#7fd1a8',5);B.seg(PB,K,COL.dir,5);B.seg(K,PD,'#c3a6f5',5);
+      B.midLabel(PA,K,'2',{col:COL.eq,size:16},-14);B.midLabel(K,E,'1',{col:COL.eq,size:16},-14);B.midLabel(PB,K,'1',{col:COL.dir,size:16},-14);B.midLabel(K,PD,'2',{col:COL.dir,size:16},-14)}
+    const cen=[4,2];[['A',PA],['B',PB],['C',PC],['D',PD]].forEach(([n,p])=>{B.dot(p);lab(B,p,n,cen,18,20)});
+    B.dot(E,COL.navy,5);B.text(B.X(E[0])+18,B.Y(E[1]),'E',{size:19});
+    if(k>=1){B.dot(K,'#FF6B6B',6);B.text(B.X(K[0]),B.Y(K[1])+22,'K',{size:19,col:'#c92a2a'})}
+  }
+  return Stepper('w2',{box:{x0:-.8,x1:9.2,y0:-1,y1:5},steps,draw,h:300});
+})();
+
+/* ---------- W3: medians ---------- */
+const TA=[2,5],TB=[0,0],TC=[8,1];
+const W3=(()=>{
+  const Mm=lerp(TB,TC,.5),N=lerp(TA,TC,.5),G=lerp(TA,Mm,2/3),L=lerp(TA,TB,.5);
+  const steps=[
+    `<b>בסיס:</b>${ML(vv('AB')+' = '+av)}${ML(vv('AC')+' = '+bv)}`,
+    `<b>דרך ראשונה — לאורך התיכון ${M('AM')}:</b><br>לפי נוסחת התיכון (שיעור 3):${ML(vv('AM')+' = ½'+av+' + ½'+bv)}${M('G')} על ${M('AM')}, ולכן:${ML(vv('AG','c-eq')+' = λ'+vv('AM')+' = ½λ'+av+' + ½λ'+bv)}`,
+    `<b>דרך שנייה — דרך ${M('B')}, לאורך התיכון ${M('BN')}:</b>${ML(vv('BN')+' = '+vv('BA')+' + '+vv('AN')+' = −'+av+' + ½'+bv)}${ML(vv('AG','c-eq')+' = '+vv('AB','c-vec')+' + μ'+vv('BN','c-dir'))}${ML(vv('AG','c-eq')+' = (1 − μ)'+av+' + ½μ'+bv)}`,
+    `<b>משווים מקדמים</b> של ${av} ושל ${bv}:<div class="mline">${EQS('½λ = 1 − μ','½λ = ½μ')}</div>ממשוואה 2: ${M('λ = μ')}.`,
+    `<b>פותרים:</b> מציבים ${M('μ = λ')} במשוואה 1:${ML('½λ = 1 − λ')}${ML('λ = μ = ⅔')}`,
+    `<b>מסקנה:</b>${RT('AG : GM = 2 : 1')}${RT('BG : GN = 2 : 1')}∎ אותו חישוב עם כל זוג תיכונים נותן <b>אותה נקודה</b> — לכן גם התיכון השלישי עובר דרך ${M('G')}.`,
+  ];
+  function draw(B,k){
+    polyBg(B,[TA,TB,TC]);
+    if(k===0||k>=3){B.arrow(TA,TB,COL.vec,4);B.arrow(TA,TC,COL.vec2,4);B.midLabel(TA,TB,'a',{col:COL.vec,size:18,vec:true},18);B.midLabel(TA,TC,'b',{col:COL.vec2,size:18,vec:true},-18)}
+    if(k>=1)B.seg(TA,Mm,'#9aa7bd',2,'7 5');
+    if(k>=2)B.seg(TB,N,'#9aa7bd',2,'7 5');
+    if(k===1){B.arrow(TA,G,COL.eq,5);B.midLabel(TA,G,'λAM',{col:COL.eq,size:15},16)}
+    if(k===2){B.arrow(TA,TB,COL.vec,4.5);B.midLabel(TA,TB,'a',{col:COL.vec,size:18,vec:true},18);B.arrow(TB,G,COL.dir,4.5);B.midLabel(TB,G,'μBN',{col:COL.dir,size:15},16);B.arrow(TA,G,COL.eq,3,{dash:'7 5'})}
+    if(k>=5){B.seg(TA,Mm,COL.eq,3);B.seg(TB,N,COL.dir,3);B.seg(TC,L,'#9aa7bd',2,'4 5')}
+    const cen=[(TA[0]+TB[0]+TC[0])/3,(TA[1]+TB[1]+TC[1])/3];[['A',TA],['B',TB],['C',TC]].forEach(([n,p])=>{B.dot(p);lab(B,p,n,cen,18,20)});
+    B.dot(Mm,COL.navy,5);B.text(B.X(Mm[0]),B.Y(Mm[1])+20,'M',{size:18});B.dot(N,COL.navy,5);B.text(B.X(N[0])+16,B.Y(N[1])-8,'N',{size:18});
+    if(k>=1){B.dot(G,'#FF6B6B',6);B.text(B.X(G[0])-18,B.Y(G[1])-6,'G',{size:19,col:'#c92a2a'})}
+  }
+  return Stepper('w3',{box:{x0:-.8,x1:9,y0:-.9,y1:5.8},steps,draw,h:300});
+})();
+
+/* ---------- W5: diagonals of a parallelogram ---------- */
+const W5=(()=>{
+  const K=[4,2];
+  const steps=[
+    `<b>בסיס:</b>${ML(vv('AB')+' = '+av)}${ML(vv('AD')+' = '+bv)}`,
+    `<b>דרך ראשונה — לאורך ${M('AC')}:</b>${ML(vv('AC')+' = '+vv('AB','c-vec')+' + '+vv('BC','c-vec2')+' = '+av+' + '+bv)}${M('K')} על ${M('AC')}, ולכן:${ML(vv('AK','c-eq')+' = λ'+vv('AC')+' = λ'+av+' + λ'+bv)}`,
+    `<b>דרך שנייה — דרך ${M('B')}, לאורך ${M('BD')}:</b>${ML(vv('AK','c-eq')+' = '+vv('AB','c-vec')+' + μ'+vv('BD','c-dir'))}${ML(vv('AK','c-eq')+' = '+av+' + μ('+bv+' − '+av+')')}${ML(vv('AK','c-eq')+' = (1 − μ)'+av+' + μ'+bv)}`,
+    `<b>משווים מקדמים</b> של ${av} ושל ${bv}:<div class="mline">${EQS('λ = 1 − μ','λ = μ')}</div>`,
+    `<b>פותרים:</b>${ML('λ = 1 − λ')}${ML('λ = μ = ½')}${M('K')} היא אמצע שני האלכסונים — הם חוצים זה את זה. ∎`];
+  function draw(B,k){
+    polyBg(B,[PA,PB,PC,PD]);
+    if(k===0||k>=3){B.arrow(PA,PB,COL.vec,4);B.arrow(PA,PD,COL.vec2,4);B.midLabel(PA,PB,'a',{col:COL.vec,size:18,vec:true},18);B.midLabel(PA,PD,'b',{col:COL.vec2,size:18,vec:true},-18)}
+    B.seg(PA,PC,'#9aa7bd',2,'7 5');B.seg(PB,PD,'#9aa7bd',2,'7 5');
+    if(k===1){pathOn([[PA,PB,COL.vec,'a',18],[PB,PC,COL.vec2,'b',16]])(B);B.arrow(PA,K,COL.eq,5);B.midLabel(PA,K,'λAC',{col:COL.eq,size:15},-16)}
+    if(k===2){B.arrow(PA,PB,COL.vec,4.5);B.midLabel(PA,PB,'a',{col:COL.vec,size:18,vec:true},18);B.arrow(PB,K,COL.dir,4.5);B.midLabel(PB,K,'μBD',{col:COL.dir,size:15},16);B.arrow(PA,K,COL.eq,3,{dash:'7 5'})}
+    if(k>=4){B.seg(PA,K,COL.eq,5);B.seg(K,PC,COL.eq,5);B.seg(PB,K,COL.dir,5);B.seg(K,PD,COL.dir,5);
+      [[PA,K],[K,PC],[PB,K],[K,PD]].forEach(([p,q])=>{const [x,y]=B.P(lerp(p,q,.5));el('circle',{cx:x,cy:y,r:4,fill:'#fff',stroke:COL.navy,'stroke-width':2},B.dl)})}
+    const cen=[4,2];[['A',PA],['B',PB],['C',PC],['D',PD]].forEach(([n,p])=>{B.dot(p);lab(B,p,n,cen,18,20)});
+    B.dot(K,'#FF6B6B',6);B.text(B.X(K[0]),B.Y(K[1])+22,'K',{size:19,col:'#c92a2a'});
+  }
+  return Stepper('w5',{box:{x0:-.8,x1:9.2,y0:-1,y1:5},steps,draw,h:300});
+})();
+
+/* ---------- W7: diagonals of a trapezoid ---------- */
+const ZA=[0,0],ZB=[8,0],ZC=[6,3.5],ZD=[2,3.5];
+const W7=(()=>{
+  const K=lerp(ZA,ZC,2/3);
+  const steps=[
+    `<b>בסיס:</b>${ML(vv('AB')+' = '+av)}${ML(vv('AD')+' = '+bv)}ונתון:${ML(vv('DC')+' = ½'+av)}`,
+    `<b>דרך ראשונה — לאורך ${M('AC')}:</b>${ML(vv('AC')+' = '+vv('AD','c-vec2')+' + '+vv('DC','c-vec')+' = '+bv+' + ½'+av)}${M('K')} על ${M('AC')}, ולכן:${ML(vv('AK','c-eq')+' = λ'+vv('AC')+' = ½λ'+av+' + λ'+bv)}`,
+    `<b>דרך שנייה — דרך ${M('B')}, לאורך ${M('BD')}:</b>${ML(vv('AK','c-eq')+' = '+vv('AB','c-vec')+' + μ'+vv('BD','c-dir'))}${ML(vv('AK','c-eq')+' = '+av+' + μ('+bv+' − '+av+')')}${ML(vv('AK','c-eq')+' = (1 − μ)'+av+' + μ'+bv)}`,
+    `<b>משווים מקדמים</b> של ${av} ושל ${bv}:<div class="mline">${EQS('½λ = 1 − μ','λ = μ')}</div>`,
+    `<b>פותרים:</b> מציבים ${M('μ = λ')} במשוואה 1:${ML('½λ = 1 − λ')}${ML('λ = ⅔')}לכן:${RT('AK : KC = 2 : 1')}בדיוק כמו היחס בין הבסיסים!`];
+  function draw(B,k){
+    polyBg(B,[ZA,ZB,ZC,ZD]);
+    if(k===0||k>=3){B.arrow(ZA,ZB,COL.vec,4);B.arrow(ZA,ZD,COL.vec2,4);B.midLabel(ZA,ZB,'a',{col:COL.vec,size:18,vec:true},18);B.midLabel(ZA,ZD,'b',{col:COL.vec2,size:18,vec:true},-18)}
+    if(k===0){B.arrow(ZD,ZC,COL.vec,3,{dash:'7 5'});B.midLabel(ZD,ZC,'½a',{col:COL.vec,size:15},-16)}
+    B.seg(ZA,ZC,'#9aa7bd',2,'7 5');B.seg(ZB,ZD,'#9aa7bd',2,'7 5');
+    if(k===1){pathOn([[ZA,ZD,COL.vec2,'b',-16],[ZD,ZC,COL.vec,'½a',16]])(B);B.arrow(ZA,K,COL.eq,5);B.midLabel(ZA,K,'λAC',{col:COL.eq,size:15},16)}
+    if(k===2){B.arrow(ZA,ZB,COL.vec,4.5);B.midLabel(ZA,ZB,'a',{col:COL.vec,size:18,vec:true},18);B.arrow(ZB,K,COL.dir,4.5);B.midLabel(ZB,K,'μBD',{col:COL.dir,size:15},16);B.arrow(ZA,K,COL.eq,3,{dash:'7 5'})}
+    if(k>=4){B.seg(ZA,K,COL.eq,5);B.seg(K,ZC,'#7fd1a8',5);B.midLabel(ZA,K,'2',{col:COL.eq,size:16},16);B.midLabel(K,ZC,'1',{col:COL.eq,size:16},16)}
+    const cen=[4,1.75];[['A',ZA],['B',ZB],['C',ZC],['D',ZD]].forEach(([n,p])=>{B.dot(p);lab(B,p,n,cen,18,20)});
+    B.dot(K,'#FF6B6B',6);B.text(B.X(K[0]),B.Y(K[1])-18,'K',{size:19,col:'#c92a2a'});
+  }
+  return Stepper('w7',{box:{x0:-.8,x1:8.8,y0:-1,y1:4.9},steps,draw,h:280});
+})();
+const WIDGETS={w2:W2,w3:W3,w5:W5,w7:W7};
+
+// static figures
+(()=>{
+  const fig=(id,pts,extra,h=210)=>{document.getElementById(id).appendChild(figPoly(pts,{h,extra}))};
+  // two ways to K (the recipe)
+  fig('l5recipe',[['A',PA],['B',PB],['C',PC],['D',PD]],[B=>{const E=[7,2],K=lerp(PA,E,2/3);B.seg(PA,E,'#9aa7bd',2,'7 5');B.seg(PB,PD,'#9aa7bd',2,'7 5');
+    B.arrow(PA,K,COL.eq,5);B.midLabel(PA,K,'λAE',{col:COL.eq,size:15},-16);B.arrow(PA,PB,COL.vec,4.5);B.midLabel(PA,PB,'a',{col:COL.vec,size:18,vec:true},18);
+    B.arrow(PB,K,COL.dir,4.5);B.midLabel(PB,K,'μBD',{col:COL.dir,size:15},16);labsAt(B,[['E',E,[18,0]],['K',K,[0,22],'#c92a2a']])}]);
+  // P on the line AB, seen from O
+  {const f=document.getElementById('l4line');const svg=el('svg',{viewBox:'0 0 420 220',style:'max-width:460px;width:100%;display:block;margin:auto'});
+   const B=new Board(svg,{x0:-.8,x1:10,y0:-1.4,y1:5,grid:false});const O=[0,0],A=[2,4],Bq=[9,2],P=lerp(A,Bq,2/3);
+   B.seg(vsum(A,vmul(-.3,vdif(Bq,A))),vsum(A,vmul(1.25,vdif(Bq,A))),'#9aa7bd',2);
+   B.arrow(O,A,COL.vec,3.5);B.arrow(O,Bq,COL.vec2,3.5);B.arrow(O,P,COL.eq,4.5);B.midLabel(O,A,'OA',{col:COL.vec,size:16,vec:true},16);B.midLabel(O,Bq,'OB',{col:COL.vec2,size:16,vec:true},16);B.midLabel(O,P,'OP',{col:COL.eq,size:16,vec:true},-16);
+   [['O',O,[-12,12]],['A',A,[-6,-18]],['B',Bq,[12,-16]],['P',P,[4,-20]]].forEach(([n,p,o])=>{B.dot(p);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:19})});
+   f.appendChild(svg)}
+  // the problems, before the solutions (no answers in the figure)
+  fig('l5q1',[['A',PA],['B',PB],['C',PC],['D',PD]],[B=>{const E=[7,2],K=lerp(PA,E,2/3);B.seg(PA,E,COL.navy,2.5);B.seg(PB,PD,COL.navy,2.5);labsAt(B,[['E',E,[18,0]],['K',K,[0,22],'#c92a2a']])}]);
+  fig('l5q2',[['A',TA],['B',TB],['C',TC]],[B=>{const Mm=lerp(TB,TC,.5),N=lerp(TA,TC,.5),G=lerp(TA,Mm,2/3);B.seg(TA,Mm,COL.navy,2.5);B.seg(TB,N,COL.navy,2.5);
+    [lerp(TB,Mm,.5),lerp(Mm,TC,.5)].forEach(p=>{const [x,y]=B.P(p);el('line',{x1:x-2,y1:y-7,x2:x+2,y2:y+7,stroke:COL.navy,'stroke-width':2},B.dl)});
+    [lerp(TA,N,.5),lerp(N,TC,.5)].forEach(p=>{const [x,y]=B.P(p);el('circle',{cx:x,cy:y,r:3.5,fill:'none',stroke:COL.navy,'stroke-width':2},B.dl)});
+    labsAt(B,[['M',Mm,[0,20]],['N',N,[16,-8]],['G',G,[-18,-6],'#c92a2a']])}]);
+  fig('l5q4',[['A',PA],['B',PB],['C',PC],['D',PD]],[B=>{B.seg(PA,PC,COL.navy,2.5);B.seg(PB,PD,COL.navy,2.5);labsAt(B,[['K',[4,2],[0,22],'#c92a2a']])}]);
+  fig('l5q5',[['A',TA],['B',TB],['C',TC]],[B=>{const m=lerp(TA,TB,.5),n=lerp(TA,TC,.5);B.seg(m,n,COL.navy,2.5);labsAt(B,[['M',m,[-18,0]],['N',n,[16,-8]]])}]);
+  fig('l5q6',[['A',ZA],['B',ZB],['C',ZC],['D',ZD]],[B=>{const K=lerp(ZA,ZC,2/3);B.seg(ZA,ZC,COL.navy,2.5);B.seg(ZB,ZD,COL.navy,2.5);labsAt(B,[['K',K,[0,-18],'#c92a2a']])}],190);
+  // midsegment
+  fig('l5mid',[['A',TA],['B',TB],['C',TC]],[B=>{const m=lerp(TA,TB,.5),n=lerp(TA,TC,.5);
+    B.arrow(TA,TB,COL.vec,3.5);B.arrow(TA,TC,COL.vec2,3.5);B.midLabel(TA,m,'½AB',{col:COL.vec,size:14},-20);B.midLabel(TA,n,'½AC',{col:COL.vec2,size:14},16);
+    B.arrow(TB,TC,'#9aa7bd',2.5);B.arrow(m,n,COL.eq,4.5);B.midLabel(m,n,'MN',{col:COL.eq,size:16,vec:true},-14);
+    labsAt(B,[['M',m,[-18,0]],['N',n,[16,-8]]])}]);
+})();
+
+// סדר התשובות מעורבב לכל תלמיד
+const shuffled=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ================= screen checks ================= */
+const S=(...p)=>M(p.join(' '));
+const a_=V('a'),b_=V('b');
+const R=(m,n)=>`<span class="ratio">${m} : ${n}</span>`;
+// a segment A—B with its equal parts and a point P
+const segF=(m,n,extra=[])=>figPoly([['A',[0,0]],['B',[10,0]]],{h:90,pad:1.2,close:false,extra:[B=>{B.seg([0,0],[10,0],'#9aa7bd',3);
+  for(let i=1;i<m+n;i++){const [x,y]=B.P([10*i/(m+n),0]);el('line',{x1:x,y1:y-6,x2:x,y2:y+6,stroke:'#9aa7bd','stroke-width':2},B.dl)}
+  const P=[10*m/(m+n),0];B.dot(P,'#c92a2a',6);B.text(B.X(P[0]),B.Y(0)-18,'P',{size:19,col:'#c92a2a'})},...extra]});
+const OABfig=(t,ask=true)=>{const O=[4,-3.2],A=[0,1.5],Bq=[9,1.5],P=lerp(A,Bq,t);return figPoly([['O',O],['A',A],['B',Bq]],{h:200,close:false,extra:[B=>B.seg(A,Bq,'#9aa7bd',2),
+  vecsOn([[O,A,'OA',COL.vec,-18],[O,Bq,'OB',COL.vec2,18]]),...(ask?[askV(O,P,-14)]:[]),B=>labsAt(B,[['P',P,[0,-18],'#c92a2a']])]})};
+const parF=(extra=[])=>figPoly([['A',PA],['B',PB],['C',PC],['D',PD]],{h:200,extra});
+const triF=(extra=[])=>figPoly([['A',TA],['B',TB],['C',TC]],{h:210,extra});
+const trapF=(pts,extra=[])=>figPoly(pts,{h:190,extra});
+const pt=(p,n,o,c)=>B=>labsAt(B,[[n,p,o,c]]);
+const sg=(p,q)=>B=>B.seg(p,q,'#9aa7bd',2,'6 5');
+const baseP=vecsOn([[PA,PB,'a',COL.vec,18],[PA,PD,'b',COL.vec2,-18]]);
+const baseT=vecsOn([[TA,TB,'a',COL.vec,18],[TA,TC,'b',COL.vec2,-18]]);
+const medF=(extra=[])=>triF([sg(TA,lerp(TB,TC,.5)),sg(TB,lerp(TA,TC,.5)),pt(lerp(TB,TC,.5),'M',[0,20]),pt(lerp(TA,TC,.5),'N',[16,-8]),...extra]);
+
+const CHECKS={
+  0:{q:`נתון:${ML(V('OP')+' = ¼'+V('OA')+' + ¾'+V('OB'))}מה נכון?`,o:[`${M('P')} על הקטע ${M('AB')}, ו־ <span class="ratio">AP : PB = 3 : 1</span>`,`${M('P')} על הקטע ${M('AB')}, ו־ <span class="ratio">AP : PB = 1 : 3</span>`,`${M('P')} לא על הישר ${M('AB')}`],a:0,ok:`נכון! סכום המקדמים 1, ו־ ${M('β = ¾')}:${ML(V('AP')+' = ¾'+V('AB'))}${M('P')} קרובה ל־ ${M('B')}.`},
+  1:{q:'בשלב "משווים מקדמים" — למה מותר להשוות?',o:[`כי ${a_} ו־ ${b_} אינם תלויים (לא באותו כיוון וגם לא בכיוונים מנוגדים)`,`כי ${M('λ = μ')}`,`כי ${M('K')} נמצאת על שני הקטעים`],a:0,ok:'נכון! זו יחידות ההצגה: אם הם אינם תלויים, לכל וקטור יש רק דרך אחת להיכתב.'},
+  2:{fig:()=>medF([pt(lerp(TA,lerp(TB,TC,.5),2/3),'G',[-18,-6],'#c92a2a')]),q:'נקודת החיתוך של התיכונים מחלקת כל תיכון, מהקודקוד, ביחס:',o:[R(2,1),R(1,2),R(1,1),R(3,1)],a:0,ok:'נכון! שני שלישים מהתיכון — מהקודקוד ועד נקודת החיתוך.'},
+  3:{q:'מה השלב הראשון בפתרון שאלת יחסים?',o:['בוחרים שני וקטורים שאינם תלויים, מאותה נקודה (בסיס)','משווים מקדמים','מוצאים את λ'],a:0,ok:'נכון! בלי בסיס אין במה להביע את הווקטורים.'},
+  4:{fig:()=>parF([sg(PA,PC),sg(PB,PD),askV(PA,[4,2],-14),pt([4,2],'K',[0,22],'#c92a2a')]),q:`במקבילית ${M('ABCD')} האלכסונים נחתכים ב־ ${M('K')}.<br>מהו ${V('AK')}?`,o:[S('½'+V('AC')),S(Q(1,3)+V('AC')),S(Q(2,3)+V('AC')),V('AC')],a:0,ok:'נכון! האלכסונים חוצים זה את זה.'},
+  5:{fig:()=>triF([askV(lerp(TA,TB,.5),lerp(TA,TC,.5),-14),pt(lerp(TA,TB,.5),'M',[-18,0]),pt(lerp(TA,TC,.5),'N',[16,-8])]),q:`במשולש ${M('ABC')}: ${M('M')} אמצע ${M('AB')}, ${M('N')} אמצע ${M('AC')}.<br>מהו ${V('MN')}?`,o:[S('½'+V('BC')),S('½'+V('CB')),S('2'+V('BC')),V('BC')],a:0,ok:`נכון!${ML(V('MN')+' = ½'+V('AC')+' − ½'+V('AB')+' = ½'+V('BC'))}`},
+  6:{fig:()=>trapF([['A',[0,0]],['B',[9,0]],['C',[6,3]],['D',[3,3]]],[sg([0,0],[6,3]),sg([9,0],[3,3]),pt([4.5,2.25],'K',[0,-18],'#c92a2a')]),q:`בטרפז ${M('ABCD')} (${M('AB ∥ DC')}) נתון:${ML(V('DC')+' = '+Q(1,3)+V('AB'))}האלכסונים נחתכים ב־ ${M('K')}.<br>מהו היחס <span class="ratio">AK : KC</span>?`,o:[R(3,1),R(1,3),R(2,1),R(1,1)],a:0,ok:'נכון! היחס בין הבסיסים הוא 3 : 1.'},
+};
+
+/* ================= practice (lesson 5) ================= */
+const BASIC=[
+  {t:'mc',fig:()=>OABfig(.5,false),given:`נתון:${ML(V('OP')+' = ½'+V('OA')+' + ½'+V('OB'))}`,ask:`מהי הנקודה ${M('P')}?`,opts:[`אמצע הקטע ${M('AB')}`,M('O'),`נקודה שאינה על הישר ${M('AB')}`,M('A')],a:0,exp:'זו נוסחת האמצע משיעור 3.'},
+  {t:'tf',given:`נתון:${ML(V('OP')+' = 2'+V('OA')+' − '+V('OB'))}הטענה:<br>${M('P')} נמצאת על הישר ${M('AB')}.`,ask:'',a:true,exp:`<br>סכום המקדמים:${ML('2 + (−1) = 1')}כאן ${M('β = −1')}, ולכן ${M('P')} נמצאת מעבר ל־ ${M('A')}.`},
+  {t:'mc',fig:()=>OABfig(1/3),given:`הנקודה ${M('P')} על הקטע ${M('AB')}, ומתקיים:${RT('AP : PB = 1 : 2')}`,ask:`מהו ${V('OP')}?`,opts:[S(Q(2,3)+V('OA'),'+',Q(1,3)+V('OB')),S(Q(1,3)+V('OA'),'+',Q(2,3)+V('OB')),S('½'+V('OA'),'+','½'+V('OB')),S(V('OA'),'+',Q(1,3)+V('OB'))],a:0,
+    exp:`<br>${M('P')} קרובה ל־ ${M('A')}, ולכן המקדם הגדול שייך ל־ ${V('OA')}.`},
+  {t:'tf',fig:()=>OABfig(3/5,false),given:`נתון:${ML(V('OP')+' = '+Q(2,5)+V('OA')+' + '+Q(3,5)+V('OB'))}הטענה:${RT('AP : PB = 3 : 2')}`,ask:'',a:true,exp:`<br>${ML(V('AP')+' = '+Q(3,5)+V('AB'))}המקדם של ${V('OB')} הוא החלק שהלכנו מ־ ${M('A')}.`},
+  {t:'num',given:`מתוך השוואת מקדמים התקבלו המשוואות:<div class="mline">${EQS('λ = 1 − μ','λ = 2μ')}</div>`,ask:`מהו ${M('μ')}? (אפשר לכתוב שבר.)`,a:1/3,exp:`<br>מציבים את משוואה 2 במשוואה 1:${ML('2μ = 1 − μ')}${ML('μ = 1/3')}`},
+  {t:'tf',fig:()=>medF([pt(lerp(TA,lerp(TB,TC,.5),2/3),'G',[-18,-6],'#c92a2a')]),given:'הטענה:<br>נקודת החיתוך של התיכונים במשולש מחלקת כל תיכון, מהקודקוד, ביחס '+R(2,1)+'.',ask:'',a:true,exp:'זה המשפט שהוכחנו במסך 3.'},
+  {t:'mc',fig:()=>medF([baseT,askV(TA,lerp(TA,lerp(TB,TC,.5),2/3),-14),pt(lerp(TA,lerp(TB,TC,.5),2/3),'G',[-18,-6],'#c92a2a')]),given:`במשולש ${M('ABC')}: ${S(V('AB'),'=',a_)}, ${S(V('AC'),'=',b_)}.<br>הנקודה ${M('G')} היא נקודת החיתוך של התיכונים.`,ask:`מהו ${V('AG')}?`,
+    opts:[S(Q(1,3)+a_,'+',Q(1,3)+b_),S('½'+a_,'+','½'+b_),S(Q(2,3)+a_,'+',Q(2,3)+b_),S(Q(1,3)+a_,'+',Q(2,3)+b_)],a:0,exp:`${ML(V('AG')+' = '+Q(2,3)+V('AM'))}${ML(V('AG')+' = '+Q(2,3)+'(½'+a_+' + ½'+b_+')')}${ML(V('AG')+' = '+Q(1,3)+a_+' + '+Q(1,3)+b_)}`},
+  {t:'tf',fig:()=>parF([sg(PA,PC),sg(PB,PD),pt([4,2],'K',[0,22],'#c92a2a')]),given:'הטענה:<br>בכל מקבילית, האלכסונים חוצים זה את זה.',ask:'',a:true,exp:'הוכחנו את זה במסך 5, עבור מקבילית כלשהי.'},
+  {t:'mc',fig:()=>triF([sg(lerp(TA,TB,.5),lerp(TA,TC,.5)),pt(lerp(TA,TB,.5),'M',[-18,0]),pt(lerp(TA,TC,.5),'N',[16,-8])]),given:`במשולש ${M('ABC')}: ${M('M')} אמצע ${M('AB')}, ${M('N')} אמצע ${M('AC')}.`,ask:'מה נכון?',opts:[`${M('MN ∥ BC')} וגם ${M('MN = ½BC')}`,`${M('MN ∥ BC')} וגם ${M('MN = BC')}`,`${M('MN ⊥ BC')}`,`${M('MN = ½AB')}`],a:0,exp:ML(V('MN')+' = ½'+V('BC'))},
+  {t:'num',fig:()=>trapF([['A',[0,0]],['B',[9,0]],['C',[6,3]],['D',[3,3]]],[sg([0,0],[6,3]),sg([9,0],[3,3]),pt([4.5,2.25],'K',[0,-18],'#c92a2a')]),given:`בטרפז ${M('ABCD')} (${M('AB ∥ DC')}) נתון:${ML(V('AB')+' = 3'+V('DC'))}האלכסונים נחתכים ב־ ${M('K')}, ו־${RT('AK : KC = k : 1')}`,ask:`מהו ${M('k')}?`,a:3,exp:'היחס בין הבסיסים הוא 3 : 1.'},
+];
+
+const E1=[4,4],K1=[3,3];
+const D3=[4,.5],E3=[3,2.75],F3=[4,11/3];
+const M5=[4,0],K5=[3,1.75];
+const M7=[1,2.5],Q7=[6,7/3],K7=[4.5,1.75];
+const ADV=[
+  {t:'mc',fig:()=>parF([baseP,sg(PA,E1),sg(PB,PD),pt(E1,'E',[0,-18]),pt(K1,'K',[18,6],'#c92a2a')]),given:`במקבילית ${M('ABCD')} הנקודה ${M('E')} על ${M('DC')}, ומתקיים:${RT('DE : EC = 1 : 2')}הקטעים ${M('AE')} ו־ ${M('BD')} נחתכים ב־ ${M('K')}.`,
+    ask:`מהו היחס <span class="ratio">DK : KB</span>?`,opts:[R(1,3),R(1,2),R(1,4),R(3,1)],a:0,
+    hint:`בסיס: ${S(V('AB'),'=',a_)}, ${S(V('AD'),'=',b_)}.<br>דרך ראשונה: ${S(V('AK'),'=','λ'+V('AE'))}.<br>דרך שנייה: ${S(V('AK'),'=',V('AD'),'+','μ'+V('DB'))}.`,
+    solFig:()=>parF([sg(PA,E1),sg(PB,PD),pathOn([[PA,PD,COL.vec2,'b',-16],[PD,K1,COL.dir,'μDB',-16]],[PA,K1,'λAE',16]),pt(E1,'E',[0,-18]),pt(K1,'K',[18,6],'#c92a2a')]),
+    sol:['דרך ראשונה (בירוק):',S(V('AE'),'=',b_,'+',Q(1,3)+a_),S(V('AK'),'=','⅓λ'+a_,'+','λ'+b_),'דרך שנייה (בוורוד ובסגול):',S(V('AK'),'=',V('AD'),'+','μ'+V('DB')),S(V('AK'),'=',b_,'+','μ('+a_,'−',b_+')'),S(V('AK'),'=','μ'+a_,'+','(1 − μ)'+b_),'משווים מקדמים:',EQS('⅓λ = μ','λ = 1 − μ'),'מציבים את משוואה 1 במשוואה 2:',M('λ = 1 − ⅓λ'),M('λ = ¾'),M('μ = ¼'),S(V('DK'),'=','¼'+V('DB')),'לכן '+R('DK : KB = 1','3')]},
+  {t:'num',fig:()=>parF([sg(PA,E1),sg(PB,PD),pt(E1,'E',[0,-18]),pt(K1,'K',[18,6],'#c92a2a')]),given:'אותה מקבילית כמו בשאלה הקודמת.',ask:`${R('AK : KE = k','1')}<br>מהו ${M('k')}?`,a:3,
+    hint:'השתמשו ב־ λ מהשאלה הקודמת.',sol:[M('λ = ¾'),S(V('AK'),'=','¾'+V('AE')),'לכן '+R('AK : KE = 3','1')]},
+  {t:'num',fig:()=>triF([baseT,pt(D3,'D',[0,20]),pt(E3,'E',[-16,-6]),sg(TA,D3),sg(TB,F3),pt(F3,'F',[14,-8],'#c92a2a')]),
+    given:`במשולש ${M('ABC')}: ${M('D')} אמצע ${M('BC')}, ${M('E')} אמצע ${M('AD')}.<br>הישר ${M('BE')} חותך את ${M('AC')} בנקודה ${M('F')}, ו־${RT('AF : FC = 1 : k')}`,
+    ask:`מהו ${M('k')}?`,a:2,
+    hint:`${M('F')} על ${M('AC')}: ${S(V('AF'),'=','λ'+b_)}.<br>${M('F')} על הישר ${M('BE')}: ${S(V('AF'),'=',a_,'+','μ'+V('BE'))}.`,
+    solFig:()=>triF([sg(TA,D3),sg(TB,F3),pathOn([[TA,TB,COL.vec,'a',18],[TB,F3,COL.dir,'μBE',16]],[TA,F3,'λb',-16]),pt(E3,'E',[-16,-6]),pt(F3,'F',[14,-8],'#c92a2a')]),
+    sol:[S(V('AD'),'=','½'+a_,'+','½'+b_),S(V('AE'),'=','¼'+a_,'+','¼'+b_),S(V('BE'),'=',V('AE'),'−',a_,'=','−¾'+a_,'+','¼'+b_),'דרך שנייה (בכחול ובסגול):',S(V('AF'),'=',a_,'+','μ'+V('BE')),S(V('AF'),'=','(1 − ¾μ)'+a_,'+','¼μ'+b_),'דרך ראשונה (בירוק):',S(V('AF'),'=','0'+a_,'+','λ'+b_),'משווים מקדמים:',EQS('1 − ¾μ = 0','¼μ = λ'),M('μ = 4/3'),M('λ = 1/3'),'לכן '+R('AF : FC = 1','2')]},
+  {t:'proof',fig:()=>figPoly([['A',[0,0]],['B',[7,.5]],['C',[8.5,4]],['D',[1.5,3.5]]],{h:200,extra:[sg([0,0],[8.5,4]),sg([7,.5],[1.5,3.5]),pt([4.25,2],'K',[0,22],'#c92a2a')]}),given:`במרובע ${M('ABCD')} האלכסונים חוצים זה את זה בנקודה ${M('K')}.`,ask:`הוכיחו:<br>${M('ABCD')} מקבילית.`,
+    hint:`הראו ש־ ${S(V('AB'),'=',V('DC'))} (שיעור 1).`,
+    sol:[`${M('K')} אמצע ${M('AC')}, ולכן:`,S(V('AK'),'=',V('KC')),`${M('K')} אמצע ${M('BD')}, ולכן:`,S(V('KB'),'=',V('DK')),'הולכים מ־ A ל־ B דרך K:',S(V('AB'),'=',V('AK'),'+',V('KB')),S(V('AB'),'=',V('KC'),'+',V('DK')),S(V('AB'),'=',V('DK'),'+',V('KC'),'=',V('DC')),`זוג צלעות נגדיות שוות ומקבילות, ולכן ${M('ABCD')} מקבילית.`]},
+  {t:'mc',fig:()=>trapF([['A',ZA],['B',ZB],['C',ZC],['D',ZD]],[vecsOn([[ZA,ZB,'a',COL.vec,18],[ZA,ZD,'b',COL.vec2,-18]]),pt(M5,'M',[0,18]),sg(ZD,M5),sg(ZA,ZC),pt(K5,'K',[16,-4],'#c92a2a')]),
+    given:`בטרפז ${M('ABCD')} (${M('AB ∥ DC')}) נתון:${ML(V('DC')+' = ½'+V('AB'))}${M('M')} אמצע ${M('AB')}. הקטעים ${M('DM')} ו־ ${M('AC')} נחתכים ב־ ${M('K')}.`,
+    ask:`מהו היחס <span class="ratio">AK : KC</span>?`,opts:[R(1,1),R(2,1),R(1,2),R(3,1)],a:0,
+    hint:`בסיס: ${S(V('AB'),'=',a_)}, ${S(V('AD'),'=',b_)}.<br>(או: מה אפשר לומר על המרובע ${M('AMCD')}?)`,
+    solFig:()=>trapF([['A',ZA],['B',ZB],['C',ZC],['D',ZD]],[sg(ZD,M5),sg(ZA,ZC),pathOn([[ZA,ZD,COL.vec2,'b',-16],[ZD,K5,COL.dir,'μDM',16]],[ZA,K5,'λAC',18]),pt(M5,'M',[0,18]),pt(K5,'K',[16,-4],'#c92a2a')]),
+    sol:['דרך ראשונה (בירוק):',S(V('AC'),'=',b_,'+','½'+a_),S(V('AK'),'=','½λ'+a_,'+','λ'+b_),'דרך שנייה (בוורוד ובסגול):',S(V('DM'),'=','½'+a_,'−',b_),S(V('AK'),'=',b_,'+','μ'+V('DM')),S(V('AK'),'=','½μ'+a_,'+','(1 − μ)'+b_),'משווים מקדמים:',EQS('½λ = ½μ','λ = 1 − μ'),M('λ = μ = ½'),'לכן '+R('AK : KC = 1','1'),`(ואכן ${M('AMCD')} מקבילית!)`]},
+  {t:'tf',fig:()=>figPoly([['A',[0,0]],['B',[7,.5]],['C',[8.5,4.5]],['D',[1.5,3.5]]],{h:200,extra:[sg([0,0],[8.5,4.5]),B=>{const P=[[3.5,.25],[7.75,2.5],[5,4],[.75,1.75]];el('polygon',{points:P.map(p=>B.P(p).join(',')).join(' '),fill:'rgba(22,147,90,.12)',stroke:COL.eq,'stroke-width':2.5},B.dl)},
+      pt([3.5,.25],'P',[0,18]),pt([7.75,2.5],'Q',[16,0]),pt([5,4],'R',[0,-16]),pt([.75,1.75],'S',[-16,0])]}),
+    given:'הטענה:<br>בכל מרובע, ארבע נקודות האמצע של הצלעות הן קודקודים של מקבילית.',ask:'',a:true,
+    hint:'השתמשו בקטע אמצעים פעמיים — במשולשים שהאלכסון AC יוצר.',exp:`<br>${M('P, Q, R, S')} אמצעי ${M('AB, BC, CD, DA')}. לפי קטע אמצעים:<div class="mline">${EQS(V('PQ')+' = ½'+V('AC'),V('SR')+' = ½'+V('AC'))}</div>לכן ${S(V('PQ'),'=',V('SR'))}, ו־ ${M('PQRS')} מקבילית.`},
+  {t:'num',fig:()=>triF([baseT,pt(M7,'M',[-16,0]),pt(Q7,'Q',[14,-6]),sg(TB,Q7),sg(TC,M7),pt(K7,'K',[0,20],'#c92a2a')]),
+    given:`במשולש ${M('ABC')}: ${M('M')} אמצע ${M('AB')}, והנקודה ${M('Q')} על ${M('AC')} כך ש־${RT('AQ : QC = 2 : 1')}הקטעים ${M('BQ')} ו־ ${M('CM')} נחתכים ב־ ${M('K')}, ו־${RT('BK : KQ = k : 1')}`,
+    ask:`מהו ${M('k')}?`,a:3,
+    hint:`${S(V('AK'),'=',a_,'+','μ'+V('BQ'))}<br>וגם ${S(V('AK'),'=',b_,'+','λ'+V('CM'))}.`,
+    solFig:()=>triF([sg(TB,Q7),sg(TC,M7),pathOn([[TA,TB,COL.vec,'a',18],[TB,K7,COL.dir,'μBQ',16]]),pathOn([[TA,TC,COL.vec2,'b',-18],[TC,K7,COL.len,'λCM',-16]]),pt(M7,'M',[-16,0]),pt(Q7,'Q',[14,-6]),pt(K7,'K',[0,20],'#c92a2a')]),
+    sol:['דרך ראשונה, דרך B (בכחול ובסגול):',S(V('BQ'),'=',Q(2,3)+b_,'−',a_),S(V('AK'),'=',a_,'+','μ'+V('BQ')),S(V('AK'),'=','(1 − μ)'+a_,'+',Q(2,3)+'μ'+b_),'דרך שנייה, דרך C (בוורוד ובכתום):',S(V('CM'),'=','½'+a_,'−',b_),S(V('AK'),'=',b_,'+','λ'+V('CM')),S(V('AK'),'=','½λ'+a_,'+','(1 − λ)'+b_),'משווים מקדמים:',EQS('1 − μ = ½λ','⅔μ = 1 − λ'),'ממשוואה 2:',M('λ = 1 − ⅔μ'),'מציבים במשוואה 1:',M('1 − μ = ½ − ⅓μ'),M('μ = ¾'),'לכן '+R('BK : KQ = 3','1')]},
+  {t:'mc',given:`נתון:${ML(V('OP')+' = 3'+V('OA')+' − 2'+V('OB'))}`,ask:`איפה נמצאת ${M('P')}?`,opts:[`על הישר ${M('AB')}, ו־ ${M('A')} בין ${M('B')} ל־ ${M('P')}`,`על הקטע ${M('AB')}`,`על הישר ${M('AB')}, ו־ ${M('B')} בין ${M('A')} ל־ ${M('P')}`,`לא על הישר ${M('AB')}`],a:0,
+    hint:`מה סכום המקדמים? ומה ${M('β')}?`,exp:`סכום המקדמים ${M('3 − 2 = 1')}, ולכן ${M('P')} על הישר. ${M('β = −2')}: ${S(V('AP'),'=','−2'+V('AB'))} — ${M('P')} בצד של ${M('A')} שרחוק מ־ ${M('B')}.`},
+];
+
+const LESSON_NO=6;
+/* ================= screen engine ================= */
+const screens=[...document.querySelectorAll('.screen')],N=screens.length;
+// ההתקדמות נשמרת בנפרד לכל תלמיד (חשוב במכשיר משותף)
+const keyFor=()=>'vec-l6-progress-'+(CourseAPI.preview?'preview':((CourseAPI.student&&CourseAPI.student.code)||'guest'));
+let KEY=keyFor();
+let cur=0,maxSeen=0,passed=new Set(),hadLocal=false,localT=0,doneL=false;
+function loadLocal(){cur=0;maxSeen=0;passed=new Set();hadLocal=false;localT=0;doneL=false;
+  try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){hadLocal=true;localT=s.t||0;cur=Math.min(s.cur||0,N-1);maxSeen=Math.min(s.max||0,N-1);passed=new Set(s.passed||[]);doneL=!!s.done}}catch(e){}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cur,max:maxSeen,passed:[...passed],done:doneL,t:Date.now()}))}catch(e){}};
+const gated=i=>!CourseAPI.preview&&(CHECKS[i]||screens[i].dataset.gate);
+function markPassed(i){passed.add(i);save();if(i===cur)updNav()}
+const SOLVERS={};
+// build check boxes
+screens.forEach((sc,i)=>{
+  const more=sc.querySelector('.more');
+  const c=CHECKS[i];
+  if(!c&&!more)return;
+  const box=document.createElement('div');box.className='check';
+  if(c){
+    box.innerHTML=`<div class="h">בדיקת הבנה</div><div class="cq">${c.q}</div><div class="opts">${shuffled(c.o.map((t,j)=>`<button data-j="${j}">${t}</button>`)).join('')}</div><div class="fb"></div>`;
+    if(c.fig){const f=document.createElement('figure');f.style.margin='6px 0';f.appendChild(c.fig());box.querySelector('.cq').after(f)}
+    const fb=box.querySelector('.fb');
+    let att=0;const solve=()=>{box.classList.add('done');box.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;if(+b.dataset.j===c.a)b.classList.add('ok')});fb.className='fb ok';fb.innerHTML='✔ '+c.ok};
+    SOLVERS[i]=solve;if(passed.has(i))solve();
+    box.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+      att++;CourseAPI.log({ev:'check',screen:i+1,title:sc.dataset.t,ok:+b.dataset.j===c.a,attempt:att});
+      if(+b.dataset.j===c.a){solve();markPassed(i)}else{b.classList.add('no');b.disabled=true;fb.className='fb no';fb.innerHTML='✘ לא נכון — נסו שוב'+(more?', או לחצו על "אני צריך עוד הסבר".':'.')}});
+  }else box.style.borderStyle='dashed';
+  if(more){const mb=document.createElement('button');mb.className='b';mb.style.marginTop='10px';mb.textContent='אני צריך עוד הסבר';mb.onclick=()=>{more.classList.toggle('on');mb.textContent=more.classList.contains('on')?'הסתרת ההסבר':'אני צריך עוד הסבר'};box.appendChild(mb);box.appendChild(more)}
+  sc.appendChild(box);
+});
+const nav=document.getElementById('nav');
+function updNav(){
+  const g=gated(cur)&&!passed.has(cur),stp=stopAt(cur+1);
+  document.getElementById('prev').disabled=cur===0;
+  const nx=document.getElementById('next');nx.style.visibility=cur===N-1?'hidden':'visible';nx.disabled=g||stp;
+  document.getElementById('gate').textContent=g?(screens[cur].dataset.gate==='sort'?'מיינו את כל הכרטיסים נכון כדי להמשיך':'ענו נכון על שאלת הבדיקה כדי להמשיך'):stp?'⏸ המורה עצר כאן — מחכים לכל הכיתה':'';
+  document.getElementById('cnt').textContent=`מסך ${cur+1} מתוך ${N} · ${screens[cur].dataset.t}`;
+  const dots=document.getElementById('dots');
+  dots.innerHTML=screens.map((s,i)=>`<button title="${s.dataset.t}" class="${i===cur?'cur':(i<=maxSeen?'done':'')}" ${i>maxSeen?'disabled':''} data-i="${i}"></button>`).join('');
+}
+document.getElementById('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;show(+b.dataset.i)});
+const builtW={};
+function buildWidget(i){const ids=screens[i].dataset.w;if(!ids)return;ids.split(',').forEach(id=>{const slot=document.querySelector('#'+id+' .slot');const w=slot.clientWidth;if(builtW[id]===w)return;builtW[id]=w;WIDGETS[id].build(slot)})}
+// ---- screens that are read in small steps ----
+function revealAll(sc){sc.querySelectorAll('.step').forEach(x=>x.classList.add('shown'));sc.classList.add('allshown');const b=sc.querySelector('.stepmore');if(b)b.remove()}
+function setupSteps(sc,i){const st=[...sc.querySelectorAll(':scope > .step')];if(!st.length)return;sc.classList.add('chunked');
+  if(sc.classList.contains('allshown'))return;
+  if(passed.has(i)||i<maxSeen){revealAll(sc);return}
+  let k=st.findIndex(x=>!x.classList.contains('shown'));if(k<0){revealAll(sc);return}if(k===0){st[0].classList.add('shown');k=1}
+  let btn=sc.querySelector('.stepmore');
+  const place=()=>{const n=st.findIndex(x=>!x.classList.contains('shown'));if(n<0){revealAll(sc);return}
+    if(!btn){btn=document.createElement('button');btn.className='stepmore';btn.onclick=()=>{const m=st.findIndex(x=>!x.classList.contains('shown'));st[m].classList.add('shown');buildWidget(i);place();
+      setTimeout(()=>st[m].scrollIntoView({behavior:'smooth',block:'nearest'}),30)}}
+    btn.innerHTML=`המשך ↓ <small>${n} / ${st.length}</small>`;st[n-1].after(btn)};
+  place()}
+// the student's own hiker next to the guide bubbles
+function sayAvatars(){let a=null;try{a=CourseAPI.getAvatar&&CourseAPI.getAvatar()}catch(e){}
+  const C={skin:['#FFE0C4','#F2C39B','#D9A077','#A8714A','#6E4A2E'],hairColor:['#2B2B2B','#6B4226','#C98B3F','#E8C46A','#B5452E','#7B61FF','#FF8CC6'],hatColor:['#FF6B6B','#3D8BFD','#4CB782','#FFB547','#26324A','#F5F5F5'],shirt:['#6C63FF','#FF6B6B','#3D8BFD','#4CB782','#FFB547','#FF8CC6','#26324A','#F5F5F5']};
+  a=a||{skin:1,hat:1,hatColor:0,shirt:0};const g=(k,i)=>C[k][i||0]||C[k][0];const hat=a.hat||0,hair=a.hair||0;
+  const top=hat===4?'#FFC93C':hat>0&&hat!==5?g('hatColor',a.hatColor):(hair===5?null:g('hairColor',a.hairColor));
+  const svg=`<svg viewBox="0 0 30 30"><path d="M5 30c0-7 4-10 10-10s10 3 10 10z" fill="${g('shirt',a.shirt)}"/><circle cx="15" cy="13" r="7" fill="${g('skin',a.skin)}"/>`+
+    (top?`<path d="M7.6 12.5a7.4 7.4 0 0 1 14.8 0z" fill="${top}"/>`:'')+`<circle cx="12.4" cy="14" r=".9" fill="#26324A"/><circle cx="17.6" cy="14" r=".9" fill="#26324A"/><path d="M12.6 16.6q2.4 1.8 4.8 0" stroke="#26324A" stroke-width=".8" fill="none" stroke-linecap="round"/></svg>`;
+  document.querySelectorAll('.say').forEach(el=>{if(el.querySelector('.who'))return;const w=document.createElement('div');w.className='who';w.innerHTML=svg;el.prepend(w)})}
+sayAvatars();
+let STOP=null,LOCKED=false;
+const stopAt=i=>STOP!=null&&i>=STOP&&i>maxSeen;
+function show(i){if(stopAt(i))return;
+  screens[cur].classList.remove('on');cur=i;screens[cur].classList.add('on');
+  screens[cur].appendChild(nav);setupSteps(screens[cur],cur);
+  if(cur>maxSeen)maxSeen=cur;save();updNav();buildWidget(cur);
+  CourseAPI.log({ev:'screen',screen:cur+1,title:screens[cur].dataset.t});
+  window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'});
+}
+document.getElementById('prev').onclick=()=>{if(cur>0)show(cur-1)};
+document.getElementById('next').onclick=()=>{if(cur<N-1&&!(gated(cur)&&!passed.has(cur))&&!stopAt(cur+1))show(cur+1)};
+// ---- עצירה ונעילה שהמורה קבע (מתעדכן מהשרת כל כמה שניות) ----
+function applyLocks(l){STOP=(l.stops&&l.stops[LESSON_NO]!=null)?Number(l.stops[LESSON_NO]):null;LOCKED=!!(l.lessons&&l.lessons[LESSON_NO]);
+  let ov=document.getElementById('lockov');
+  if(LOCKED&&!ov){ov=document.createElement('div');ov.id='lockov';ov.innerHTML='<div class="lockbox"><div style="font-size:44px">🔒</div><h2>השיעור עוד נעול</h2><p>המורה יפתח אותו בקרוב. הדף ייפתח מעצמו כשזה יקרה.</p><a class="b pri" href="index.html" style="text-decoration:none;display:inline-block;margin-top:8px">חזרה לשביל</a></div>';document.body.appendChild(ov)}
+  if(!LOCKED&&ov)ov.remove();
+  updNav()}
+if(CourseAPI.watchLocks)CourseAPI.watchLocks(applyLocks);
+
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>buildWidget(cur),200)});
+
+/* ================= practice figures ================= */
+function figGrid(arrows,{x1=14,y1=8}={}){
+  const u=30;const svg=el('svg',{viewBox:`0 0 ${x1*u} ${y1*u}`,style:`max-width:${x1*u*1.3}px;width:100%;display:block;margin:auto;background:#fff`});
+  const B=new Board(svg,{x0:0,x1,y0:0,y1});
+  arrows.forEach(([p,q,n,c])=>{B.arrow(p,q,c||COL.vec,4);B.midLabel(p,q,n,{col:c||COL.vec,size:19,vec:true},20)});
+  return svg;
+}
+function figPoly(pts,{close=true,extra=[],w=420,h=240,pad=1}={}){
+  const xs=pts.map(p=>p[1][0]),ys=pts.map(p=>p[1][1]);
+  const x0=Math.min(...xs)-pad,x1=Math.max(...xs)+pad,y0=Math.min(...ys)-pad,y1=Math.max(...ys)+pad;
+  const s=Math.min(w/(x1-x0),h/(y1-y0));
+  const svg=el('svg',{viewBox:`0 0 ${(x1-x0)*s} ${(y1-y0)*s}`,style:`max-width:${w*1.3}px;width:100%;display:block;margin:auto;background:#fff`});
+  const B=new Board(svg,{x0,x1,y0,y1,grid:false});
+  if(close)el('polygon',{points:pts.map(p=>B.P(p[1]).join(',')).join(' '),fill:'rgba(43,68,160,.04)',stroke:'#172230','stroke-width':2},B.dl);
+  extra.forEach(f=>f(B));
+  const cx=xs.reduce((a,b)=>a+b)/xs.length,cy=ys.reduce((a,b)=>a+b)/ys.length;
+  pts.forEach(([n,p])=>{B.dot(p);lab(B,p,n,[cx,cy],18,20)});
+  return svg;
+}
+function boxFig(opt={}){
+  const svg=el('svg',{viewBox:'0 0 460 280',style:'max-width:480px;width:100%;display:block;margin:auto;background:#fff'});
+  const pr=(x,y,z)=>[48+x*46+y*24,240-z*44-y*15];
+  const a=6.2,b=3,h=3.6;
+  const P={A:pr(0,0,0),B:pr(a,0,0),C:pr(a,b,0),D:pr(0,b,0),"A'":pr(0,0,h),"B'":pr(a,0,h),"C'":pr(a,b,h),"D'":pr(0,b,h)};
+  const XP=opt.pts||{};for(const n in XP){const [x,y,z]=XP[n][0];P[n]=pr(x*a,y*b,z*h)}
+  if(opt.plane)el('polygon',{points:opt.plane.map(n=>P[n].join(',')).join(' '),fill:opt.planeCol||'rgba(22,147,90,.15)',stroke:'#16935a','stroke-width':1.5},svg);
+  const ln=(p,q,dash)=>el('line',{x1:P[p][0],y1:P[p][1],x2:P[q][0],y2:P[q][1],stroke:dash?'#9aa7bd':'#172230','stroke-width':dash?1.5:2,'stroke-dasharray':dash?'6 5':''},svg);
+  [['A','B'],['B','C'],["A'","B'"],["B'","C'"],["C'","D'"],["D'","A'"],['A',"A'"],['B',"B'"],['C',"C'"]].forEach(e=>ln(...e));
+  [['C','D'],['D','A'],['D',"D'"]].forEach(e=>ln(...e,true));
+  const ar=(p,q,col,lb,lo,dash)=>{const [x1,y1]=P[p],[x2,y2]=P[q];const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;
+      el('line',{x1,y1,x2:x2-ux*11,y2:y2-uy*11,stroke:col,'stroke-width':4.5,'stroke-linecap':'round','stroke-dasharray':dash||''},svg);
+      el('polygon',{points:`${x2},${y2} ${x2-ux*15-uy*7},${y2-uy*15+ux*7} ${x2-ux*15+uy*7},${y2-uy*15-ux*7}`,fill:col},svg);
+      if(!lb)return;
+      if(!lo){const cx=(x1+x2)/2,cy=(y1+y2)/2;let nx=-uy,ny=ux;const bc=[250,160];if((cx-bc[0])*nx+(cy-bc[1])*ny<0){nx=-nx;ny=-ny}lo=[nx*17,ny*17]}
+      const t=el('text',{x:(x1+x2)/2+lo[0],y:(y1+y2)/2+lo[1],'font-size':19,'font-weight':700,'text-anchor':'middle','dominant-baseline':'middle','font-family':'Rubik, Arial, sans-serif',fill:col,direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=lb;
+      if(lb.length===1){const tx=(x1+x2)/2+lo[0],ty=(y1+y2)/2+lo[1],wd=11,yy=ty-13;   // arrow drawn above the letter (no combining character)
+        el('line',{x1:tx-wd/2,y1:yy,x2:tx+wd/2-2,y2:yy,stroke:col,'stroke-width':1.9},svg);
+        el('polygon',{points:`${tx+wd/2+3},${yy} ${tx+wd/2-4},${yy-3.6} ${tx+wd/2-4},${yy+3.6}`,fill:col},svg)}};
+  if(opt.vecs){ar('A','B',COL.vec,'a',[0,22]);ar('A','D',COL.vec2,'b',[18,8]);ar('A',"A'",COL.dir,'c',[-14,0])}
+  (opt.path||[]).forEach(([p,q,col,lb,lo])=>ar(p,q,col,lb,lo));
+  if(opt.hl){const [p,q,lb,lo]=opt.hl;ar(p,q,COL.eq,lb===undefined?'?':lb,lo,'9 6')}
+  const off={A:[-14,12],B:[10,15],C:[17,6],D:[-17,-4],"A'":[-17,-6],"B'":[6,-14],"C'":[17,-8],"D'":[-6,-15]};
+  if(opt.mid){P.M=pr(a/2,0,0);P.N=pr(a/2,b,h);off.M=[0,17];off.N=[0,-15]}
+  for(const n in XP)off[n]=XP[n][1];
+  for(const n in P){if(n==='M'||n==='N'||XP[n])el('circle',{cx:P[n][0],cy:P[n][1],r:4.5,fill:'#172230'},svg);
+    const t=el('text',{x:P[n][0]+off[n][0],y:P[n][1]+off[n][1],'font-size':19,'font-weight':700,'text-anchor':'middle','dominant-baseline':'middle','font-family':'Rubik, Arial, sans-serif',fill:'#172230',direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=n}
+  return svg;
+}
+
+const hexPts=()=>{const out=[];'ABCDEF'.split('').forEach((n,i)=>{const a=(200-60*i)*Math.PI/180;out.push([n,[3*Math.cos(a),3*Math.sin(a)]])});return out};
+
+
+function mountPractice(list,root,scId,totId,doneId,endHTML,sec){
+  let score=0,done=0;const tot=list.length;document.getElementById(totId).textContent=tot;
+  const endBox=document.createElement('div');endBox.className='endbox';
+  const upd=()=>{document.getElementById(scId).textContent=fmt(score,1);document.getElementById(doneId).textContent=`נענו ${done} מתוך ${tot}`;
+    if(done===tot&&!endBox.dataset.shown){endBox.dataset.shown=1;endBox.innerHTML=`<div class="big">🎉 סיימתם את כל השאלות — כל הכבוד!</div><div>הניקוד שלכם: <b>${fmt(score,1)}</b> מתוך <b>${tot}</b>.</div>`+endHTML;root.after(endBox);
+      setTimeout(()=>endBox.scrollIntoView({behavior:'smooth',block:'center'}),400)}};
+  list.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='q';
+    const tag={mc:'בחירה',tf:'נכון / לא נכון',num:'תשובה פתוחה',proof:'הוכחה'}[q.t];
+    d.innerHTML=`<div class="qh"><span class="qn">${i+1}.</span><span class="tag">${tag}</span></div>`+
+      (q.given?`<div class="given">${q.given}</div>`:'')+`<div class="figslot"></div><div class="ask">${q.t==='tf'?'האם הטענה נכונה? ':''}${q.ask}</div>`;
+    if(q.fig){const f=document.createElement('figure');f.appendChild(q.fig());d.querySelector('.figslot').appendChild(f)}
+    let tries=0,solved=false,kb=null;
+    const fb=document.createElement('div');fb.className='fb';
+    const showKey=()=>{if(q.key&&!kb){kb=document.createElement('div');kb.className='keynote';kb.innerHTML='⭐ '+q.key;fb.after(kb)}};
+    const finish=(ok)=>{if(solved)return;if(ok){solved=true;score+=tries===0?1:.5;done++;upd();showKey()}tries++;
+      CourseAPI.log({ev:'q',sec,q:i+1,ok,attempt:tries,score:fmt(score,1),done,tot});if(ok&&done===tot&&sec==='adv'){CourseAPI.log({ev:'done'});doneL=true;save()}};
+    if(q.t==='mc'||q.t==='tf'){
+      const opts=q.t==='tf'?['נכון','לא נכון']:q.opts;const ans=q.t==='tf'?(q.a?0:1):q.a;
+      const o=document.createElement('div');o.className='opts';const bts=opts.map((t,j)=>`<button data-j="${j}">${t}</button>`);o.innerHTML=(q.t==='mc'?shuffled(bts):bts).join('');d.appendChild(o);
+      o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||solved||b.disabled)return;const j=+b.dataset.j;
+        if(j===ans){b.classList.add('ok');finish(true);o.querySelectorAll('button').forEach(x=>x.disabled=true);fb.className='fb ok';fb.innerHTML='✔ נכון! '+(q.exp||'')}
+        else{b.classList.add('no');b.disabled=true;finish(false);fb.className='fb no';fb.innerHTML='✘ לא נכון — נסו שוב.'}});
+    }else if(q.t==='num'){
+      const r=document.createElement('div');r.className='row';r.innerHTML=`תשובה: <input class="num" inputmode="decimal"> <button class="b pri">בדיקה</button>`;d.appendChild(r);
+      const inp=r.querySelector('input');const chk=()=>{if(solved)return;const raw=inp.value.trim().replace(',','.').replace(/\s/g,'');const fr=raw.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);const v=fr?(+fr[1])/(+fr[2]):parseFloat(raw);if(isNaN(v)){fb.className='fb no';fb.textContent='כתבו מספר.';return}
+        if(Math.abs(v-q.a)<1e-6){finish(true);inp.disabled=true;fb.className='fb ok';fb.innerHTML='✔ נכון!'+(q.exp?' '+q.exp:'')}else{finish(false);fb.className='fb no';fb.innerHTML='✘ לא נכון — נסו שוב.'}};
+      r.querySelector('button').onclick=chk;inp.addEventListener('keydown',e=>{if(e.key==='Enter')chk()});
+    }else if(q.t==='proof'){
+      const r=document.createElement('div');r.className='row';r.innerHTML=`<button class="b">כתבתי הוכחה במחברת ✓</button>`;d.appendChild(r);
+      r.querySelector('button').onclick=e=>{if(solved)return;finish(true);e.target.disabled=true;fb.className='fb ok';fb.textContent='כל הכבוד! השוו להוכחה המלאה.'};
+    }
+    d.appendChild(fb);
+    if(q.hint||q.sol){const tl=document.createElement('div');tl.className='tools';
+      if(q.hint)tl.innerHTML+=`<button class="b" data-x="hint">💡 רמז</button>`;
+      if(q.sol)tl.innerHTML+=`<button class="b" data-x="sol">הצגת פתרון</button>`;
+      d.appendChild(tl);
+      const hn=document.createElement('div');hn.className='hint';hn.innerHTML=q.hint||'';d.appendChild(hn);
+      const sn=document.createElement('div');sn.className='sol';sn.innerHTML=(q.sol||[]).map(l=>`<span class="ln">${l}</span>`).join('');d.appendChild(sn);
+      if(q.solFig){const f=document.createElement('figure');f.appendChild(q.solFig());sn.prepend(f)}
+      // הצגת פתרון לפני שענו = ויתור: השאלה נסגרת ונרשמת כלא נענתה
+      const giveUp=()=>{solved=true;done++;upd();d.classList.add('gaveup');
+        d.querySelectorAll('.opts button,.row button,.row input').forEach(x=>x.disabled=true);
+        fb.className='fb no';fb.innerHTML='השאלה נסגרה, כי הוצג הפתרון. עברו עליו בעיון — ובשאלה הבאה נסו קודם לבד.';showKey();
+        CourseAPI.log({ev:'q',sec,q:i+1,ok:false,gaveUp:true,attempt:tries+1,score:fmt(score,1),done,tot});
+        if(done===tot&&sec==='adv'){CourseAPI.log({ev:'done'});doneL=true;save()}};
+      tl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+        if(b.dataset.x==='sol'&&!solved){
+          if(!b.dataset.warn){b.dataset.warn=1;b.classList.add('warn');b.innerHTML='בטוחים? אם תציגו את הפתרון, לא תוכלו לענות על השאלה — לחצו שוב';return}
+          giveUp();b.classList.remove('warn');b.textContent='הצגת פתרון'}
+        const n=b.dataset.x==='hint'?hn:sn;n.style.display=n.style.display==='block'?'none':'block'});
+    }
+    root.appendChild(d);
+  });
+  upd();
+}
+
+mountPractice(BASIC,document.getElementById('basicQ'),'scB','totB','doneB',`<button class="b pri" onclick="show(9)">לתרגול המתקדם ←</button>`,'basic');
+mountPractice(ADV,document.getElementById('advQ'),'scA','totA','doneA',`<div style="margin-top:6px">כבשתם את תחנה 6! 🚩 הדמות שלכם כבר מחכה לצאת לתחנה הבאה.</div><a class="b pri" style="display:inline-block;text-decoration:none;margin-top:10px" href="index.html">חזרה לשביל ←</a>`,'adv');
+CourseAPI.start(6,(prog,resetAt)=>{
+  KEY=keyFor();loadLocal();
+  // המורה איפס/ה את ההתקדמות — מוחקים גם את מה שנשמר במכשיר
+  if(resetAt&&hadLocal&&localT<resetAt){try{localStorage.removeItem(KEY)}catch(e){}loadLocal()}
+  if(prog){maxSeen=Math.max(maxSeen,Math.min(N-1,(prog.max||1)-1));(prog.passed||[]).forEach(n=>passed.add(n-1));if(!hadLocal)cur=maxSeen}
+  if(CourseAPI.preview)maxSeen=N-1;
+  passed.forEach(i=>{if(SOLVERS[i])SOLVERS[i]()});
+  save();show(cur);
+});
+</script>
+<!-- ui-extras: icon language for boxes, stacked fractions, no dashes next to math -->
+<style id="ui-extras">
+.def,.note,.disc,.recall,.method{position:relative;padding-inline-start:52px!important}
+.def::before,.note::before,.disc::before,.recall::before,.method::before{position:absolute;inset-inline-start:10px;top:10px;width:32px;height:32px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 1px 4px rgba(40,60,90,.15)}
+.def::before{content:'💡'}
+.note::before{content:'📌'}
+.disc::before{content:'🤔'}
+.recall::before{content:'🔁'}
+.method::before{content:'🛠️'}
+.recall{background:#EEF8F2;border-radius:18px;box-shadow:inset 4px 0 0 0 #16935a;padding:10px 16px;margin:12px 0}
+.recall .t{font-weight:700;color:#16935a;display:block}
+.method{background:#F3F6FB;border-radius:18px;box-shadow:inset 4px 0 0 0 #5b6b85;padding:10px 16px;margin:12px 0}
+.method .t{font-weight:700;color:#3d4b63;display:block}
+.check .h::before{content:'✅ '}
+h3.exh::before{content:'✏️ '}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:#4a5566;margin:8px 0}
+.legend span{white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;line-height:1.05;font-size:.82em;margin:0 .22em}
+.fr>span{display:block;text-align:center}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .18em 1px}
+.fr>span:last-child{padding:0 .18em}
+</style>
+<script>
+(()=>{
+  const VF={'½':[1,2],'⅓':[1,3],'⅔':[2,3],'¼':[1,4],'¾':[3,4],'⅕':[1,5],'⅖':[2,5],'⅗':[3,5],'⅘':[4,5],'⅙':[1,6],'⅚':[5,6],'⅛':[1,8],'⅜':[3,8],'⅝':[5,8],'⅞':[7,8]};
+  const VFRE=/[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/;
+  const isMath=n=>n&&n.nodeType===1&&n.matches&&n.matches('.m,.v,.ratio,.fr,.eqs');
+  const skip=n=>{for(let p=n.parentNode;p&&p!==document;p=p.parentNode){const t=p.nodeName;if(t==='svg'||t==='SVG'||t==='SCRIPT'||t==='STYLE'||t==='TEXTAREA'||t==='INPUT'||(p.classList&&p.classList.contains('fr')))return true}return false};
+  const inM=n=>{for(let p=n.parentNode;p&&p!==document;p=p.parentNode)if(p.classList&&p.classList.contains('m'))return true;return false};
+  function fixText(t){
+    if(skip(t))return;
+    let s=t.nodeValue,ch=false;
+    // a dash right after / right before math looks like a minus sign
+    if(s.indexOf('—')>=0){
+      if(isMath(t.previousSibling)&&/^\s*—\s*/.test(s)){s=s.replace(/^\s*—\s*/,', ');ch=true}
+      if(isMath(t.nextSibling)&&/\s*—\s*$/.test(s)){s=s.replace(/\s*—\s*$/,', ');ch=true}
+    }
+    const frac=VFRE.test(s)||(inM(t)&&/\b\d+\/\d+\b/.test(s));
+    if(!frac){if(ch)t.nodeValue=s;return}
+    const re=inM(t)?/([½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])|\b(\d+)\/(\d+)\b/g:/([½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])/g;
+    const frag=document.createDocumentFragment();let last=0,m;
+    while((m=re.exec(s))){if(m.index>last)frag.appendChild(document.createTextNode(s.slice(last,m.index)));
+      const [a,b]=m[1]?VF[m[1]]:[m[2],m[3]];const f=document.createElement('span');f.className='fr';f.innerHTML=`<span>${a}</span><span>${b}</span>`;frag.appendChild(f);last=re.lastIndex}
+    if(last<s.length)frag.appendChild(document.createTextNode(s.slice(last)));
+    t.parentNode.replaceChild(frag,t);
+  }
+  function walk(root){
+    if(root.nodeType===3){fixText(root);return}
+    if(root.nodeType!==1||skip(root)||root.nodeName==='svg')return;
+    if(root.nodeName==='H3'&&/^\s*דוגמה/.test(root.textContent))root.classList.add('exh');
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const list=[];let n;while((n=w.nextNode()))list.push(n);
+    list.forEach(fixText);
+    root.querySelectorAll&&root.querySelectorAll('h3').forEach(h=>{if(/^\s*דוגמה/.test(h.textContent))h.classList.add('exh')});
+  }
+  const go=()=>{walk(document.body);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(walk))).observe(document.body,{childList:true,subtree:true})};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
+</body>
+</html>

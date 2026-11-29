@@ -88,7 +88,7 @@ function label(text,{bg='#ffffff',fg='#26324A',size=64}={}){
 }
 
 /* ---------- stations ---------- */
-const N=13;const stU=[];for(let i=0;i<=N;i++)stU.push(0.045+i*(0.955/N)); // last = summit
+const N=14;const stU=[];for(let i=0;i<=N;i++)stU.push(0.045+i*(0.955/N)); // last = summit
 const stations=[];
 for(let i=0;i<N;i++){
   const p=curve.getPointAt(stU[i]);const g=new THREE.Group();g.position.copy(p);

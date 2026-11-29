@@ -1,200 +1,120 @@
 <main id="app">
 <!-- 0 -->
-<div class="screen" data-t="נקודה על ישר">
-  <span class="badge cls">בכיתה</span>
-  <h2>נקודה על ישר — מבט מנקודה O</h2>
+<div class="screen" data-t="פתיחה">
+  <h2>שיעור 5 · תלות לינארית במרחב</h2>
   <div class="step">
-    <div class="recall"><span class="t">תזכורת משיעור 4</span><span class="m">P</span> על הישר <span class="m">AB</span> בדיוק כאשר <span class="m"><span class="v">AP</span> = k<span class="v">AB</span></span>.</div>
-    <div class="say"><div class="bub">היום נסתכל על אותה נקודה <b>מנקודה <span class="m">O</span> אחרת</b>.</div></div>
+    <div class="recall"><span class="t">תזכורת משיעור 4</span>שני וקטורים שאינם תלויים בונים כל וקטור במישור שלהם. לכן כל שלושה וקטורים במישור תלויים לינארית.</div>
+    <div class="say"><div class="bub">היום נעבור <b>למרחב</b>: מתי שלושה וקטורים במרחב תלויים, ומתי ארבע נקודות נמצאות במישור אחד?</div></div>
   </div>
   <div class="step">
-    <p>נתונות נקודות <span class="m">A</span>, <span class="m">B</span>, ונקודה <span class="m">O</span> כלשהי. הנקודה <span class="m">P</span> נמצאת על הישר <span class="m">AB</span>.</p>
-    <figure id="l4line" style="margin:8px 0"></figure>
-    <div class="def"><span class="t">משפט</span>
-      נכתוב את <span class="v c-eq">OP</span> כצירוף של <span class="v c-vec">OA</span> ו־ <span class="v c-vec2">OB</span>:
-      <div class="mline"><span class="m"><span class="v c-eq">OP</span> = α<span class="v c-vec">OA</span> + β<span class="v c-vec2">OB</span></span></div>
-      <span class="m">P</span> על הישר <span class="m">AB</span> בדיוק כאשר סכום המקדמים הוא 1:
-      <div class="mline"><span class="m">α + β = 1</span></div></div>
+    <h3>סמלים שתפגשו בשיעור</h3>
+    <div class="legend"><span>💡 רעיון חדש או משפט</span><span>🔁 תזכורת</span><span>🤔 חשבו / דיון</span><span>📌 לזכור</span><span>🛠️ איך פותרים</span><span>✏️ דוגמה</span><span>✅ בדיקת הבנה</span></div>
   </div>
   <div class="step">
-    <h3>דוגמה</h3>
-    <div class="mline"><span class="m"><span class="v c-eq">OP</span> = ⅓<span class="v c-vec">OA</span> + ⅔<span class="v c-vec2">OB</span></span></div>
-    <p>כאן:</p>
-    <div class="mline"><span class="eqs"><span>1) <span class="m">α = ⅓</span></span><span>2) <span class="m">β = ⅔</span></span><span>3) <span class="m">α + β = 1</span></span></span></div>
-    <p>לכן <span class="m">P</span> על הישר <span class="m">AB</span>. ובנוסף, המקדם <span class="m">β</span> אומר איפה בדיוק:</p>
-    <div class="mline"><span class="m"><span class="v">AP</span> = β<span class="v">AB</span> = ⅔<span class="v">AB</span></span></div>
-    <p>ולכן <span class="ratio">AP : PB = 2 : 1</span> — כמו בשרטוט.</p>
+    <div class="plan">
+      <div class="cls"><b>בכיתה, יחד</b>מסכים 2–3</div>
+      <div class="self"><b>לבד</b>הסיכום והתרגול</div>
+    </div>
   </div>
-  <div class="step">
-    <div class="say"><div class="bub">לזכור: המקדם ה<b>גדול</b> שייך לנקודה ש־ <span class="m">P</span> <b>קרובה</b> אליה.</div></div>
-  </div>
-  <div class="step">
-    <h3>ועם יחס נתון</h3>
-    <p>אם <span class="m">P</span> על הקטע <span class="m">AB</span> ו־</p>
-    <div class="mline"><span class="ratio">AP : PB = m : n</span></div>
-    <p>אז <span class="m">β = <span class="fr"><span>m</span><span>m + n</span></span></span> ו־ <span class="m">α = <span class="fr"><span>n</span><span>m + n</span></span></span>:</p>
-    <div class="mline" style="font-size:20px"><span class="m"><span class="v c-eq">OP</span> = <span class="fr"><span>n</span><span>m + n</span></span><span class="v c-vec">OA</span> + <span class="fr"><span>m</span><span>m + n</span></span><span class="v c-vec2">OB</span></span></div>
-    <div class="say"><div class="bub">שימו לב ל<b>הצלבה</b>: <span class="m">n</span> הולך ל־ <span class="v c-vec">OA</span>. ככה <span class="m">P</span> "נמשכת" לנקודה הקרובה אליה.</div></div>
-  </div>
-  <div class="more">הוכחה קצרה (<span class="m">P</span> על הישר, ולכן <span class="m"><span class="v">AP</span> = β<span class="v">AB</span></span>):<div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + <span class="v">AP</span></span></span><span>2) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + β<span class="v">AB</span></span></span><span>3) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + β(<span class="v c-vec2">OB</span> − <span class="v c-vec">OA</span>)</span></span><span>4) <span class="m"><span class="v c-eq">OP</span> = (1 − β)<span class="v c-vec">OA</span> + β<span class="v c-vec2">OB</span></span></span></span></div>המקדם של <span class="v c-vec">OA</span> הוא <span class="m">α = 1 − β</span>, ולכן <span class="m">α + β = 1</span>.</div>
 </div>
 
 <!-- 1 -->
-<div class="screen" data-t="נקודת חיתוך במקבילית" data-w="w2">
+<div class="screen" data-t="שלושה וקטורים במרחב" data-w="w2,w3">
   <span class="badge cls">בכיתה</span>
-  <h2>נקודת חיתוך במקבילית</h2>
+  <h2>במרחב: שלושה וקטורים</h2>
   <div class="step">
-    <figure id="l5q1" style="margin:6px 0"></figure>
-    <p>מקבילית <span class="m">ABCD</span>. <span class="m">E</span> אמצע <span class="m">BC</span>.<br>הקטעים <span class="m">AE</span> ו־ <span class="m">BD</span> נחתכים ב־ <span class="m">K</span>.</p>
-    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br><b>באיזה יחס <span class="m">K</span> מחלקת את <span class="m">AE</span>? ואת <span class="m">BD</span>?</b></div>
-  </div>
-  <div class="step">
-    <div class="note"><b>רמז:</b> אל <span class="m">K</span> אפשר להגיע פעם לאורך <span class="m">AE</span>, ופעם דרך <span class="m">B</span> לאורך <span class="m">BD</span>. זה <b>אותו וקטור</b> — ואז משווים מקדמים.</div>
-  </div>
-  <div class="step">
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br>במישור, כל שלושה וקטורים תלויים. האם גם <b>במרחב</b> כל שלושה וקטורים תלויים?</div>
+    <p>בלחצן "השלב הבא" רואים שני וקטורים שפורשים מישור, ואחריהם שני וקטורים נוספים: אחד במישור ואחד שיוצא ממנו.</p>
     <div class="widget" id="w2">
-      <div class="wt">הפתרון</div>
+      <div class="wt">מישור שנבנה משני וקטורים</div>
       <div class="slot"></div>
       <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
       <div class="steplist"></div>
     </div>
   </div>
-  <div class="more">למה מותר להשוות מקדמים? כי <span class="v c-vec">a</span> ו־ <span class="v c-vec2">b</span> אינם תלויים (לא באותו כיוון וגם לא בכיוונים מנוגדים). זו יחידות ההצגה משיעור 3.</div>
+  <div class="step">
+    <div class="say"><div class="bub">במרחב התלת־ממדי צריך <b>שלושה</b> וקטורים, כמו שגוף במרחב מתארים על ידי אורך, רוחב וגובה.</div></div>
+    <div class="def"><span class="t">משפט</span>אם שלושה וקטורים במרחב נמצאים <b>במישור אחד</b>, אז הם <b>תלויים</b>.<br>אם הם לא במישור אחד, אז הם אינם תלויים, וכל וקטור במרחב נבנה מהם.</div>
+  </div>
+  <div class="step">
+    <p>בלחצנים למטה בוחרים שלושה וקטורים בתיבה, ורואים אם הם במישור אחד (מישור צבוע) ואם הם תלויים.</p>
+    <div class="widget" id="w3">
+      <div class="wt">בחרו שלושה וקטורים בתיבה</div>
+      <div class="slot"></div>
+      <div class="ctl" id="w3t"></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="method"><span class="t">איך בודקים</span>שואלים: האם אחד הווקטורים נמצא במישור של שני האחרים? אם כן, אפשר לבנות אותו מהם, והם תלויים.</div>
+  </div>
 </div>
 
 <!-- 2 -->
-<div class="screen" data-t="חיתוך התיכונים" data-w="w3">
+<div class="screen" data-t="ארבע נקודות במישור">
   <span class="badge cls">בכיתה</span>
-  <h2>חיתוך התיכונים</h2>
+  <h2>ארבע נקודות במישור אחד</h2>
   <div class="step">
-    <figure id="l5q2" style="margin:6px 0"></figure>
-    <p>במשולש <span class="m">ABC</span>: <span class="m">M</span> אמצע <span class="m">BC</span>, <span class="m">N</span> אמצע <span class="m">AC</span>.<br>התיכונים <span class="m">AM</span> ו־ <span class="m">BN</span> נחתכים ב־ <span class="m">G</span>.</p>
-    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br><b>באיזה יחס <span class="m">G</span> מחלקת כל תיכון?</b></div>
+    <p>האם כל ארבע נקודות במרחב נמצאות במישור אחד? נתחיל בתיבה, במקרים שרואים בעין.</p>
+    <h3>דוגמה: <span class="m">A, B, D, A'</span></h3>
+    <figure id="l5e1" style="margin:6px 0"></figure>
+    <p><span class="m">A, B, D</span> בבסיס, ו־<span class="m">A'</span> מעליו. רואים מיד: <b>לא</b> במישור אחד ✗</p>
+    <h3>דוגמה: <span class="m">A, B, C', D'</span></h3>
+    <figure id="l5e2" style="margin:6px 0"></figure>
+    <p>ארבע הנקודות על המלבן הצבוע, שחותך את התיבה באלכסון. <b>כן</b> במישור אחד ✓</p>
   </div>
   <div class="step">
-    <div class="widget" id="w3">
-      <div class="wt">הפתרון</div>
+    <div class="disc"><span class="t">חשבו</span><br>בדוגמאות האלה ראינו את התשובה בעין. אבל מה אם הנקודות באמצע מקצועות, ולא ברור מהשרטוט? <b>איך נדע?</b></div>
+    <p>דרך כל שלוש נקודות (שאינן על ישר אחד) עובר מישור. השאלה היא אם הנקודה הרביעית נמצאת בו. מחברים את הנקודה הראשונה לשלוש האחרות, ומקבלים שלושה וקטורים. מכאן, בדיוק מה שלמדנו במסך הקודם:</p>
+    <div class="def"><span class="t">משפט (במרחב)</span>
+      ארבע הנקודות <span class="m">P, Q, R, S</span> במישור אחד בדיוק כאשר הווקטורים <span class="v">PQ</span>, <span class="v">PR</span>, <span class="v">PS</span> <b>תלויים לינארית</b> (ו־<span class="v">PQ</span>, <span class="v">PR</span> אינם באותו כיוון). כלומר:
+      <div class="mline"><span class="m"><span class="v">PS</span> = k<span class="v">PQ</span> + t<span class="v">PR</span></span></div></div>
+  </div>
+  <div class="step">
+    <p>בתיבה נסמן:</p>
+    <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v">AB</span> = <span class="v c-vec">a</span></span></span><span>2) <span class="m"><span class="v">AD</span> = <span class="v c-vec2">b</span></span></span><span>3) <span class="m"><span class="v">AA&#39;</span> = <span class="v c-dir">c</span></span></span></span></div>
+  </div>
+  <div class="step">
+    <h3>דוגמה 1: האם <span class="m">A, C, B', D'</span> במישור אחד?</h3>
+    <p>ארבעה קודקודים של התיבה. מהשרטוט קשה לדעת.</p>
+    <div class="widget" id="w8">
       <div class="slot"></div>
       <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
       <div class="steplist"></div>
     </div>
   </div>
   <div class="step">
-    <div class="def"><span class="t">משפט</span>התיכונים במשולש נחתכים בנקודה אחת, שמחלקת כל תיכון, מהקודקוד, ביחס:<div class="mline"><span class="ratio">2 : 1</span></div></div>
-    <div class="disc"><span class="t">לדיון בכיתה</span><br>למה מכאן נובע שגם התיכון <b>השלישי</b> עובר דרך <span class="m">G</span>?</div>
+    <h3>דוגמה 2: האם <span class="m">A, M, C', N</span> במישור אחד?</h3>
+    <p><span class="m">M</span> אמצע המקצוע <span class="m">BB'</span>, ו־<span class="m">N</span> אמצע המקצוע <span class="m">DD'</span>.</p>
+    <div class="widget" id="w9">
+      <div class="slot"></div>
+      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
+      <div class="steplist"></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="method"><span class="t">איך בודקים אם ארבע נקודות במישור אחד</span>
+      <div class="keypt"><b>1</b><div>מביעים שלושה וקטורים מאותה נקודה בעזרת <span class="v c-vec">a</span>, <span class="v c-vec2">b</span>, <span class="v c-dir">c</span>.</div></div>
+      <div class="keypt"><b>2</b><div>מנסים לבנות את השלישי משני האחרים, עם <span class="m">k</span> ו־<span class="m">t</span>.</div></div>
+      <div class="keypt"><b>3</b><div>מסדרים לפי <span class="v c-vec">a</span>, <span class="v c-vec2">b</span>, <span class="v c-dir">c</span> ומשווים מקדמים. מקבלים <b>שלוש</b> משוואות.</div></div>
+      <div class="keypt"><b>4</b><div>פותרים שתיים, ו<b>בודקים את השלישית</b>: מתקיימת? במישור אחד. סתירה? לא במישור אחד.</div></div>
+    </div>
   </div>
 </div>
 
 <!-- 3 -->
-<div class="screen" data-t="איך פותרים">
-  <span class="badge cls">בכיתה</span>
-  <h2>📋 איך פותרים שאלת יחסים?</h2>
-  <div class="step">
-    <p>סיכום של מה שעשינו בשני המסכים הקודמים:</p>
-    <figure id="l5recipe" style="margin:6px 0"></figure>
-    <p class="small" style="text-align:center">שתי הדרכים אל <span class="m">K</span>: בירוק — לאורך <span class="m">AE</span>. בכחול ואז בסגול — דרך <span class="m">B</span>, לאורך <span class="m">BD</span>.</p>
-  </div>
-  <div class="step">
-    <div class="method"><span class="t">איך פותרים שאלת יחסים</span>
-    <div class="keypt"><b>1</b><div><b>בסיס:</b> שני וקטורים שאינם תלויים, מאותה נקודה (<span class="v c-vec">a</span>, <span class="v c-vec2">b</span>).</div></div>
-    <div class="keypt"><b>2</b><div><b>פרמטרים:</b> <span class="m">λ</span> על קטע אחד, <span class="m">μ</span> על השני.</div></div>
-    <div class="keypt"><b>3</b><div><b>דרך ראשונה:</b> הווקטור אל נקודת החיתוך, עם <span class="m">λ</span>.</div></div>
-    <div class="keypt"><b>4</b><div><b>דרך שנייה:</b> <b>אותו</b> וקטור, עם <span class="m">μ</span>.</div></div>
-    <div class="keypt"><b>5</b><div>מסדרים כל צד לפי <span class="v c-vec">a</span> ו־ <span class="v c-vec2">b</span>, ורק אז <b>משווים מקדמים</b>.</div></div>
-    <div class="keypt"><b>6</b><div><b>פותרים</b> ומתרגמים ליחסים.</div></div></div>
-  </div>
-  <div class="step">
-    <div class="note"><b>תרגום ליחס:</b> אם
-      <div class="mline"><span class="m"><span class="v">AK</span> = λ<span class="v">AE</span></span></div>
-      אז
-      <div class="mline"><span class="ratio">AK : KE = λ : (1 − λ)</span></div>
-      למשל, <span class="m">λ = ⅔</span> נותן <span class="ratio">2 : 1</span>.</div>
-  </div>
-  <div class="more">טעות נפוצה: לשכוח מאיפה הפרמטר "מודד". <span class="m"><span class="v">BK</span> = μ<span class="v">BD</span></span> מודד מ־ <span class="m">B</span>. אם כתבתם <span class="m"><span class="v">DK</span> = μ<span class="v">DB</span></span>, היחס יוצא הפוך.</div>
-</div>
-
-<!-- 4 -->
-<div class="screen" data-t="אלכסוני מקבילית" data-w="w5">
-  <span class="badge self">לבד</span>
-  <h2>אלכסוני מקבילית</h2>
-  <div class="step">
-    <figure id="l5q4" style="margin:6px 0"></figure>
-    <p>מקבילית <span class="m">ABCD</span>. האלכסונים נחתכים ב־ <span class="m">K</span>.</p>
-    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br><b>הוכיחו: האלכסונים חוצים זה את זה.</b></div>
-  </div>
-  <div class="step">
-    <div class="widget" id="w5">
-      <div class="wt">ההוכחה</div>
-      <div class="slot"></div>
-      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
-      <div class="steplist"></div>
-    </div>
-  </div>
-</div>
-
-<!-- 5 -->
-<div class="screen" data-t="קטע אמצעים">
-  <span class="badge self">לבד</span>
-  <h2>קטע אמצעים במשולש</h2>
-  <div class="step">
-    <figure id="l5q5" style="margin:8px 0"></figure>
-    <p>במשולש <span class="m">ABC</span>: <span class="m">M</span> אמצע <span class="m">AB</span>, <span class="m">N</span> אמצע <span class="m">AC</span>.</p>
-    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br><b>מה הקשר בין <span class="m">MN</span> ל־ <span class="m">BC</span>?</b></div>
-  </div>
-  <div class="step">
-    <figure id="l5mid" style="margin:8px 0"></figure>
-    <p>הולכים מ־ <span class="m">M</span> ל־ <span class="m">N</span> דרך <span class="m">A</span>:</p>
-    <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v c-eq">MN</span> = <span class="v">MA</span> + <span class="v c-vec2">AN</span></span></span><span>2) <span class="m"><span class="v c-eq">MN</span> = −½<span class="v c-vec">AB</span> + ½<span class="v c-vec2">AC</span></span></span><span>3) <span class="m"><span class="v c-eq">MN</span> = ½(<span class="v c-vec2">AC</span> − <span class="v c-vec">AB</span>)</span></span><span>4) <span class="m"><span class="v c-eq">MN</span> = ½<span class="v">BC</span></span></span></span></div>
-  </div>
-  <div class="step">
-    <div class="say"><div class="bub">משוויון <b>אחד</b> — <b>שתי</b> מסקנות:</div></div>
-    <div class="tiles" style="grid-template-columns:1fr 1fr">
-      <div><i>∥</i><b>כיוון</b><span class="m">MN ∥ BC</span></div>
-      <div><i>📏</i><b>אורך</b><span class="m">MN = ½BC</span></div>
-    </div>
-  </div>
-</div>
-
-<!-- 6 -->
-<div class="screen" data-t="אלכסוני טרפז" data-w="w7">
-  <span class="badge self">לבד</span>
-  <h2>אלכסוני טרפז</h2>
-  <div class="step">
-    <figure id="l5q6" style="margin:6px 0"></figure>
-    <p>טרפז <span class="m">ABCD</span> (<span class="m">AB ∥ DC</span>), ונתון:</p>
-    <div class="mline"><span class="m"><span class="v">DC</span> = ½<span class="v">AB</span></span></div>
-    <p>האלכסונים נחתכים ב־ <span class="m">K</span>.</p>
-    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br><b>מה היחס <span class="ratio">AK : KC</span>?</b></div>
-  </div>
-  <div class="step">
-    <div class="widget" id="w7">
-      <div class="wt">הפתרון</div>
-      <div class="slot"></div>
-      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
-      <div class="steplist"></div>
-    </div>
-  </div>
-  <div class="step">
-    <div class="note"><b>באופן כללי:</b> בטרפז, האלכסונים מתחלקים ביחס שבין הבסיסים.</div>
-  </div>
-</div>
-
-<!-- 7 -->
 <div class="screen" data-t="סיכום">
   <h2>סיכום השיעור</h2>
   <ul class="sumcards">
-    <li><span class="m">P</span> על הישר <span class="m">AB</span> בדיוק כאשר סכום המקדמים 1:<div class="mline"><span class="m"><span class="v">OP</span> = α<span class="v">OA</span> + β<span class="v">OB</span></span></div><div class="mline"><span class="m">α + β = 1</span></div></li>
-    <li>אם <span class="ratio">AP : PB = m : n</span>, אז:<div class="mline"><span class="m"><span class="v">OP</span> = <span class="fr"><span>n</span><span>m + n</span></span><span class="v">OA</span> + <span class="fr"><span>m</span><span>m + n</span></span><span class="v">OB</span></span></div></li>
-    <li><b>נקודת חיתוך:</b> מביעים את הווקטור אליה פעמיים — לאורך כל אחד מהקטעים (עם <span class="m">λ</span> ועם <span class="m">μ</span>), מסדרים, ומשווים מקדמים.</li>
-    <li>אם <span class="m"><span class="v">AK</span> = λ<span class="v">AE</span></span>, אז:<div class="mline"><span class="ratio">AK : KE = λ : (1 − λ)</span></div></li>
-    <li>התיכונים נחתכים ביחס <span class="ratio">2 : 1</span> מהקודקוד.</li>
-    <li>האלכסונים של מקבילית חוצים זה את זה. בטרפז הם מתחלקים ביחס הבסיסים.</li>
-    <li>קטע אמצעים:<div class="mline"><span class="m"><span class="v">MN</span> = ½<span class="v">BC</span></span></div>ולכן הוא מקביל לצלע השלישית ושווה לחציה.</li>
+    <li>במישור, כל שלושה וקטורים תלויים. במרחב זה לא תמיד כך.</li>
+    <li>שלושה וקטורים במרחב תלויים לינארית בדיוק כאשר הם נמצאים במישור אחד.</li>
+    <li>אם שלושה וקטורים במרחב אינם תלויים, אז כל וקטור במרחב נבנה מהם, ואפשר להשוות מקדמים.</li>
+    <li>ארבע נקודות לא חייבות להיות במישור אחד. <span class="m">P, Q, R, S</span> במישור אחד בדיוק כאשר:<div class="mline"><span class="m"><span class="v">PS</span> = k<span class="v">PQ</span> + t<span class="v">PR</span></span></div></li>
   </ul>
-  <p>עכשיו — לתרגול!</p>
+  <p>עכשיו, לתרגול!</p>
 </div>
 
-<!-- 8 -->
+<!-- 4 -->
 <div class="screen" data-t="תרגול בסיסי">
   <span class="badge self">לבד</span>
   <h2>תרגול בסיסי</h2>
@@ -203,7 +123,7 @@
   <div id="basicQ"></div>
 </div>
 
-<!-- 9 -->
+<!-- 5 -->
 <div class="screen" data-t="תרגול מתקדם">
   <span class="badge self">לבד</span>
   <h2>תרגול מתקדם</h2>

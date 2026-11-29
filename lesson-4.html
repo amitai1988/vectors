@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>שיעור 4 · תלות לינארית · שביל הווקטורים</title>
+<title>שיעור 4 · תלות לינארית במישור · שביל הווקטורים</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Varela+Round&display=swap" rel="stylesheet">
 <style>
@@ -238,7 +238,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
 <body>
 <div class="credit">פותח על ידי אמתי צוברי · © כל הזכויות שמורות</div>
 <div class="topbar"><div class="wrap">
-  <div class="row1"><span class="ttl"><a href="index.html">⛰ השביל שלי</a> · <span class="stn">תחנה 4</span> תלות לינארית</span><span class="cnt" id="cnt"></span></div>
+  <div class="row1"><span class="ttl"><a href="index.html">⛰ השביל שלי</a> · <span class="stn">תחנה 4</span> תלות לינארית במישור</span><span class="cnt" id="cnt"></span></div>
   <div class="dots" id="dots"></div>
   <div id="who" style="text-align:left;line-height:1.4;margin-top:3px"></div>
 </div></div>
@@ -246,7 +246,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
 <main id="app">
 <!-- 0 -->
 <div class="screen" data-t="פתיחה">
-  <h2>שיעור 4 · תלות לינארית</h2>
+  <h2>שיעור 4 · תלות לינארית במישור</h2>
   <div class="step">
     <div class="recall"><span class="t">תזכורת משיעור 3</span>שני וקטורים שאינם באותו כיוון (או בכיוונים מנוגדים) "בונים" את כל המישור, כלומר ניתן להגיע לכל נקודה במישור הנפרש על ידי שני הווקטורים האלה.</div>
     <div class="say"><div class="bub">היום ניתן שם למצב שבו וקטור אחד <b>נבנה</b> מהאחרים: <b>תלות לינארית</b>.</div></div>
@@ -257,7 +257,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   </div>
   <div class="step">
     <div class="plan">
-      <div class="cls"><b>בכיתה, יחד</b>מסכים 2–7</div>
+      <div class="cls"><b>בכיתה, יחד</b>מסכים 2–5</div>
       <div class="self"><b>לבד</b>הסיכום והתרגול</div>
     </div>
   </div>
@@ -380,120 +380,47 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
 </div>
 
 <!-- 4 -->
-<div class="screen" data-t="יותר משני וקטורים" data-w="w2">
+<div class="screen" data-t="שלושה וקטורים במישור" data-w="w2">
   <span class="badge cls">בכיתה</span>
-  <h2>ויותר משני וקטורים?</h2>
+  <h2>שלושה וקטורים במישור</h2>
   <div class="step">
     <div class="say"><div class="bub">אותו עיקרון בדיוק!</div></div>
     <div class="def"><span class="t">תלויים לינארית</span>
-      כמה וקטורים נקראים <b>תלויים לינארית</b> אם אפשר להציג אחד מהם על ידי האחרים — כצירוף לינארי שלהם.</div>
+      כמה וקטורים נקראים <b>תלויים לינארית</b> אם אפשר להציג אחד מהם על ידי האחרים, כצירוף לינארי שלהם.</div>
     <p>למשל, אם</p>
     <div class="mline"><span class="m"><span class="v c-eq">c</span> = 2<span class="v c-vec">a</span> − <span class="v c-vec2">b</span></span></div>
     <p>אז <span class="v c-vec">a</span>, <span class="v c-vec2">b</span>, <span class="v c-eq">c</span> תלויים: את <span class="v c-eq">c</span> בונים מ־ <span class="v c-vec">a</span> ומ־ <span class="v c-vec2">b</span>.</p>
   </div>
   <div class="step">
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br>נתונים שלושה וקטורים במישור. האם תמיד אפשר לבנות אחד מהם משני האחרים?</div>
+    <p>בלחצן "השלב הבא" רואים איך בונים את הווקטור השלישי משני הראשונים, חץ אחרי חץ.</p>
     <div class="widget" id="w2">
-      <div class="wt">מישור שנבנה משני וקטורים</div>
+      <div class="wt">שלושה וקטורים במישור</div>
       <div class="slot"></div>
       <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
       <div class="steplist"></div>
     </div>
   </div>
   <div class="step">
-    <div class="keypt"><b>💡</b><div>שני וקטורים שאינם תלויים <b>פורשים מישור</b>: כל וקטור שנמצא במישור הזה נבנה מהם.<br>לכן וקטור שלישי <b>באותו מישור</b> — תלוי בהם.</div></div>
+    <div class="def"><span class="t">משפט</span>אם <span class="v c-vec">a</span>, <span class="v c-vec2">b</span> אינם תלויים, אז כל וקטור במישור נבנה מהם.<br>לכן <b>כל שלושה וקטורים במישור תלויים לינארית</b>.</div>
   </div>
 </div>
 
 <!-- 5 -->
-<div class="screen" data-t="שלושה וקטורים במרחב" data-w="w3">
-  <span class="badge cls">בכיתה</span>
-  <h2>במרחב: שלושה וקטורים</h2>
-  <div class="step">
-    <div class="recall"><span class="t">תזכורת מהמסך הקודם</span>במישור מספיקים <b>שני</b> וקטורים כדי לבנות את המישור כולו.</div>
-    <div class="say"><div class="bub">במרחב התלת־ממדי צריך <b>שלושה</b> וקטורים — כמו שגוף במרחב מתארים על ידי אורך, רוחב וגובה.</div></div>
-    <div class="def"><span class="t">במרחב</span>שלושה וקטורים <b>תלויים</b> רק כשהם נמצאים <b>במישור אחד</b>. אם הם לא במישור אחד, הם בונים את כל המרחב.</div>
-  </div>
-  <div class="step">
-    <div class="widget" id="w3">
-      <div class="wt">בחרו שלושה וקטורים בתיבה</div>
-      <div class="slot"></div>
-      <div class="ctl" id="w3t"></div>
-      <div class="status"></div>
-    </div>
-  </div>
-  <div class="step">
-    <div class="say"><div class="bub">איך בודקים? שואלים: האם אחד הווקטורים נמצא במישור של שני האחרים? אם כן — אפשר לבנות אותו מהם, והם תלויים.</div></div>
-  </div>
-</div>
-
-<!-- 6 -->
-<div class="screen" data-t="ארבע נקודות במישור">
-  <span class="badge cls">בכיתה</span>
-  <h2>ארבע נקודות במישור אחד</h2>
-  <div class="step">
-    <p>האם כל ארבע נקודות במרחב נמצאות במישור אחד? נתחיל בתיבה, במקרים שרואים בעין.</p>
-    <h3>דוגמה: <span class="m">A, B, D, A'</span></h3>
-    <figure id="l4e1" style="margin:6px 0"></figure>
-    <p><span class="m">A, B, D</span> בבסיס, ו־<span class="m">A'</span> מעליו. רואים מיד: <b>לא</b> במישור אחד ✗</p>
-    <h3>דוגמה: <span class="m">A, B, C', D'</span></h3>
-    <figure id="l4e2" style="margin:6px 0"></figure>
-    <p>ארבע הנקודות על המלבן הצבוע, שחותך את התיבה באלכסון. <b>כן</b> במישור אחד ✓</p>
-  </div>
-  <div class="step">
-    <div class="disc"><span class="t">חשבו</span><br>בדוגמאות האלה ראינו את התשובה בעין. אבל מה אם הנקודות באמצע מקצועות, ולא ברור מהשרטוט? <b>איך נדע?</b></div>
-    <p>דרך כל שלוש נקודות (שאינן על ישר אחד) עובר מישור. השאלה היא אם הנקודה הרביעית נמצאת בו. מחברים את הנקודה הראשונה לשלוש האחרות, ומקבלים שלושה וקטורים. מכאן, בדיוק מה שלמדנו במסכים הקודמים:</p>
-    <div class="def"><span class="t">משפט (במרחב)</span>
-      ארבע הנקודות <span class="m">P, Q, R, S</span> במישור אחד בדיוק כאשר הווקטורים <span class="v">PQ</span>, <span class="v">PR</span>, <span class="v">PS</span> <b>תלויים לינארית</b> (ו־<span class="v">PQ</span>, <span class="v">PR</span> אינם באותו כיוון). כלומר:
-      <div class="mline"><span class="m"><span class="v">PS</span> = k<span class="v">PQ</span> + t<span class="v">PR</span></span></div></div>
-  </div>
-  <div class="step">
-    <p>בתיבה נסמן:</p>
-    <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v">AB</span> = <span class="v c-vec">a</span></span></span><span>2) <span class="m"><span class="v">AD</span> = <span class="v c-vec2">b</span></span></span><span>3) <span class="m"><span class="v">AA&#39;</span> = <span class="v c-dir">c</span></span></span></span></div>
-  </div>
-  <div class="step">
-    <h3>דוגמה 1: האם <span class="m">A, C, B', D'</span> במישור אחד?</h3>
-    <p>ארבעה קודקודים של התיבה. מהשרטוט קשה לדעת.</p>
-    <div class="widget" id="w8">
-      <div class="slot"></div>
-      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
-      <div class="steplist"></div>
-    </div>
-  </div>
-  <div class="step">
-    <h3>דוגמה 2: האם <span class="m">A, M, C', N</span> במישור אחד?</h3>
-    <p><span class="m">M</span> אמצע המקצוע <span class="m">BB'</span>, ו־<span class="m">N</span> אמצע המקצוע <span class="m">DD'</span>.</p>
-    <div class="widget" id="w9">
-      <div class="slot"></div>
-      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
-      <div class="steplist"></div>
-    </div>
-  </div>
-  <div class="step">
-    <div class="method"><span class="t">איך בודקים אם ארבע נקודות במישור אחד</span>
-      <div class="keypt"><b>1</b><div>מביעים שלושה וקטורים מאותה נקודה בעזרת <span class="v c-vec">a</span>, <span class="v c-vec2">b</span>, <span class="v c-dir">c</span>.</div></div>
-      <div class="keypt"><b>2</b><div>מנסים לבנות את השלישי משני האחרים, עם <span class="m">k</span> ו־<span class="m">t</span>.</div></div>
-      <div class="keypt"><b>3</b><div>מסדרים לפי <span class="v c-vec">a</span>, <span class="v c-vec2">b</span>, <span class="v c-dir">c</span> ומשווים מקדמים. מקבלים <b>שלוש</b> משוואות.</div></div>
-      <div class="keypt"><b>4</b><div>פותרים שתיים, ו<b>בודקים את השלישית</b>: מתקיימת? במישור אחד. סתירה? לא במישור אחד.</div></div>
-    </div>
-  </div>
-</div>
-
-<!-- 7 -->
 <div class="screen" data-t="סיכום">
   <h2>סיכום השיעור</h2>
   <ul class="sumcards">
     <li>שני וקטורים <b>תלויים לינארית</b> אם אחד מהם הוא מתיחה או כיווץ של השני:<div class="mline"><span class="m"><span class="v c-vec2">b</span> = k<span class="v c-vec">a</span></span></div>בשרטוט: הם באותו כיוון או בכיוונים מנוגדים.</li>
-    <li>שני וקטורים שאינם תלויים פורשים מישור — כל וקטור במישור נבנה מהם, ואפשר להשוות מקדמים.</li>
+    <li>שני וקטורים שאינם תלויים פורשים מישור: כל וקטור במישור נבנה מהם, ואפשר להשוות מקדמים.</li>
     <li>כמה וקטורים תלויים אם אפשר לבנות אחד מהם מהאחרים.</li>
-    <li>במישור צריך שני וקטורים, ולכן כל שלושה וקטורים במישור תלויים. במרחב צריך שלושה: שלושה וקטורים תלויים רק כשהם במישור אחד.</li>
+    <li>כל שלושה וקטורים במישור תלויים לינארית.</li>
     <li>אם <span class="ratio">AP : PB = m : n</span>, אז:<div class="mline"><span class="m"><span class="v">AP</span> = <span class="fr"><span>m</span><span>m + n</span></span><span class="v">AB</span></span></div></li>
     <li><span class="m">A, B, C</span> על ישר אחד בדיוק כאשר:<div class="mline"><span class="m"><span class="v">AC</span> = k<span class="v">AB</span></span></div></li>
-        <li>ארבע נקודות לא חייבות להיות במישור אחד. <span class="m">P, Q, R, S</span> במישור אחד בדיוק כאשר:<div class="mline"><span class="m"><span class="v">PS</span> = k<span class="v">PQ</span> + t<span class="v">PR</span></span></div></li>
   </ul>
-  <p>עכשיו — לתרגול!</p>
+  <p>עכשיו, לתרגול!</p>
 </div>
 
-<!-- 8 -->
+<!-- 6 -->
 <div class="screen" data-t="תרגול בסיסי">
   <span class="badge self">לבד</span>
   <h2>תרגול בסיסי</h2>
@@ -502,7 +429,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <div id="basicQ"></div>
 </div>
 
-<!-- 9 -->
+<!-- 7 -->
 <div class="screen" data-t="תרגול מתקדם">
   <span class="badge self">לבד</span>
   <h2>תרגול מתקדם</h2>
@@ -681,40 +608,6 @@ const W1=(()=>{
   return {build};
 })();
 
-/* ---------- W3: three vectors in a box ---------- */
-const W3=(()=>{
-  const w=document.getElementById('w3'),st=w.querySelector('.status'),tb=document.getElementById('w3t');let svg,ti=0;
-  const pr=(x,y,z)=>[60+x*48+y*26,250-z*46-y*16];const a=6,b=3,h=3.4;
-  const P={A:[0,0,0],B:[a,0,0],C:[a,b,0],D:[0,b,0],"A'":[0,0,h],"B'":[a,0,h],"C'":[a,b,h],"D'":[0,b,h]};
-  const T=[
-    {v:['AB','AD','AC'],dep:true,plane:['A','B','C','D'],why:`הווקטור ${V('AC')} נמצא במישור הבסיס, כמו ${V('AB')} ו־ ${V('AD')}, ולכן אפשר לבנות אותו מהם: ${S3('AC','=','AB','+','AD')}.`},
-    {v:['AB','AD',"AA'"],dep:false,why:`הווקטור ${V("AA'")} נמצא מחוץ למישור הבסיס, ולכן אי אפשר לבנות אותו מ־ ${V('AB')} ומ־ ${V('AD')} — כל צירוף שלהם נשאר בבסיס.`},
-    {v:['AB',"AA'","AB'"],dep:true,plane:['A','B',"B'","A'"],why:`הווקטור ${V("AB'")} נמצא במישור הפאה הקדמית, כמו ${V('AB')} ו־ ${V("AA'")}, ולכן אפשר לבנות אותו מהם: ${S3("AB'",'=','AB','+',"AA'")}.`},
-    {v:['AC',"AA'","AC'"],dep:true,plane:['A','C',"C'","A'"],why:`הווקטור ${V("AC'")} נמצא במלבן האלכסוני ${M("ACC'A'")}, כמו ${V('AC')} ו־ ${V("AA'")}, ולכן אפשר לבנות אותו מהם: ${S3("AC'",'=','AC','+',"AA'")}.`},
-    {v:["AB'","AD'",'AC'],dep:false,why:`הווקטור ${V('AC')} נמצא מחוץ למישור של ${V("AB'")} ו־ ${V("AD'")} (המישור ${M("AB'D'")} נוגע בבסיס רק בנקודה ${M('A')}), ולכן אי אפשר לבנות אותו מהם.`},
-  ];
-  function S3(...p){return M(p.map(x=>/^[A-Z]/.test(x)?V(x):x).join(' '))}
-  const cols=[COL.vec,COL.vec2,COL.dir];
-  function arrow(p,q,col){const [x1,y1]=p,[x2,y2]=q;const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,hh=14,hw=7;
-    el('line',{x1,y1,x2:x2-ux*hh*.8,y2:y2-uy*hh*.8,stroke:col,'stroke-width':4,'stroke-linecap':'round'},svg);
-    el('polygon',{points:`${x2},${y2} ${x2-ux*hh-uy*hw},${y2-uy*hh+ux*hw} ${x2-ux*hh+uy*hw},${y2-uy*hh-ux*hw}`,fill:col},svg)}
-  function draw(){
-    svg.innerHTML='';const Q2=n=>pr(...P[n]);const t=T[ti];
-    if(t.dep)el('polygon',{points:t.plane.map(n=>Q2(n).join(',')).join(' '),fill:'rgba(22,147,90,.16)',stroke:'#16935a','stroke-width':1.5},svg);
-    const ln=(p,q,dash)=>el('line',{x1:Q2(p)[0],y1:Q2(p)[1],x2:Q2(q)[0],y2:Q2(q)[1],stroke:dash?'#b5bfd0':'#55627a','stroke-width':dash?1.4:1.8,'stroke-dasharray':dash?'6 5':''},svg);
-    [['A','B'],['B','C'],["A'","B'"],["B'","C'"],["C'","D'"],["D'","A'"],['A',"A'"],['B',"B'"],['C',"C'"]].forEach(e=>ln(...e));
-    [['C','D'],['D','A'],['D',"D'"]].forEach(e=>ln(...e,true));
-    t.v.forEach((n,i)=>arrow(Q2(n[0]),Q2(n.slice(1)),cols[i]));
-    const off={A:[-14,12],B:[12,14],C:[16,6],D:[-16,-4],"A'":[-16,-6],"B'":[8,-14],"C'":[16,-8],"D'":[-6,-15]};
-    for(const n in P){const [x,y]=Q2(n);const tx=el('text',{x:x+off[n][0],y:y+off[n][1],'font-size':18,'font-weight':700,'text-anchor':'middle','dominant-baseline':'middle','font-family':'Rubik, Arial, sans-serif',fill:'#172230',direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);tx.textContent=n}
-    st.innerHTML=t.why+'<br>'+(t.dep?'<b class="c-eq">לכן הם תלויים לינארית.</b>':'<b>לכן הם אינם תלויים.</b>');
-  }
-  tb.innerHTML=T.map((t,i)=>`<button class="b ${i===ti?'on':''}" data-i="${i}">${M(t.v.map(n=>V(n)).join(', '))}</button>`).join('');
-  tb.addEventListener('click',e=>{const bt=e.target.closest('[data-i]');if(!bt)return;ti=+bt.dataset.i;tb.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===bt));draw()});
-  function build(slot){slot.innerHTML='';svg=el('svg',{viewBox:'0 0 480 290',style:'width:100%;max-width:520px;display:block;margin:auto'},slot);draw()}
-  return {build};
-})();
-
 /* ---------- W4: P on the line AB, AP = k·AB (slider) ---------- */
 const LA=[1.5,1],LB=[5.5,2.6];
 const W4=(()=>{
@@ -770,9 +663,8 @@ const W2=(()=>{
   const vA='<span class="v c-vec">a</span>',vB='<span class="v c-vec2">b</span>',vC='<span class="v c-eq">c</span>',vD='<span class="v c-len">d</span>';
   return Stepper('w2',{box:{x0:-1.4,x1:8.6,y0:-.9,y1:4.3},h:290,
     steps:[
-      `${vA} ו־ ${vB} אינם תלויים. הם <b>פורשים מישור</b> (המשטח הכחול): כל וקטור שנמצא במישור הזה נבנה מהם.`,
-      `${vC} נמצא <b>באותו מישור</b>. בונים אותו מ־ ${vA} ומ־ ${vB}, חץ אחרי חץ:<div class="mline"><span class="m">${vC} = 1.5${vA} + ${vB}</span></div>לכן ${vA}, ${vB}, ${vC} <b>תלויים לינארית</b>.`,
-      `${vD} <b>יוצא מהמישור</b>. שום צירוף של ${vA} ו־ ${vB} לא יגיע אליו — הם תמיד נשארים במישור.<br>לכן ${vA}, ${vB}, ${vD} <b>אינם תלויים</b>.`],
+      `${vA} ו־ ${vB} אינם תלויים. הם <b>פורשים מישור</b> (המשטח הכחול): כל וקטור שנמצא במישור הזה נבנה מהם.<br>ניקח וקטור שלישי ${vC} באותו מישור.`,
+      `${vC} נמצא <b>באותו מישור</b>. בונים אותו מ־ ${vA} ומ־ ${vB}, חץ אחרי חץ:<div class="mline"><span class="m">${vC} = 1.5${vA} + ${vB}</span></div>לכן ${vA}, ${vB}, ${vC} <b>תלויים לינארית</b>.`],
     draw(B,k){
       el('polygon',{points:[pr(-1.2,-1.2),pr(7,-1.2),pr(7,4.6),pr(-1.2,4.6)].map(p=>B.P(p).join(',')).join(' '),fill:'rgba(47,91,234,.08)',stroke:'#8fa3e8','stroke-width':1.5},B.dl);
       B.arrow(O,A,COL.vec,4.5);B.midLabel(O,A,'a',{col:COL.vec,size:18,vec:true},18);
@@ -780,41 +672,10 @@ const W2=(()=>{
       if(k===1){const A15=pr(4.5,0);B.arrow(O,A15,COL.vec,3,{dash:'7 5'});B.midLabel(O,A15,'1.5a',{col:COL.vec,size:15},34);
         B.arrow(A15,C,COL.vec2,3,{dash:'7 5'});B.midLabel(A15,C,'b',{col:COL.vec2,size:16,vec:true},16);
         B.arrow(O,C,COL.eq,5);B.midLabel(O,C,'c',{col:COL.eq,size:18,vec:true},-16)}
-      if(k===2){B.seg(D,[D[0],0],'#9aa7bd',1.4,'4 4');B.arrow(O,D,COL.len,5);B.midLabel(O,D,'d',{col:COL.len,size:18,vec:true},-16)}
       B.dot(O);B.text(B.X(O[0])-12,B.Y(O[1])+14,'O',{size:17});
     }});
 })();
-/* ---------- box steppers: one step at a time, the box redrawn for each step ---------- */
-function BoxSteps(id,steps){
-  const w=document.getElementById(id),st=w.querySelector('.status'),list=w.querySelector('.steplist'),slot=w.querySelector('.slot');let k=0,all=false;
-  const nb=w.querySelector('[data-a=next]'),pb=w.querySelector('[data-a=prev]'),rb=w.querySelector('[data-a=reset]');
-  const ab=document.createElement('button');ab.className='b';rb.after(ab);
-  function render(){slot.innerHTML='';slot.appendChild(boxFig(steps[k].fig));
-    const one=(s,i)=>`<div class="stp ${i===k?'cur':''}"><b>${i+1}</b><div>${s.t}</div></div>`;
-    list.innerHTML=all?steps.map(one).join(''):one(steps[k],k);
-    nb.disabled=k>=steps.length-1;pb.disabled=k<=0;st.textContent=`שלב ${k+1} מתוך ${steps.length}`;ab.textContent=all?'רק השלב הנוכחי':'📜 כל השלבים'}
-  nb.onclick=()=>{if(k<steps.length-1){k++;render()}};pb.onclick=()=>{if(k>0){k--;render()}};rb.onclick=()=>{k=0;render()};ab.onclick=()=>{all=!all;render()};
-  render();
-  return {build(){render()}};
-}
-const vA='<span class="v c-vec">a</span>',vB='<span class="v c-vec2">b</span>',vC='<span class="v c-dir">c</span>';
-const ML4=t=>`<div class="mline"><span class="m">${t}</span></div>`;
-const EQ4=(...l)=>`<div class="mline">${EQS(...l)}</div>`;
-const W8=BoxSteps('w8',(()=>{const P=[['A','C',COL.vec,'AC',[12,14]],['A',"B'",COL.vec2,"AB'",[-4,-16]],['A',"D'",COL.dir,"AD'",[-24,0]]];return [
-  {t:`מביעים את הווקטורים מ־${M('A')}:${EQ4(V('AC')+' = '+vA+' + '+vB,V("AB'")+' = '+vA+' + '+vC,V("AD'")+' = '+vB+' + '+vC)}`,fig:{path:P}},
-  {t:`מנסים לבנות את ${V("AD'")} מ־${V('AC')} ומ־${V("AB'")}:${ML4(V("AD'")+' = k'+V('AC')+' + t'+V("AB'"))}`,fig:{path:P}},
-  {t:`מסדרים את אגף ימין לפי ${vA}, ${vB}, ${vC}:${ML4('k('+vA+' + '+vB+') + t('+vA+' + '+vC+')')}${ML4('= (k + t)'+vA+' + k'+vB+' + t'+vC)}`,fig:{path:P}},
-  {t:`משווים מקדמים מול:${ML4(V("AD'")+' = 0'+vA+' + 1'+vB+' + 1'+vC)}${EQ4('k + t = 0','k = 1','t = 1')}`,fig:{path:P}},
-  {t:`ממשוואות 2 ו־3: ${M('k = 1')}, ${M('t = 1')}. בודקים במשוואה 1:${ML4('1 + 1 = 2 ≠ 0 ✗')}סתירה, ולכן ${M("A, C, B', D'")} <b>לא</b> במישור אחד.<br>(${M("D'")} מחוץ למישור של המשולש הצבוע.)`,fig:{path:P,plane:['A','C',"B'"],planeCol:'rgba(255,107,107,.14)'}},
-]})());
-const W9=BoxSteps('w9',(()=>{const pts={M:[[1,0,.5],[16,4]],N:[[0,1,.5],[-16,0]]};const P=[['A','M',COL.vec,'AM',[10,14]],['A','N',COL.vec2,'AN',[-22,4]],['A',"C'",COL.dir,"AC'",[-4,-16]]];return [
-  {t:`מביעים את הווקטורים מ־${M('A')}:${EQ4(V('AM')+' = '+vA+' + ½'+vC,V('AN')+' = '+vB+' + ½'+vC,V("AC'")+' = '+vA+' + '+vB+' + '+vC)}`,fig:{pts,path:P}},
-  {t:`מנסים לבנות את ${V("AC'")} מ־${V('AM')} ומ־${V('AN')}:${ML4(V("AC'")+' = k'+V('AM')+' + t'+V('AN'))}`,fig:{pts,path:P}},
-  {t:`מסדרים את אגף ימין:${ML4('k('+vA+' + ½'+vC+') + t('+vB+' + ½'+vC+')')}${ML4('= k'+vA+' + t'+vB+' + (½k + ½t)'+vC)}`,fig:{pts,path:P}},
-  {t:`משווים מקדמים מול:${ML4(V("AC'")+' = 1'+vA+' + 1'+vB+' + 1'+vC)}${EQ4('k = 1','t = 1','½k + ½t = 1')}`,fig:{pts,path:P}},
-  {t:`ממשוואות 1 ו־2: ${M('k = 1')}, ${M('t = 1')}. בודקים במשוואה 3:${ML4('½ + ½ = 1 ✓')}מתקיים! לכן ${M("A, M, C', N")} <b>במישור אחד</b>: מעוין שחותך את התיבה באלכסון.`,fig:{pts,plane:['A','M',"C'",'N'],path:P}},
-]})());
-const WIDGETS={w1:W1,w2:W2,w3:W3,w4:W4,w6:W6,w8:W8,w9:W9};
+const WIDGETS={w1:W1,w2:W2,w4:W4,w6:W6};
 
 // static figures
 (()=>{
@@ -825,8 +686,6 @@ const WIDGETS={w1:W1,w2:W2,w3:W3,w4:W4,w6:W6,w8:W8,w9:W9};
      pts.forEach(([n,q])=>{B.dot(q,COL.navy,5);B.text(B.X(q[0]),B.Y(q[1])+20,n,{size:17})});f.appendChild(svg)};
    mk('l4c1',[['A',[.5,1]],['B',[3.5,2.5]],['C',[7.5,4.5]]],true);
    mk('l4c2',[['A',[.5,1]],['B',[4,4.5]],['C',[7.5,1.5]]],false)}
-  document.getElementById('l4e1').appendChild(boxFig({pts:{},path:[['A','B',COL.vec,'',null],['A','D',COL.vec2,'',null],['A',"A'",COL.len,'',null]]}));
-  document.getElementById('l4e2').appendChild(boxFig({plane:['A','B',"C'","D'"]}));
   // P on the line, AP = k·AB
   {const f=document.getElementById('l4kfig');const svg=el('svg',{viewBox:'0 0 420 190',style:'max-width:440px;width:100%;display:block;margin:auto'});
    const B=new Board(svg,{x0:-1.5,x1:9.5,y0:-.6,y1:4.6,grid:false});const A=[0,.6],Bq=[6,2.6],P=lerp(A,Bq,1.35);
@@ -861,10 +720,6 @@ const CHECKS={
     o:[`${M('A, B, C')} על ישר אחד, ו־${M('A')} בין ${M('B')} ל־${M('C')}`,`${M('A, B, C')} על ישר אחד, ו־${M('B')} בין ${M('A')} ל־${M('C')}`,`${M('A, B, C')} לא על ישר אחד`],a:0,
     ok:`נכון!${ML(V('AC')+' = −2'+V('AB'))}המקדם שלילי, ולכן ${M('B')} ו־${M('C')} בצדדים שונים של ${M('A')}.`},
   4:{q:`נתון:${ML(c_+' = '+a_+' + 4'+b_)}מה נכון?`,o:[`${a_}, ${b_}, ${c_} תלויים לינארית`,`${a_}, ${b_}, ${c_} אינם תלויים`,'אי אפשר לדעת'],a:0,ok:`נכון! את ${c_} בונים מ־ ${a_} ומ־ ${b_}, ולכן השלושה תלויים.`},
-  5:{q:'שלושה וקטורים במרחב <b>אינם תלויים</b> בדיוק כאשר:',o:['הם אינם נמצאים במישור אחד','אף שניים מהם אינם באותו כיוון','אף אחד מהם אינו וקטור האפס'],a:0,ok:`נכון! שימו לב: גם שלושה וקטורים שאף שניים מהם לא באותו כיוון יכולים להיות במישור אחד — למשל ${V('AB')}, ${V('AD')}, ${V('AC')} בבסיס של תיבה.`},
-  6:{fig:()=>boxFig({pts:{M:[[.5,1,1],[0,-15]]},path:[['A','B',COL.vec,'AB',[0,20]],['A',"D'",COL.vec2,"AD'",[-24,0]],['A','M',COL.dir,'AM',[14,4]]]}),q:`בתיבה: ${M('M')} אמצע המקצוע ${M("D'C'")}. נתון:${EQS(V('AB')+' = '+a_,V("AD'")+' = '+b_+' + '+c_,V('AM')+' = ½'+a_+' + '+b_+' + '+c_)}<br>האם ${M("A, B, D', M")} במישור אחד?`,
-    o:[`כן, כי ${S(V('AM'),'=','½'+V('AB'),'+',V("AD'"))}`,`לא, כי אי אפשר לבנות את ${V('AM')} מ־${V('AB')} ומ־${V("AD'")}`,'אי אפשר לדעת בלי מידות התיבה'],a:0,
-    ok:`נכון!${ML('½'+V('AB')+' + '+V("AD'")+' = ½'+a_+' + '+b_+' + '+c_+' = '+V('AM'))}`},
 };
 
 /* ================= practice (lesson 4) ================= */
@@ -881,9 +736,8 @@ const BASIC=[
   {t:'tf',given:'הטענה:<br>כל שלושה וקטורים <b>במישור</b> תלויים לינארית.',ask:'',a:true,exp:'במישור, שני וקטורים שאינם תלויים כבר "בונים" כל וקטור — כולל השלישי. (ואם השניים תלויים — עוד יותר.)'},
   {t:'mc',given:`הנקודות ${M('A, B, C')} על ישר אחד, ומתקיים:${ML(V('AC')+' = −2'+V('AB'))}`,ask:'איזו נקודה נמצאת בין שתי האחרות?',opts:[M('A'),M('B'),M('C')],a:0,
     exp:`המקדם שלילי, ולכן ${M('C')} ו־ ${M('B')} נמצאות משני הצדדים של ${M('A')}.`},
-  {t:'mc',fig:()=>boxFig(),given:`נתונה תיבה ${M("ABCDA'B'C'D'")}.`,ask:'איזו שלישייה של וקטורים תלויה לינארית?',
-    opts:[M(`${V('AB')}, ${V('AD')}, ${V('AC')}`),M(`${V('AB')}, ${V('AD')}, ${V("AA'")}`),M(`${V('AB')}, ${V("AA'")}, ${V("AC'")}`),M(`${V('AD')}, ${V("AA'")}, ${V("AB'")}`)],a:0,
-    exp:`${S(V('AC'),'=',V('AB'),'+',V('AD'))} — שלושתם במישור הבסיס.`},
+  {t:'mc',fig:()=>figGrid([[[1,1],[3,2],'a',COL.vec],[[7,6],[3,4],'b',COL.vec2],[[10,1],[11,4],'c',COL.dir],[[13,7],[12,3],'d',COL.len]]),given:'בשרטוט ארבעה וקטורים.',ask:'איזה זוג של וקטורים <b>תלוי</b> לינארית?',
+    opts:[`${a_} ו־ ${b_}`,`${a_} ו־ ${c_}`,`${c_} ו־ ${V('d')}`,`${b_} ו־ ${V('d')}`],a:0,exp:`${b_} הוא מתיחה של ${a_} פי 2, בכיוון המנוגד.${ML(b_+' = −2'+a_)}`},
 ];
 
 const ADV=[
@@ -898,20 +752,15 @@ const ADV=[
     sol:[`נסמן ${S(V('AB'),'=',a_)}, ${S(V('AC'),'=',b_)}.`,S(V('AM'),'=','½'+a_,'+','½'+b_),S(V('AG'),'=',Q(2,3)+V('AM'),'=',Q(1,3)+a_,'+',Q(1,3)+b_),S(V('BG'),'=',V('AG'),'−',V('AB'),'=','−'+Q(2,3)+a_,'+',Q(1,3)+b_),S(V('BN'),'=',V('AN'),'−',V('AB'),'=','−'+a_,'+','½'+b_),S(V('BG'),'=',Q(2,3)+V('BN')),`הווקטורים ${V('BG')} ו־ ${V('BN')} תלויים ויוצאים מאותה נקודה ${M('B')}.`,`לכן ${M('B, G, N')} על ישר אחד.`]},
   {t:'num',given:`${a_} ו־ ${b_} אינם תלויים, ונתון:<br>${EQS(V('AB')+' = 2'+a_+' + 3'+b_,V('BC')+' = k'+a_+' − 6'+b_)}`,ask:`עבור איזה ${M('k')} הנקודות ${M('A, B, C')} על ישר אחד?`,a:-4,
     hint:`אם הנקודות על ישר אחד, ${V('AB')} ו־ ${V('BC')} צריכים להיות תלויים.`,sol:[S(V('BC'),'=','m'+V('AB')),'מהמקדמים של b:',M('−6 = 3m'),M('m = −2'),'מהמקדמים של a:',M('k = 2m = −4')]},
-  {t:'tf',fig:()=>boxFig({path:[['A','B',COL.vec,'AB',[0,20]],['A','D',COL.vec2,'AD',[18,8]],['A',"C'",COL.eq,"AC'",[16,12]]]}),given:`נתונה תיבה ${M("ABCDA'B'C'D'")}.<br>הטענה:<br>הווקטורים ${V('AB')}, ${V('AD')}, ${V("AC'")} אינם תלויים.`,ask:'',a:true,
-    hint:`האם ${V("AC'")} נמצא במישור הבסיס?`,exp:`${S(V("AC'"),'=',a_,'+',b_,'+',c_)}, והמקדם של ${c_} אינו אפס — ${V("AC'")} יוצא מהמישור של ${V('AB')} ו־ ${V('AD')}.`},
-  {t:'mc',given:`${a_}, ${b_}, ${c_} אינם תלויים (במרחב).`,ask:'איזו שלישייה <b>תלויה</b> לינארית?',
-    opts:[S(a_,'+',b_+';',b_,'+',c_+';',a_,'−',c_),S(a_,'+',b_+';',b_,'+',c_+';',a_,'+',c_),S(a_+';',a_,'+',b_+';',a_,'+',b_,'+',c_),S(a_+';',b_+';',c_)],a:0,
-    hint:'נסו להביע את הווקטור השלישי בעזרת השניים הראשונים.',exp:S('('+a_,'+',b_+')','−','('+b_,'+',c_+')','=',a_,'−',c_)},
-  {t:'num',fig:()=>boxFig({vecs:true}),given:`בתיבה ${M("ABCDA'B'C'D'")}: ${S(V('AB'),'=',a_)}, ${S(V('AD'),'=',b_)}, ${S(V("AA'"),'=',c_)}.<br>הנקודה ${M('P')} מקיימת:${ML(V('AP')+' = '+a_+' + '+b_+' + t'+c_)}`,
-    ask:`עבור איזה ${M('t')} הנקודה ${M('P')} נמצאת במישור ${M("AB'D'")}?`,a:2,
-    hint:`${M('P')} במישור ⇔ ${S(V('AP'),'=','x'+V("AB'"),'+','y'+V("AD'"))}. הביעו את ${V("AB'")} ואת ${V("AD'")}.`,
-    sol:[S(V("AB'"),'=',a_,'+',c_),S(V("AD'"),'=',b_,'+',c_),S(a_,'+',b_,'+','t'+c_,'=','x('+a_,'+',c_+')','+','y('+b_,'+',c_+')'),'משווים מקדמים של a, של b ושל c:',EQS('x = 1','y = 1','t = x + y = 2')]},
-  {t:'mc',fig:()=>boxFig({pts:{K:[[.5,0,0],[0,16]],L:[[1,.5,0],[16,4]],M:[[1,1,.5],[16,0]],N:[[.5,1,1],[0,-15]]}}),given:`בתיבה ${M("ABCDA'B'C'D'")}: ${S(V('AB'),'=',a_)}, ${S(V('AD'),'=',b_)}, ${S(V("AA'"),'=',c_)}.<br>${M('K')} אמצע ${M('AB')}, ${M('L')} אמצע ${M('BC')}, ${M('M')} אמצע ${M("CC'")}, ${M('N')} אמצע ${M("C'D'")}.`,
-    ask:`האם ${M('K, L, M, N')} במישור אחד?`,opts:['כן','לא','אי אפשר לדעת בלי מידות התיבה'],a:0,
-    hint:`הביעו מ־${M('K')}: ${V('KL')}, ${V('KM')}, ${V('KN')}. נסו לבנות את ${V('KN')} מ־${V('KL')} ומ־${V('KM')}.`,
-    solFig:()=>boxFig({pts:{K:[[.5,0,0],[0,16]],L:[[1,.5,0],[16,4]],M:[[1,1,.5],[16,0]],N:[[.5,1,1],[0,-15]],P:[[0,.5,1],[-4,-15]],Q:[[0,0,.5],[-16,0]]},plane:['K','L','M','N','P','Q']}),
-    sol:[S(V('KL'),'=','½'+a_,'+','½'+b_),S(V('KM'),'=','½'+a_,'+',b_,'+','½'+c_),S(V('KN'),'=',b_,'+',c_),'מנסים:',S(V('KN'),'=','k'+V('KL'),'+','t'+V('KM')),'מסדרים את אגף ימין:',S('(½k + ½t)'+a_,'+','(½k + t)'+b_,'+','½t'+c_),'משווים מקדמים:',EQS('½k + ½t = 0','½k + t = 1','½t = 1'),'ממשוואה 3: '+M('t = 2')+'. ממשוואה 1: '+M('k = −2')+'.','בודקים במשוואה 2:',M('−1 + 2 = 1 ✓'),'לכן כן, במישור אחד. המישור חותך את התיבה במשושה.']},
+  {t:'num',given:`${a_} ו־ ${b_} אינם תלויים, ומתקיים:${ML('(k − 1)'+a_+' + (2k + t)'+b_+' = 3'+a_+' − '+b_)}`,ask:`מהו ${M('t')}?`,a:-9,
+    hint:'השוו את המקדמים של a בשני האגפים, ואחר כך את המקדמים של b.',
+    sol:['משווים מקדמים:',EQS('k − 1 = 3','2k + t = −1'),'ממשוואה 1:',M('k = 4'),'מציבים במשוואה 2:',M('8 + t = −1'),M('t = −9')]},
+  {t:'proof',fig:()=>figPoly([['A',[0,0]],['B',[7,0]],['C',[9,4]],['D',[2,4]]],{h:210,extra:[B=>{const E=[1,2],F=[11/3,8/3];B.seg([7,0],[2,4],'#9aa7bd',1.6,'6 5');B.seg([9,4],E,'#9aa7bd',1.6,'6 5');
+      [[E,'E',[-16,0]],[F,'F',[2,-18]]].forEach(([p,n,o])=>{B.dot(p);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:18})})}]}),
+    given:`במקבילית ${M('ABCD')} הנקודה ${M('E')} היא אמצע ${M('AD')}.<br>הנקודה ${M('F')} על האלכסון ${M('BD')} כך ש־ <span class="ratio">BF : FD = 2 : 1</span>.`,
+    ask:`הוכיחו:<br>${M('C, F, E')} נמצאות על ישר אחד.`,
+    hint:`סמנו ${S(V('AB'),'=',a_)}, ${S(V('AD'),'=',b_)}. הביעו את ${V('CF')} ואת ${V('CE')}, וחפשו מספר ${M('k')} שעבורו ${S(V('CE'),'=','k'+V('CF'))}.`,
+    sol:[`נסמן ${S(V('AB'),'=',a_)}, ${S(V('AD'),'=',b_)}.`,S(V('BF'),'=',Q(2,3)+V('BD'),'=','−'+Q(2,3)+a_,'+',Q(2,3)+b_),S(V('CF'),'=',V('CB'),'+',V('BF'),'=','−'+b_,'−',Q(2,3)+a_,'+',Q(2,3)+b_,'=','−'+Q(2,3)+a_,'−',Q(1,3)+b_),S(V('CE'),'=',V('CD'),'+',V('DE'),'=','−'+a_,'−','½'+b_),S(V('CE'),'=',Q(3,2)+V('CF')),`הווקטורים ${V('CE')} ו־ ${V('CF')} תלויים ויוצאים מאותה נקודה ${M('C')}.`,`לכן ${M('C, F, E')} על ישר אחד.`]},
 ];
 
 const LESSON_NO=4;
@@ -1110,7 +959,7 @@ function mountPractice(list,root,scId,totId,doneId,endHTML,sec){
   upd();
 }
 
-mountPractice(BASIC,document.getElementById('basicQ'),'scB','totB','doneB',`<button class="b pri" onclick="show(9)">לתרגול המתקדם ←</button>`,'basic');
+mountPractice(BASIC,document.getElementById('basicQ'),'scB','totB','doneB',`<button class="b pri" onclick="show(7)">לתרגול המתקדם ←</button>`,'basic');
 mountPractice(ADV,document.getElementById('advQ'),'scA','totA','doneA',`<div style="margin-top:6px">כבשתם את תחנה 4! 🚩 הדמות שלכם כבר מחכה לצאת לתחנה הבאה.</div><a class="b pri" style="display:inline-block;text-decoration:none;margin-top:10px" href="index.html">חזרה לשביל ←</a>`,'adv');
 CourseAPI.start(4,(prog,resetAt)=>{
   KEY=keyFor();loadLocal();
