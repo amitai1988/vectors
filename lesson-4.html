@@ -289,7 +289,9 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     <div class="recall"><span class="t">תזכורת משיעור 3</span>שני וקטורים כאלה בונים את כל המישור, וכל וקטור נבנה מהם בדרך אחת בלבד.</div>
     <div class="note"><b>לכן:</b> אם <span class="v c-vec">a</span>, <span class="v c-vec2">b</span> אינם תלויים ומתקיים
       <div class="mline"><span class="m">k<span class="v c-vec">a</span> + t<span class="v c-vec2">b</span> = <span class="v">0</span></span></div>
-      אז משווים מקדמים (כי <span class="m"><span class="v">0</span> = 0<span class="v c-vec">a</span> + 0<span class="v c-vec2">b</span></span>):
+      אז משווים מקדמים, כי
+      <div class="mline"><span class="m"><span class="v">0</span> = 0<span class="v c-vec">a</span> + 0<span class="v c-vec2">b</span></span></div>
+      ומקבלים:
       <div class="mline"><span class="eqs"><span>1) <span class="m">k = 0</span></span><span>2) <span class="m">t = 0</span></span></span></div></div>
   </div>
   <div class="more">למה גם וקטור האפס "תלוי" בכל וקטור? כי <span class="m"><span class="v">0</span> = 0 · <span class="v c-vec">a</span></span> — זה כיווץ עד אפס.</div>
@@ -374,7 +376,11 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     <div class="mline"><span class="m">2<span class="v c-vec">a</span> + 3<span class="v c-vec2">b</span> = k(<span class="v c-vec">a</span> + 2<span class="v c-vec2">b</span>)</span></div>
     <p>משווים מקדמים:</p>
     <div class="mline"><span class="eqs"><span>1) <span class="m">k = 2</span></span><span>2) <span class="m">2k = 3</span></span></span></div>
-    <p>מהמשוואה הראשונה <span class="m">k = 2</span>, ואז <span class="m">2k = 4 ≠ 3</span>. סתירה, ולכן <b>לא</b> על ישר אחד ✗</p>
+    <p>ממשוואה 1:</p>
+    <div class="mline"><span class="m">k = 2</span></div>
+    <p>מציבים במשוואה 2:</p>
+    <div class="mline"><span class="m">2k = 4 ≠ 3</span></div>
+    <p>סתירה, ולכן <b>לא</b> על ישר אחד ✗</p>
   </div>
   <div class="step">
     <div class="note"><b>לזכור:</b> הכלי הזה ישמש אותנו הרבה בהמשך, למשל כדי להוכיח ששלוש נקודות על ישר אחד.</div>
@@ -451,7 +457,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     <li>שני וקטורים שאינם תלויים פורשים מישור: כל וקטור במישור נבנה מהם, ואפשר להשוות מקדמים.</li>
     <li>כמה וקטורים תלויים אם אפשר לבנות אחד מהם מהאחרים.</li>
     <li>כל שלושה וקטורים במישור תלויים לינארית.</li>
-    <li>אם <span class="m"><span class="fr"><span>AP</span><span>PB</span></span> = <span class="fr"><span>m</span><span>n</span></span></span>, אז:<div class="mline"><span class="m"><span class="v">AP</span> = <span class="fr"><span>m</span><span>m + n</span></span><span class="v">AB</span></span></div></li>
+    <li>אם<div class="mline"><span class="m"><span class="fr"><span>AP</span><span>PB</span></span> = <span class="fr"><span>m</span><span>n</span></span></span></div>אז<div class="mline"><span class="m"><span class="v">AP</span> = <span class="fr"><span>m</span><span>m + n</span></span><span class="v">AB</span></span></div></li>
     <li><span class="m">A, B, C</span> על ישר אחד בדיוק כאשר:<div class="mline"><span class="m"><span class="v">AC</span> = k<span class="v">AB</span></span></div></li>
   </ul>
   <p>עכשיו, לתרגול!</p>
@@ -672,7 +678,7 @@ const W4=(()=>{
     else if(n===0)m+=`${M('P')} בדיוק על ${M('A')}.`;
     else if(n>12)m+=`<b>k גדול מ־1:</b> ${M('P')} אחרי ${M('B')}. זו מתיחה.`;
     else if(n===12)m+=`${M('P')} בדיוק על ${M('B')}.`;
-    else{const g=gcd(n,12-n);m+=`${M('P')} בין ${M('A')} ל־${M('B')}, ${n<6?`קרובה יותר ל־${M('A')}`:n>6?`קרובה יותר ל־${M('B')}`:'בדיוק באמצע'}.<br>היחס: ${RFR('AP','PB',n/g,(12-n)/g)}`}
+    else{const g=gcd(n,12-n);m+=`${M('P')} בין ${M('A')} ל־${M('B')}, ${n<6?`קרובה יותר ל־${M('A')}`:n>6?`קרובה יותר ל־${M('B')}`:'בדיוק באמצע'}.<br>היחס בין הקטעים:<div class="mline">${RFR('AP','PB',n/g,(12-n)/g)}</div>`}
     st.innerHTML=m;
   }
   kr.addEventListener('input',()=>{n=+kr.value;draw()});
@@ -810,7 +816,7 @@ const parP=()=>figPoly([['A',[0,0]],['B',[7,0]],['C',[9,4]],['D',[2,4]]],{h:210,
 const oabTri=B=>el('polygon',{points:[[0,0],[3,.5],[1,4]].map(p=>B.P(p).join(',')).join(' '),fill:'rgba(43,68,160,.04)',stroke:'#172230','stroke-width':2},B.dl);
 const oabCDE=()=>figPoly([['O',[0,0]],['A',[3,.5]],['B',[1,4]],['C',[6,1]]],{h:200,close:false,extra:[oabTri,B=>B.seg([3,.5],[6,1],'#9aa7bd',1.8,'6 5'),baseAB([0,0],[3,.5],[1,4],18,-18),dotL([2,2.25],'D',[16,-6]),dotL([2/3,8/3],'E',[-18,0])]});
 const CHECKS={
-  1:{q:`נתון:${ML(b_+' = −3'+a_)}האם ${a_} ו־ ${b_} תלויים לינארית?`,o:['כן. הם בכיוונים מנוגדים, ו־ b הוא מתיחה של a פי 3','לא, כי הכיוונים שלהם מנוגדים','לא, כי האורכים שלהם שונים'],a:0,ok:`נכון! ${b_} הוא מתיחה של ${a_} (פי 3, עם היפוך כיוון). הכיוון ההפוך לא משנה.`},
+  1:{q:`נתון:${ML(b_+' = −3'+a_)}האם ${a_} ו־ ${b_} תלויים לינארית?`,o:[`כן. הם בכיוונים מנוגדים, ו־ ${b_} הוא מתיחה של ${a_} פי 3`,'לא, כי הכיוונים שלהם מנוגדים','לא, כי האורכים שלהם שונים'],a:0,ok:`נכון! ${b_} הוא מתיחה של ${a_} (פי 3, עם היפוך כיוון). הכיוון ההפוך לא משנה.`},
   2:{fig:()=>segF(3,1),q:`הנקודה ${M('P')} על הקטע ${M('AB')}, ומתקיים:${RT('AP','PB',3)}מהו ${V('AP')}?`,o:[M(Q(3,4)+V('AB')),M(Q(1,4)+V('AB')),M(Q(3,1)+V('AB')),M(Q(1,3)+V('AB'))],a:0,ok:`נכון! הקטע מחולק ל־${M('3 + 1 = 4')} חלקים, ו־${V('AP')} הוא 3 מהם.`},
   3:{q:`${a_} ו־${b_} אינם תלויים, ונתון:<div class="mline">${EQS(V('AB')+' = 2'+a_+' + '+b_,V('AC')+' = −4'+a_+' − 2'+b_)}</div>מה נכון?`,
     o:[`${M('A, B, C')} על ישר אחד, ו־${M('A')} בין ${M('B')} ל־${M('C')}`,`${M('A, B, C')} על ישר אחד, ו־${M('B')} בין ${M('A')} ל־${M('C')}`,`${M('A, B, C')} לא על ישר אחד`],a:0,
@@ -829,11 +835,13 @@ const BASIC=[
   {t:'num',given:`${a_} ו־ ${b_} אינם תלויים, ונתון:<br>${EQS(V('AB')+' = '+a_+' − 2'+b_,V('AC')+' = 3'+a_+' + k'+b_)}`,ask:`עבור איזה ${M('k')} הנקודות ${M('A, B, C')} על ישר אחד?`,a:-6,
     exp:`<br>צריך:${ML(V('AC')+' = m'+V('AB'))}מהמקדמים של ${a_}:${ML('m = 3')}לכן:${ML('k = 3 · (−2) = −6')}`},
   {t:'tf',given:'הטענה:<br>כל שלושה וקטורים <b>במישור</b> תלויים לינארית.',ask:'',a:true,exp:'במישור, שני וקטורים שאינם תלויים כבר "בונים" כל וקטור — כולל השלישי. (ואם השניים תלויים — עוד יותר.)'},
-  {t:'mc',fig:triDE,given:`במשולש ${M('ABC')} מסמנים:${ML(V('AB')+' = '+a_)}${ML(V('AC')+' = '+b_)}${M('D')} אמצע ${M('AB')}, ו־ ${M('E')} אמצע ${M('AC')}.`,ask:`מהו ${V('DE')}?`,
+  {fig:triDE,given:`במשולש ${M('ABC')} מסמנים:${ML(V('AB')+' = '+a_)}${ML(V('AC')+' = '+b_)}${M('D')} אמצע ${M('AB')}, ו־ ${M('E')} אמצע ${M('AC')}.`,parts:[
+    {t:'mc',ask:`הביעו את ${V('DE')} בעזרת ${a_} ו־ ${b_}.`,
     opts:[S(Q(1,2)+b_,'−',Q(1,2)+a_),S(Q(1,2)+a_,'−',Q(1,2)+b_),S(Q(1,2)+a_,'+',Q(1,2)+b_),S(b_,'−',a_)],a:0,
     exp:`${ML(V('DE')+' = '+V('DA')+' + '+V('AE'))}${ML(V('DE')+' = −'+Q(1,2)+a_+' + '+Q(1,2)+b_)}`},
-  {t:'tf',fig:triDE,given:`באותו משולש.<br>הטענה:<br>${V('DE')} ו־ ${V('BC')} תלויים לינארית.`,ask:'',a:true,
-    exp:`${ML(V('BC')+' = '+b_+' − '+a_)}${ML(V('DE')+' = '+Q(1,2)+'('+b_+' − '+a_+') = '+Q(1,2)+V('BC'))}${V('DE')} הוא כיווץ של ${V('BC')}.`},
+    {t:'mc',ask:`האם ${V('DE')} ו־ ${V('BC')} תלויים לינארית? בחרו את התשובה עם הנימוק הנכון.`,a:0,
+    opts:[`כן. ${S(V('DE'),'=',Q(1,2)+V('BC'))}, כלומר ${V('DE')} הוא כיווץ של ${V('BC')}.`,`לא, כי הם לא יוצאים מאותה נקודה.`,`לא, כי האורכים שלהם שונים.`],
+    exp:`${ML(V('BC')+' = '+b_+' − '+a_)}${ML(V('DE')+' = '+Q(1,2)+'('+b_+' − '+a_+') = '+Q(1,2)+V('BC'))}${V('DE')} הוא כיווץ של ${V('BC')}.`}]},
   {fig:triAB,given:`במשולש ${M('ABC')} מסמנים:${ML(V('AB')+' = '+a_)}${ML(V('AC')+' = '+b_)}הנקודה ${M('P')} מקיימת:${ML(V('AP')+' = '+Q(1,3)+a_+' + '+Q(2,3)+b_)}`,parts:[
     {t:'mc',ask:`הביעו את ${V('BP')} בעזרת ${a_} ו־ ${b_}.`,opts:[S('−'+Q(2,3)+a_,'+',Q(2,3)+b_),S(Q(2,3)+a_,'−',Q(2,3)+b_),S('−'+Q(1,3)+a_,'+',Q(2,3)+b_),S(Q(4,3)+a_,'+',Q(2,3)+b_)],a:0,
       hint:`מ־ ${M('B')} הולכים ל־ ${M('A')}, ומשם ל־ ${M('P')}.`,
