@@ -66,15 +66,18 @@ const out=await p.evaluate(()=>{
   const html=h=>{const d=document.createElement('div');d.innerHTML=h;document.body.appendChild(d);return d};
   const LET='אבגדהוזחטי';
   function question(q,i,sec){
-    const tag={mc:'בחירה',tf:'נכון / לא נכון',num:'תשובה פתוחה',proof:'הוכחה'}[q.t];
+    const tag=q.parts?'שאלה בסעיפים':{mc:'בחירה',tf:'נכון / לא נכון',num:'תשובה פתוחה',proof:'הוכחה'}[q.t];
     blocks.push({kind:'h3',segs:[{s:'t',t:`שאלה ${i+1} (${tag})`}]});
     if(q.fig)blocks.push({kind:'p',segs:[{s:'t',t:'[שרטוט]'}],note:true});
-    const tmp=[];
     if(q.given){const d=html(q.given);flow(d,{});d.remove()}
+    if(q.parts)q.parts.forEach((p,j)=>{blocks.push({kind:'p',segs:[{s:'t',t:`סעיף ${LET[j]}`,b:true}]});body(p)});
+    else body(q);
+  }
+  function body(q){
     if(q.ask||q.t==='tf'){const d=html((q.t==='tf'?'האם הטענה נכונה? ':'')+(q.ask||''));flow(d,{});d.remove()}
     if(q.t==='mc'){q.opts.forEach((o,j)=>{const d=html(o);const bl={kind:'p',box:'opt',segs:[{s:'t',t:LET[j]+'. ',b:true}]};inl(d,bl.segs,false);if(j===q.a)bl.segs.push({s:'t',t:'  ✓ (נכונה)',b:true});blocks.push(bl);d.remove()})}
     if(q.t==='tf')blocks.push({kind:'p',box:'opt',segs:[{s:'t',t:'תשובה: '+(q.a?'נכון':'לא נכון'),b:true}]});
-    if(q.t==='num')blocks.push({kind:'p',box:'opt',segs:[{s:'t',t:'תשובה: ',b:true},{s:'m',items:[{k:'t',t:String(q.a).replace('-','−')}]}]});
+    if(q.t==='num')blocks.push({kind:'p',box:'opt',segs:[{s:'t',t:'תשובה: ',b:true},{s:'m',items:[{k:'t',t:(q.aTxt||String(q.a)).replace('-','−')}]}]});
     const part=(lab,h,box)=>{if(!h)return;blocks.push({kind:'label',box,segs:[{s:'t',t:lab,b:true}]});const d=html(h);flow(d,{box});d.remove()};
     part('רמז','string'===typeof q.hint?q.hint:'', 'hint');
     if(q.exp)part('הסבר אחרי תשובה',q.exp,'exp');

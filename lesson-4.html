@@ -232,6 +232,8 @@ details.enrich[open]>summary{border-bottom:1px dashed #F2D9A8;margin-bottom:6px}
 .eqs>span{white-space:nowrap}
 .w1q{margin:8px 14px 12px;padding:10px 12px;background:#FFF9EC;border-radius:14px;box-shadow:inset 4px 0 0 0 #FFB547;line-height:1.8}
 .w1q .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.q .part{border-top:1px dashed #dde3ee;margin-top:14px;padding-top:10px}
+.q .part .plab{color:#5149D6}
 details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:500}
 </style>
 </head>
@@ -397,7 +399,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     <div class="recall"><span class="t">תזכורת מהמסך הקודם</span>הנקודות נמצאות על ישר אחד אם יש מספר <span class="m">k</span> כך ש:<div class="mline"><span class="m"><span class="v">BG</span> = k<span class="v">BN</span></span></div></div>
     <div class="method"><span class="t">איך פותרים</span>
       1. בוחרים שני וקטורים שאינם תלויים, ונותנים להם שמות.<br>
-      2. מביעים בעזרתם את <span class="v">BG</span> ואת <span class="v">BN</span>, חץ אחרי חץ.<br>
+      2. מביעים בעזרתם את <span class="v">BG</span> ואת <span class="v">BN</span>. מתחילים מהווקטור שרוצים, כותבים אותו כסכום של חצים, וכל פעם מביעים את החלק שחסר.<br>
       3. בודקים אם אחד מהם הוא כפולה של השני.</div>
   </div>
   <div class="step">
@@ -732,24 +734,27 @@ const W7=(()=>{
   const av=V('a','c-vec'),bv=V('b','c-vec2'),ML=t=>`<div class="mline">${M(t)}</div>`;
   const steps=[
     `<b>בוחרים וקטורים:</b>${ML(V('AB','c-vec')+' = '+av)}${ML(V('AC','c-vec2')+' = '+bv)}${av} ו־ ${bv} לא באותו כיוון, ולכן הם אינם תלויים.<br>צריך להביע את ${V('BG','c-eq')} ואת ${V('BN','c-eq')} (בירוק, עם "?").`,
-    `<b>מגיעים ל־ ${M('M')}:</b> הולכים מ־ ${M('A')} ל־ ${M('B')}, ואז חצי מ־ ${M('BC')}.${ML(V('BC')+' = '+bv+' − '+av)}${ML(V('AM','c-eq')+' = '+V('AB','c-vec')+' + '+V('BM','c-dir'))}${ML(V('AM','c-eq')+' = '+av+' + '+Q(1,2)+'('+bv+' − '+av+')')}${ML(V('AM','c-eq')+' = '+Q(1,2)+av+' + '+Q(1,2)+bv)}`,
-    `<b>מגיעים ל־ ${M('G')}:</b> ${RFR('AG','GM',2)}<br>לכן ${M('AM')} מחולק ל־ 3 חלקים, ו־ ${M('AG')} הוא 2 מהם:${ML(V('AG','c-eq')+' = '+Q(2,3)+V('AM'))}${ML(V('AG','c-eq')+' = '+Q(1,3)+av+' + '+Q(1,3)+bv)}`,
-    `<b>מביעים את ${V('BG','c-eq')}:</b> חוזרים מ־ ${M('B')} ל־ ${M('A')}, ומשם ל־ ${M('G')}.${ML(V('BA','c-vec')+' = −'+av)}${ML(V('BG','c-eq')+' = '+V('BA','c-vec')+' + '+V('AG','c-dir'))}${ML(V('BG','c-eq')+' = −'+av+' + '+Q(1,3)+av+' + '+Q(1,3)+bv)}${ML(V('BG','c-eq')+' = −'+Q(2,3)+av+' + '+Q(1,3)+bv)}`,
-    `<b>מביעים את ${V('BN','c-eq')}:</b> חוזרים מ־ ${M('B')} ל־ ${M('A')}, ומשם חצי מ־ ${M('AC')}.${ML(V('BN','c-eq')+' = '+V('BA','c-vec')+' + '+V('AN','c-vec2'))}${ML(V('BN','c-eq')+' = −'+av+' + '+Q(1,2)+bv)}`,
+    `<b>מתחילים מהווקטור שרוצים, ${V('BG','c-eq')}:</b> הולכים מ־ ${M('B')} ל־ ${M('A')}, ומשם ל־ ${M('G')}.${ML(V('BG','c-eq')+' = '+V('BA','c-vec')+' + '+V('AG','c-dir'))}את ${V('BA','c-vec')} כבר יש לנו:${ML(V('BA','c-vec')+' = −'+av)}<b>חסר לנו ${V('AG','c-dir')}.</b>`,
+    `<b>מביעים את ${V('AG','c-dir')}:</b>${ML(RFR('AG','GM',2))}לכן ${M('AM')} מחולק ל־ 3 חלקים, ו־ ${M('AG')} הוא 2 מהם:${ML(V('AG','c-dir')+' = '+Q(2,3)+V('AM','c-eq'))}<b>חסר לנו ${V('AM','c-eq')}.</b>`,
+    `<b>מביעים את ${V('AM','c-eq')}:</b> הולכים מ־ ${M('A')} ל־ ${M('B')}, ומשם חצי מ־ ${M('BC')}.${ML(V('AM','c-eq')+' = '+V('AB','c-vec')+' + '+V('BM','c-dir'))}${ML(V('BC')+' = '+bv+' − '+av)}${ML(V('AM','c-eq')+' = '+av+' + '+Q(1,2)+'('+bv+' − '+av+')')}${ML(V('AM','c-eq')+' = '+Q(1,2)+av+' + '+Q(1,2)+bv)}`,
+    `<b>חוזרים אחורה:</b> עכשיו יש לנו הכול.${ML(V('AG','c-dir')+' = '+Q(2,3)+V('AM')+' = '+Q(1,3)+av+' + '+Q(1,3)+bv)}${ML(V('BG','c-eq')+' = '+V('BA','c-vec')+' + '+V('AG','c-dir'))}${ML(V('BG','c-eq')+' = −'+av+' + '+Q(1,3)+av+' + '+Q(1,3)+bv)}${ML(V('BG','c-eq')+' = −'+Q(2,3)+av+' + '+Q(1,3)+bv)}`,
+    `<b>מביעים את ${V('BN','c-eq')}:</b> הולכים מ־ ${M('B')} ל־ ${M('A')}, ומשם חצי מ־ ${M('AC')}.${ML(V('BN','c-eq')+' = '+V('BA','c-vec')+' + '+V('AN','c-vec2'))}${ML(V('BN','c-eq')+' = −'+av+' + '+Q(1,2)+bv)}`,
     `<b>משווים:</b> מוציאים ${Q(2,3)} כגורם משותף.${ML(V('BG','c-eq')+' = '+Q(2,3)+'(−'+av+' + '+Q(1,2)+bv+')')}${ML(V('BG','c-eq')+' = '+Q(2,3)+V('BN','c-eq'))}${V('BG')} ו־ ${V('BN')} תלויים, ושניהם יוצאים מאותה נקודה ${M('B')}.<br><b>לכן ${M('B, G, N')} על ישר אחד.</b>`,
   ];
   function draw(B,k){
-    triBGN(B,{showG:k!==1});
+    triBGN(B,{showG:k!==3});
+    const lb=(p,q,t,c,off)=>B.midLabel(p,q,t,{col:c,size:16,vec:t!=='?'},off);
     const base=()=>{B.arrow(TA,TB,COL.vec,4.5);B.midLabel(TA,TB,'a',{col:COL.vec,size:19,vec:true},18);B.arrow(TA,TC,COL.vec2,4.5);B.midLabel(TA,lerp(TA,TC,.55),'b',{col:COL.vec2,size:19,vec:true},-18)};
+    const BA=()=>{B.arrow(TB,TA,COL.vec,4.5);lb(TB,TA,'BA',COL.vec,-18)};
     if(k===0){base();B.arrow(TB,TG,COL.eq,3.5,{dash:'8 6'});B.midLabel(TB,TG,'?',{col:COL.eq,size:19},-16);B.arrow(TB,TN,COL.eq,3.5,{dash:'8 6'});B.midLabel(lerp(TB,TN,.55),TN,'?',{col:COL.eq,size:19},-16)}
-    if(k===1){B.arrow(TA,TB,COL.vec,4.5);B.midLabel(TA,TB,'a',{col:COL.vec,size:19,vec:true},18);B.arrow(TB,TM,COL.dir,4.5);B.midLabel(TB,TM,'BM',{col:COL.dir,size:16,vec:true},18);
+    if(k===1){BA();B.arrow(TA,TG,COL.dir,3.5,{dash:'8 6'});lb(TA,TG,'?',COL.dir,-16);B.arrow(TB,TG,COL.eq,5);lb(TB,TG,'BG',COL.eq,18)}
+    // AM ("?") is drawn beside AG, shifted to the left, so that both are seen
+    if(k===2){const sh=[-.34,-.15],A2=vsum(TA,sh),M2=vsum(TM,sh);B.arrow(A2,M2,COL.eq,3.5,{dash:'8 6'});lb(A2,lerp(A2,M2,.45),'?',COL.eq,16);B.arrow(TA,TG,COL.dir,5.5);lb(TA,TG,'AG',COL.dir,-18)}
+    if(k===3){B.arrow(TA,TB,COL.vec,4.5);B.midLabel(TA,TB,'a',{col:COL.vec,size:19,vec:true},18);B.arrow(TB,TM,COL.dir,4.5);lb(TB,TM,'BM',COL.dir,18);
       B.arrow(TA,TM,COL.eq,5);B.midLabel(lerp(TA,TM,.35),TM,'AM',{col:COL.eq,size:16,vec:true},-18)}
-    if(k===2){base();B.arrow(TA,TG,COL.eq,5.5);B.midLabel(TA,TG,'AG',{col:COL.eq,size:16,vec:true},-18);B.midLabel(TA,TG,'2',{col:COL.navy,size:15},16);B.midLabel(TG,TM,'1',{col:COL.navy,size:15},16)}
-    if(k===3){B.arrow(TB,TA,COL.vec,4.5);B.midLabel(TB,TA,'BA',{col:COL.vec,size:16,vec:true},-18);B.arrow(TA,TG,COL.dir,4.5);B.midLabel(TA,TG,'AG',{col:COL.dir,size:16,vec:true},-18);
-      B.arrow(TB,TG,COL.eq,5.5);B.midLabel(TB,TG,'BG',{col:COL.eq,size:16,vec:true},18)}
-    if(k===4){B.arrow(TB,TA,COL.vec,4.5);B.midLabel(TB,TA,'BA',{col:COL.vec,size:16,vec:true},-18);B.arrow(TA,TN,COL.vec2,4.5);B.midLabel(TA,TN,'AN',{col:COL.vec2,size:16,vec:true},-18);
-      B.arrow(TB,TN,COL.eq,5.5);B.midLabel(lerp(TB,TN,.55),TN,'BN',{col:COL.eq,size:16,vec:true},18)}
-    if(k===5){B.seg(vsum(TB,vmul(-.15,TN)),vsum(TB,vmul(1.25,TN)),'#7fd1a8',2.5,'7 5');B.arrow(TB,TN,COL.eq,3.5);B.arrow(TB,TG,COL.eq,6);
+    if(k===4){BA();B.arrow(TA,TG,COL.dir,4.5);lb(TA,TG,'AG',COL.dir,-18);B.arrow(TB,TG,COL.eq,5.5);lb(TB,TG,'BG',COL.eq,18)}
+    if(k===5){BA();B.arrow(TA,TN,COL.vec2,4.5);lb(TA,TN,'AN',COL.vec2,-18);B.arrow(TB,TN,COL.eq,5.5);B.midLabel(lerp(TB,TN,.55),TN,'BN',{col:COL.eq,size:16,vec:true},18)}
+    if(k===6){B.seg(vsum(TB,vmul(-.15,TN)),vsum(TB,vmul(1.25,TN)),'#7fd1a8',2.5,'7 5');B.arrow(TB,TN,COL.eq,3.5);B.arrow(TB,TG,COL.eq,6);
       B.midLabel(lerp(TB,TN,.55),TN,'BN',{col:COL.eq,size:16,vec:true},18);B.midLabel(TB,TG,'BG',{col:COL.eq,size:16,vec:true},18)}
   }
   return Stepper('w7',{box:{x0:-1,x1:9,y0:-.9,y1:5.9},steps,draw,h:320});
@@ -800,8 +805,8 @@ const baseAB=(A,P,Q,offA=18,offB=-18)=>B=>{B.arrow(A,P,COL.vec,4.2);B.midLabel(A
 const askQ=(p,q,off=16)=>B=>{B.arrow(p,q,COL.eq,3.6,{dash:'8 6'});B.midLabel(p,q,'?',{col:COL.eq,size:19},off)};
 const dotL=(p,n,off,col)=>B=>{B.dot(p,col||COL.navy,col?6:4.5);B.text(B.X(p[0])+off[0],B.Y(p[1])+off[1],n,{size:19,col:col||COL.navy})};
 const triDE=()=>figPoly([['A',[2,5]],['B',[0,0]],['C',[8,1]]],{h:220,extra:[baseAB([2,5],[0,0],[8,1]),askQ([1,2.5],[5,3],-14),dotL([1,2.5],'D',[-16,0]),dotL([5,3],'E',[16,-4])]});
-const triP=()=>figPoly([['A',[2,5]],['B',[0,0]],['C',[8,1]]],{h:220,extra:[baseAB([2,5],[0,0],[8,1]),dotL([16/3,2/3],'P',[4,20],'#c92a2a')]});
-const parP=()=>figPoly([['A',[0,0]],['B',[7,0]],['C',[9,4]],['D',[2,4]]],{h:210,extra:[baseAB([0,0],[7,0],[2,4],-18,18),B=>B.seg([0,0],[5.5,4],'#9aa7bd',1.6,'6 5'),dotL([5.5,4],'M',[0,-18]),dotL([11/3,8/3],'P',[-4,-20],'#c92a2a')]});
+const triAB=()=>figPoly([['A',[2,5]],['B',[0,0]],['C',[8,1]]],{h:220,extra:[baseAB([2,5],[0,0],[8,1])]});   // no P: drawing it would give the answer away
+const parP=()=>figPoly([['A',[0,0]],['B',[7,0]],['C',[9,4]],['D',[2,4]]],{h:210,extra:[baseAB([0,0],[7,0],[2,4],18,-18),B=>B.seg([0,0],[5.5,4],'#9aa7bd',1.6,'6 5'),dotL([5.5,4],'M',[0,-18])]});   // no P: drawing it would show that it is on BD
 const oabTri=B=>el('polygon',{points:[[0,0],[3,.5],[1,4]].map(p=>B.P(p).join(',')).join(' '),fill:'rgba(43,68,160,.04)',stroke:'#172230','stroke-width':2},B.dl);
 const oabCDE=()=>figPoly([['O',[0,0]],['A',[3,.5]],['B',[1,4]],['C',[6,1]]],{h:200,close:false,extra:[oabTri,B=>B.seg([3,.5],[6,1],'#9aa7bd',1.8,'6 5'),baseAB([0,0],[3,.5],[1,4],18,-18),dotL([2,2.25],'D',[16,-6]),dotL([2/3,8/3],'E',[-18,0])]});
 const CHECKS={
@@ -829,9 +834,14 @@ const BASIC=[
     exp:`${ML(V('DE')+' = '+V('DA')+' + '+V('AE'))}${ML(V('DE')+' = −'+Q(1,2)+a_+' + '+Q(1,2)+b_)}`},
   {t:'tf',fig:triDE,given:`באותו משולש.<br>הטענה:<br>${V('DE')} ו־ ${V('BC')} תלויים לינארית.`,ask:'',a:true,
     exp:`${ML(V('BC')+' = '+b_+' − '+a_)}${ML(V('DE')+' = '+Q(1,2)+'('+b_+' − '+a_+') = '+Q(1,2)+V('BC'))}${V('DE')} הוא כיווץ של ${V('BC')}.`},
-  {t:'mc',fig:triP,given:`במשולש ${M('ABC')} מסמנים:${ML(V('AB')+' = '+a_)}${ML(V('AC')+' = '+b_)}הנקודה ${M('P')} מקיימת:${ML(V('AP')+' = '+Q(1,3)+a_+' + '+Q(2,3)+b_)}`,ask:`האם ${M('P')} על הישר ${M('BC')}?`,
-    opts:[`כן, ו־ ${S(V('BP'),'=',Q(2,3)+V('BC'))}`,`כן, ו־ ${S(V('BP'),'=',Q(1,3)+V('BC'))}`,`לא, ${M('P')} לא על הישר ${M('BC')}`],a:0,
-    exp:`${ML(V('BP')+' = '+V('AP')+' − '+V('AB'))}${ML(V('BP')+' = −'+Q(2,3)+a_+' + '+Q(2,3)+b_+' = '+Q(2,3)+'('+b_+' − '+a_+')')}${ML(V('BP')+' = '+Q(2,3)+V('BC'))}`},
+  {fig:triAB,given:`במשולש ${M('ABC')} מסמנים:${ML(V('AB')+' = '+a_)}${ML(V('AC')+' = '+b_)}הנקודה ${M('P')} מקיימת:${ML(V('AP')+' = '+Q(1,3)+a_+' + '+Q(2,3)+b_)}`,parts:[
+    {t:'mc',ask:`הביעו את ${V('BP')} בעזרת ${a_} ו־ ${b_}.`,opts:[S('−'+Q(2,3)+a_,'+',Q(2,3)+b_),S(Q(2,3)+a_,'−',Q(2,3)+b_),S('−'+Q(1,3)+a_,'+',Q(2,3)+b_),S(Q(4,3)+a_,'+',Q(2,3)+b_)],a:0,
+      hint:`מ־ ${M('B')} הולכים ל־ ${M('A')}, ומשם ל־ ${M('P')}.`,
+      exp:`${ML(V('BP')+' = '+V('BA')+' + '+V('AP'))}${ML(V('BP')+' = −'+a_+' + '+Q(1,3)+a_+' + '+Q(2,3)+b_)}${ML(V('BP')+' = −'+Q(2,3)+a_+' + '+Q(2,3)+b_)}`},
+    {t:'mc',ask:`האם ${M('P')} על הישר ${M('BC')}? בחרו את התשובה עם הנימוק הנכון.`,
+      opts:[`כן. ${S(V('BP'),'=',Q(2,3)+V('BC'))}, כלומר ${V('BP')} ו־ ${V('BC')} תלויים ויוצאים מאותה נקודה ${M('B')}.`,`כן, כי ${V('BP')} ו־ ${V('BC')} יוצאים מאותה נקודה ${M('B')}.`,`לא, כי ${V('BP')} שונה מ־ ${V('BC')}.`,`לא, כי ב־ ${V('BP')} המקדם של ${a_} שלילי.`],a:0,
+      hint:`הביעו גם את ${V('BC')}, ובדקו אם ${V('BP')} הוא כפולה שלו.`,
+      exp:`${ML(V('BC')+' = '+b_+' − '+a_)}${ML(V('BP')+' = '+Q(2,3)+'('+b_+' − '+a_+') = '+Q(2,3)+V('BC'))}`}]},
   {t:'mc',fig:()=>figGrid([[[1,1],[3,2],'a',COL.vec],[[7,6],[3,4],'b',COL.vec2],[[10,1],[11,4],'c',COL.dir],[[13,7],[12,3],'d',COL.len]]),given:'בשרטוט ארבעה וקטורים.',ask:'איזה זוג של וקטורים <b>תלוי</b> לינארית?',
     opts:[`${a_} ו־ ${b_}`,`${a_} ו־ ${c_}`,`${c_} ו־ ${V('d')}`,`${b_} ו־ ${V('d')}`],a:0,exp:`${b_} הוא מתיחה של ${a_} פי 2, בכיוון המנוגד.${ML(b_+' = −2'+a_)}`},
 ];
@@ -840,22 +850,39 @@ const ADV=[
   {t:'num',given:`${a_} ו־ ${b_} אינם תלויים, ומתקיים:${ML('(2k + t − 1)'+a_+' + (k − t + 4)'+b_+' = '+V('0'))}`,ask:`מהו ${M('t')}?`,a:3,
     hint:'קבלו שתי משוואות, וחברו אותן כדי להיפטר מ־ t.',
     sol:['משווים מקדמים:',EQS('2k + t − 1 = 0','k − t + 4 = 0'),'מחברים את שתי המשוואות:',M('3k + 3 = 0'),M('k = −1'),'מציבים במשוואה 1:',M('t = 1 − 2k = 3')]},
-  {t:'tf',fig:parP,given:`במקבילית ${M('ABCD')} מסמנים:${ML(V('AB')+' = '+a_)}${ML(V('AD')+' = '+b_)}${M('M')} אמצע ${M('DC')}, והנקודה ${M('P')} על ${M('AM')} כך ש:${ML(V('AP')+' = '+Q(2,3)+V('AM'))}הטענה:<br>${M('P')} נמצאת על האלכסון ${M('BD')}.`,ask:'',a:true,
-    hint:`הביעו את ${V('AM')}, ואחר כך את ${V('BP')} ואת ${V('BD')}. האם ${V('BP')} הוא כפולה של ${V('BD')}?`,
-    exp:`<br>${ML(V('AM')+' = '+b_+' + '+Q(1,2)+a_)}${ML(V('AP')+' = '+Q(1,3)+a_+' + '+Q(2,3)+b_)}${ML(V('BP')+' = '+V('AP')+' − '+V('AB')+' = −'+Q(2,3)+a_+' + '+Q(2,3)+b_)}${ML(V('BD')+' = '+b_+' − '+a_)}${ML(V('BP')+' = '+Q(2,3)+V('BD'))}לכן ${M('B, P, D')} על ישר אחד.`},
+  {fig:parP,given:`במקבילית ${M('ABCD')} מסמנים:${ML(V('AB')+' = '+a_)}${ML(V('AD')+' = '+b_)}${M('M')} אמצע ${M('DC')}, והנקודה ${M('P')} על ${M('AM')} כך ש:${ML(V('AP')+' = '+Q(2,3)+V('AM'))}`,parts:[
+    {t:'mc',ask:`הביעו את ${V('AM')} בעזרת ${a_} ו־ ${b_}.`,opts:[S(Q(1,2)+a_,'+',b_),S(a_,'+',Q(1,2)+b_),S(Q(1,2)+a_,'+',Q(1,2)+b_),S(a_,'+',b_)],a:0,
+      exp:`${ML(V('AM')+' = '+V('AD')+' + '+V('DM'))}${ML(V('AM')+' = '+b_+' + '+Q(1,2)+a_)}`},
+    {t:'mc',ask:`הביעו את ${V('BP')} בעזרת ${a_} ו־ ${b_}.`,opts:[S('−'+Q(2,3)+a_,'+',Q(2,3)+b_),S(Q(1,3)+a_,'+',Q(2,3)+b_),S('−'+Q(1,3)+a_,'+',Q(2,3)+b_),S(Q(2,3)+a_,'−',Q(2,3)+b_)],a:0,
+      hint:`${S(V('BP'),'=',V('BA'),'+',V('AP'))}<br>את ${V('AP')} מקבלים מ־ ${V('AM')} של סעיף א.`,
+      exp:`${ML(V('BP')+' = '+V('BA')+' + '+V('AP'))}${ML(V('AP')+' = '+Q(2,3)+V('AM')+' = '+Q(1,3)+a_+' + '+Q(2,3)+b_)}${ML(V('BP')+' = −'+a_+' + '+Q(1,3)+a_+' + '+Q(2,3)+b_)}${ML(V('BP')+' = −'+Q(2,3)+a_+' + '+Q(2,3)+b_)}`},
+    {t:'mc',ask:`האם ${M('P')} נמצאת על האלכסון ${M('BD')}? בחרו את התשובה עם הנימוק הנכון.`,
+      opts:[`כן. ${S(V('BP'),'=',Q(2,3)+V('BD'))}, כלומר ${V('BP')} ו־ ${V('BD')} תלויים ויוצאים מאותה נקודה ${M('B')}.`,`כן, כי ${M('P')} על ${M('AM')}.`,`לא, כי ${M('P')} לא אמצע ${M('BD')}.`,`לא, כי ${V('BP')} שונה מ־ ${V('BD')}.`],a:0,
+      hint:`הביעו את ${V('BD')}, ובדקו אם ${V('BP')} הוא כפולה שלו.`,
+      exp:`${ML(V('BD')+' = '+b_+' − '+a_)}${ML(V('BP')+' = '+Q(2,3)+'('+b_+' − '+a_+') = '+Q(2,3)+V('BD'))}לכן ${M('B, P, D')} על ישר אחד.`}]},
   {t:'num',given:`${a_} ו־ ${b_} אינם תלויים, ונתון:<br>${EQS(V('AB')+' = 2'+a_+' + 3'+b_,V('BC')+' = k'+a_+' − 6'+b_)}`,ask:`עבור איזה ${M('k')} הנקודות ${M('A, B, C')} על ישר אחד?`,a:-4,
     hint:`אם הנקודות על ישר אחד, ${V('AB')} ו־ ${V('BC')} צריכים להיות תלויים.`,sol:[S(V('BC'),'=','m'+V('AB')),'מהמקדמים של b:',M('−6 = 3m'),M('m = −2'),'מהמקדמים של a:',M('k = 2m = −4')]},
-  {t:'num',fig:oabCDE,given:`במשולש ${M('OAB')} מסמנים:${ML(V('OA')+' = '+a_)}${ML(V('OB')+' = '+b_)}הנקודה ${M('C')} על המשך ${M('OA')} כך ש:${ML(V('OC')+' = 2'+a_)}${M('D')} אמצע ${M('AB')}, והנקודה ${M('E')} על ${M('OB')} כך ש:${ML(V('OE')+' = t'+b_)}`,
-    ask:`עבור איזה ${M('t')} הנקודות ${M('C, D, E')} על ישר אחד? (אפשר לכתוב שבר.)`,a:2/3,
-    hint:`הביעו את ${V('CD')} ואת ${V('CE')}, ודרשו ${S(V('CE'),'=','m'+V('CD'))}.`,
-    solFig:()=>figPoly([['O',[0,0]],['A',[3,.5]],['B',[1,4]],['C',[6,1]]],{h:200,close:false,extra:[oabTri,B=>B.seg([3,.5],[6,1],'#9aa7bd',1.8,'6 5'),B=>{B.arrow([6,1],[3,.5],COL.vec,4);B.arrow([3,.5],[2,2.25],COL.dir,4);B.arrow([6,1],[2,2.25],COL.eq,5);B.midLabel([6,1],[2,2.25],'CD',{col:COL.eq,size:16,vec:true},-18)},dotL([2,2.25],'D',[16,-6]),dotL([2/3,8/3],'E',[-18,0])]}),
-    sol:[`מגיעים ל־ ${M('D')}: מ־ ${M('C')} חוזרים ל־ ${M('A')}, ומשם חצי מ־ ${M('AB')}.`,S(V('AB'),'=',b_,'−',a_),S(V('CD'),'=',V('CA'),'+',V('AD')),S(V('CD'),'=','−'+a_,'+',Q(1,2)+'('+b_,'−',a_+')'),S(V('CD'),'=','−'+Q(3,2)+a_,'+',Q(1,2)+b_),S(V('CE'),'=',V('CO'),'+',V('OE'),'=','−2'+a_,'+','t'+b_),'דורשים:',S(V('CE'),'=','m'+V('CD')),'משווים מקדמים:',EQS('−2 = −'+Q(3,2)+'m','t = '+Q(1,2)+'m'),'ממשוואה 1:',M('m = '+Q(4,3)),'מציבים במשוואה 2:',M('t = '+Q(2,3))]},
-  {t:'proof',fig:()=>figPoly([['A',[0,0]],['B',[7,0]],['C',[9,4]],['D',[2,4]]],{h:210,extra:[B=>{const E=[1,2],F=[11/3,8/3];B.seg([7,0],[2,4],'#9aa7bd',1.6,'6 5');B.seg([9,4],E,'#9aa7bd',1.6,'6 5');
+  {fig:oabCDE,given:`במשולש ${M('OAB')} מסמנים:${ML(V('OA')+' = '+a_)}${ML(V('OB')+' = '+b_)}הנקודה ${M('C')} על המשך ${M('OA')} כך ש:${ML(V('OC')+' = 2'+a_)}${M('D')} אמצע ${M('AB')}, והנקודה ${M('E')} על ${M('OB')} כך ש:${ML(V('OE')+' = t'+b_)}`,parts:[
+    {t:'mc',ask:`הביעו את ${V('CD')} בעזרת ${a_} ו־ ${b_}.`,opts:[S('−'+Q(3,2)+a_,'+',Q(1,2)+b_),S('−'+Q(1,2)+a_,'+',Q(1,2)+b_),S(Q(3,2)+a_,'−',Q(1,2)+b_),S('−'+a_,'+',Q(1,2)+b_)],a:0,
+      hint:`${S(V('CD'),'=',V('CA'),'+',V('AD'))}<br>${M('D')} אמצע ${M('AB')}, ולכן ${S(V('AD'),'=',Q(1,2)+V('AB'))}.`,
+      solFig:()=>figPoly([['O',[0,0]],['A',[3,.5]],['B',[1,4]],['C',[6,1]]],{h:200,close:false,extra:[oabTri,B=>B.seg([3,.5],[6,1],'#9aa7bd',1.8,'6 5'),B=>{B.arrow([6,1],[3,.5],COL.vec,4);B.arrow([3,.5],[2,2.25],COL.dir,4);B.arrow([6,1],[2,2.25],COL.eq,5);B.midLabel([6,1],[2,2.25],'CD',{col:COL.eq,size:16,vec:true},-18)},dotL([2,2.25],'D',[16,-6]),dotL([2/3,8/3],'E',[-18,0])]}),
+      exp:`${ML(V('CD')+' = '+V('CA')+' + '+V('AD'))}${ML(V('CA')+' = −'+a_)}${ML(V('AD')+' = '+Q(1,2)+V('AB')+' = '+Q(1,2)+'('+b_+' − '+a_+')')}${ML(V('CD')+' = −'+Q(3,2)+a_+' + '+Q(1,2)+b_)}`},
+    {t:'mc',ask:`הביעו את ${V('CE')} בעזרת ${a_}, ${b_} ו־ ${M('t')}.`,opts:[S('−2'+a_,'+','t'+b_),S('2'+a_,'+','t'+b_),S('−2'+a_,'−','t'+b_),S('−'+a_,'+','t'+b_)],a:0,
+      exp:`${ML(V('CE')+' = '+V('CO')+' + '+V('OE'))}${ML(V('CE')+' = −2'+a_+' + t'+b_)}`},
+    {t:'num',ask:`עבור איזה ${M('t')} הנקודות ${M('C, D, E')} על ישר אחד? (אפשר לכתוב שבר.)`,a:2/3,aTxt:'2/3',
+      hint:`דרשו ${S(V('CE'),'=','m'+V('CD'))}, והשוו מקדמים.`,
+      sol:['דורשים:',S(V('CE'),'=','m'+V('CD')),S('−2'+a_,'+','t'+b_,'=','−'+Q(3,2)+'m'+a_,'+',Q(1,2)+'m'+b_),'משווים מקדמים:',EQS('−2 = −'+Q(3,2)+'m','t = '+Q(1,2)+'m'),'ממשוואה 1:',M('m = '+Q(4,3)),'מציבים במשוואה 2:',M('t = '+Q(2,3))]}]},
+  {fig:()=>figPoly([['A',[0,0]],['B',[7,0]],['C',[9,4]],['D',[2,4]]],{h:210,extra:[baseAB([0,0],[7,0],[2,4],18,-18),B=>{const E=[1,2],F=[11/3,8/3];B.seg([7,0],[2,4],'#9aa7bd',1.6,'6 5');B.seg([9,4],E,'#9aa7bd',1.6,'6 5');
       [[E,'E',[-16,0]],[F,'F',[2,-18]]].forEach(([p,n,o])=>{B.dot(p);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:18})})}]}),
-    given:`במקבילית ${M('ABCD')} הנקודה ${M('E')} היא אמצע ${M('AD')}.<br>הנקודה ${M('F')} על האלכסון ${M('BD')} כך ש:${RT('BF','FD',2)}`,
-    ask:`הוכיחו:<br>${M('C, F, E')} נמצאות על ישר אחד.`,
-    hint:`סמנו ${S(V('AB'),'=',a_)}, ${S(V('AD'),'=',b_)}. הביעו את ${V('CF')} ואת ${V('CE')}, וחפשו מספר ${M('k')} שעבורו ${S(V('CE'),'=','k'+V('CF'))}.`,
-    sol:[`נסמן ${S(V('AB'),'=',a_)}, ${S(V('AD'),'=',b_)}.`,S(V('BF'),'=',Q(2,3)+V('BD'),'=','−'+Q(2,3)+a_,'+',Q(2,3)+b_),S(V('CF'),'=',V('CB'),'+',V('BF'),'=','−'+b_,'−',Q(2,3)+a_,'+',Q(2,3)+b_,'=','−'+Q(2,3)+a_,'−',Q(1,3)+b_),S(V('CE'),'=',V('CD'),'+',V('DE'),'=','−'+a_,'−','½'+b_),S(V('CE'),'=',Q(3,2)+V('CF')),`הווקטורים ${V('CE')} ו־ ${V('CF')} תלויים ויוצאים מאותה נקודה ${M('C')}.`,`לכן ${M('C, F, E')} על ישר אחד.`]},
+    given:`במקבילית ${M('ABCD')} מסמנים:${ML(V('AB')+' = '+a_)}${ML(V('AD')+' = '+b_)}הנקודה ${M('E')} היא אמצע ${M('AD')}.<br>הנקודה ${M('F')} על האלכסון ${M('BD')} כך ש:${RT('BF','FD',2)}`,parts:[
+    {t:'mc',ask:`הביעו את ${V('CF')} בעזרת ${a_} ו־ ${b_}.`,opts:[S('−'+Q(2,3)+a_,'−',Q(1,3)+b_),S(Q(2,3)+a_,'+',Q(1,3)+b_),S('−'+Q(1,3)+a_,'−',Q(2,3)+b_),S('−'+Q(2,3)+a_,'+',Q(1,3)+b_)],a:0,
+      hint:`${S(V('CF'),'=',V('CB'),'+',V('BF'))}<br>${M('BD')} מחולק ל־ 3 חלקים, ו־ ${M('BF')} הוא 2 מהם.`,
+      exp:`${ML(V('CF')+' = '+V('CB')+' + '+V('BF'))}${ML(V('BF')+' = '+Q(2,3)+V('BD')+' = '+Q(2,3)+'('+b_+' − '+a_+')')}${ML(V('CF')+' = −'+b_+' + '+Q(2,3)+b_+' − '+Q(2,3)+a_)}${ML(V('CF')+' = −'+Q(2,3)+a_+' − '+Q(1,3)+b_)}`},
+    {t:'mc',ask:`הביעו את ${V('CE')} בעזרת ${a_} ו־ ${b_}.`,opts:[S('−'+a_,'−',Q(1,2)+b_),S('−'+a_,'+',Q(1,2)+b_),S(a_,'−',Q(1,2)+b_),S('−'+Q(1,2)+a_,'−',b_)],a:0,
+      exp:`${ML(V('CE')+' = '+V('CD')+' + '+V('DE'))}${ML(V('CE')+' = −'+a_+' − '+Q(1,2)+b_)}`},
+    {t:'proof',ask:`הוכיחו: ${M('C, F, E')} נמצאות על ישר אחד.`,
+      hint:`חפשו מספר ${M('k')} שעבורו ${S(V('CE'),'=','k'+V('CF'))}.`,
+      sol:[S(V('CE'),'=','−'+a_,'−',Q(1,2)+b_),S(V('CE'),'=',Q(3,2)+'(−'+Q(2,3)+a_,'−',Q(1,3)+b_+')'),S(V('CE'),'=',Q(3,2)+V('CF')),`הווקטורים ${V('CE')} ו־ ${V('CF')} תלויים ויוצאים מאותה נקודה ${M('C')}.`,`לכן ${M('C, F, E')} על ישר אחד.`]}]},
 ];
 
 const LESSON_NO=4;
@@ -998,22 +1025,29 @@ const hexPts=()=>{const out=[];'ABCDEF'.split('').forEach((n,i)=>{const a=(200-6
 
 
 function mountPractice(list,root,scId,totId,doneId,endHTML,sec){
-  let score=0,done=0;const tot=list.length;document.getElementById(totId).textContent=tot;
+  // a question may have parts (סעיפים): one card, one figure, each part answered and scored on its own
+  let score=0,done=0;const tot=list.reduce((s,q)=>s+(q.parts?q.parts.length:1),0);document.getElementById(totId).textContent=tot;
   const endBox=document.createElement('div');endBox.className='endbox';
   const upd=()=>{document.getElementById(scId).textContent=fmt(score,1);document.getElementById(doneId).textContent=`נענו ${done} מתוך ${tot}`;
     if(done===tot&&!endBox.dataset.shown){endBox.dataset.shown=1;endBox.innerHTML=`<div class="big">🎉 סיימתם את כל השאלות — כל הכבוד!</div><div>הניקוד שלכם: <b>${fmt(score,1)}</b> מתוך <b>${tot}</b>.</div>`+endHTML;root.after(endBox);
       setTimeout(()=>endBox.scrollIntoView({behavior:'smooth',block:'center'}),400)}};
-  list.forEach((q,i)=>{
+  const TAG={mc:'בחירה',tf:'נכון / לא נכון',num:'תשובה פתוחה',proof:'הוכחה'};let qn=0;
+  list.forEach((Q0,i)=>{
     const d=document.createElement('div');d.className='q';
-    const tag={mc:'בחירה',tf:'נכון / לא נכון',num:'תשובה פתוחה',proof:'הוכחה'}[q.t];
-    d.innerHTML=`<div class="qh"><span class="qn">${i+1}.</span><span class="tag">${tag}</span></div>`+
-      (q.given?`<div class="given">${q.given}</div>`:'')+`<div class="figslot"></div><div class="ask">${q.t==='tf'?'האם הטענה נכונה? ':''}${q.ask}</div>`;
-    if(q.fig){const f=document.createElement('figure');f.appendChild(q.fig());d.querySelector('.figslot').appendChild(f)}
+    d.innerHTML=`<div class="qh"><span class="qn">${i+1}.</span><span class="tag">${Q0.parts?'שאלה בסעיפים':TAG[Q0.t]}</span></div>`+
+      (Q0.given?`<div class="given">${Q0.given}</div>`:'')+`<div class="figslot"></div>`;
+    if(Q0.fig){const f=document.createElement('figure');f.appendChild(Q0.fig());d.querySelector('.figslot').appendChild(f)}
+    const ask=(q,box,lab)=>{const a=document.createElement('div');a.className='ask';a.innerHTML=(lab?`<b class="plab">${lab}.</b> `:'')+(q.t==='tf'?'האם הטענה נכונה? ':'')+(q.ask||'');box.appendChild(a)};
+    if(Q0.parts)Q0.parts.forEach((p,j)=>{const s=document.createElement('div');s.className='part';d.appendChild(s);ask(p,s,'אבגדה'[j]);answer(p,s,++qn)});
+    else{ask(Q0,d);answer(Q0,d,++qn)}
+    root.appendChild(d);
+  });
+  function answer(q,d,qno){
     let tries=0,solved=false,kb=null;
     const fb=document.createElement('div');fb.className='fb';
     const showKey=()=>{if(q.key&&!kb){kb=document.createElement('div');kb.className='keynote';kb.innerHTML='⭐ '+q.key;fb.after(kb)}};
     const finish=(ok)=>{if(solved)return;if(ok){solved=true;score+=tries===0?1:.5;done++;upd();showKey()}tries++;
-      CourseAPI.log({ev:'q',sec,q:i+1,ok,attempt:tries,score:fmt(score,1),done,tot});if(ok&&done===tot&&sec==='adv'){CourseAPI.log({ev:'done'});doneL=true;save()}};
+      CourseAPI.log({ev:'q',sec,q:qno,ok,attempt:tries,score:fmt(score,1),done,tot});if(ok&&done===tot&&sec==='adv'){CourseAPI.log({ev:'done'});doneL=true;save()}};
     if(q.t==='mc'||q.t==='tf'){
       const opts=q.t==='tf'?['נכון','לא נכון']:q.opts;const ans=q.t==='tf'?(q.a?0:1):q.a;
       const o=document.createElement('div');o.className='opts';const bts=opts.map((t,j)=>`<button data-j="${j}">${t}</button>`);o.innerHTML=(q.t==='mc'?shuffled(bts):bts).join('');d.appendChild(o);
@@ -1041,7 +1075,7 @@ function mountPractice(list,root,scId,totId,doneId,endHTML,sec){
       const giveUp=()=>{solved=true;done++;upd();d.classList.add('gaveup');
         d.querySelectorAll('.opts button,.row button,.row input').forEach(x=>x.disabled=true);
         fb.className='fb no';fb.innerHTML='השאלה נסגרה, כי הוצג הפתרון. עברו עליו בעיון — ובשאלה הבאה נסו קודם לבד.';showKey();
-        CourseAPI.log({ev:'q',sec,q:i+1,ok:false,gaveUp:true,attempt:tries+1,score:fmt(score,1),done,tot});
+        CourseAPI.log({ev:'q',sec,q:qno,ok:false,gaveUp:true,attempt:tries+1,score:fmt(score,1),done,tot});
         if(done===tot&&sec==='adv'){CourseAPI.log({ev:'done'});doneL=true;save()}};
       tl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
         if(b.dataset.x==='sol'&&!solved){
@@ -1049,8 +1083,7 @@ function mountPractice(list,root,scId,totId,doneId,endHTML,sec){
           giveUp();b.classList.remove('warn');b.textContent='הצגת פתרון'}
         const n=b.dataset.x==='hint'?hn:sn;n.style.display=n.style.display==='block'?'none':'block'});
     }
-    root.appendChild(d);
-  });
+  }
   upd();
 }
 

@@ -39,6 +39,8 @@ details.enrich[open]>summary{border-bottom:1px dashed #F2D9A8;margin-bottom:6px}
 .eqs>span{white-space:nowrap}
 .w1q{margin:8px 14px 12px;padding:10px 12px;background:#FFF9EC;border-radius:14px;box-shadow:inset 4px 0 0 0 #FFB547;line-height:1.8}
 .w1q .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.q .part{border-top:1px dashed #dde3ee;margin-top:14px;padding-top:10px}
+.q .part .plab{color:#5149D6}
 details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:500}
 '''
 head = head.replace('</style>', css + '</style>', 1)
