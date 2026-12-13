@@ -1,200 +1,183 @@
 <main id="app">
 <!-- 0 -->
-<div class="screen" data-t="נקודה על ישר">
+<div class="screen" data-t="נקודה על ישר" data-w="w1">
   <span class="badge cls">בכיתה</span>
-  <h2>נקודה על ישר — מבט מנקודה O</h2>
+  <h2>נקודה על ישר</h2>
   <div class="step">
-    <div class="recall"><span class="t">תזכורת משיעור 4</span><span class="m">P</span> על הישר <span class="m">AB</span> בדיוק כאשר <span class="m"><span class="v">AP</span> = k<span class="v">AB</span></span>.</div>
-    <div class="say"><div class="bub">היום נסתכל על אותה נקודה <b>מנקודה <span class="m">O</span> אחרת</b>.</div></div>
+    <div class="recall"><span class="t">תזכורת משיעור 4</span>ראינו בשיעורים הקודמים שנקודה <span class="m">P</span> נמצאת על ישר <span class="m">AB</span> כאשר:<div class="mline"><span class="m"><span class="v">AP</span> = k<span class="v">AB</span></span></div></div>
+    <p>היום נסתכל על הנקודה <span class="m">P</span> מנקודה <span class="m">O</span> אחרת.</p>
   </div>
   <div class="step">
-    <p>נתונות נקודות <span class="m">A</span>, <span class="m">B</span>, ונקודה <span class="m">O</span> כלשהי. הנקודה <span class="m">P</span> נמצאת על הישר <span class="m">AB</span>.</p>
-    <figure id="l4line" style="margin:8px 0"></figure>
+    <p>נתונות נקודות <span class="m">A</span>, <span class="m">B</span> ונקודה <span class="m">O</span> שאינה על הישר <span class="m">AB</span>.</p>
+    <p>הווקטורים <span class="v c-vec">OA</span> ו־ <span class="v c-vec2">OB</span> אינם באותו כיוון, ולכן כל וקטור במישור נבנה מהם (שיעור 3). גם <span class="v c-eq">OP</span>:</p>
+    <div class="mline"><span class="m"><span class="v c-eq">OP</span> = α<span class="v c-vec">OA</span> + β<span class="v c-vec2">OB</span></span></div>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br>מה הם <span class="m">α</span> ו־ <span class="m">β</span> כאשר:<br>1) הנקודה <span class="m">P</span> היא <span class="m">A</span>?<br>2) הנקודה <span class="m">P</span> היא <span class="m">B</span>?<br>3) הנקודה <span class="m">P</span> היא אמצע הקטע <span class="m">AB</span>?</div>
+  </div>
+  <div class="step">
+    <p>בשרטוט הנקודות <span class="m">O</span>, <span class="m">A</span>, <span class="m">B</span> קבועות. גררו את הנקודה <span class="m">P</span> (העיגול הצהוב). מתחת לשרטוט רואים את הצירוף של <span class="v c-eq">OP</span> ואת <b>סכום המקדמים</b>.</p>
+    <p>הזיזו את <span class="m">P</span> לכמה מקומות על הישר <span class="m">AB</span>, וגם מחוץ לו. מה משותף לכל הנקודות שעל הישר?</p>
+    <div class="widget" id="w1">
+      <div class="wt">גררו את <span class="m">P</span></div>
+      <div class="slot"></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="step">
     <div class="def"><span class="t">משפט</span>
-      נכתוב את <span class="v c-eq">OP</span> כצירוף של <span class="v c-vec">OA</span> ו־ <span class="v c-vec2">OB</span>:
+      נכתוב:
       <div class="mline"><span class="m"><span class="v c-eq">OP</span> = α<span class="v c-vec">OA</span> + β<span class="v c-vec2">OB</span></span></div>
-      <span class="m">P</span> על הישר <span class="m">AB</span> בדיוק כאשר סכום המקדמים הוא 1:
-      <div class="mline"><span class="m">α + β = 1</span></div></div>
+      אם <span class="m">P</span> על הישר <span class="m">AB</span>, אז סכום המקדמים הוא 1:
+      <div class="mline"><span class="m">α + β = 1</span></div>
+      וגם להפך: אם סכום המקדמים הוא 1, אז <span class="m">P</span> על הישר <span class="m">AB</span>.</div>
   </div>
   <div class="step">
-    <h3>דוגמה</h3>
+    <h3>למה זה נכון?</h3>
+    <p><span class="m">P</span> על הישר <span class="m">AB</span>, ולכן:</p>
+    <div class="mline"><span class="m"><span class="v">AP</span> = β<span class="v">AB</span></span></div>
+    <p>הולכים מ־ <span class="m">O</span> אל <span class="m">P</span> דרך <span class="m">A</span>:</p>
+    <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + <span class="v">AP</span></span></span><span>2) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + β<span class="v">AB</span></span></span><span>3) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + β(<span class="v c-vec2">OB</span> − <span class="v c-vec">OA</span>)</span></span><span>4) <span class="m"><span class="v c-eq">OP</span> = (1 − β)<span class="v c-vec">OA</span> + β<span class="v c-vec2">OB</span></span></span></span></div>
+    <p>המקדם של <span class="v c-vec">OA</span> הוא <span class="m">1 − β</span>, ולכן סכום המקדמים הוא 1.</p>
+    <div class="say"><div class="bub">ובדרך גילינו עוד דבר: המקדם <span class="m">β</span> של <span class="v c-vec2">OB</span> הוא בדיוק ה־ <span class="m">k</span> מ־ <span class="m"><span class="v">AP</span> = k<span class="v">AB</span></span>. נשתמש בזה במסך הבא.</div></div>
+  </div>
+</div>
+
+<!-- 1 -->
+<div class="screen" data-t="איפה P על הישר">
+  <span class="badge cls">בכיתה</span>
+  <h2>איפה <span class="m">P</span> על הישר?</h2>
+  <div class="step">
+    <figure id="l6where" style="margin:8px 0"></figure>
+    <p>נתון:</p>
     <div class="mline"><span class="m"><span class="v c-eq">OP</span> = ⅓<span class="v c-vec">OA</span> + ⅔<span class="v c-vec2">OB</span></span></div>
-    <p>כאן:</p>
-    <div class="mline"><span class="eqs"><span>1) <span class="m">α = ⅓</span></span><span>2) <span class="m">β = ⅔</span></span><span>3) <span class="m">α + β = 1</span></span></span></div>
-    <p>לכן <span class="m">P</span> על הישר <span class="m">AB</span>. ובנוסף, המקדם <span class="m">β</span> אומר איפה בדיוק:</p>
-    <div class="mline"><span class="m"><span class="v">AP</span> = β<span class="v">AB</span> = ⅔<span class="v">AB</span></span></div>
-    <p>ולכן <span class="m"><span class="fr"><span>AP</span><span>PB</span></span> = 2</span> — כמו בשרטוט.</p>
+    <p>סכום המקדמים הוא 1, ולכן <span class="m">P</span> על הישר <span class="m">AB</span>. המקדם של <span class="v c-vec2">OB</span> אומר איפה בדיוק:</p>
+    <div class="mline"><span class="m"><span class="v">AP</span> = ⅔<span class="v">AB</span></span></div>
+    <p>ולכן <span class="m"><span class="fr"><span>AP</span><span>PB</span></span> = 2</span>, כמו בשרטוט.</p>
+    <div class="say"><div class="bub">לזכור: המקדם ה<b>גדול</b> שייך לנקודה ש־ <span class="m">P</span> <b>קרובה</b> אליה.</div></div>
   </div>
   <div class="step">
-    <div class="say"><div class="bub">לזכור: המקדם ה<b>גדול</b> שייך לנקודה ש־ <span class="m">P</span> <b>קרובה</b> אליה.</div></div>
+    <h3>ואם אחד המקדמים שלילי?</h3>
+    <figure id="l6out" style="margin:8px 0"></figure>
+    <div class="mline"><span class="m"><span class="v c-eq">OP</span> = −<span class="v c-vec">OA</span> + 2<span class="v c-vec2">OB</span></span></div>
+    <p>סכום המקדמים הוא 1, ולכן <span class="m">P</span> על הישר <span class="m">AB</span>, אבל לא על הקטע:</p>
+    <div class="mline"><span class="m"><span class="v">AP</span> = 2<span class="v">AB</span></span></div>
+    <p>הנקודה <span class="m">P</span> נמצאת מעבר ל־ <span class="m">B</span>, ו־ <span class="m">B</span> היא אמצע הקטע <span class="m">AP</span>.</p>
+    <div class="note">אם שני המקדמים חיוביים, <span class="m">P</span> על הקטע <span class="m">AB</span>. אם אחד מהם שלילי, <span class="m">P</span> מחוץ לקטע, בצד של הנקודה שהמקדם שלה חיובי.</div>
   </div>
   <div class="step">
     <h3>ועם יחס נתון</h3>
     <p>אם <span class="m">P</span> על הקטע <span class="m">AB</span> ו־</p>
     <div class="mline"><span class="m"><span class="fr"><span>AP</span><span>PB</span></span> = <span class="fr"><span>m</span><span>n</span></span></span></div>
-    <p>אז <span class="m">β = <span class="fr"><span>m</span><span>m + n</span></span></span> ו־ <span class="m">α = <span class="fr"><span>n</span><span>m + n</span></span></span>:</p>
+    <p>אז:</p>
     <div class="mline" style="font-size:20px"><span class="m"><span class="v c-eq">OP</span> = <span class="fr"><span>n</span><span>m + n</span></span><span class="v c-vec">OA</span> + <span class="fr"><span>m</span><span>m + n</span></span><span class="v c-vec2">OB</span></span></div>
-    <div class="say"><div class="bub">שימו לב ל<b>הצלבה</b>: <span class="m">n</span> הולך ל־ <span class="v c-vec">OA</span>. ככה <span class="m">P</span> "נמשכת" לנקודה הקרובה אליה.</div></div>
+    <div class="say"><div class="bub">שימו לב ל<b>הצלבה</b>: המקדם <span class="m">n</span> שייך ל־ <span class="v c-vec">OA</span>. ככה <span class="m">P</span> "נמשכת" לנקודה הקרובה אליה.</div></div>
   </div>
-  <div class="more">הוכחה קצרה (<span class="m">P</span> על הישר, ולכן <span class="m"><span class="v">AP</span> = β<span class="v">AB</span></span>):<div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + <span class="v">AP</span></span></span><span>2) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + β<span class="v">AB</span></span></span><span>3) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + β(<span class="v c-vec2">OB</span> − <span class="v c-vec">OA</span>)</span></span><span>4) <span class="m"><span class="v c-eq">OP</span> = (1 − β)<span class="v c-vec">OA</span> + β<span class="v c-vec2">OB</span></span></span></span></div>המקדם של <span class="v c-vec">OA</span> הוא <span class="m">α = 1 − β</span>, ולכן <span class="m">α + β = 1</span>.</div>
 </div>
 
-<!-- 1 -->
-<div class="screen" data-t="נקודת חיתוך במקבילית" data-w="w2">
+<!-- 2 -->
+<div class="screen" data-t="נקודת חיתוך במישור" data-w="w2">
   <span class="badge cls">בכיתה</span>
-  <h2>נקודת חיתוך במקבילית</h2>
+  <h2>נקודת חיתוך במישור</h2>
   <div class="step">
-    <figure id="l5q1" style="margin:6px 0"></figure>
+    <figure id="l6q2" style="margin:6px 0"></figure>
     <p>מקבילית <span class="m">ABCD</span>. <span class="m">E</span> אמצע <span class="m">BC</span>.<br>הקטעים <span class="m">AE</span> ו־ <span class="m">BD</span> נחתכים ב־ <span class="m">K</span>.</p>
     <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br><b>באיזה יחס <span class="m">K</span> מחלקת את <span class="m">AE</span>? ואת <span class="m">BD</span>?</b></div>
   </div>
   <div class="step">
-    <div class="note"><b>רמז:</b> אל <span class="m">K</span> אפשר להגיע פעם לאורך <span class="m">AE</span>, ופעם דרך <span class="m">B</span> לאורך <span class="m">BD</span>. זה <b>אותו וקטור</b> — ואז משווים מקדמים.</div>
+    <div class="note"><b>רמז:</b> הנקודה <span class="m">K</span> נמצאת על שני ישרים.<br>1) <span class="m">K</span> על <span class="m">AE</span>, ולכן <span class="m"><span class="v">AK</span> = λ<span class="v">AE</span></span>.<br>2) <span class="m">K</span> על הישר <span class="m">BD</span>. נסתכל עליה מהנקודה <span class="m">A</span>: אם נכתוב את <span class="v">AK</span> בעזרת <span class="v">AB</span> ו־ <span class="v">AD</span>, סכום המקדמים יהיה 1.</div>
   </div>
   <div class="step">
     <div class="widget" id="w2">
       <div class="wt">הפתרון</div>
       <div class="slot"></div>
-      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
       <div class="steplist"></div>
-    </div>
-  </div>
-  <div class="more">למה מותר להשוות מקדמים? כי <span class="v c-vec">a</span> ו־ <span class="v c-vec2">b</span> אינם תלויים (לא באותו כיוון וגם לא בכיוונים מנוגדים). זו יחידות ההצגה משיעור 3.</div>
-</div>
-
-<!-- 2 -->
-<div class="screen" data-t="חיתוך התיכונים" data-w="w3">
-  <span class="badge cls">בכיתה</span>
-  <h2>חיתוך התיכונים</h2>
-  <div class="step">
-    <figure id="l5q2" style="margin:6px 0"></figure>
-    <p>במשולש <span class="m">ABC</span>: <span class="m">M</span> אמצע <span class="m">BC</span>, <span class="m">N</span> אמצע <span class="m">AC</span>.<br>התיכונים <span class="m">AM</span> ו־ <span class="m">BN</span> נחתכים ב־ <span class="m">G</span>.</p>
-    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br><b>באיזה יחס <span class="m">G</span> מחלקת כל תיכון?</b></div>
-  </div>
-  <div class="step">
-    <div class="widget" id="w3">
-      <div class="wt">הפתרון</div>
-      <div class="slot"></div>
-      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
-      <div class="steplist"></div>
+      <div class="ctl"><button class="b pri" data-a="next">השלב הבא ↓</button><button class="b" data-a="prev">חזרה שלב</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
     </div>
   </div>
   <div class="step">
-    <div class="def"><span class="t">משפט</span>התיכונים במשולש נחתכים בנקודה אחת, שמחלקת כל תיכון, מהקודקוד, ביחס:<div class="mline"><span class="ratio">2 : 1</span></div>(החלק שקרוב לקודקוד ארוך פי 2 מהחלק השני)</div>
-    <div class="disc"><span class="t">לדיון בכיתה</span><br>למה מכאן נובע שגם התיכון <b>השלישי</b> עובר דרך <span class="m">G</span>?</div>
+    <div class="say"><div class="bub">שימו לב: את התפקיד של <span class="m">O</span> מהמשפט מילאה כאן הנקודה <span class="m">A</span>. הנקודה שממנה מסתכלים יכולה להיות כל נקודה שאינה על הישר, וגם קודקוד של הצורה.</div></div>
   </div>
 </div>
 
 <!-- 3 -->
-<div class="screen" data-t="איך פותרים">
+<div class="screen" data-t="נקודה במישור (במרחב)" data-w="w3">
   <span class="badge cls">בכיתה</span>
-  <h2>📋 איך פותרים שאלת יחסים?</h2>
+  <h2>ובמרחב: נקודה במישור</h2>
   <div class="step">
-    <p>סיכום של מה שעשינו בשני המסכים הקודמים:</p>
-    <figure id="l5recipe" style="margin:6px 0"></figure>
-    <p class="small" style="text-align:center">שתי הדרכים אל <span class="m">K</span>: בירוק — לאורך <span class="m">AE</span>. בכחול ואז בסגול — דרך <span class="m">B</span>, לאורך <span class="m">BD</span>.</p>
+    <div class="recall"><span class="t">תזכורת משיעור 5</span>הנקודה <span class="m">P</span> נמצאת במישור <span class="m">ABC</span> כאשר:<div class="mline"><span class="m"><span class="v">AP</span> = k<span class="v">AB</span> + t<span class="v">AC</span></span></div></div>
+    <p>גם כאן נסתכל מנקודה <span class="m">O</span> שאינה במישור <span class="m">ABC</span>. הווקטורים <span class="v c-vec">OA</span>, <span class="v c-vec2">OB</span>, <span class="v c-dir">OC</span> אינם במישור אחד, ולכן כל וקטור במרחב נבנה מהם:</p>
+    <div class="mline"><span class="m"><span class="v c-eq">OP</span> = α<span class="v c-vec">OA</span> + β<span class="v c-vec2">OB</span> + γ<span class="v c-dir">OC</span></span></div>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br>לפי מה שראינו בישר, מה לדעתכם צריך להתקיים כדי ש־ <span class="m">P</span> תהיה במישור <span class="m">ABC</span>?</div>
   </div>
   <div class="step">
-    <div class="method"><span class="t">איך פותרים שאלת יחסים</span>
-    <div class="keypt"><b>1</b><div><b>בסיס:</b> שני וקטורים שאינם תלויים, מאותה נקודה (<span class="v c-vec">a</span>, <span class="v c-vec2">b</span>).</div></div>
-    <div class="keypt"><b>2</b><div><b>פרמטרים:</b> <span class="m">λ</span> על קטע אחד, <span class="m">μ</span> על השני.</div></div>
-    <div class="keypt"><b>3</b><div><b>דרך ראשונה:</b> הווקטור אל נקודת החיתוך, עם <span class="m">λ</span>.</div></div>
-    <div class="keypt"><b>4</b><div><b>דרך שנייה:</b> <b>אותו</b> וקטור, עם <span class="m">μ</span>.</div></div>
-    <div class="keypt"><b>5</b><div>מסדרים כל צד לפי <span class="v c-vec">a</span> ו־ <span class="v c-vec2">b</span>, ורק אז <b>משווים מקדמים</b>.</div></div>
-    <div class="keypt"><b>6</b><div><b>פותרים</b> ומתרגמים ליחסים.</div></div></div>
+    <p>בשרטוט: הנקודה <span class="m">O</span> והווקטורים אל <span class="m">A</span>, <span class="m">B</span>, <span class="m">C</span>. המשולש <span class="m">ABC</span> צבוע. בסליידרים למטה בוחרים את <span class="m">α</span>, <span class="m">β</span>, <span class="m">γ</span>, ורואים איפה נמצאת <span class="m">P</span>: לפני המישור, עליו או מעבר לו.</p>
+    <div class="widget" id="w3">
+      <div class="wt">בחרו את המקדמים</div>
+      <div class="slot"></div>
+      <div class="ctl"><span class="m">α =</span><input type="range" dir="ltr" id="w3a" min="-5" max="15" step="1" value="2" style="flex:1;min-width:110px;accent-color:#2f5bea"><b class="m" id="w3av"></b></div>
+      <div class="ctl"><span class="m">β =</span><input type="range" dir="ltr" id="w3b" min="-5" max="15" step="1" value="3" style="flex:1;min-width:110px;accent-color:#d6336c"><b class="m" id="w3bv"></b></div>
+      <div class="ctl"><span class="m">γ =</span><input type="range" dir="ltr" id="w3g" min="-5" max="15" step="1" value="2" style="flex:1;min-width:110px;accent-color:#7b3fe4"><b class="m" id="w3gv"></b></div>
+      <div class="status"></div>
+    </div>
   </div>
   <div class="step">
-    <div class="note"><b>תרגום ליחס:</b> אם
-      <div class="mline"><span class="m"><span class="v">AK</span> = λ<span class="v">AE</span></span></div>
-      אז
-      <div class="mline"><span class="m"><span class="fr"><span>AK</span><span>KE</span></span> = <span class="fr"><span>λ</span><span>1 − λ</span></span></span></div>
-      למשל, <span class="m">λ = ⅔</span> נותן <span class="m"><span class="fr"><span>AK</span><span>KE</span></span> = 2</span>.</div>
+    <div class="def"><span class="t">משפט (במרחב)</span>
+      נכתוב:
+      <div class="mline"><span class="m"><span class="v c-eq">OP</span> = α<span class="v c-vec">OA</span> + β<span class="v c-vec2">OB</span> + γ<span class="v c-dir">OC</span></span></div>
+      אם <span class="m">P</span> במישור <span class="m">ABC</span>, אז סכום המקדמים הוא 1:
+      <div class="mline"><span class="m">α + β + γ = 1</span></div>
+      וגם להפך: אם סכום המקדמים הוא 1, אז <span class="m">P</span> במישור <span class="m">ABC</span>.</div>
   </div>
-  <div class="more">טעות נפוצה: לשכוח מאיפה הפרמטר "מודד". <span class="m"><span class="v">BK</span> = μ<span class="v">BD</span></span> מודד מ־ <span class="m">B</span>. אם כתבתם <span class="m"><span class="v">DK</span> = μ<span class="v">DB</span></span>, היחס יוצא הפוך.</div>
+  <div class="step">
+    <h3>למה זה נכון?</h3>
+    <p>אותו רעיון כמו בישר. הולכים מ־ <span class="m">O</span> אל <span class="m">P</span> דרך <span class="m">A</span>:</p>
+    <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + <span class="v">AP</span></span></span><span>2) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + k<span class="v">AB</span> + t<span class="v">AC</span></span></span><span>3) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + k(<span class="v c-vec2">OB</span> − <span class="v c-vec">OA</span>) + t(<span class="v c-dir">OC</span> − <span class="v c-vec">OA</span>)</span></span><span>4) <span class="m"><span class="v c-eq">OP</span> = (1 − k − t)<span class="v c-vec">OA</span> + k<span class="v c-vec2">OB</span> + t<span class="v c-dir">OC</span></span></span></span></div>
+    <p>סכום המקדמים:</p>
+    <div class="mline"><span class="m">(1 − k − t) + k + t = 1</span></div>
+  </div>
 </div>
 
 <!-- 4 -->
-<div class="screen" data-t="אלכסוני מקבילית" data-w="w5">
-  <span class="badge self">לבד</span>
-  <h2>אלכסוני מקבילית</h2>
+<div class="screen" data-t="חיתוך ישר ומישור" data-w="w4">
+  <span class="badge cls">בכיתה</span>
+  <h2>חיתוך ישר ומישור</h2>
   <div class="step">
-    <figure id="l5q4" style="margin:6px 0"></figure>
-    <p>מקבילית <span class="m">ABCD</span>. האלכסונים נחתכים ב־ <span class="m">K</span>.</p>
-    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br><b>הוכיחו: האלכסונים חוצים זה את זה.</b></div>
+    <figure id="l6q4" style="margin:6px 0"></figure>
+    <p>תיבה <span class="m">ABCDA'B'C'D'</span>.<br>האלכסון <span class="m">AC'</span> חותך את המישור <span class="m">B'D'C</span> (הצבוע) בנקודה <span class="m">G</span>.</p>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br><b>באיזה יחס <span class="m">G</span> מחלקת את האלכסון <span class="m">AC'</span>?</b></div>
   </div>
   <div class="step">
-    <div class="widget" id="w5">
-      <div class="wt">ההוכחה</div>
+    <div class="note"><b>רמז:</b><br>1) <span class="m">G</span> על <span class="m">AC'</span>, ולכן <span class="m"><span class="v">AG</span> = t<span class="v">AC'</span></span>.<br>2) <span class="m">G</span> במישור <span class="m">B'D'C</span>. נסתכל עליה מ־ <span class="m">A</span>: אם נכתוב את <span class="v">AG</span> בעזרת <span class="v">AB'</span>, <span class="v">AD'</span>, <span class="v">AC</span>, סכום המקדמים יהיה 1.</div>
+  </div>
+  <div class="step">
+    <div class="widget" id="w4">
+      <div class="wt">הפתרון</div>
       <div class="slot"></div>
-      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
       <div class="steplist"></div>
+      <div class="ctl"><button class="b pri" data-a="next">השלב הבא ↓</button><button class="b" data-a="prev">חזרה שלב</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
     </div>
+  </div>
+  <div class="step">
+    <div class="method"><span class="t">איך מוצאים נקודת חיתוך בעזרת סכום המקדמים</span>
+    <div class="keypt"><b>1</b><div>בוחרים נקודה שממנה מסתכלים (בדרך כלל הקודקוד שממנו יוצאים וקטורי הבסיס).</div></div>
+    <div class="keypt"><b>2</b><div>מביעים את הווקטור אל נקודת החיתוך לאורך הישר שעובר דרך הנקודה הזו, עם פרמטר.</div></div>
+    <div class="keypt"><b>3</b><div>כותבים את אותו וקטור בעזרת הווקטורים אל הנקודות של הישר השני (במישור) או של המישור (במרחב).</div></div>
+    <div class="keypt"><b>4</b><div>סכום המקדמים הוא 1. פותרים את המשוואה ומוצאים את הפרמטר, ומהפרמטר את היחס.</div></div></div>
   </div>
 </div>
 
 <!-- 5 -->
-<div class="screen" data-t="קטע אמצעים">
-  <span class="badge self">לבד</span>
-  <h2>קטע אמצעים במשולש</h2>
-  <div class="step">
-    <figure id="l5q5" style="margin:8px 0"></figure>
-    <p>במשולש <span class="m">ABC</span>: <span class="m">M</span> אמצע <span class="m">AB</span>, <span class="m">N</span> אמצע <span class="m">AC</span>.</p>
-    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br><b>מה הקשר בין <span class="m">MN</span> ל־ <span class="m">BC</span>?</b></div>
-  </div>
-  <div class="step">
-    <figure id="l5mid" style="margin:8px 0"></figure>
-    <p>הולכים מ־ <span class="m">M</span> ל־ <span class="m">N</span> דרך <span class="m">A</span>:</p>
-    <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v c-eq">MN</span> = <span class="v">MA</span> + <span class="v c-vec2">AN</span></span></span><span>2) <span class="m"><span class="v c-eq">MN</span> = −½<span class="v c-vec">AB</span> + ½<span class="v c-vec2">AC</span></span></span><span>3) <span class="m"><span class="v c-eq">MN</span> = ½(<span class="v c-vec2">AC</span> − <span class="v c-vec">AB</span>)</span></span><span>4) <span class="m"><span class="v c-eq">MN</span> = ½<span class="v">BC</span></span></span></span></div>
-  </div>
-  <div class="step">
-    <div class="say"><div class="bub">משוויון <b>אחד</b> — <b>שתי</b> מסקנות:</div></div>
-    <div class="tiles" style="grid-template-columns:1fr 1fr">
-      <div><i>∥</i><b>כיוון</b><span class="m">MN ∥ BC</span></div>
-      <div><i>📏</i><b>אורך</b><span class="m">MN = ½BC</span></div>
-    </div>
-  </div>
-</div>
-
-<!-- 6 -->
-<div class="screen" data-t="אלכסוני טרפז" data-w="w7">
-  <span class="badge self">לבד</span>
-  <h2>אלכסוני טרפז</h2>
-  <div class="step">
-    <figure id="l5q6" style="margin:6px 0"></figure>
-    <p>טרפז <span class="m">ABCD</span> (<span class="m">AB ∥ DC</span>), ונתון:</p>
-    <div class="mline"><span class="m"><span class="v">DC</span> = ½<span class="v">AB</span></span></div>
-    <p>האלכסונים נחתכים ב־ <span class="m">K</span>.</p>
-    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br><b>מה היחס <span class="m"><span class="fr"><span>AK</span><span>KC</span></span></span>?</b></div>
-  </div>
-  <div class="step">
-    <div class="widget" id="w7">
-      <div class="wt">הפתרון</div>
-      <div class="slot"></div>
-      <div class="ctl"><button class="b" data-a="prev">→ הקודם</button><button class="b pri" data-a="next">השלב הבא ←</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
-      <div class="steplist"></div>
-    </div>
-  </div>
-  <div class="step">
-    <div class="note"><b>באופן כללי:</b> בטרפז, האלכסונים מתחלקים ביחס שבין הבסיסים.</div>
-  </div>
-</div>
-
-<!-- 7 -->
 <div class="screen" data-t="סיכום">
   <h2>סיכום השיעור</h2>
   <ul class="sumcards">
-    <li><span class="m">P</span> על הישר <span class="m">AB</span> בדיוק כאשר סכום המקדמים 1:<div class="mline"><span class="m"><span class="v">OP</span> = α<span class="v">OA</span> + β<span class="v">OB</span></span></div><div class="mline"><span class="m">α + β = 1</span></div></li>
+    <li>אם <span class="m">P</span> על הישר <span class="m">AB</span> ו־<div class="mline"><span class="m"><span class="v">OP</span> = α<span class="v">OA</span> + β<span class="v">OB</span></span></div>אז סכום המקדמים הוא 1 (וגם להפך):<div class="mline"><span class="m">α + β = 1</span></div>ובנוסף:<div class="mline"><span class="m"><span class="v">AP</span> = β<span class="v">AB</span></span></div></li>
     <li>אם <span class="m"><span class="fr"><span>AP</span><span>PB</span></span> = <span class="fr"><span>m</span><span>n</span></span></span>, אז:<div class="mline"><span class="m"><span class="v">OP</span> = <span class="fr"><span>n</span><span>m + n</span></span><span class="v">OA</span> + <span class="fr"><span>m</span><span>m + n</span></span><span class="v">OB</span></span></div></li>
-    <li><b>נקודת חיתוך:</b> מביעים את הווקטור אליה פעמיים — לאורך כל אחד מהקטעים (עם <span class="m">λ</span> ועם <span class="m">μ</span>), מסדרים, ומשווים מקדמים.</li>
-    <li>אם <span class="m"><span class="v">AK</span> = λ<span class="v">AE</span></span>, אז:<div class="mline"><span class="m"><span class="fr"><span>AK</span><span>KE</span></span> = <span class="fr"><span>λ</span><span>1 − λ</span></span></span></div></li>
-    <li>התיכונים נחתכים ביחס <span class="ratio">2 : 1</span> מהקודקוד (החלק שקרוב לקודקוד ארוך פי 2 מהחלק השני).</li>
-    <li>האלכסונים של מקבילית חוצים זה את זה. בטרפז הם מתחלקים ביחס הבסיסים.</li>
-    <li>קטע אמצעים:<div class="mline"><span class="m"><span class="v">MN</span> = ½<span class="v">BC</span></span></div>ולכן הוא מקביל לצלע השלישית ושווה לחציה.</li>
+    <li>אם <span class="m">P</span> במישור <span class="m">ABC</span> ו־<div class="mline"><span class="m"><span class="v">OP</span> = α<span class="v">OA</span> + β<span class="v">OB</span> + γ<span class="v">OC</span></span></div>אז סכום המקדמים הוא 1 (וגם להפך):<div class="mline"><span class="m">α + β + γ = 1</span></div></li>
+    <li><b>נקודת חיתוך:</b> מביעים את הווקטור אליה עם פרמטר, כותבים אותו בעזרת הווקטורים אל הנקודות של הישר או המישור השני, ומשווים את סכום המקדמים ל־1.</li>
   </ul>
-  <p>עכשיו — לתרגול!</p>
+  <p>עכשיו, לתרגול!</p>
 </div>
 
-<!-- 8 -->
+<!-- 6 -->
 <div class="screen" data-t="תרגול בסיסי">
   <span class="badge self">לבד</span>
   <h2>תרגול בסיסי</h2>
@@ -203,7 +186,7 @@
   <div id="basicQ"></div>
 </div>
 
-<!-- 9 -->
+<!-- 7 -->
 <div class="screen" data-t="תרגול מתקדם">
   <span class="badge self">לבד</span>
   <h2>תרגול מתקדם</h2>
