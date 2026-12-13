@@ -302,24 +302,22 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <span class="badge cls">בכיתה</span>
   <h2>ארבע נקודות במישור אחד</h2>
   <div class="step">
-    <p>האם כל ארבע נקודות במרחב נמצאות במישור אחד? נתחיל בתיבה, במקרים שרואים בעין.</p>
+    <p>האם כל ארבע נקודות במרחב נמצאות במישור אחד? נתחיל בתיבה, במקרים פשוטים.</p>
     <h3>דוגמה: <span class="m">A, B, D, A'</span></h3>
     <figure id="l5e1" style="margin:6px 0"></figure>
-    <p><span class="m">A, B, D</span> בבסיס, ו־<span class="m">A'</span> מעליו. רואים מיד: <b>לא</b> במישור אחד ✗</p>
+    <p><span class="m">A, B, D</span> בבסיס, ו־<span class="m">A'</span> מעליו. ניתן לראות מיד: <b>לא</b> במישור אחד ✗</p>
     <h3>דוגמה: <span class="m">A, B, C', D'</span></h3>
     <figure id="l5e2" style="margin:6px 0"></figure>
     <p>ארבע הנקודות על המלבן הצבוע, שחותך את התיבה באלכסון. <b>כן</b> במישור אחד ✓</p>
   </div>
   <div class="step">
-    <div class="disc"><span class="t">חשבו</span><br>בדוגמאות האלה ראינו את התשובה בעין. אבל מה אם הנקודות באמצע מקצועות, ולא ברור מהשרטוט? <b>איך נדע?</b></div>
-    <p>דרך כל שלוש נקודות (שאינן על ישר אחד) עובר מישור. השאלה היא אם הנקודה הרביעית נמצאת בו. מחברים את הנקודה הראשונה לשלוש האחרות, ומקבלים שלושה וקטורים. מכאן, בדיוק מה שלמדנו במסך הקודם:</p>
+    <div class="disc"><span class="t">חשבו</span><br>בדוגמאות האלה ראינו את התשובה די בפשטות. אבל מה אם המקרה לא ברור? <b>איך נדע?</b></div>
+    <p>אנו כבר יודעים שדרך כל שלוש נקודות (שאינן על ישר אחד) עובר מישור אחד ויחיד. השאלה היא אם הנקודה הרביעית נמצאת גם היא על המישור הזה.</p>
+    <p>מארבע הנקודות ניצור שלושה וקטורים. ועכשיו נבדוק האם הווקטורים תלויים לינארית.</p>
     <div class="def"><span class="t">משפט (במרחב)</span>
-      ארבע הנקודות <span class="m">P, Q, R, S</span> במישור אחד בדיוק כאשר הווקטורים <span class="v">PQ</span>, <span class="v">PR</span>, <span class="v">PS</span> <b>תלויים לינארית</b> (ו־<span class="v">PQ</span>, <span class="v">PR</span> אינם באותו כיוון). כלומר:
-      <div class="mline"><span class="m"><span class="v">PS</span> = k<span class="v">PQ</span> + t<span class="v">PR</span></span></div></div>
-  </div>
-  <div class="step">
-    <p>בתיבה נסמן:</p>
-    <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v">AB</span> = <span class="v c-vec">a</span></span></span><span>2) <span class="m"><span class="v">AD</span> = <span class="v c-vec2">b</span></span></span><span>3) <span class="m"><span class="v">AA&#39;</span> = <span class="v c-dir">c</span></span></span></span></div>
+      ארבע הנקודות <span class="m">P, Q, R, S</span> נמצאות במישור אחד כאשר הווקטורים <span class="v">PQ</span>, <span class="v">PR</span>, <span class="v">PS</span> <b>תלויים לינארית</b> (ו־<span class="v">PQ</span>, <span class="v">PR</span> אינם באותו כיוון). כלומר אם ניתן לכתוב את אחד הווקטורים כצירוף לינארי של השניים האחרים כך:
+      <div class="mline"><span class="m"><span class="v">PS</span> = k<span class="v">PQ</span> + t<span class="v">PR</span></span></div>
+      נזכור גם שאם קיים צירוף כזה, הוא יחיד (לפי יחידות ההצגה שלמדנו כבר).</div>
   </div>
   <div class="step">
     <h3>דוגמה 1: האם <span class="m">A, C, B', D'</span> במישור אחד?</h3>
@@ -341,10 +339,10 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   </div>
   <div class="step">
     <div class="method"><span class="t">איך בודקים אם ארבע נקודות במישור אחד</span>
-      <div class="keypt"><b>1</b><div>מביעים שלושה וקטורים מאותה נקודה בעזרת <span class="v c-vec">a</span>, <span class="v c-vec2">b</span>, <span class="v c-dir">c</span>.</div></div>
-      <div class="keypt"><b>2</b><div>מנסים לבנות את השלישי משני האחרים, עם <span class="m">k</span> ו־<span class="m">t</span>.</div></div>
-      <div class="keypt"><b>3</b><div>מסדרים לפי <span class="v c-vec">a</span>, <span class="v c-vec2">b</span>, <span class="v c-dir">c</span> ומשווים מקדמים. מקבלים <b>שלוש</b> משוואות.</div></div>
-      <div class="keypt"><b>4</b><div>פותרים שתיים, ו<b>בודקים את השלישית</b>: מתקיימת? במישור אחד. סתירה? לא במישור אחד.</div></div>
+      <div class="keypt"><b>1</b><div>מביעים שלושה וקטורים על ידי ארבע הנקודות.</div></div>
+      <div class="keypt"><b>2</b><div>מנסים לבנות וקטור אחד בשתי דרכים:<br>1) מהשניים האחרים בעזרת צירוף לינארי.<br>2) בעזרת וקטורים נתונים במרחב.</div></div>
+      <div class="keypt"><b>3</b><div>משווים מקדמים, ומקבלים מערכת משוואות.</div></div>
+      <div class="keypt"><b>4</b><div>אם קיים פתרון למערכת, הווקטורים במישור אחד. אם אין פתרון למערכת, הווקטורים אינם במישור אחד.</div></div>
     </div>
   </div>
 </div>
@@ -353,10 +351,10 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
 <div class="screen" data-t="סיכום">
   <h2>סיכום השיעור</h2>
   <ul class="sumcards">
-    <li>במישור, כל שלושה וקטורים תלויים. במרחב זה לא תמיד כך.</li>
-    <li>שלושה וקטורים במרחב תלויים לינארית בדיוק כאשר הם נמצאים במישור אחד.</li>
-    <li>אם שלושה וקטורים במרחב אינם תלויים, אז כל וקטור במרחב נבנה מהם, ואפשר להשוות מקדמים.</li>
-    <li>ארבע נקודות לא חייבות להיות במישור אחד. <span class="m">P, Q, R, S</span> במישור אחד בדיוק כאשר:<div class="mline"><span class="m"><span class="v">PS</span> = k<span class="v">PQ</span> + t<span class="v">PR</span></span></div></li>
+    <li>במישור, כל שלושה וקטורים תלויים לינארית. במרחב זה לא תמיד כך.</li>
+    <li>שלושה וקטורים במרחב תלויים לינארית כאשר הם נמצאים במישור אחד.</li>
+    <li>אם שלושה וקטורים במרחב אינם תלויים, אז כל וקטור במרחב נבנה מהם בעזרת צירוף לינארי שלהם.</li>
+    <li>ארבע נקודות לא חייבות להיות במישור אחד. <span class="m">P, Q, R, S</span> יהיו במישור אחד כאשר יתקיים:<div class="mline"><span class="m"><span class="v">PS</span> = k<span class="v">PQ</span> + t<span class="v">PR</span></span></div></li>
   </ul>
   <p>עכשיו, לתרגול!</p>
 </div>
@@ -592,14 +590,14 @@ const W2=(()=>{
       B.dot(O);B.text(B.X(O[0])-12,B.Y(O[1])+14,'O',{size:17});
     }});
 })();
-/* ---------- box steppers: one step at a time, the box redrawn for each step ---------- */
+/* ---------- box steppers: the box redrawn for each step; the written steps pile up one under the other (teacher's note) ---------- */
 function BoxSteps(id,steps){
   const w=document.getElementById(id),st=w.querySelector('.status'),list=w.querySelector('.steplist'),slot=w.querySelector('.slot');let k=0,all=false;
   const nb=w.querySelector('[data-a=next]'),pb=w.querySelector('[data-a=prev]'),rb=w.querySelector('[data-a=reset]');
   const ab=document.createElement('button');ab.className='b';rb.after(ab);
   function render(){slot.innerHTML='';slot.appendChild(boxFig(steps[k].fig));
     const one=(s,i)=>`<div class="stp ${i===k?'cur':''}"><b>${i+1}</b><div>${s.t}</div></div>`;
-    list.innerHTML=all?steps.map(one).join(''):one(steps[k],k);
+    list.innerHTML=(all?steps:steps.slice(0,k+1)).map(one).join('');
     nb.disabled=k>=steps.length-1;pb.disabled=k<=0;st.textContent=`שלב ${k+1} מתוך ${steps.length}`;ab.textContent=all?'רק השלב הנוכחי':'📜 כל השלבים'}
   nb.onclick=()=>{if(k<steps.length-1){k++;render()}};pb.onclick=()=>{if(k>0){k--;render()}};rb.onclick=()=>{k=0;render()};ab.onclick=()=>{all=!all;render()};
   render();
@@ -609,18 +607,19 @@ const vA='<span class="v c-vec">a</span>',vB='<span class="v c-vec2">b</span>',v
 const ML4=t=>`<div class="mline"><span class="m">${t}</span></div>`;
 const EQ4=(...l)=>`<div class="mline">${EQS(...l)}</div>`;
 const W8=BoxSteps('w8',(()=>{const P=[['A','C',COL.vec,'AC',[12,14]],['A',"B'",COL.vec2,"AB'",[-4,-16]],['A',"D'",COL.dir,"AD'",[-24,0]]];return [
-  {t:`מביעים את הווקטורים מ־${M('A')}:${EQ4(V('AC')+' = '+vA+' + '+vB,V("AB'")+' = '+vA+' + '+vC,V("AD'")+' = '+vB+' + '+vC)}`,fig:{path:P}},
-  {t:`מנסים לבנות את ${V("AD'")} מ־${V('AC')} ומ־${V("AB'")}:${ML4(V("AD'")+' = k'+V('AC')+' + t'+V("AB'"))}`,fig:{path:P}},
-  {t:`מסדרים את אגף ימין לפי ${vA}, ${vB}, ${vC}:${ML4('k('+vA+' + '+vB+') + t('+vA+' + '+vC+')')}${ML4('= (k + t)'+vA+' + k'+vB+' + t'+vC)}`,fig:{path:P}},
-  {t:`משווים מקדמים מול:${ML4(V("AD'")+' = 0'+vA+' + 1'+vB+' + 1'+vC)}${EQ4('k + t = 0','k = 1','t = 1')}`,fig:{path:P}},
-  {t:`ממשוואות 2 ו־3 מקבלים${ML4('k = 1')}${ML4('t = 1')}בודקים במשוואה 1:${ML4('1 + 1 = 2 ≠ 0 ✗')}סתירה, ולכן ${M("A, C, B', D'")} <b>לא</b> במישור אחד.<br>(${M("D'")} מחוץ למישור של המשולש הצבוע.)`,fig:{path:P,plane:['A','C',"B'"],planeCol:'rgba(255,107,107,.14)'}},
+  {t:`בתיבה נסמן:${EQ4(V('AB')+' = '+vA,V('AD')+' = '+vB,V("AA'")+' = '+vC)}`,fig:{vecs:true}},
+  {t:`מביעים את הווקטורים היוצאים מ־${M('A')}:${EQ4(V('AC')+' = '+vA+' + '+vB,V("AB'")+' = '+vA+' + '+vC,V("AD'")+' = '+vB+' + '+vC)}`,fig:{path:P}},
+  {t:`מנסים לבנות את אחד מהווקטורים על ידי השניים האחרים. לדוגמה, נבנה את ${V("AD'")} מ־${V('AC')} ומ־${V("AB'")}:${ML4(V("AD'")+' = k'+V('AC')+' + t'+V("AB'"))}`,fig:{path:P}},
+  {t:`מסדרים את אגף ימין לפי ${vA}, ${vB}, ${vC}:${ML4('k('+vA+' + '+vB+') + t('+vA+' + '+vC+')')}נסדר את האגף לפי רכיבים:${ML4('= (k + t)'+vA+' + k'+vB+' + t'+vC)}`,fig:{path:P}},
+  {t:`נביע את הווקטור ${V("AD'")}:${ML4(V("AD'")+' = 0'+vA+' + 1'+vB+' + 1'+vC)}ועכשיו, לפי יחידות ההצגה, נשווה מקדמים:${EQ4('k + t = 0','k = 1','t = 1')}`,fig:{path:P}},
+  {t:`ממשוואות 2 ו־3 מקבלים:${ML4('k = 1')}${ML4('t = 1')}אבל תוצאה זו סותרת את משוואה 1, ולכן ${M("A, C, B', D'")} <b>לא</b> במישור אחד.`,fig:{path:P,plane:['A','C',"B'"],planeCol:'rgba(255,107,107,.14)'}},
 ]})());
 const W9=BoxSteps('w9',(()=>{const pts={M:[[1,0,.5],[16,4]],N:[[0,1,.5],[-16,0]]};const P=[['A','M',COL.vec,'AM',[10,14]],['A','N',COL.vec2,'AN',[-22,4]],['A',"C'",COL.dir,"AC'",[-4,-16]]];return [
-  {t:`מביעים את הווקטורים מ־${M('A')}:${EQ4(V('AM')+' = '+vA+' + ½'+vC,V('AN')+' = '+vB+' + ½'+vC,V("AC'")+' = '+vA+' + '+vB+' + '+vC)}`,fig:{pts,path:P}},
-  {t:`מנסים לבנות את ${V("AC'")} מ־${V('AM')} ומ־${V('AN')}:${ML4(V("AC'")+' = k'+V('AM')+' + t'+V('AN'))}`,fig:{pts,path:P}},
-  {t:`מסדרים את אגף ימין:${ML4('k('+vA+' + ½'+vC+') + t('+vB+' + ½'+vC+')')}${ML4('= k'+vA+' + t'+vB+' + (½k + ½t)'+vC)}`,fig:{pts,path:P}},
-  {t:`משווים מקדמים מול:${ML4(V("AC'")+' = 1'+vA+' + 1'+vB+' + 1'+vC)}${EQ4('k = 1','t = 1','½k + ½t = 1')}`,fig:{pts,path:P}},
-  {t:`ממשוואות 1 ו־2 מקבלים${ML4('k = 1')}${ML4('t = 1')}בודקים במשוואה 3:${ML4('½ + ½ = 1 ✓')}מתקיים! לכן ${M("A, M, C', N")} <b>במישור אחד</b>: מעוין שחותך את התיבה באלכסון.`,fig:{pts,plane:['A','M',"C'",'N'],path:P}},
+  {t:`מביעים את הווקטורים היוצאים מ־${M('A')}:${EQ4(V('AM')+' = '+vA+' + ½'+vC,V('AN')+' = '+vB+' + ½'+vC,V("AC'")+' = '+vA+' + '+vB+' + '+vC)}`,fig:{pts,path:P}},
+  {t:`מנסים לבנות את אחד מהווקטורים על ידי השניים האחרים. לדוגמה, נבנה את ${V("AC'")} מ־${V('AM')} ומ־${V('AN')}:${ML4(V("AC'")+' = k'+V('AM')+' + t'+V('AN'))}`,fig:{pts,path:P}},
+  {t:`מסדרים את אגף ימין לפי ${vA}, ${vB}, ${vC}:${ML4('k('+vA+' + ½'+vC+') + t('+vB+' + ½'+vC+')')}נסדר את האגף לפי רכיבים:${ML4('= k'+vA+' + t'+vB+' + (½k + ½t)'+vC)}`,fig:{pts,path:P}},
+  {t:`נביע את הווקטור ${V("AC'")}:${ML4(V("AC'")+' = 1'+vA+' + 1'+vB+' + 1'+vC)}ועכשיו, לפי יחידות ההצגה, נשווה מקדמים:${EQ4('k = 1','t = 1','½k + ½t = 1')}`,fig:{pts,path:P}},
+  {t:`ממשוואות 1 ו־2 מקבלים:${ML4('k = 1')}${ML4('t = 1')}תוצאה זו מקיימת גם את משוואה 3:${ML4('½ + ½ = 1 ✓')}ולכן ${M("A, M, C', N")} <b>במישור אחד</b>: מעוין שחותך את התיבה באלכסון.`,fig:{pts,plane:['A','M',"C'",'N'],path:P}},
 ]})());
 const WIDGETS={w2:W2,w3:W3,w8:W8,w9:W9};
 
@@ -639,9 +638,9 @@ const ML=t=>`<div class="mline">${M(t)}</div>`;
 const RT=t=>`<div class="mline">${RSTR(t)}</div>`;
 const CHECKS={
   1:{q:'שלושה וקטורים במרחב <b>אינם תלויים</b> בדיוק כאשר:',o:['הם אינם נמצאים במישור אחד','אף שניים מהם אינם באותו כיוון','אף אחד מהם אינו וקטור האפס'],a:0,ok:`נכון! שימו לב: גם שלושה וקטורים שאף שניים מהם לא באותו כיוון יכולים להיות במישור אחד — למשל ${V('AB')}, ${V('AD')}, ${V('AC')} בבסיס של תיבה.`},
-  2:{fig:()=>boxFig({pts:{M:[[.5,1,1],[0,-15]]},path:[['A','B',COL.vec,'AB',[0,20]],['A',"D'",COL.vec2,"AD'",[-24,0]],['A','M',COL.dir,'AM',[14,4]]]}),q:`בתיבה, הנקודה ${M('M')} היא אמצע המקצוע ${M("D'C'")}. נתון:<div class="mline">${EQS(V('AB')+' = '+a_,V("AD'")+' = '+b_+' + '+c_,V('AM')+' = ½'+a_+' + '+b_+' + '+c_)}</div>האם ${M("A, B, D', M")} במישור אחד?`,
-    o:[`כן, כי ${S(V('AM'),'=','½'+V('AB'),'+',V("AD'"))}`,`לא, כי אי אפשר לבנות את ${V('AM')} מ־${V('AB')} ומ־${V("AD'")}`,'אי אפשר לדעת בלי מידות התיבה'],a:0,
-    ok:`נכון!${ML('½'+V('AB')+' + '+V("AD'")+' = ½'+a_+' + '+b_+' + '+c_+' = '+V('AM'))}`},
+  2:{fig:()=>boxFig(),q:`בתיבה ${M("ABCDA'B'C'D'")} רוצים לבדוק אם ${M("A, C, C', A'")} במישור אחד. נבנה את ${V("AC'")} משני וקטורים.<br>מה מראה שהנקודות במישור אחד?`,
+    o:[`${S(V("AC'"),'=',V('AC'),'+',V("AA'"))}`,`${S(V("AC'"),'=',V('AB'),'+',V('AD'),'+',V("AA'"))}`,`${S(V('AC'),'=',V('AB'),'+',V('AD'))}`],a:0,
+    ok:`נכון! את ${V("AC'")} בנינו מ־${V('AC')} ומ־${V("AA'")}, ולכן ${M("A, C, C', A'")} במישור אחד (מלבן שחותך את התיבה באלכסון).`},
 };
 
 /* ================= practice (lesson 5) ================= */
@@ -659,6 +658,7 @@ const BASIC=[
   {t:'mc',fig:()=>boxFig(),given:`נתונה תיבה ${M("ABCDA'B'C'D'")}.`,ask:'אילו ארבע נקודות נמצאות במישור אחד?',
     opts:[M("A, D, C', B'"),M("A, B, D, C'"),M("B, D, A', C'")],a:0,exp:`${M("ADC'B'")} הוא מלבן שחותך את התיבה באלכסון, כי:${EQS(V("AB'")+' = '+a_+' + '+c_,V("DC'")+' = '+a_+' + '+c_)}`},
   {t:'num',fig:()=>boxFig({vecs:true,plane:['A','B',"B'","A'"]}),given:BOXV+`הנקודה ${M('P')} מקיימת:${ML(V('AP')+' = 2'+a_+' + t'+b_+' + 3'+c_)}`,ask:`עבור איזה ${M('t')} הנקודה ${M('P')} נמצאת במישור הפאה ${M("ABB'A'")} (המישור הצבוע)?`,a:0,
+    hint:`המישור הצבוע נבנה מ־ ${a_} ומ־ ${c_} בלבד. אם ${M('P')} במישור הזה, אז ${V('AP')} נבנה רק מ־ ${a_} ומ־ ${c_}, כלומר המקדם של ${b_} הוא 0.`,
     exp:`<br>המישור הצבוע נבנה מ־ ${a_} ומ־ ${c_} בלבד, ולכן המקדם של ${b_} צריך להיות 0.`},
   {t:'mc',given:'רוצים לבדוק אם הנקודות P, Q, R, S במישור אחד.',ask:'מה מנסים למצוא?',
     opts:[`מספרים ${M('k, t')} כך ש־ ${S(V('PS'),'=','k'+V('PQ'),'+','t'+V('PR'))}`,`מספר ${M('k')} כך ש־ ${S(V('PS'),'=','k'+V('PQ'))}`,`שהסכום ${S(V('PQ'),'+',V('PR'),'+',V('PS'))} הוא ${V('0')}`],a:0,

@@ -58,14 +58,14 @@ const W2=(()=>{
       B.dot(O);B.text(B.X(O[0])-12,B.Y(O[1])+14,'O',{size:17});
     }});
 })();
-/* ---------- box steppers: one step at a time, the box redrawn for each step ---------- */
+/* ---------- box steppers: the box redrawn for each step; the written steps pile up one under the other (teacher's note) ---------- */
 function BoxSteps(id,steps){
   const w=document.getElementById(id),st=w.querySelector('.status'),list=w.querySelector('.steplist'),slot=w.querySelector('.slot');let k=0,all=false;
   const nb=w.querySelector('[data-a=next]'),pb=w.querySelector('[data-a=prev]'),rb=w.querySelector('[data-a=reset]');
   const ab=document.createElement('button');ab.className='b';rb.after(ab);
   function render(){slot.innerHTML='';slot.appendChild(boxFig(steps[k].fig));
     const one=(s,i)=>`<div class="stp ${i===k?'cur':''}"><b>${i+1}</b><div>${s.t}</div></div>`;
-    list.innerHTML=all?steps.map(one).join(''):one(steps[k],k);
+    list.innerHTML=(all?steps:steps.slice(0,k+1)).map(one).join('');
     nb.disabled=k>=steps.length-1;pb.disabled=k<=0;st.textContent=`שלב ${k+1} מתוך ${steps.length}`;ab.textContent=all?'רק השלב הנוכחי':'📜 כל השלבים'}
   nb.onclick=()=>{if(k<steps.length-1){k++;render()}};pb.onclick=()=>{if(k>0){k--;render()}};rb.onclick=()=>{k=0;render()};ab.onclick=()=>{all=!all;render()};
   render();
@@ -75,18 +75,19 @@ const vA='<span class="v c-vec">a</span>',vB='<span class="v c-vec2">b</span>',v
 const ML4=t=>`<div class="mline"><span class="m">${t}</span></div>`;
 const EQ4=(...l)=>`<div class="mline">${EQS(...l)}</div>`;
 const W8=BoxSteps('w8',(()=>{const P=[['A','C',COL.vec,'AC',[12,14]],['A',"B'",COL.vec2,"AB'",[-4,-16]],['A',"D'",COL.dir,"AD'",[-24,0]]];return [
-  {t:`מביעים את הווקטורים מ־${M('A')}:${EQ4(V('AC')+' = '+vA+' + '+vB,V("AB'")+' = '+vA+' + '+vC,V("AD'")+' = '+vB+' + '+vC)}`,fig:{path:P}},
-  {t:`מנסים לבנות את ${V("AD'")} מ־${V('AC')} ומ־${V("AB'")}:${ML4(V("AD'")+' = k'+V('AC')+' + t'+V("AB'"))}`,fig:{path:P}},
-  {t:`מסדרים את אגף ימין לפי ${vA}, ${vB}, ${vC}:${ML4('k('+vA+' + '+vB+') + t('+vA+' + '+vC+')')}${ML4('= (k + t)'+vA+' + k'+vB+' + t'+vC)}`,fig:{path:P}},
-  {t:`משווים מקדמים מול:${ML4(V("AD'")+' = 0'+vA+' + 1'+vB+' + 1'+vC)}${EQ4('k + t = 0','k = 1','t = 1')}`,fig:{path:P}},
-  {t:`ממשוואות 2 ו־3 מקבלים${ML4('k = 1')}${ML4('t = 1')}בודקים במשוואה 1:${ML4('1 + 1 = 2 ≠ 0 ✗')}סתירה, ולכן ${M("A, C, B', D'")} <b>לא</b> במישור אחד.<br>(${M("D'")} מחוץ למישור של המשולש הצבוע.)`,fig:{path:P,plane:['A','C',"B'"],planeCol:'rgba(255,107,107,.14)'}},
+  {t:`בתיבה נסמן:${EQ4(V('AB')+' = '+vA,V('AD')+' = '+vB,V("AA'")+' = '+vC)}`,fig:{vecs:true}},
+  {t:`מביעים את הווקטורים היוצאים מ־${M('A')}:${EQ4(V('AC')+' = '+vA+' + '+vB,V("AB'")+' = '+vA+' + '+vC,V("AD'")+' = '+vB+' + '+vC)}`,fig:{path:P}},
+  {t:`מנסים לבנות את אחד מהווקטורים על ידי השניים האחרים. לדוגמה, נבנה את ${V("AD'")} מ־${V('AC')} ומ־${V("AB'")}:${ML4(V("AD'")+' = k'+V('AC')+' + t'+V("AB'"))}`,fig:{path:P}},
+  {t:`מסדרים את אגף ימין לפי ${vA}, ${vB}, ${vC}:${ML4('k('+vA+' + '+vB+') + t('+vA+' + '+vC+')')}נסדר את האגף לפי רכיבים:${ML4('= (k + t)'+vA+' + k'+vB+' + t'+vC)}`,fig:{path:P}},
+  {t:`נביע את הווקטור ${V("AD'")}:${ML4(V("AD'")+' = 0'+vA+' + 1'+vB+' + 1'+vC)}ועכשיו, לפי יחידות ההצגה, נשווה מקדמים:${EQ4('k + t = 0','k = 1','t = 1')}`,fig:{path:P}},
+  {t:`ממשוואות 2 ו־3 מקבלים:${ML4('k = 1')}${ML4('t = 1')}אבל תוצאה זו סותרת את משוואה 1, ולכן ${M("A, C, B', D'")} <b>לא</b> במישור אחד.`,fig:{path:P,plane:['A','C',"B'"],planeCol:'rgba(255,107,107,.14)'}},
 ]})());
 const W9=BoxSteps('w9',(()=>{const pts={M:[[1,0,.5],[16,4]],N:[[0,1,.5],[-16,0]]};const P=[['A','M',COL.vec,'AM',[10,14]],['A','N',COL.vec2,'AN',[-22,4]],['A',"C'",COL.dir,"AC'",[-4,-16]]];return [
-  {t:`מביעים את הווקטורים מ־${M('A')}:${EQ4(V('AM')+' = '+vA+' + ½'+vC,V('AN')+' = '+vB+' + ½'+vC,V("AC'")+' = '+vA+' + '+vB+' + '+vC)}`,fig:{pts,path:P}},
-  {t:`מנסים לבנות את ${V("AC'")} מ־${V('AM')} ומ־${V('AN')}:${ML4(V("AC'")+' = k'+V('AM')+' + t'+V('AN'))}`,fig:{pts,path:P}},
-  {t:`מסדרים את אגף ימין:${ML4('k('+vA+' + ½'+vC+') + t('+vB+' + ½'+vC+')')}${ML4('= k'+vA+' + t'+vB+' + (½k + ½t)'+vC)}`,fig:{pts,path:P}},
-  {t:`משווים מקדמים מול:${ML4(V("AC'")+' = 1'+vA+' + 1'+vB+' + 1'+vC)}${EQ4('k = 1','t = 1','½k + ½t = 1')}`,fig:{pts,path:P}},
-  {t:`ממשוואות 1 ו־2 מקבלים${ML4('k = 1')}${ML4('t = 1')}בודקים במשוואה 3:${ML4('½ + ½ = 1 ✓')}מתקיים! לכן ${M("A, M, C', N")} <b>במישור אחד</b>: מעוין שחותך את התיבה באלכסון.`,fig:{pts,plane:['A','M',"C'",'N'],path:P}},
+  {t:`מביעים את הווקטורים היוצאים מ־${M('A')}:${EQ4(V('AM')+' = '+vA+' + ½'+vC,V('AN')+' = '+vB+' + ½'+vC,V("AC'")+' = '+vA+' + '+vB+' + '+vC)}`,fig:{pts,path:P}},
+  {t:`מנסים לבנות את אחד מהווקטורים על ידי השניים האחרים. לדוגמה, נבנה את ${V("AC'")} מ־${V('AM')} ומ־${V('AN')}:${ML4(V("AC'")+' = k'+V('AM')+' + t'+V('AN'))}`,fig:{pts,path:P}},
+  {t:`מסדרים את אגף ימין לפי ${vA}, ${vB}, ${vC}:${ML4('k('+vA+' + ½'+vC+') + t('+vB+' + ½'+vC+')')}נסדר את האגף לפי רכיבים:${ML4('= k'+vA+' + t'+vB+' + (½k + ½t)'+vC)}`,fig:{pts,path:P}},
+  {t:`נביע את הווקטור ${V("AC'")}:${ML4(V("AC'")+' = 1'+vA+' + 1'+vB+' + 1'+vC)}ועכשיו, לפי יחידות ההצגה, נשווה מקדמים:${EQ4('k = 1','t = 1','½k + ½t = 1')}`,fig:{pts,path:P}},
+  {t:`ממשוואות 1 ו־2 מקבלים:${ML4('k = 1')}${ML4('t = 1')}תוצאה זו מקיימת גם את משוואה 3:${ML4('½ + ½ = 1 ✓')}ולכן ${M("A, M, C', N")} <b>במישור אחד</b>: מעוין שחותך את התיבה באלכסון.`,fig:{pts,plane:['A','M',"C'",'N'],path:P}},
 ]})());
 const WIDGETS={w2:W2,w3:W3,w8:W8,w9:W9};
 

@@ -55,24 +55,22 @@
   <span class="badge cls">בכיתה</span>
   <h2>ארבע נקודות במישור אחד</h2>
   <div class="step">
-    <p>האם כל ארבע נקודות במרחב נמצאות במישור אחד? נתחיל בתיבה, במקרים שרואים בעין.</p>
+    <p>האם כל ארבע נקודות במרחב נמצאות במישור אחד? נתחיל בתיבה, במקרים פשוטים.</p>
     <h3>דוגמה: <span class="m">A, B, D, A'</span></h3>
     <figure id="l5e1" style="margin:6px 0"></figure>
-    <p><span class="m">A, B, D</span> בבסיס, ו־<span class="m">A'</span> מעליו. רואים מיד: <b>לא</b> במישור אחד ✗</p>
+    <p><span class="m">A, B, D</span> בבסיס, ו־<span class="m">A'</span> מעליו. ניתן לראות מיד: <b>לא</b> במישור אחד ✗</p>
     <h3>דוגמה: <span class="m">A, B, C', D'</span></h3>
     <figure id="l5e2" style="margin:6px 0"></figure>
     <p>ארבע הנקודות על המלבן הצבוע, שחותך את התיבה באלכסון. <b>כן</b> במישור אחד ✓</p>
   </div>
   <div class="step">
-    <div class="disc"><span class="t">חשבו</span><br>בדוגמאות האלה ראינו את התשובה בעין. אבל מה אם הנקודות באמצע מקצועות, ולא ברור מהשרטוט? <b>איך נדע?</b></div>
-    <p>דרך כל שלוש נקודות (שאינן על ישר אחד) עובר מישור. השאלה היא אם הנקודה הרביעית נמצאת בו. מחברים את הנקודה הראשונה לשלוש האחרות, ומקבלים שלושה וקטורים. מכאן, בדיוק מה שלמדנו במסך הקודם:</p>
+    <div class="disc"><span class="t">חשבו</span><br>בדוגמאות האלה ראינו את התשובה די בפשטות. אבל מה אם המקרה לא ברור? <b>איך נדע?</b></div>
+    <p>אנו כבר יודעים שדרך כל שלוש נקודות (שאינן על ישר אחד) עובר מישור אחד ויחיד. השאלה היא אם הנקודה הרביעית נמצאת גם היא על המישור הזה.</p>
+    <p>מארבע הנקודות ניצור שלושה וקטורים. ועכשיו נבדוק האם הווקטורים תלויים לינארית.</p>
     <div class="def"><span class="t">משפט (במרחב)</span>
-      ארבע הנקודות <span class="m">P, Q, R, S</span> במישור אחד בדיוק כאשר הווקטורים <span class="v">PQ</span>, <span class="v">PR</span>, <span class="v">PS</span> <b>תלויים לינארית</b> (ו־<span class="v">PQ</span>, <span class="v">PR</span> אינם באותו כיוון). כלומר:
-      <div class="mline"><span class="m"><span class="v">PS</span> = k<span class="v">PQ</span> + t<span class="v">PR</span></span></div></div>
-  </div>
-  <div class="step">
-    <p>בתיבה נסמן:</p>
-    <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v">AB</span> = <span class="v c-vec">a</span></span></span><span>2) <span class="m"><span class="v">AD</span> = <span class="v c-vec2">b</span></span></span><span>3) <span class="m"><span class="v">AA&#39;</span> = <span class="v c-dir">c</span></span></span></span></div>
+      ארבע הנקודות <span class="m">P, Q, R, S</span> נמצאות במישור אחד כאשר הווקטורים <span class="v">PQ</span>, <span class="v">PR</span>, <span class="v">PS</span> <b>תלויים לינארית</b> (ו־<span class="v">PQ</span>, <span class="v">PR</span> אינם באותו כיוון). כלומר אם ניתן לכתוב את אחד הווקטורים כצירוף לינארי של השניים האחרים כך:
+      <div class="mline"><span class="m"><span class="v">PS</span> = k<span class="v">PQ</span> + t<span class="v">PR</span></span></div>
+      נזכור גם שאם קיים צירוף כזה, הוא יחיד (לפי יחידות ההצגה שלמדנו כבר).</div>
   </div>
   <div class="step">
     <h3>דוגמה 1: האם <span class="m">A, C, B', D'</span> במישור אחד?</h3>
@@ -94,10 +92,10 @@
   </div>
   <div class="step">
     <div class="method"><span class="t">איך בודקים אם ארבע נקודות במישור אחד</span>
-      <div class="keypt"><b>1</b><div>מביעים שלושה וקטורים מאותה נקודה בעזרת <span class="v c-vec">a</span>, <span class="v c-vec2">b</span>, <span class="v c-dir">c</span>.</div></div>
-      <div class="keypt"><b>2</b><div>מנסים לבנות את השלישי משני האחרים, עם <span class="m">k</span> ו־<span class="m">t</span>.</div></div>
-      <div class="keypt"><b>3</b><div>מסדרים לפי <span class="v c-vec">a</span>, <span class="v c-vec2">b</span>, <span class="v c-dir">c</span> ומשווים מקדמים. מקבלים <b>שלוש</b> משוואות.</div></div>
-      <div class="keypt"><b>4</b><div>פותרים שתיים, ו<b>בודקים את השלישית</b>: מתקיימת? במישור אחד. סתירה? לא במישור אחד.</div></div>
+      <div class="keypt"><b>1</b><div>מביעים שלושה וקטורים על ידי ארבע הנקודות.</div></div>
+      <div class="keypt"><b>2</b><div>מנסים לבנות וקטור אחד בשתי דרכים:<br>1) מהשניים האחרים בעזרת צירוף לינארי.<br>2) בעזרת וקטורים נתונים במרחב.</div></div>
+      <div class="keypt"><b>3</b><div>משווים מקדמים, ומקבלים מערכת משוואות.</div></div>
+      <div class="keypt"><b>4</b><div>אם קיים פתרון למערכת, הווקטורים במישור אחד. אם אין פתרון למערכת, הווקטורים אינם במישור אחד.</div></div>
     </div>
   </div>
 </div>
@@ -106,10 +104,10 @@
 <div class="screen" data-t="סיכום">
   <h2>סיכום השיעור</h2>
   <ul class="sumcards">
-    <li>במישור, כל שלושה וקטורים תלויים. במרחב זה לא תמיד כך.</li>
-    <li>שלושה וקטורים במרחב תלויים לינארית בדיוק כאשר הם נמצאים במישור אחד.</li>
-    <li>אם שלושה וקטורים במרחב אינם תלויים, אז כל וקטור במרחב נבנה מהם, ואפשר להשוות מקדמים.</li>
-    <li>ארבע נקודות לא חייבות להיות במישור אחד. <span class="m">P, Q, R, S</span> במישור אחד בדיוק כאשר:<div class="mline"><span class="m"><span class="v">PS</span> = k<span class="v">PQ</span> + t<span class="v">PR</span></span></div></li>
+    <li>במישור, כל שלושה וקטורים תלויים לינארית. במרחב זה לא תמיד כך.</li>
+    <li>שלושה וקטורים במרחב תלויים לינארית כאשר הם נמצאים במישור אחד.</li>
+    <li>אם שלושה וקטורים במרחב אינם תלויים, אז כל וקטור במרחב נבנה מהם בעזרת צירוף לינארי שלהם.</li>
+    <li>ארבע נקודות לא חייבות להיות במישור אחד. <span class="m">P, Q, R, S</span> יהיו במישור אחד כאשר יתקיים:<div class="mline"><span class="m"><span class="v">PS</span> = k<span class="v">PQ</span> + t<span class="v">PR</span></span></div></li>
   </ul>
   <p>עכשיו, לתרגול!</p>
 </div>
