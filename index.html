@@ -16,15 +16,6 @@ button:focus-visible,a:focus-visible{outline:3px solid #2b6fd6;outline-offset:2p
 .prev{position:fixed;top:0;left:0;right:0;z-index:50;background:#FFF4D6;color:#8A5A00;text-align:center;font-size:12.5px;padding:3px}
 .credit{font-size:12.5px;color:var(--mut);text-align:center}
 .big{margin:0;font-weight:600;line-height:1.1;color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
-/* וקטורים, נקודות ושברים בטקסט — כמו בשיעורים */
-.v{display:inline-block;position:relative;direction:ltr;unicode-bidi:isolate;font-weight:600;font-family:Rubik,Fredoka,sans-serif;padding-top:.28em;line-height:1;white-space:nowrap}
-.v::before{content:"";position:absolute;left:1px;right:4px;top:.06em;border-top:1.6px solid currentColor}
-.v::after{content:"";position:absolute;right:0;top:calc(.06em - 3.2px);border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:6px solid currentColor}
-.va{color:#2f5bea}.vb{color:#d6336c}.vc{color:#7b3fe4}.vr{color:#16855a}
-.pt{direction:ltr;unicode-bidi:isolate;font-weight:500;white-space:nowrap}
-.fr{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;line-height:1.05;font-size:.85em;margin:0 .22em}
-.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .18em 1px}.fr>span:last-child{padding:0 .18em}
-.eq{display:block;direction:ltr;text-align:center;font-size:18px;color:var(--ink);line-height:1.45}
 
 /* ---------- login ---------- */
 #login{display:none;min-height:100%;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px 120px;position:relative;overflow:hidden;background:linear-gradient(#7cc6ea,#cfeaf0 38%,#ffdcb4 62%)}
@@ -60,10 +51,9 @@ body.hasprev .top{top:20px}
 .card{background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:12px 15px 8px;box-shadow:0 5px 0 var(--ink)}
 #card{position:fixed;bottom:14px;right:16px;width:min(420px,calc(100% - 32px));z-index:3}
 .card .k{font-size:14px;color:#b23a26;font-weight:500}
-.card .t{font-size:20.5px;font-weight:600;line-height:1.2}
-.card .sc{font-size:15.5px;color:#54456c;margin:3px 0 8px}
+.card .t{font-size:20.5px;font-weight:600;line-height:1.2;margin-bottom:8px}
 .card .s{font-size:14px;color:var(--mut);margin-bottom:6px}
-.pb{height:11px;background:#e6dccb;border-radius:6px;overflow:hidden;margin:2px 0 4px}
+.pb{height:11px;background:#e6dccb;border-radius:6px;overflow:hidden;margin:2px 0 9px}
 .pb i{display:block;height:100%;background:var(--grn);transition:width .6s}
 .row{display:flex;gap:9px;margin:2px 0 8px}
 .row .go{flex:1}
@@ -120,7 +110,7 @@ a.ls:hover{border-color:var(--ink)}
 #flat .card{margin:12px 0 18px}
 #flat svg{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:22px}
 #flat svg .st{cursor:pointer}
-@media(max-width:600px){#card{right:8px;bottom:8px;width:calc(100% - 16px);padding:10px 13px 6px}.card .t{font-size:19px}.card .sc{font-size:15px;margin-bottom:6px}}
+@media(max-width:600px){#card{right:8px;bottom:8px;width:calc(100% - 16px);padding:10px 13px 6px}.card .t{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body>
@@ -207,23 +197,6 @@ const LESSONS=[
  {n:14,t:'יישומים בגופים',d:'גליל, חרוט, כדור, שטחים ונפחים'},
 ];
 const N=LESSONS.length;
-// מה רואים בתחנה: הסבר קצר לסצנה התלת־ממדית (הסצנות עצמן ב-journey.js, לפי אותו סדר)
-const v=(l,c='')=>`<span class="v ${c}">${l}</span>`,A=v('a','va'),B=v('b','vb'),P=l=>`<span class="pt">${l}</span>`,FR=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,EQ=(...e)=>e.map((x,i)=>`<span class="eq">${e.length>1?i+1+') ':''}${x}</span>`).join('');
-const SCENES=[
- `שלושה חצים במקומות שונים, אבל באותו אורך ובאותו כיוון. לכן כולם אותו וקטור ${A}.`,
- `הולכים לאורך ${A} ואז לאורך ${B}, או בסדר ההפוך. בשתי הדרכים מגיעים לאותה נקודה.`,
- `גשר שבנוי משני כיוונים בלבד, פעמיים ${A} ופעם אחת ${B}.`+EQ(`${v('u','vr')} = 2${A} + ${B}`),
- `הקרונית ${P('P')} לא יכולה לרדת מהישר ${P('AB')}, ולכן הווקטור אליה הוא תמיד כפולה של ${v('AB','va')}.`+EQ(`${v('AP','vr')} = k${v('AB','va')}`),
- `כשהתורן ${v('c','vc')} שוכב על הרפסודה, הוא נבנה מ־${A} ומ־${B}. כשהוא מתרומם מהמישור שלהם, כבר אי אפשר לבנות אותו מהם.`,
- `הנקודה ${P('P')} נעה על הישר ${P('AB')}. בכל מקום שבו היא נמצאת, סכום המקדמים הוא 1.`+EQ(`${v('OP','vr')} = α${A} + β${B}`,'α + β = 1'),
- `האור יורד במאונך ל־${B}, והצל של ${A} הוא ההיטל שלו. כשהזווית קהה הצל עובר לצד השני, והמכפלה שלילית.`,
- `העמוד ${P('PH')} מאונך לקרקע, ו־${P('HA')} מאונך לישר ${P('ℓ')}. לכן גם החבל ${P('PA')} מאונך ל־${P('ℓ')}.`,
- `שני צעדים בכיוון ${P('x')}, שלושה בכיוון ${P('y')} ושניים למעלה בכיוון ${P('z')}, והגענו לנקודה ${P('(2, 3, 2)')}.`,
- `שני כבלים מצטלבים. הם לא נפגשים, והם גם לא באותו כיוון.`,
- `שני וקטורים ${A} ו־${B} שאינם באותו כיוון פורשים מישור. הווקטור ${v('n','vr')} מאונך לשניהם, גם כשהמישור נוטה.`,
- `הנקודה ${P('Q')} מטיילת על המישור, אבל הקטע הקצר ביותר מ־${P('P')} הוא תמיד המאונך ${P('PH')}. אורכו הוא המרחק.`,
- `הזווית בין ישר למישור היא הזווית ${P('α')} שבין הישר לבין ההיטל שלו על המישור.`,
- `לשלושת הגופים אותו רדיוס ואותו גובה. החרוט ממלא ${FR(1,3)} מהגליל, והכדור ממלא ${FR(2,3)} ממנו.`+EQ('h = 2r')];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LIVE=CourseAPI.live;
@@ -260,7 +233,7 @@ function cardHTML(i,isCur){
     started?`הגעת למסך ${r.max} מתוך ${l.screens}`:'';
   const btn=!l.href?`<span class="go off" style="flex:1">ייפתח בקרוב</span>`:isLocked(l)?`<span class="go off" style="flex:1">🔒 נעול — המורה יפתח בקרוב</span>`:
     `<a class="go" href="${l.href}">${done?'חזרה לשיעור':isCur?'ממשיכים לטפס':'לשיעור'}</a>`;
-  return `<div class="k">${k}</div><div class="t">שיעור ${l.n} · ${esc(l.t)}</div><div class="sc">${SCENES[i]}</div>
+  return `<div class="k">${k}</div><div class="t">שיעור ${l.n} · ${esc(l.t)}</div>
     ${l.href&&!done?`<div class="pb"><i style="width:${Math.max(pct(l),3)}%"></i></div>`:''}${s?`<div class="s">${s}</div>`:''}
     <div class="row">${btn}<button class="sec" data-list>השיעורים שלי</button></div>
     <div class="credit">פותח על ידי אמתי צוברי · © כל הזכויות שמורות</div>`;

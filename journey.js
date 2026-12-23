@@ -410,7 +410,7 @@ function makeBuddy(kind){const d=new T.Group();
     return{g:d,step(t,m){d.rotation.z=Math.sin(t*(3+7*m))*(.04+.14*m);d.position.y=Math.abs(Math.sin(t*10))*.05*m;w.forEach((e,i)=>e.rotation.z=(i?1:-1)*(.25+.3*Math.abs(Math.sin(t*(2+6*m)))))}}}
   if(kind==='תוכי'){part(d,sph(.15),0x35b56f,0,.17,0).scale.set(1,1.3,1);part(d,sph(.125),0x35b56f,0,.42,.03);part(d,sph(.06,8,6),0xf2553d,0,.54,0);eyes(d,.055,.45,.135,.022);part(d,new T.ConeGeometry(.045,.12,8),0xffb52e,0,.395,.17).rotation.x=2.1;part(d,cap(.045,.22),0xf2553d,0,-.02,-.13).rotation.x=.5;
     const w=[-1,1].map(s=>{const e=pivot(d,s*.12,.24,0);part(e,sph(.09,10,8),0x3d8bfd,s*.02,-.07,-.02).scale.set(.45,1.4,1);return e});
-    return{g:d,perch:true,step(t,m){d.position.y=1.5+Math.abs(Math.sin(t*6))*.05*m;w.forEach((e,i)=>e.rotation.z=(i?1:-1)*(.12+m*(.5+.4*Math.sin(t*18))+.05*Math.sin(t*2)))}}}
+    return{g:d,perch:true,step(t,m){d.position.y=Math.abs(Math.sin(t*6))*.05*m;w.forEach((e,i)=>e.rotation.z=(i?1:-1)*(.12+m*(.5+.4*Math.sin(t*18))+.05*Math.sin(t*2)))}}}
   return null}
 
 function buildHiker(){const o={};for(const k in AV_OPTS)o[k]=AV_OPTS[k][AV[k]];
@@ -457,7 +457,7 @@ function buildHiker(){const o={};for(const k in AV_OPTS)o[k]=AV_OPTS[k][AV[k]];
   if(o.extra==='מקל הליכה')part(rig.ar,cyl(.028,.028,1.35,6),0x9a5f3f,-.1,-.6,.12).rotation.set(.1,0,.3);
   if(o.extra==='משקפת'){for(const s of[-1,1]){part(b,cyl(.075,.09,.2,14),0x3a2a52,s*.09,1.05,.38).rotation.x=Math.PI/2;part(b,cyl(.06,.06,.02,14),0x9fd8ff,s*.09,1.05,.485,0).rotation.x=Math.PI/2;const q=part(b,cyl(.014,.014,.42,5),DARK,s*.14,1.27,.31,0);q.rotation.z=-s*.25}}
   if(o.extra==='דגל'){part(b,cyl(.025,.025,1.7,6),0x9a5f3f,-.24,2.0,-.5);const c=new T.Mesh(new T.PlaneGeometry(.8,.48,8,1).translate(.4,0,0),two(VR));c.position.set(-.24,2.6,-.5);c.rotation.y=Math.PI/2+.5;c.castShadow=true;b.add(c);rig.cloth=c}
-  const p=makeBuddy(o.buddy);if(p){rig.pet=p;if(p.perch){p.g.position.set(.38,1.5,-.02);b.add(p.g)}else{const q=pivot(g,-1.0,0,-.45);q.add(p.g)}}
+  const p=makeBuddy(o.buddy);if(p){rig.pet=p;if(p.perch){/* sits out on the raised arm, clear of the head, hair and hats */const q=pivot(b,.74,1.27,.1);q.scale.setScalar(1.35);q.rotation.y=.25;q.add(p.g);rig.al.rotation.z=1.3;rig.al.userData.still=true}else{const q=pivot(g,-1.0,0,-.45);q.add(p.g)}}
   g.scale.setScalar(.92);if(keep){g.position.copy(keep.p);g.rotation.y=keep.r}hiker=g;scene.add(g)}
 buildHiker();
 
@@ -544,7 +544,7 @@ function draw(now){const t=now/1000,dt=Math.min(.2,t-last||.016);
   moveK=mix(moveK,mv,1-Math.exp(-dt*8));
   const F=frameAt(f),q=t*9.5,sw=Math.sin(q)*.75*moveK;hiker.position.copy(F.p);hiker.position.y+=bridgeLift(f)+(stations.some(s=>Math.abs(s.f-f)<.0045)?.13:0);
   hiker.rotation.y=Math.atan2(F.fwd.x,F.fwd.z)+(1-moveK)*(view==='creator'?.3:.8);
-  rig.l.rotation.x=sw;rig.r.rotation.x=-sw;rig.al.rotation.x=-sw*.8+Math.sin(t*1.7)*.04;rig.ar.rotation.x=sw*.5-.2;rig.b.position.y=Math.abs(Math.cos(q))*.09*moveK+Math.sin(t*2.2)*.012;rig.b.rotation.z=Math.sin(q)*.035*moveK;rig.b.rotation.x=.07*moveK;rig.h.rotation.set(Math.sin(t*.9)*.04,Math.sin(t*.6)*.16*(1-moveK),Math.sin(t*1.3)*.03);
+  rig.l.rotation.x=sw;rig.r.rotation.x=-sw;rig.al.rotation.x=rig.al.userData.still?0:-sw*.8+Math.sin(t*1.7)*.04;rig.ar.rotation.x=sw*.5-.2;rig.b.position.y=Math.abs(Math.cos(q))*.09*moveK+Math.sin(t*2.2)*.012;rig.b.rotation.z=Math.sin(q)*.035*moveK;rig.b.rotation.x=.07*moveK;rig.h.rotation.set(Math.sin(t*.9)*.04,Math.sin(t*.6)*.16*(1-moveK),Math.sin(t*1.3)*.03);
   if(rig.pet)rig.pet.step(t,moveK);if(rig.cloth)wave(rig.cloth,t*1.3,.6);
   const near=focus!=null?focus:cur,all=view==='overview'||view==='intro';
   stations.forEach(s=>{if(all||Math.abs(s.i-near)<2)s.tick.forEach(k=>k(calm?1.2:t));
