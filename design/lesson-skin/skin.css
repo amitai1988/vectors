@@ -1,0 +1,169 @@
+/* מסכי הלמידה בשפה של ההר: דיו כהה, נייר, צבעי חול ואלמוג. התוכן וצבעי הווקטורים לא משתנים. */
+:root{color-scheme:light;--ink:#3a2a52;--navy:#33264a;--blue:#3a2a52;--blue-l:#fff1cc;--paper:#fffdf7;--sun:#ffe08a;--sand:#fdf1d6;--cor:#f2553d;--vio:#3a2a52;--grn:#2f9455;--mut:#6b5d82;--line:#d9cfe2;--eq:#16855a}
+body{background:#a8dbee;font-size:17.5px;line-height:1.85}
+.land{position:fixed;left:0;right:0;bottom:0;width:100%;height:52vh;z-index:-1;pointer-events:none}
+.screen h2,.topbar .ttl,.check .h,.endbox .big,.widget .wt,h3,button.b,.stepmore,.def .t,.big1,.sk{font-family:Fredoka,Rubik,sans-serif}
+.credit{background:transparent;color:var(--ink);font-size:13px}
+footer{color:var(--ink);font-size:13.5px}footer a.home{color:var(--ink)}
+
+/* ---- top bar: the trail of this lesson, with the student's own hiker walking on it ---- */
+.topbar{background:var(--paper);border-bottom:3px solid var(--ink);box-shadow:none;border-radius:0;backdrop-filter:none}
+.topbar .wrap{padding:9px 14px 8px}
+.topbar .row1{flex-wrap:nowrap;gap:12px}
+.topbar .ttl{flex:1 1 auto;display:flex;align-items:center;gap:9px;font-size:18px;font-weight:600;min-width:0}
+.topbar .ttl .nm{overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl img{width:40px;height:40px;border-radius:12px;border:2.5px solid var(--ink);display:block;flex:none}
+.topbar .ttl a{flex:none;background:var(--sun);color:var(--ink);border:2.5px solid var(--ink);border-radius:12px;font-size:15px;font-weight:500;line-height:1.3;padding:5px 11px;order:3;margin-inline-start:auto}
+.topbar .cnt{display:none}
+.where{font-family:Rubik,sans-serif;font-weight:400;font-size:14.5px;color:var(--mut);line-height:1.3;overflow:hidden;text-overflow:ellipsis}.topbar .nm b{display:block;font-weight:600;line-height:1.2}
+.dots{height:48px;margin:0 8px;align-items:flex-end;padding-bottom:3px}
+.dots::before{left:0;right:0;top:auto;bottom:6px;height:13px;margin:0;border-radius:8px;background:#ffe3a3;border:2.5px solid #c98f5a}
+.dots button,.dots button.done,.dots button.cur{height:44px;background:transparent}
+.dots button::after,.dots button.done::after{top:auto;bottom:3px;width:13px;height:13px;margin:0 0 0 -6.5px;background:#fff;box-shadow:0 0 0 2.5px var(--ink)}
+.dots button.done::after{background:#45b36b}
+.dots button.cur::after{top:auto;bottom:3px;width:13px;height:13px;margin:0 0 0 -6.5px;background:var(--cor);box-shadow:0 0 0 2.5px var(--ink)}
+.dots .me{position:absolute;left:50%;bottom:15px;width:34px;margin-left:-17px;z-index:2;pointer-events:none}
+.dots .me svg{display:block;width:34px;height:34px;overflow:visible}
+.dots .flag{position:absolute;left:-3px;bottom:14px;width:20px;pointer-events:none}
+
+/* ---- the sheet ---- */
+main{max-width:820px;padding:18px 14px 50px}
+.screen,.screen.on{background:var(--paper);border:3px solid var(--ink);border-radius:26px;box-shadow:0 7px 0 var(--ink);padding:24px 28px}
+.screen h2{font-size:30px;font-weight:600;line-height:1.2;color:var(--ink);margin-bottom:10px;text-wrap:balance}
+h3{font-size:21px;font-weight:600;color:var(--ink);margin:22px 0 6px}
+.badge,.badge.cls,.badge.self{border-radius:10px;border:2px solid var(--ink);padding:0 11px;font-size:14px;font-weight:500;color:var(--ink);margin-bottom:10px}
+.badge.cls{background:var(--sun)}.badge.self{background:#c9efd3}
+.screen figure svg,.widget svg,.q figure svg{background:transparent!important}
+
+/* opening screen */
+.hero{position:relative;margin:-24px -28px 18px;border-bottom:3px solid var(--ink);border-radius:23px 23px 0 0;overflow:hidden;aspect-ratio:1260/560;background:#e79a75}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block}
+.hero h2{position:absolute;right:20px;left:20px;top:14px;margin:0;font-size:clamp(27px,6.4vw,44px);color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill}
+.legend{gap:7px}
+.screen>.step>.legend span{background:var(--sand);border-radius:10px;padding:3px 10px;font-size:15px;color:var(--ink)}
+.plan div,.plan .cls,.plan .self{border:2.5px solid var(--ink);border-radius:16px;color:var(--ink);font-size:16px}
+.plan .cls{background:var(--sun)}.plan .self{background:#c9efd3}
+.plan b{font-family:Fredoka,Rubik,sans-serif;font-size:18px;font-weight:600}
+
+/* the hiker speaks */
+.say{align-items:flex-start;gap:16px;margin:12px 0 16px}
+.say .who,.say .who svg{width:72px;height:72px}
+.say .who svg{background:none;border-radius:0;overflow:visible}
+.say .bub{flex:1;background:#fff;border:2.5px solid var(--ink);border-radius:18px;box-shadow:none;padding:11px 16px;font-size:17.5px;margin-top:6px}
+.say .bub::before{content:"";position:absolute;right:-9px;top:22px;width:14px;height:14px;background:#fff;border:2.5px solid var(--ink);border-left:0;border-bottom:0;transform:rotate(45deg)}
+
+/* one strong box: the idea to take away. The others stay quiet. */
+.def,.note,.disc,.recall,.method,.keypt,.keynote,.more,details.enrich,ul.sumcards li,.steps,.stp,.tbl div,.w1q{box-shadow:none;border:0;border-radius:16px}
+.def{background:var(--sun);border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:14px 18px;margin:18px 0 22px}
+.def .t{font-size:19px;font-weight:600;color:var(--ink)}
+.def .ex{color:#4b3b63;font-size:16.5px}
+.def::before,.note::before,.disc::before,.recall::before,.method::before{box-shadow:none;background:transparent;font-size:22px;top:11px}
+.note,.recall,.method,.disc{background:var(--sand);padding:11px 16px}
+.disc{background:#fdeaf0}.disc .t{font-family:Fredoka,Rubik,sans-serif;font-size:18px;font-weight:600;color:#b02a5c}
+.recall{background:#e7f6ea}.recall .t{color:#1c6b3a}.method .t{color:var(--ink)}
+.keypt{background:var(--sand);padding:12px 16px}.keypt>b{background:transparent;color:var(--ink);font-size:20px}
+.keynote,.more,details.enrich,.w1q{background:var(--sand)}
+.steps,.stp,.tbl div{background:#f6f0fa}.stp.cur{background:#fff3cf;box-shadow:inset 0 0 0 2.5px var(--ink)}.stp>b{background:var(--ink)}
+.tiles>div{background:#f6f0fa;box-shadow:none;border-radius:16px;display:grid;place-items:center;align-content:center;min-height:68px}
+ul.sumcards li{background:#fff;border:2.5px solid var(--ink)}
+.small,.navbtns .gate,.q .tag{color:var(--mut)}
+
+/* applet: a framed board */
+.widget{border:3px solid var(--ink);border-radius:20px;box-shadow:0 5px 0 var(--ink);background:#fff;margin:18px 0 24px}
+.widget .wt{background:var(--ink);color:#fff;font-size:18px;font-weight:500;padding:7px 16px}
+.widget .wt .v{color:#fff}
+.widget .ctl{padding:10px 16px;gap:9px;border-top:0;background:var(--sand)}
+.widget .status{border-top:2.5px solid var(--ink);padding:11px 16px;font-size:17px}
+.widget .ctl .status{border:0;color:var(--mut)}
+input[type=range]{--c:#2f5bea;appearance:none;-webkit-appearance:none;height:36px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:8px;border:2.5px solid var(--ink);background:#fff}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11.5px;border-radius:50%;background:var(--c);border:3px solid var(--ink)}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;border:2.5px solid var(--ink);background:#fff}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--c);border:3px solid var(--ink)}
+
+/* buttons */
+button.b,.endbox a.b,.stepmore{border:2.5px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font-size:16.5px;font-weight:500;padding:7px 16px;min-height:44px;box-shadow:0 3px 0 var(--ink)}
+button.b:active:not(:disabled),.stepmore:active{transform:translateY(3px);box-shadow:none}
+button.b.pri,.endbox a.b,.stepmore{background:var(--cor);border-color:var(--ink);color:#fff;font-weight:600;box-shadow:0 4px 0 var(--ink)}
+button.b.on{background:var(--sun);border-color:var(--ink);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+button.b:disabled{opacity:1;background:#eee6ec;color:#8a7d9a;border-color:#b9adc6;box-shadow:none}
+.navbtns{margin-top:26px;padding-top:18px;border-top:3px dotted #d8c7a4}
+.navbtns button.b{font-size:18px;padding:8px 24px}
+.screen.chunked:not(.allshown) .navbtns #next{opacity:1;background:#eee6ec;color:#8a7d9a;border-color:#b9adc6;box-shadow:none}
+.stepmore{font-size:18px;padding:9px 28px;margin:20px auto 6px;display:flex}.stepmore small{opacity:1;font-size:14px;font-weight:400}
+
+/* check + answers */
+.check,.check.done{border:3px solid var(--ink);border-radius:20px;background:#e9f7ec;box-shadow:0 5px 0 var(--ink);padding:16px 18px;margin-top:26px}
+.check .h{font-size:20px;font-weight:600;color:var(--ink)}
+.check .opts,.q .opts{gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:10px}
+.check .opts button,.q .opts button{border:2.5px solid var(--ink);border-radius:14px;min-height:52px;font-size:18px;padding:8px 12px;color:var(--ink);background:#fff;transition:background .15s,transform .1s}
+.check .opts button:hover:not(:disabled),.q .opts button:hover:not(:disabled){background:#fff3cf;border-color:var(--ink)}
+.check .opts button.ok,.q .opts button.ok{background:#a9e5ba;border-color:var(--ink);color:var(--ink);font-weight:600;animation:pop .35s}
+.check .opts button.no,.q .opts button.no{background:#fbd5cd;border-color:#c9857a;color:#7a3a30}
+.check .fb,.q .fb{font-size:17px}.check .fb.ok,.q .fb.ok{color:#17643b}.check .fb.no,.q .fb.no{color:#ac2f1e}
+@keyframes pop{40%{transform:scale(1.06)}}
+
+/* practice: one question at a time */
+.scorebar{background:var(--sun);border:2.5px solid var(--ink);border-radius:14px;font-size:16.5px;font-weight:500}
+.pgr{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 16px}
+.pgr button{font:600 16px Fredoka,Rubik,sans-serif;width:42px;height:42px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;padding:0}
+.pgr button.ok{background:#8fdca5}.pgr button.half{background:#ffd873}.pgr button.skip{background:#d9d0e0}
+.pgr button.on{background:var(--cor);color:#fff;box-shadow:0 0 0 3px var(--paper),0 0 0 5.5px var(--ink)}
+.one>.q{display:none}.one>.q.on{display:block;animation:fade .25s}
+.q{border:0;box-shadow:none;background:transparent;padding:0;margin:0}
+.q .qn{font:600 23px Fredoka,Rubik,sans-serif;color:var(--ink)}
+.q .given,.q .ask{font-size:18px}
+.q .part{border-top:3px dotted #d8c7a4;margin-top:20px;padding-top:14px}.q .part .plab{color:var(--cor)}
+.q input.num{border:2.5px solid var(--ink);border-radius:12px;min-height:46px;font-size:20px}
+.q .tools{margin-top:16px;gap:9px}
+.q .hint,.q .sol{border:0;border-radius:16px;padding:13px 17px;font-size:17px}.q .hint{background:var(--sand)}.q .sol{background:#e7f6ea}
+.tools button.warn{background:#fbd5cd;border-color:var(--ink);color:#7a2417}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.endbox{border:3px solid var(--ink);border-radius:22px;background:var(--sun);box-shadow:0 6px 0 var(--ink)}
+.endbox .big{font-size:26px;font-weight:600;color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2b6fd6;outline-offset:3px}
+
+/* demo strip, only in this mock-up */
+.demo{background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;padding:7px 10px;font:400 15px Fredoka,Rubik,sans-serif}
+.demo button{font:inherit;min-height:36px;border:0;border-radius:10px;background:#5a4778;color:#fff;padding:3px 12px;cursor:pointer}.demo button.on{background:var(--sun);color:var(--ink)}
+
+@media(max-width:600px){
+ body{font-size:17px}main{padding:10px 8px 34px}
+ .screen,.screen.on{border-radius:22px;padding:18px 15px;box-shadow:0 5px 0 var(--ink)}
+ .hero{margin:-18px -15px 14px;border-radius:19px 19px 0 0;aspect-ratio:1.55}.hero img{object-position:26% 100%}
+ .screen h2{font-size:26px}.hero h2{font-size:31px;-webkit-text-stroke-width:6px}
+ .say{gap:13px}.say .who,.say .who svg{width:56px;height:56px}.say .bub{font-size:17px;padding:9px 13px;margin-top:0}.say .bub::before{top:18px}
+ .widget{margin:16px -4px 22px}.widget .ctl{padding:9px 12px}
+ .topbar .ttl{font-size:17px}.dots{margin:0 2px}
+ .plan{grid-template-columns:1fr 1fr}
+ .pgr{gap:6px}.pgr button{width:40px;height:40px}
+ .check .opts,.q .opts{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.navbtns .gate:empty{display:none}
+.widget .slot{padding:16px 0 4px}
+#w6 .slot svg,#w7 .slot svg{overflow:visible}
+@media(max-width:600px){.navbtns button.b{padding:8px 15px;font-size:17px}.navbtns .gate{order:3;flex:1 1 100%;text-align:center}}
+
+/* ---- LaTeX: KaTeX for formulas, the same letters in the figures ---- */
+@font-face{font-family:LxMath;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Main-Regular.woff2) format('woff2')}
+@font-face{font-family:LxMath;src:url(https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/fonts/KaTeX_Math-Italic.woff2) format('woff2');unicode-range:U+41-5A,U+61-7A,U+3B1-3C9}
+.m,.ratio,.eqs,.fr{font-family:LxMath,serif}
+.eqs{font-size:1.12em;gap:6px}
+.katex{font-size:1.17em;line-height:1.25;white-space:nowrap}
+.m .katex .mfrac{font-size:1.06em}
+.katex .frac-line{border-bottom-width:.055em}
+.q input.num{font-family:LxMath,serif}
+.opts .katex{font-size:1.22em}
+.def .katex{font-size:1.2em}
+.big1 .katex,h2 .katex,h3 .katex{font-size:1.12em}
+
+/* ---- proofs are the student's choice ---- */
+.proofs{margin:20px 0;border:2.5px dashed #a596b8;border-radius:18px;padding:14px 18px 16px}
+.proofs h3{margin:0}.proofs p{margin:2px 0 12px;color:var(--mut);font-size:16px}
+.proofs .pbt{display:flex;flex-wrap:wrap;gap:10px}
+.proofs .pbt button[aria-expanded=true]{background:var(--sun)}
+.proofs .pf[hidden]{display:none}.proofs .pf{margin-top:18px;border-top:3px dotted #d8c7a4;padding-top:10px}
+@media(max-width:600px){.proofs{padding:13px 11px 14px}.proofs .pbt button{flex:1 1 100%}}
+.eqs{font-size:1em}.opts .eqs .katex{font-size:1.1em}
+.check .opts:has(.eqs),.q .opts:has(.eqs){grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
