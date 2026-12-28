@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>שיעור 6 · נקודה על ישר ונקודה במישור · שביל הווקטורים</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Varela+Round&display=swap" rel="stylesheet">
 <style>
@@ -242,6 +243,7 @@ details.enrich[open]>summary{border-bottom:1px dashed #F2D9A8;margin-bottom:6px}
 .q .part .plab{color:#5149D6}
 details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:500}
 </style>
+<style id="boot-hide">main{visibility:hidden}</style>
 </head>
 <body>
 <div class="credit">פותח על ידי אמתי צוברי · © כל הזכויות שמורות</div>
@@ -478,7 +480,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
 
 <footer>פותח על ידי אמתי צוברי · © כל הזכויות שמורות · <a class="home" href="index.html">חזרה לשביל</a></footer>
 <script src="course-api.js"></script>
-<script>
+<script type="text/plain" id="lesson-code">
 /* ================= helpers ================= */
 const NS='http://www.w3.org/2000/svg';
 function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
@@ -515,7 +517,7 @@ class Board{
   dot(p,col=COL.navy,r=4){const [x,y]=this.P(p);return el('circle',{cx:x,cy:y,r,fill:col},this.dl)}
   text(px,py,t,{col=COL.navy,size=18,w=700,anchor='middle',vec=false,halo=true}={}){
     const g=el('g',{},this.dl);
-    const tx=el('text',{x:px,y:py,'font-size':size,'font-weight':w,fill:col,'text-anchor':anchor,'dominant-baseline':'middle','font-family':'Rubik, Arial, sans-serif',direction:'ltr',...(halo?{stroke:'#fff','stroke-width':4,'paint-order':'stroke'}:{})},g);
+    const tx=el('text',{x:px,y:py,'font-size':size*1.16,'font-weight':400,fill:col,'text-anchor':anchor,'dominant-baseline':'middle','font-family':'LxMath, Rubik, sans-serif',direction:'ltr',...(halo?{stroke:'#fff','stroke-width':4,'paint-order':'stroke'}:{})},g);
     tx.textContent=t;
     if(vec){let bb=tx.getBBox();if(!bb.width){const wd=t.length*size*.58;bb={x:anchor==='middle'?px-wd/2:(anchor==='end'?px-wd:px),y:py-size*.55,width:wd}}
       const yy=bb.y-1.5;el('line',{x1:bb.x+1,y1:yy,x2:bb.x+bb.width-2,y2:yy,stroke:col,'stroke-width':1.8},g);
@@ -738,7 +740,7 @@ const W3=(()=>{
     const edgeM=mat(0x4d6fd6);E.forEach((p,i)=>{const q=E[(i+1)%3],d=q.clone().sub(p),c=mesh(new T.CylinderGeometry(.03,.03,d.length(),8),edgeM,p.clone().lerp(q,.5));c.quaternion.setFromUnitVectors(UP,d.normalize())});
     const arrow=(c,rad,o=1)=>{const g=new T.Group(),m=mat(c,o),s=new T.Mesh(new T.CylinderGeometry(rad,rad,1,14),m),h=new T.Mesh(new T.ConeGeometry(rad*2.9,rad*7,18),m);g.add(s,h);sc.add(g);
       g.aim=(p,q)=>{const d=q.clone().sub(p),L=d.length();g.visible=L>.06;if(!g.visible)return;const hl=Math.min(rad*7,L*.6);h.scale.setScalar(hl/(rad*7));h.position.y=L-hl/2;s.scale.y=L-hl*.9;s.position.y=(L-hl*.9)/2;g.position.copy(p);g.quaternion.setFromUnitVectors(UP,d.normalize())};return g};
-    const label=(t,c,sz=.62)=>{const k=document.createElement('canvas');k.width=k.height=128;const x=k.getContext('2d');x.font='700 84px Rubik, Arial, sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=16;x.lineJoin='round';x.strokeStyle='#fff';x.strokeText(t,64,68);x.fillStyle=c;x.fillText(t,64,68);
+    const label=(t,c,sz=.62)=>{const k=document.createElement('canvas');k.width=k.height=128;const x=k.getContext('2d');x.font='100px LxMath, Rubik, sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=16;x.lineJoin='round';x.strokeStyle='#fff';x.strokeText(t,64,68);x.fillStyle=c;x.fillText(t,64,68);
       const tx=new T.CanvasTexture(k);tx.colorSpace=T.SRGBColorSpace;const s=new T.Sprite(new T.SpriteMaterial({map:tx,depthTest:false}));s.scale.setScalar(sz);s.renderOrder=9;sc.add(s);return s};
     E.forEach((p,i)=>{arrow(C3[i],.05).aim(O,p);mesh(new T.SphereGeometry(.09,16,12),mat(0x172230),p);const o=p.clone().sub(cen).normalize().multiplyScalar(.42);label('ABC'[i],'#172230').position.copy(p).add(o).add(V3(0,.16,0))});
     mesh(new T.SphereGeometry(.1,16,12),mat(0x172230),O);label('O','#172230').position.set(0,-.38,0);
@@ -800,7 +802,7 @@ const W4=(()=>{
     const svg=boxFig(o);
     if(k>=5){diag(svg,[2/3,2/3,2/3],[1,1,1],{stroke:'#7fd1a8','stroke-width':4.5,'stroke-linecap':'round'});
       const [x1,y1]=bpr(2/3,2/3,2/3),[x2,y2]=bpr(1,1,1);
-      const t=el('text',{x:(x1+x2)/2-8,y:(y1+y2)/2-14,'font-size':18,'font-weight':700,'text-anchor':'middle',fill:COL.eq,stroke:'#fff','stroke-width':4,'paint-order':'stroke','font-family':'Rubik, Arial, sans-serif'},svg);t.textContent='1'}
+      const t=el('text',{x:(x1+x2)/2-8,y:(y1+y2)/2-14,'font-size':21,'font-weight':400,'text-anchor':'middle',fill:COL.eq,stroke:'#fff','stroke-width':4,'paint-order':'stroke','font-family':'LxMath, Rubik, sans-serif'},svg);t.textContent='1'}
     else diag(svg,[0,0,0],[1,1,1],{stroke:'#9aa7bd','stroke-width':1.6,'stroke-dasharray':'6 5'});
     return svg};
   return PileSteps('w4',steps,fig);
@@ -811,7 +813,7 @@ const WIDGETS={w1:W1,w2:W2,w3:W3,w4:W4};
 (()=>{
   const O=[0,0],A=[1,4],Bq=[9,2.4];
   const lineFig=(t,extend)=>{const svg=el('svg',{viewBox:'0 0 420 210',style:'max-width:460px;width:100%;display:block;margin:auto'});
-    const B=new Board(svg,{x0:-.8,x1:extend?17.5:10,y0:-1.2,y1:5.2,grid:false});const P=lerp(A,Bq,t),d=vdif(Bq,A);
+    const B=new Board(svg,{x0:extend?-1.4:-.8,x1:extend?18.4:10,y0:-1.2,y1:5.2,grid:false});const P=lerp(A,Bq,t),d=vdif(Bq,A);
     B.seg(vsum(A,vmul(-.25,d)),vsum(A,vmul(extend?2.2:1.25,d)),'#9aa7bd',2);
     B.arrow(O,A,COL.vec,3.5);B.arrow(O,Bq,COL.vec2,3.5);B.arrow(O,P,COL.eq,4.5);
     B.midLabel(O,A,'OA',{col:COL.vec,size:16,vec:true},16);B.midLabel(O,Bq,'OB',{col:COL.vec2,size:16,vec:true},16);B.midLabel(O,P,'OP',{col:COL.eq,size:16,vec:true},-16);
@@ -868,13 +870,13 @@ function solid6(kind,opt={}){
     el('line',{x1,y1,x2:x2-ux*11,y2:y2-uy*11,stroke:col,'stroke-width':4.5,'stroke-linecap':'round'},svg);
     el('polygon',{points:`${x2},${y2} ${x2-ux*15-uy*7},${y2-uy*15+ux*7} ${x2-ux*15+uy*7},${y2-uy*15-ux*7}`,fill:col},svg);
     if(!lb)return;const tx=(x1+x2)/2+lo[0],ty=(y1+y2)/2+lo[1];
-    const t=el('text',{x:tx,y:ty,'font-size':19,'font-weight':700,'text-anchor':'middle','dominant-baseline':'middle','font-family':'Rubik, Arial, sans-serif',fill:col,direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=lb;
+    const t=el('text',{x:tx,y:ty,'font-size':22,'font-weight':400,'text-anchor':'middle','dominant-baseline':'middle','font-family':'LxMath, Rubik, sans-serif',fill:col,direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=lb;
     if(lb.length===1){const wd=11,yy=ty-13;el('line',{x1:tx-wd/2,y1:yy,x2:tx+wd/2-2,y2:yy,stroke:col,'stroke-width':1.9},svg);
       el('polygon',{points:`${tx+wd/2+3},${yy} ${tx+wd/2-4},${yy-3.6} ${tx+wd/2-4},${yy+3.6}`,fill:col},svg)}};
   const cols={a:COL.vec,b:COL.vec2,c:COL.dir};if(opt.vecs!==false)SOL.vec.forEach(([p,q,n,lo])=>ar(p,q,cols[n],n,lo));
   (opt.path||[]).forEach(([p,q,col,lb,lo])=>ar(p,q,col,lb,lo));
   for(const n in P){if(XP[n])el('circle',{cx:P[n][0],cy:P[n][1],r:4.5,fill:XP[n][2]||'#172230'},svg);
-    const t=el('text',{x:P[n][0]+off[n][0],y:P[n][1]+off[n][1],'font-size':19,'font-weight':700,'text-anchor':'middle','dominant-baseline':'middle','font-family':'Rubik, Arial, sans-serif',fill:XP[n]&&XP[n][2]||'#172230',direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=n}
+    const t=el('text',{x:P[n][0]+off[n][0],y:P[n][1]+off[n][1],'font-size':22,'font-weight':400,'text-anchor':'middle','dominant-baseline':'middle','font-family':'LxMath, Rubik, sans-serif',fill:XP[n]&&XP[n][2]||'#172230',direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=n}
   return svg;
 }
 const tetraFig=()=>{const svg=el('svg',{viewBox:'0 0 460 300',style:'max-width:420px;width:100%;display:block;margin:auto;background:#fff'});
@@ -882,7 +884,7 @@ const tetraFig=()=>{const svg=el('svg',{viewBox:'0 0 460 300',style:'max-width:4
   el('polygon',{points:[A,Bq,C].map(p=>pr(p).join(',')).join(' '),fill:'rgba(47,91,234,.12)',stroke:'#8fa3e8','stroke-width':2},svg);
   [[A,COL.vec],[Bq,COL.vec2],[C,COL.dir]].forEach(([p,c])=>{const [x1,y1]=pr(O),[x2,y2]=pr(p);const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;
     el('line',{x1,y1,x2:x2-ux*11,y2:y2-uy*11,stroke:c,'stroke-width':4,'stroke-linecap':'round'},svg);el('polygon',{points:`${x2},${y2} ${x2-ux*15-uy*7},${y2-uy*15+ux*7} ${x2-ux*15+uy*7},${y2-uy*15-ux*7}`,fill:c},svg)});
-  [['O',O,[-14,12]],['A',A,[-10,16]],['B',Bq,[14,-12]],['C',C,[-14,-6]]].forEach(([n,p,o])=>{const [x,y]=pr(p);const t=el('text',{x:x+o[0],y:y+o[1],'font-size':19,'font-weight':700,'text-anchor':'middle','dominant-baseline':'middle','font-family':'Rubik, Arial, sans-serif',fill:'#172230',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=n});
+  [['O',O,[-14,12]],['A',A,[-10,16]],['B',Bq,[14,-12]],['C',C,[-14,-6]]].forEach(([n,p,o])=>{const [x,y]=pr(p);const t=el('text',{x:x+o[0],y:y+o[1],'font-size':22,'font-weight':400,'text-anchor':'middle','dominant-baseline':'middle','font-family':'LxMath, Rubik, sans-serif',fill:'#172230',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=n});
   return svg};
 
 const CHECKS={
@@ -946,7 +948,7 @@ const ADV=[
     {t:'num',ask:`נתון:<div class="mline">${RFR('BK','KD','k')}</div>מצאו את ${M('k')}.`,a:3,
       hint:`${ML(V('AK')+' = ¼'+V('AB')+' + ¾'+V('AD'))}המקדם של ${V('AD')} אומר כמה הלכנו מ־ ${M('B')} אל ${M('D')}.`,
       sol:[S(V('AK'),'=','¾'+V('AE'),'=','¼'+V('AB'),'+','¾'+V('AD')),'המקדם של '+V('AD')+' אומר כמה הלכנו מ־ B אל D:',S(V('BK'),'=','¾'+V('BD')),'<div class="mline">'+RFR('BK','KD',3)+'</div>']}]},
-  {fig:()=>triF([baseT,sgS(TA,D2),sgS(TB,E2),pt(D2,'D',[0,20]),pt(E2,'E',[16,-6]),pt(K2,'K',[-16,4],'#c92a2a')]),
+  {fig:()=>triF([vecsOn([[TA,TB,'a',COL.vec,18]]),B=>{B.arrow(TA,TC,COL.vec2,4.2);B.midLabel(TA,E2,'b',{col:COL.vec2,size:18,vec:true},-18)},sgS(TA,D2),sgS(TB,E2),pt(D2,'D',[0,20]),pt(E2,'E',[16,-6]),pt(K2,'K',[-16,4],'#c92a2a')]),
     given:`במשולש ${M('ABC')}:${ML(V('AB')+' = '+a_)}${ML(V('AC')+' = '+b_)}הנקודה ${M('D')} על ${M('BC')}, ומתקיים:<div class="mline">${RFR('BD','DC',1,2)}</div>${M('E')} אמצע ${M('AC')}. הקטעים ${M('AD')} ו־ ${M('BE')} נחתכים ב־ ${M('K')}, ונסמן:${ML(V('AK')+' = λ'+V('AD'))}`,parts:[
     {t:'mc',ask:`הביעו את ${V('AD')} בעזרת ${a_} ו־ ${b_}.`,opts:[S(Q(2,3)+a_,'+',Q(1,3)+b_),S(Q(1,3)+a_,'+',Q(2,3)+b_),S('½'+a_,'+','½'+b_),S(a_,'+',Q(1,3)+b_)],a:0,
       exp:`${ML(V('AD')+' = '+V('AB')+' + '+Q(1,3)+V('BC'))}${ML(V('AD')+' = '+a_+' + '+Q(1,3)+'('+b_+' − '+a_+')')}${ML(V('AD')+' = '+Q(2,3)+a_+' + '+Q(1,3)+b_)}`},
@@ -1124,7 +1126,7 @@ function boxFig(opt={}){
       el('polygon',{points:`${x2},${y2} ${x2-ux*15-uy*7},${y2-uy*15+ux*7} ${x2-ux*15+uy*7},${y2-uy*15-ux*7}`,fill:col},svg);
       if(!lb)return;
       if(!lo){const cx=(x1+x2)/2,cy=(y1+y2)/2;let nx=-uy,ny=ux;const bc=[250,160];if((cx-bc[0])*nx+(cy-bc[1])*ny<0){nx=-nx;ny=-ny}lo=[nx*17,ny*17]}
-      const t=el('text',{x:(x1+x2)/2+lo[0],y:(y1+y2)/2+lo[1],'font-size':19,'font-weight':700,'text-anchor':'middle','dominant-baseline':'middle','font-family':'Rubik, Arial, sans-serif',fill:col,direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=lb;
+      const t=el('text',{x:(x1+x2)/2+lo[0],y:(y1+y2)/2+lo[1],'font-size':22,'font-weight':400,'text-anchor':'middle','dominant-baseline':'middle','font-family':'LxMath, Rubik, sans-serif',fill:col,direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=lb;
       if(lb.length===1){const tx=(x1+x2)/2+lo[0],ty=(y1+y2)/2+lo[1],wd=11,yy=ty-13;   // arrow drawn above the letter (no combining character)
         el('line',{x1:tx-wd/2,y1:yy,x2:tx+wd/2-2,y2:yy,stroke:col,'stroke-width':1.9},svg);
         el('polygon',{points:`${tx+wd/2+3},${yy} ${tx+wd/2-4},${yy-3.6} ${tx+wd/2-4},${yy+3.6}`,fill:col},svg)}};
@@ -1135,7 +1137,7 @@ function boxFig(opt={}){
   if(opt.mid){P.M=pr(a/2,0,0);P.N=pr(a/2,b,h);off.M=[0,17];off.N=[0,-15]}
   for(const n in XP)off[n]=XP[n][1];
   for(const n in P){if(n==='M'||n==='N'||XP[n])el('circle',{cx:P[n][0],cy:P[n][1],r:4.5,fill:'#172230'},svg);
-    const t=el('text',{x:P[n][0]+off[n][0],y:P[n][1]+off[n][1],'font-size':19,'font-weight':700,'text-anchor':'middle','dominant-baseline':'middle','font-family':'Rubik, Arial, sans-serif',fill:'#172230',direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=n}
+    const t=el('text',{x:P[n][0]+off[n][0],y:P[n][1]+off[n][1],'font-size':22,'font-weight':400,'text-anchor':'middle','dominant-baseline':'middle','font-family':'LxMath, Rubik, sans-serif',fill:'#172230',direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=n}
   return svg;
 }
 
@@ -1247,7 +1249,7 @@ h3.exh::before{content:'✏️ '}
 .fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .18em 1px}
 .fr>span:last-child{padding:0 .18em}
 </style>
-<script>
+<script type="text/plain" id="extras-code">
 (()=>{
   const VF={'½':[1,2],'⅓':[1,3],'⅔':[2,3],'¼':[1,4],'¾':[3,4],'⅕':[1,5],'⅖':[2,5],'⅗':[3,5],'⅘':[4,5],'⅙':[1,6],'⅚':[5,6],'⅛':[1,8],'⅜':[3,8],'⅝':[5,8],'⅞':[7,8]};
   const VFRE=/[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/;
@@ -1255,7 +1257,7 @@ h3.exh::before{content:'✏️ '}
   const skip=n=>{for(let p=n.parentNode;p&&p!==document;p=p.parentNode){const t=p.nodeName;if(t==='svg'||t==='SVG'||t==='SCRIPT'||t==='STYLE'||t==='TEXTAREA'||t==='INPUT'||(p.classList&&p.classList.contains('fr')))return true}return false};
   const inM=n=>{for(let p=n.parentNode;p&&p!==document;p=p.parentNode)if(p.classList&&p.classList.contains('m'))return true;return false};
   function fixText(t){
-    if(skip(t))return;
+    if(!t.parentNode||skip(t))return;
     let s=t.nodeValue,ch=false;
     // a dash right after / right before math looks like a minus sign
     if(s.indexOf('—')>=0){
@@ -1283,5 +1285,11 @@ h3.exh::before{content:'✏️ '}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
 </script>
+<link rel="stylesheet" href="katex/katex.min.css?v=273f4869">
+<link rel="stylesheet" href="lesson-skin.css?v=c241e4b2">
+<script src="katex/katex.min.js?v=f4e1ebdc"></script>
+<script src="lesson-skin.js?v=a94e244c"></script>
+<script src="lesson-tex.js?v=18c98888"></script>
+<script src="lesson-boot.js?v=7f4b9c8d"></script>
 </body>
 </html>

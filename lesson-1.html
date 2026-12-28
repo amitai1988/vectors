@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>וקטורים · שיעור 1 · מהו וקטור?</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Varela+Round&display=swap" rel="stylesheet">
 <style>
@@ -183,6 +184,7 @@ ul.sumcards li{background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0
 #lockov .lockbox{background:#fff;border-radius:26px;padding:26px 22px;max-width:380px;text-align:center;box-shadow:0 12px 34px rgba(40,60,90,.14)}
 #lockov h2{margin:6px 0;font-family:'Varela Round',Rubik,sans-serif;font-weight:400}
 </style>
+<style id="boot-hide">main{visibility:hidden}</style>
 </head>
 <body>
 <div class="credit">פותח על ידי אמתי צוברי · © כל הזכויות שמורות</div>
@@ -361,7 +363,7 @@ ul.sumcards li{background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0
 </main>
 <footer>פותח על ידי אמתי צוברי · © כל הזכויות שמורות · <a class="home" href="index.html">חזרה לשביל</a></footer>
 <script src="course-api.js"></script>
-<script>
+<script type="text/plain" id="lesson-code">
 /* ================= helpers ================= */
 const NS='http://www.w3.org/2000/svg';
 function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
@@ -398,7 +400,7 @@ class Board{
   dot(p,col=COL.navy,r=4){const [x,y]=this.P(p);return el('circle',{cx:x,cy:y,r,fill:col},this.dl)}
   text(px,py,t,{col=COL.navy,size=18,w=700,anchor='middle',vec=false,halo=true}={}){
     const g=el('g',{},this.dl);
-    const tx=el('text',{x:px,y:py,'font-size':size,'font-weight':w,fill:col,'text-anchor':anchor,'dominant-baseline':'middle','font-family':'Rubik, Arial, sans-serif',direction:'ltr',...(halo?{stroke:'#fff','stroke-width':4,'paint-order':'stroke'}:{})},g);
+    const tx=el('text',{x:px,y:py,'font-size':size*1.16,'font-weight':400,fill:col,'text-anchor':anchor,'dominant-baseline':'middle','font-family':'LxMath, Rubik, sans-serif',direction:'ltr',...(halo?{stroke:'#fff','stroke-width':4,'paint-order':'stroke'}:{})},g);
     tx.textContent=t;
     if(vec){let bb=tx.getBBox();if(!bb.width){const wd=t.length*size*.58;bb={x:anchor==='middle'?px-wd/2:(anchor==='end'?px-wd:px),y:py-size*.55,width:wd}}
       const yy=bb.y-1.5;el('line',{x1:bb.x+1,y1:yy,x2:bb.x+bb.width-2,y2:yy,stroke:col,'stroke-width':1.8},g);
@@ -436,7 +438,7 @@ const W1=(()=>{
       if(mode===1)for(let k=0;k<12;k++){const a=k*30*Math.PI/180;B.dot([R*Math.cos(a),R*Math.sin(a)],COL.len,4)}}
     if(mode===2){const p=pos();B.arrow([0,0],p,COL.vec,4.5);B.midLabel([0,0],p,'7 ק״מ',{col:COL.len,size:16},16);
       if(!moved){const a=ang*Math.PI/180,q=[(R+1.9)*Math.cos(a),(R+1.9)*Math.sin(a)];const x=Math.max(B.X(-9.2),Math.min(B.X(9.2),B.X(q[0])));
-        const t=el('text',{x,y:B.Y(q[1]),'text-anchor':'middle','dominant-baseline':'middle','font-size':16,'font-weight':700,fill:'#c25e00','font-family':'Rubik',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},B.dl);t.textContent='הזיזו אותי'}}
+        const t=el('text',{x,y:B.Y(q[1]),'text-anchor':'middle','dominant-baseline':'middle','font-size':19,'font-weight':400,fill:'#c25e00','font-family':'Rubik',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},B.dl);t.textContent='הזיזו אותי'}}
     B.dot([0,0],COL.navy,6);B.text(B.X(0),B.Y(0)+22,'המחנה',{size:15,w:600});
     if(h)h.place();
   }
@@ -553,7 +555,7 @@ const W3=(()=>{
 /* ================= W4 parallelogram ================= */
 const W4=(()=>{
   const w=document.getElementById('w4'),st=w.querySelector('.status'),tb=document.getElementById('w4targets');
-  let B,box,R={A:[.12,.15],B:[.66,.27],D:[.3,.83]},hs=[],hc,dotC;
+  let B,box,R={A:[.12,.15],B:[.66,.27],D:[.3,.7]},hs=[],hc,dotC;
   const T=[['A','B'],['A','D'],['C','B'],['B','A']];let ti=0,sel=[],cand=null;
   const toW=r=>[box.x0+r[0]*(box.x1-box.x0),box.y0+r[1]*(box.y1-box.y0)];
   const toR=p=>[(p[0]-box.x0)/(box.x1-box.x0),(p[1]-box.y0)/(box.y1-box.y0)];
@@ -626,7 +628,7 @@ const W5=(()=>{
     const t=T[ti];arrow(P[t[0]],P[t[1]],COL.vec,5);
     for(const f of answers(t).filter(f=>found[t.join('')+'|'+f.join('')]))arrow(P[f[0]],P[f[1]],COL.eq,4);
     if(cand&&!eqv(vec(...cand),vec(...t)))arrow(P[cand[0]],P[cand[1]],COL.bad,4,[8,6]);
-    const [cx,cy]=pr(cen);ctx.font='700 18px Rubik, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='ltr';
+    const [cx,cy]=pr(cen);ctx.font='22px LxMath, Rubik, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='ltr';
     hits=[];for(const n in P){const [x,y]=pr(P[n]);hits.push({n,x,y});
       if(sel[0]===n){ctx.beginPath();ctx.arc(x,y,14,0,7);ctx.strokeStyle=COL.vec2;ctx.lineWidth=3;ctx.stroke()}
       ctx.beginPath();ctx.arc(x,y,4.5,0,7);ctx.fillStyle='#172230';ctx.fill();
@@ -760,7 +762,7 @@ function boxFig(opt={}){
   const off={A:[-14,12],B:[10,15],C:[17,6],D:[-17,-4],"A'":[-17,-6],"B'":[6,-14],"C'":[17,-8],"D'":[-6,-15]};
   if(opt.mid){P.M=pr(a/2,0,0);P.N=pr(a/2,b,h);off.M=[0,17];off.N=[0,-15]}
   for(const n in P){if(n==='M'||n==='N')el('circle',{cx:P[n][0],cy:P[n][1],r:4.5,fill:'#172230'},svg);
-    const t=el('text',{x:P[n][0]+off[n][0],y:P[n][1]+off[n][1],'font-size':19,'font-weight':700,'text-anchor':'middle','dominant-baseline':'middle','font-family':'Rubik, Arial, sans-serif',fill:'#172230',direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=n}
+    const t=el('text',{x:P[n][0]+off[n][0],y:P[n][1]+off[n][1],'font-size':22,'font-weight':400,'text-anchor':'middle','dominant-baseline':'middle','font-family':'LxMath, Rubik, sans-serif',fill:'#172230',direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=n}
   return svg;
 }
 
@@ -919,7 +921,7 @@ h3.exh::before{content:'✏️ '}
 .fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .18em 1px}
 .fr>span:last-child{padding:0 .18em}
 </style>
-<script>
+<script type="text/plain" id="extras-code">
 (()=>{
   const VF={'½':[1,2],'⅓':[1,3],'⅔':[2,3],'¼':[1,4],'¾':[3,4],'⅕':[1,5],'⅖':[2,5],'⅗':[3,5],'⅘':[4,5],'⅙':[1,6],'⅚':[5,6],'⅛':[1,8],'⅜':[3,8],'⅝':[5,8],'⅞':[7,8]};
   const VFRE=/[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/;
@@ -927,7 +929,7 @@ h3.exh::before{content:'✏️ '}
   const skip=n=>{for(let p=n.parentNode;p&&p!==document;p=p.parentNode){const t=p.nodeName;if(t==='svg'||t==='SVG'||t==='SCRIPT'||t==='STYLE'||t==='TEXTAREA'||t==='INPUT'||(p.classList&&p.classList.contains('fr')))return true}return false};
   const inM=n=>{for(let p=n.parentNode;p&&p!==document;p=p.parentNode)if(p.classList&&p.classList.contains('m'))return true;return false};
   function fixText(t){
-    if(skip(t))return;
+    if(!t.parentNode||skip(t))return;
     let s=t.nodeValue,ch=false;
     // a dash right after / right before math looks like a minus sign
     if(s.indexOf('—')>=0){
@@ -955,5 +957,11 @@ h3.exh::before{content:'✏️ '}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
 </script>
+<link rel="stylesheet" href="katex/katex.min.css?v=273f4869">
+<link rel="stylesheet" href="lesson-skin.css?v=c241e4b2">
+<script src="katex/katex.min.js?v=f4e1ebdc"></script>
+<script src="lesson-skin.js?v=a94e244c"></script>
+<script src="lesson-tex.js?v=18c98888"></script>
+<script src="lesson-boot.js?v=7f4b9c8d"></script>
 </body>
 </html>

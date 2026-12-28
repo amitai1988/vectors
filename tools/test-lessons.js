@@ -12,12 +12,12 @@ const { chromium } = require(path.join(REPO, 'node_modules', 'playwright'));
     p.on('pageerror', e => errs.push(e.message));
     p.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text()) });
     await p.goto('file://' + path.join(REPO, `lesson-${N}.html`) + '?preview=1');
-    await p.waitForTimeout(600);
+    await p.waitForTimeout(1500);
     const r = await p.evaluate(async () => {
       const sleep = t => new Promise(r => setTimeout(r, t));
       const scr = [...document.querySelectorAll('.screen')], res = { screens: scr.length, checks: 0, checksOk: 0, q: 0, qOk: 0, fails: [] };
       for (let i = 0; i < scr.length; i++) {
-        show(i); revealAll(scr[i]); await sleep(60);
+        show(i); if (typeof revealAll === 'function') revealAll(scr[i]); await sleep(60);
         // walk every stepper to the end
         for (const w of scr[i].querySelectorAll('.widget')) { const nb = w.querySelector('[data-a=next]'); let g = 0; while (nb && !nb.disabled && g++ < 30) { nb.click(); await sleep(20) } }
         const c = scr[i].querySelector('.check .opts');

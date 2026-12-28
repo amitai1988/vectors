@@ -1,15 +1,28 @@
 """Build lesson-N.html from lesson-2.html's shell + per-lesson parts.
-usage: python3 src/gen.py N "title" lN   (parts live in src/lN/)"""
+usage: python3 src/gen.py        all lessons
+       python3 src/gen.py N      one lesson (parts live in src/lN/; lesson 1 is src/lesson-1.html)"""
 import sys, re, os
 HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
-N = int(sys.argv[1]); TITLE = sys.argv[2]; D = sys.argv[3]
+sys.path.insert(0, HERE)
+from skin import skin
 R = os.path.dirname(HERE.rstrip('/')) + '/'
-src = open(HERE + 'shell.html').read()
-common = open(HERE + 'common.js').read()
+TITLES = {2: 'חיבור, חיסור וכפל בסקלר', 3: 'צירוף לינארי', 4: 'תלות לינארית במישור', 5: 'תלות לינארית במרחב', 6: 'נקודה על ישר ונקודה במישור'}
+if len(sys.argv) == 1:  # all lessons
+    import subprocess
+    for n in [1, *TITLES]:
+        subprocess.run([sys.executable, __file__, str(n)], check=True)
+    sys.exit()
+N = int(sys.argv[1])
+if N == 1:  # lesson 1 is written by hand in src/lesson-1.html
+    open(R + 'lesson-1.html', 'w', encoding='utf-8').write(skin(open(HERE + 'lesson-1.html', encoding='utf-8').read()))
+    print('lesson 1'); sys.exit()
+TITLE = sys.argv[2] if len(sys.argv) > 2 else TITLES[N]; D = sys.argv[3] if len(sys.argv) > 3 else f'l{N}'
+src = open(HERE + 'shell.html', encoding='utf-8').read()
+common = open(HERE + 'common.js', encoding='utf-8').read()
 D = D if os.path.isabs(D) else HERE + D
-main = open(D + '/main.html').read()
-widgets = open(D + '/widgets.js').read()
-practice = open(D + '/practice.js').read()
+main = open(D + '/main.html', encoding='utf-8').read()
+widgets = open(D + '/widgets.js', encoding='utf-8').read()
+practice = open(D + '/practice.js', encoding='utf-8').read()
 nscreens = main.count('<div class="screen"')
 
 head = src[:src.index('<main id="app">')]
@@ -59,5 +72,5 @@ tail = tail.replace('CourseAPI.start(2,', f'CourseAPI.start({N},')
 assert f'CourseAPI.start({N},' in tail
 shuffle = "// סדר התשובות מעורבב לכל תלמיד\nconst shuffled=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};\n"
 out = head + main + '\n' + footer + '<script>\n' + helpers + common + '\n' + widgets + '\n' + shuffle + practice + '\n' + f'const LESSON_NO={N};\n' + engine + tail
-open(R + f'lesson-{N}.html', 'w').write(out)
+open(R + f'lesson-{N}.html', 'w', encoding='utf-8').write(skin(out))
 print('lesson', N, 'screens', nscreens, 'checks', practice.count('\n  ') and len(re.findall(r'^\s+\d+:\{q:', practice, re.M)))

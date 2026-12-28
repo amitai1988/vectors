@@ -118,7 +118,7 @@ const ADV=[
     {t:'num',ask:`נתון:<div class="mline">${RFR('BK','KD','k')}</div>מצאו את ${M('k')}.`,a:3,
       hint:`${ML(V('AK')+' = ¼'+V('AB')+' + ¾'+V('AD'))}המקדם של ${V('AD')} אומר כמה הלכנו מ־ ${M('B')} אל ${M('D')}.`,
       sol:[S(V('AK'),'=','¾'+V('AE'),'=','¼'+V('AB'),'+','¾'+V('AD')),'המקדם של '+V('AD')+' אומר כמה הלכנו מ־ B אל D:',S(V('BK'),'=','¾'+V('BD')),'<div class="mline">'+RFR('BK','KD',3)+'</div>']}]},
-  {fig:()=>triF([baseT,sgS(TA,D2),sgS(TB,E2),pt(D2,'D',[0,20]),pt(E2,'E',[16,-6]),pt(K2,'K',[-16,4],'#c92a2a')]),
+  {fig:()=>triF([vecsOn([[TA,TB,'a',COL.vec,18]]),B=>{B.arrow(TA,TC,COL.vec2,4.2);B.midLabel(TA,E2,'b',{col:COL.vec2,size:18,vec:true},-18)},sgS(TA,D2),sgS(TB,E2),pt(D2,'D',[0,20]),pt(E2,'E',[16,-6]),pt(K2,'K',[-16,4],'#c92a2a')]),
     given:`במשולש ${M('ABC')}:${ML(V('AB')+' = '+a_)}${ML(V('AC')+' = '+b_)}הנקודה ${M('D')} על ${M('BC')}, ומתקיים:<div class="mline">${RFR('BD','DC',1,2)}</div>${M('E')} אמצע ${M('AC')}. הקטעים ${M('AD')} ו־ ${M('BE')} נחתכים ב־ ${M('K')}, ונסמן:${ML(V('AK')+' = λ'+V('AD'))}`,parts:[
     {t:'mc',ask:`הביעו את ${V('AD')} בעזרת ${a_} ו־ ${b_}.`,opts:[S(Q(2,3)+a_,'+',Q(1,3)+b_),S(Q(1,3)+a_,'+',Q(2,3)+b_),S('½'+a_,'+','½'+b_),S(a_,'+',Q(1,3)+b_)],a:0,
       exp:`${ML(V('AD')+' = '+V('AB')+' + '+Q(1,3)+V('BC'))}${ML(V('AD')+' = '+a_+' + '+Q(1,3)+'('+b_+' − '+a_+')')}${ML(V('AD')+' = '+Q(2,3)+a_+' + '+Q(1,3)+b_)}`},

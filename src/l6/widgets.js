@@ -114,7 +114,7 @@ const W3=(()=>{
     const edgeM=mat(0x4d6fd6);E.forEach((p,i)=>{const q=E[(i+1)%3],d=q.clone().sub(p),c=mesh(new T.CylinderGeometry(.03,.03,d.length(),8),edgeM,p.clone().lerp(q,.5));c.quaternion.setFromUnitVectors(UP,d.normalize())});
     const arrow=(c,rad,o=1)=>{const g=new T.Group(),m=mat(c,o),s=new T.Mesh(new T.CylinderGeometry(rad,rad,1,14),m),h=new T.Mesh(new T.ConeGeometry(rad*2.9,rad*7,18),m);g.add(s,h);sc.add(g);
       g.aim=(p,q)=>{const d=q.clone().sub(p),L=d.length();g.visible=L>.06;if(!g.visible)return;const hl=Math.min(rad*7,L*.6);h.scale.setScalar(hl/(rad*7));h.position.y=L-hl/2;s.scale.y=L-hl*.9;s.position.y=(L-hl*.9)/2;g.position.copy(p);g.quaternion.setFromUnitVectors(UP,d.normalize())};return g};
-    const label=(t,c,sz=.62)=>{const k=document.createElement('canvas');k.width=k.height=128;const x=k.getContext('2d');x.font='700 84px Rubik, Arial, sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=16;x.lineJoin='round';x.strokeStyle='#fff';x.strokeText(t,64,68);x.fillStyle=c;x.fillText(t,64,68);
+    const label=(t,c,sz=.62)=>{const k=document.createElement('canvas');k.width=k.height=128;const x=k.getContext('2d');x.font='100px LxMath, Rubik, sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=16;x.lineJoin='round';x.strokeStyle='#fff';x.strokeText(t,64,68);x.fillStyle=c;x.fillText(t,64,68);
       const tx=new T.CanvasTexture(k);tx.colorSpace=T.SRGBColorSpace;const s=new T.Sprite(new T.SpriteMaterial({map:tx,depthTest:false}));s.scale.setScalar(sz);s.renderOrder=9;sc.add(s);return s};
     E.forEach((p,i)=>{arrow(C3[i],.05).aim(O,p);mesh(new T.SphereGeometry(.09,16,12),mat(0x172230),p);const o=p.clone().sub(cen).normalize().multiplyScalar(.42);label('ABC'[i],'#172230').position.copy(p).add(o).add(V3(0,.16,0))});
     mesh(new T.SphereGeometry(.1,16,12),mat(0x172230),O);label('O','#172230').position.set(0,-.38,0);
@@ -187,7 +187,7 @@ const WIDGETS={w1:W1,w2:W2,w3:W3,w4:W4};
 (()=>{
   const O=[0,0],A=[1,4],Bq=[9,2.4];
   const lineFig=(t,extend)=>{const svg=el('svg',{viewBox:'0 0 420 210',style:'max-width:460px;width:100%;display:block;margin:auto'});
-    const B=new Board(svg,{x0:-.8,x1:extend?17.5:10,y0:-1.2,y1:5.2,grid:false});const P=lerp(A,Bq,t),d=vdif(Bq,A);
+    const B=new Board(svg,{x0:extend?-1.4:-.8,x1:extend?18.4:10,y0:-1.2,y1:5.2,grid:false});const P=lerp(A,Bq,t),d=vdif(Bq,A);
     B.seg(vsum(A,vmul(-.25,d)),vsum(A,vmul(extend?2.2:1.25,d)),'#9aa7bd',2);
     B.arrow(O,A,COL.vec,3.5);B.arrow(O,Bq,COL.vec2,3.5);B.arrow(O,P,COL.eq,4.5);
     B.midLabel(O,A,'OA',{col:COL.vec,size:16,vec:true},16);B.midLabel(O,Bq,'OB',{col:COL.vec2,size:16,vec:true},16);B.midLabel(O,P,'OP',{col:COL.eq,size:16,vec:true},-16);

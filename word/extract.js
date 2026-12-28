@@ -6,6 +6,7 @@ const path=require('path');
 const N=+process.argv[2];
 const b=await chromium.launch();const p=await b.newPage({viewport:{width:900,height:1000}});
 p.on('pageerror',e=>console.error('page error:',e.message));
+await p.addInitScript(()=>{window.PLAIN=true});   // the text without the LaTeX layer
 await p.goto('file://'+path.resolve(__dirname,'..',`lesson-${N}.html`)+'?preview=1');await p.waitForTimeout(500);
 const k=await p.evaluate(()=>document.querySelectorAll('.screen').length);
 for(let i=0;i<k;i++){await p.evaluate(i=>{show(i);if(window.revealAll)revealAll(document.querySelectorAll('.screen')[i])},i);await p.waitForTimeout(150);
