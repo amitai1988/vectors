@@ -87,12 +87,32 @@
         const j = await login(code);
         if (!j.ok) { err.textContent = 'הקוד לא נמצא. בדקו אותו ונסו שוב.'; btn.disabled = false; return; }
         student = { code: j.code, name: j.name }; try { localStorage.setItem(SKEY, JSON.stringify(student)); } catch (e) {}
-        ov.remove(); whoBadge(); done(j.prog, j.resetAt);
+        ov.remove(); whoBadge(); if (allowed(j.all)) done(j.prog, j.resetAt, recOf(j));
       } catch (e) { err.textContent = 'אין חיבור לשרת. בדקו את החיבור לאינטרנט ונסו שוב.'; btn.disabled = false; }
     };
     btn.onclick = go; inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
     setTimeout(() => inp.focus(), 50);
   }
+  // ---- סדר התחנות: תחנה נפתחת רק אחרי שסיימו את התחנה שלפניה (בגרסה של הכיתה) ----
+  const ORDER = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+  const before = n => ORDER[ORDER.indexOf(n) - 1] || 0;
+  const doneHere = n => { try { return !!(JSON.parse(localStorage.getItem('vec-l' + n + '-progress-' + student.code) || '{}') || {}).done; } catch (e) { return false; } };
+  const doneIn = (all, n) => (all || []).some(r => Number(r.lesson) === n && r.done);
+  function cover(html) {
+    let o = document.getElementById('cl-gate'); if (!o) { o = document.createElement('div'); o.id = 'cl-gate'; o.className = 'cl-ov'; o.style.background = '#a8dbee'; document.body.appendChild(o); }
+    o.innerHTML = `<div class="cl-box">${html}</div>`; return o;
+  }
+  function refuse(need) {
+    cover(`<div style="font-size:44px">🔒</div><h2>קודם מסיימים את שיעור ${need}</h2><p>השיעור הזה ייפתח אחרי שתעברו את כל המסכים של שיעור ${need} ותשלימו בו את שני התרגולים, הבסיסי והמתקדם.</p>
+      <p style="margin-top:14px"><a href="lesson-${need}.html" style="display:block;padding:10px;border-radius:10px;background:#f2553d;color:#fff;text-decoration:none;font-size:17px">לשיעור ${need}</a></p><p><a href="index.html" style="color:#2B44A0">חזרה לשביל</a></p>`);
+  }
+  // מחזיר true אם מותר להיכנס; אחרת מציג את ההסבר
+  function allowed(all) {
+    const need = before(lesson);
+    if (!need || doneHere(need) || doneHere(lesson) || doneIn(all, need) || doneIn(all, lesson)) { const o = document.getElementById('cl-gate'); if (o) o.remove(); return true; }
+    refuse(need); return false;
+  }
+  const recOf = j => ((j && j.all) || []).find(r => Number(r.lesson) === lesson) || null;
   function start(lessonNo, cb) {
     lesson = lessonNo;
     if (GUEST) { cb(null); return; }
@@ -109,9 +129,21 @@
     whoBadge();
     // סנכרון התקדמות מהשרת (למשל אחרי מעבר מכשיר) — בלי לעכב את התלמיד יותר משלוש שניות
     let finished = false;
-    const fin = (p, r) => { if (finished) return; finished = true; cb(p, r); };
+    const fin = (p, r, rec) => { if (finished) return; finished = true; cb(p, r, rec); };
+    const need = before(lesson);
+    if (need && !doneHere(need) && !doneHere(lesson)) {
+      // במכשיר הזה לא רשום שהשיעור הקודם הושלם — שואלים את השרת, ובינתיים לא נכנסים
+      const ask = () => {
+        cover('<h2>רגע, בודקים…</h2><p>בודקים אם השיעור כבר פתוח עבורכם.</p>');
+        login(student.code).then(j => {
+          if (j && j.ok === false) { try { localStorage.removeItem(SKEY); } catch (e) {} location.reload(); return; }
+          if (allowed(j && j.all)) fin(j && j.prog, j && j.resetAt, recOf(j));
+        }).catch(() => { cover('<h2>אין חיבור לשרת</h2><p>בדקו את החיבור לאינטרנט ונסו שוב.</p><button id="cl-again">לנסות שוב</button><p><a href="index.html" style="color:#2B44A0">חזרה לשביל</a></p>').querySelector('#cl-again').onclick = ask; });
+      };
+      ask(); send(); return;
+    }
     setTimeout(() => fin(null), 3000);
-    login(student.code).then(j => { if (j && j.ok === false) { try { localStorage.removeItem(SKEY); } catch (e) {} location.reload(); return; } fin(j && j.prog, j && j.resetAt); }).catch(() => fin(null));
+    login(student.code).then(j => { if (j && j.ok === false) { try { localStorage.removeItem(SKEY); } catch (e) {} location.reload(); return; } fin(j && j.prog, j && j.resetAt, recOf(j)); }).catch(() => fin(null));
     send();
   }
   // ---- הדמות של התלמיד: נשמרת בדפדפן, ובשרת (אם השרת כבר עודכן לגרסה שתומכת בזה) ----

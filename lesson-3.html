@@ -474,7 +474,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
 </main>
 
 <footer>פותח על ידי אמתי צוברי · © כל הזכויות שמורות · <a class="home" href="index.html">חזרה לשביל</a></footer>
-<script src="course-api.js"></script>
+<script src="course-api.js?v=65648242"></script>
 <script type="text/plain" id="lesson-code">
 /* ================= helpers ================= */
 const NS='http://www.w3.org/2000/svg';
@@ -869,9 +869,15 @@ const screens=[...document.querySelectorAll('.screen')],N=screens.length;
 const keyFor=()=>'vec-l3-progress-'+(CourseAPI.preview?'preview':((CourseAPI.student&&CourseAPI.student.code)||'guest'));
 let KEY=keyFor();
 let cur=0,maxSeen=0,passed=new Set(),hadLocal=false,localT=0,doneL=false;
-function loadLocal(){cur=0;maxSeen=0;passed=new Set();hadLocal=false;localT=0;doneL=false;
-  try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){hadLocal=true;localT=s.t||0;cur=Math.min(s.cur||0,N-1);maxSeen=Math.min(s.max||0,N-1);passed=new Set(s.passed||[]);doneL=!!s.done}}catch(e){}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cur,max:maxSeen,passed:[...passed],done:doneL,t:Date.now()}))}catch(e){}};
+// practice answers are kept too: PRAC = {question id: {s:'ok'|'gave'|'', t: tries, p: points, v: what was typed}}, SECS = which practice is complete.
+// The lesson is done (and the next one opens) only when both practices are complete.
+let PRAC={},SECS={};const RESTORE=[],ENDS=[],QIDS={};
+const qid=(sec,q)=>{let h=5381;for(const c of (q.ask||'')+(q.given||'')+JSON.stringify([q.a,q.rows,q.opts]))h=(h*33^c.charCodeAt(0))>>>0;const k=sec[0]+h.toString(36);QIDS[k]=(QIDS[k]||0)+1;return QIDS[k]>1?k+'.'+QIDS[k]:k};
+function lessonDone(){if(SECS.basic&&SECS.adv&&!doneL){doneL=true;save();CourseAPI.log({ev:'done'})}ENDS.forEach(f=>f())}
+const goScreen=id=>show(screens.indexOf(document.getElementById(id).closest('.screen')));
+function loadLocal(){cur=0;maxSeen=0;passed=new Set();hadLocal=false;localT=0;doneL=false;PRAC={};SECS={};
+  try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){hadLocal=true;localT=s.t||0;cur=Math.min(s.cur||0,N-1);maxSeen=Math.min(s.max||0,N-1);passed=new Set(s.passed||[]);doneL=!!s.done;PRAC=s.pr||{};SECS=s.sec||{}}}catch(e){}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cur,max:maxSeen,passed:[...passed],done:doneL,pr:PRAC,sec:SECS,t:Date.now()}))}catch(e){}};
 const gated=i=>!CourseAPI.preview&&(CHECKS[i]||screens[i].dataset.gate);
 function markPassed(i){passed.add(i);save();if(i===cur)updNav()}
 const SOLVERS={};
@@ -1005,9 +1011,10 @@ function mountPractice(list,root,scId,totId,doneId,endHTML,sec){
   // a question may have parts (סעיפים): one card, one figure, each part answered and scored on its own
   let score=0,done=0;const tot=list.reduce((s,q)=>s+(q.parts?q.parts.length:1),0);document.getElementById(totId).textContent=tot;
   const endBox=document.createElement('div');endBox.className='endbox';
-  const upd=()=>{document.getElementById(scId).textContent=fmt(score,1);document.getElementById(doneId).textContent=`נענו ${done} מתוך ${tot}`;
-    if(done===tot&&!endBox.dataset.shown){endBox.dataset.shown=1;endBox.innerHTML=`<div class="big">🎉 סיימתם את כל השאלות — כל הכבוד!</div><div>הניקוד שלכם: <b>${fmt(score,1)}</b> מתוך <b>${tot}</b>.</div>`+endHTML;root.after(endBox);
-      setTimeout(()=>endBox.scrollIntoView({behavior:'smooth',block:'center'}),400)}};
+  const upd=quiet=>{document.getElementById(scId).textContent=fmt(score,1);document.getElementById(doneId).textContent=`נענו ${done} מתוך ${tot}`;
+    if(done===tot&&!endBox.dataset.shown){endBox.dataset.shown=1;paintEnd();root.after(endBox);
+      if(!quiet)setTimeout(()=>endBox.scrollIntoView({behavior:'smooth',block:'center'}),400)}};
+  const paintEnd=()=>{if(done===tot)endBox.innerHTML=`<div class="big">🎉 סיימתם את כל השאלות — כל הכבוד!</div><div>הניקוד שלכם: <b>${fmt(score,1)}</b> מתוך <b>${tot}</b>.</div>`+endHTML()};ENDS.push(paintEnd);
   const TAG={mc:'בחירה',tf:'נכון / לא נכון',num:'תשובה פתוחה',match:'התאמה',proof:'הוכחה'};let qn=0;
   list.forEach((Q0,i)=>{
     const d=document.createElement('div');d.className='q';
@@ -1020,11 +1027,12 @@ function mountPractice(list,root,scId,totId,doneId,endHTML,sec){
     root.appendChild(d);
   });
   function answer(q,d,qno){
-    let tries=0,solved=false,kb=null;
+    let tries=0,solved=false,kb=null;const id=qid(sec,q);
+    const keep=(s,p)=>{const i=d.querySelector('input.num');PRAC[id]={s,t:tries,p:p||0};if(i&&s==='ok')PRAC[id].v=i.value;if(done===tot)SECS[sec]=true;save();if(done===tot)lessonDone()};
     const fb=document.createElement('div');fb.className='fb';
     const showKey=()=>{if(q.key&&!kb){kb=document.createElement('div');kb.className='keynote';kb.innerHTML='⭐ '+q.key;fb.after(kb)}};
-    const finish=(ok)=>{if(solved)return;if(ok){solved=true;score+=tries===0?1:.5;done++;upd();showKey()}tries++;
-      CourseAPI.log({ev:'q',sec,q:qno,ok,attempt:tries,score:fmt(score,1),done,tot});if(ok&&done===tot&&sec==='adv'){CourseAPI.log({ev:'done'});doneL=true;save()}};
+    const finish=(ok)=>{if(solved)return;const pt=tries===0?1:.5;if(ok){solved=true;score+=pt;done++;upd();showKey()}tries++;
+      CourseAPI.log({ev:'q',sec,q:qno,ok,attempt:tries,score:fmt(score,1),done,tot});keep(ok?'ok':'',ok?pt:0)};
     if(q.t==='mc'||q.t==='tf'){
       const opts=q.t==='tf'?['נכון','לא נכון']:q.opts;const ans=q.t==='tf'?(q.a?0:1):q.a;
       const o=document.createElement('div');o.className='opts';const bts=opts.map((t,j)=>`<button data-j="${j}">${t}</button>`);o.innerHTML=(q.t==='mc'?shuffled(bts):bts).join('');d.appendChild(o);
@@ -1048,7 +1056,14 @@ function mountPractice(list,root,scId,totId,doneId,endHTML,sec){
       const r=document.createElement('div');r.className='row';r.innerHTML=`<button class="b">כתבתי הוכחה במחברת ✓</button>`;d.appendChild(r);
       r.querySelector('button').onclick=e=>{if(solved)return;finish(true);e.target.disabled=true;fb.className='fb ok';fb.textContent='כל הכבוד! השוו להוכחה המלאה.'};
     }
-    d.appendChild(fb);
+    d.appendChild(fb);let giveUp=null;
+    // what was already answered comes back exactly as it was left
+    RESTORE.push(()=>{const r=PRAC[id];if(!r||solved)return;if(r.s==='gave'){if(giveUp)giveUp(true);return}tries=r.t||0;if(r.s!=='ok')return;
+      solved=true;score+=r.p;done++;d.querySelectorAll('.opts button,.mrow button,.row button,.row input').forEach(x=>x.disabled=true);
+      const right=q.t==='tf'?(q.a?0:1):q.a,b=(q.t==='mc'||q.t==='tf')&&d.querySelector(`.opts button[data-j="${right}"]`);if(b)b.classList.add('ok');
+      const inp=d.querySelector('input.num');if(inp)inp.value=r.v||String(q.a);
+      d.querySelectorAll('.mrow').forEach(w=>{w.classList.add('ok');w.querySelector(`button[data-j="${q.rows[+w.dataset.i][1]}"]`).classList.add('sel')});
+      fb.className='fb ok';fb.innerHTML=q.t==='proof'?'כל הכבוד! השוו להוכחה המלאה.':'✔ נכון! '+(q.exp||'');upd(true);showKey()});
     if(q.hint||q.sol){const tl=document.createElement('div');tl.className='tools';
       if(q.hint)tl.innerHTML+=`<button class="b" data-x="hint">💡 רמז</button>`;
       if(q.sol)tl.innerHTML+=`<button class="b" data-x="sol">הצגת פתרון</button>`;
@@ -1057,11 +1072,11 @@ function mountPractice(list,root,scId,totId,doneId,endHTML,sec){
       const sn=document.createElement('div');sn.className='sol';sn.innerHTML=(q.sol||[]).map(l=>`<span class="ln">${l}</span>`).join('');d.appendChild(sn);
       if(q.solFig){const f=document.createElement('figure');f.appendChild(q.solFig());sn.prepend(f)}
       // הצגת פתרון לפני שענו = ויתור: השאלה נסגרת ונרשמת כלא נענתה
-      const giveUp=()=>{solved=true;done++;upd();d.classList.add('gaveup');
+      giveUp=quiet=>{solved=true;done++;upd(quiet);d.classList.add('gaveup');
         d.querySelectorAll('.opts button,.row button,.row input').forEach(x=>x.disabled=true);
         fb.className='fb no';fb.innerHTML='השאלה נסגרה, כי הוצג הפתרון. עברו עליו בעיון — ובשאלה הבאה נסו קודם לבד.';showKey();
-        CourseAPI.log({ev:'q',sec,q:qno,ok:false,gaveUp:true,attempt:tries+1,score:fmt(score,1),done,tot});
-        if(done===tot&&sec==='adv'){CourseAPI.log({ev:'done'});doneL=true;save()}};
+        if(quiet)return;CourseAPI.log({ev:'q',sec,q:qno,ok:false,gaveUp:true,attempt:tries+1,score:fmt(score,1),done,tot});
+        tries++;keep('gave')};
       tl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
         if(b.dataset.x==='sol'&&!solved){
           if(!b.dataset.warn){b.dataset.warn=1;b.classList.add('warn');b.innerHTML='בטוחים? אם תציגו את הפתרון, לא תוכלו לענות על השאלה — לחצו שוב';return}
@@ -1072,16 +1087,20 @@ function mountPractice(list,root,scId,totId,doneId,endHTML,sec){
   upd();
 }
 
-mountPractice(BASIC,document.getElementById('basicQ'),'scB','totB','doneB',`<button class="b pri" onclick="show(8)">לתרגול המתקדם ←</button>`,'basic');
-mountPractice(ADV,document.getElementById('advQ'),'scA','totA','doneA',`<div style="margin-top:6px">כבשתם את תחנה 3! 🚩 הדמות שלכם כבר מחכה לצאת לתחנה הבאה.</div><a class="b pri" style="display:inline-block;text-decoration:none;margin-top:10px" href="index.html">חזרה לשביל ←</a>`,'adv');
-CourseAPI.start(3,(prog,resetAt)=>{
+const WIN=()=>`<div style="margin-top:6px">כבשתם את תחנה 3! 🚩 הדמות שלכם כבר מחכה לצאת לתחנה הבאה.</div><a class="b pri" style="display:inline-block;text-decoration:none;margin-top:10px" href="index.html">חזרה לשביל ←</a>`;
+mountPractice(BASIC,document.getElementById('basicQ'),'scB','totB','doneB',()=>SECS.adv||doneL?WIN():`<button class="b pri" onclick="show(8)">לתרגול המתקדם ←</button>`,'basic');
+mountPractice(ADV,document.getElementById('advQ'),'scA','totA','doneA',()=>SECS.basic||doneL?WIN():`<div style="margin-top:6px">כדי לכבוש את התחנה ולפתוח את השיעור הבא, נשאר להשלים גם את התרגול הבסיסי.</div><button class="b pri" style="margin-top:10px" onclick="goScreen('basicQ')">לתרגול הבסיסי ←</button>`,'adv');
+CourseAPI.start(3,(prog,resetAt,rec)=>{
   KEY=keyFor();loadLocal();
   // המורה איפס/ה את ההתקדמות — מוחקים גם את מה שנשמר במכשיר
   if(resetAt&&hadLocal&&localT<resetAt){try{localStorage.removeItem(KEY)}catch(e){}loadLocal()}
   if(prog){maxSeen=Math.max(maxSeen,Math.min(N-1,(prog.max||1)-1));(prog.passed||[]).forEach(n=>passed.add(n-1));if(!hadLocal)cur=maxSeen}
+  // what the server already knows (another device): a complete practice, a finished lesson
+  if(rec){const full=x=>{const m=String(x||'').match(/(\d+)\D+(\d+)/);return !!m&&+m[1]>0&&+m[1]>=+m[2]};if(full(rec.basicDone))SECS.basic=true;if(full(rec.advDone))SECS.adv=true;if(rec.done)doneL=true}
   if(CourseAPI.preview)maxSeen=N-1;
   passed.forEach(i=>{if(SOLVERS[i])SOLVERS[i]()});
-  save();show(cur);
+  RESTORE.forEach(f=>f());lessonDone();
+  save();show(cur);document.querySelectorAll('#basicQ,#advQ').forEach(r=>r.dispatchEvent(new Event('restored')));
 });
 </script>
 <!-- ui-extras: icon language for boxes, stacked fractions, no dashes next to math -->
@@ -1143,9 +1162,9 @@ h3.exh::before{content:'✏️ '}
 })();
 </script>
 <link rel="stylesheet" href="katex/katex.min.css?v=273f4869">
-<link rel="stylesheet" href="lesson-skin.css?v=50b579ec">
+<link rel="stylesheet" href="lesson-skin.css?v=bd2c44f7">
 <script src="katex/katex.min.js?v=f4e1ebdc"></script>
-<script src="lesson-skin.js?v=f94fdff9"></script>
+<script src="lesson-skin.js?v=d436fc1a"></script>
 <script src="lesson-tex.js?v=54bc107b"></script>
 <script src="lesson-boot.js?v=7f4b9c8d"></script>
 </body>

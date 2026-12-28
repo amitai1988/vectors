@@ -67,7 +67,9 @@ $a('#basicQ,#advQ').forEach(root=>{const qs=$a(':scope>.q',root),n=qs.length;let
   const[a,b]=nv.children;a.style.visibility=k?'visible':'hidden';b.style.visibility=k<n-1?'visible':'hidden';b.classList.toggle('pri',!!state(qs[k]));if(qs.every(state)&&screens[cur].contains(root))$q('#next').classList.add('pri')};
  const to=i=>{k=i;draw();const y=pg.getBoundingClientRect().top;if(y<120)scrollBy({top:y-150,behavior:'smooth'})};
  pg.onclick=e=>{const b=e.target.closest('button');if(b)to(+b.dataset.i)};nv.children[0].onclick=()=>to(k-1);nv.children[1].onclick=()=>to(k+1);
- for(const ev of['click','keydown'])root.addEventListener(ev,()=>setTimeout(draw,0));draw()});
+ for(const ev of['click','keydown'])root.addEventListener(ev,()=>setTimeout(draw,0));
+ // answers came back from an earlier visit: open the first question that is still waiting
+ root.addEventListener('restored',()=>{const i=qs.findIndex(q=>!state(q));if(i>=0&&qs.some(state))k=i;draw()});draw()});
 
 /* ---- the figure stays with the text that explains it, everywhere in the lesson: explanations, solutions, checks, practice.
    As long as the figure itself is off the screen and a long text about it goes on, a small copy is shown: at the top of the

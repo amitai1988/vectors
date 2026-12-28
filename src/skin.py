@@ -30,4 +30,5 @@ def skin(html):
 </body>'''
     k = html.rindex('</body>')
     html = html[:k] + tail + html[k + 7:]
+    html = html.replace('<script src="course-api.js"></script>', f'<script src="{ver("course-api.js")}"></script>', 1)
     return html.replace('</head>', '<style id="boot-hide">main{visibility:hidden}</style>\n</head>', 1)
