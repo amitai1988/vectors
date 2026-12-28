@@ -1,5 +1,4 @@
 /* ================= lesson 8 widgets: proofs with the scalar product ================= */
-const put=(id,f)=>document.getElementById(id).appendChild(f);
 /* ---------- W1: parallelogram with AB = 2AD, M the middle of DC ---------- */
 const G1=(()=>{const A=[0,0],Bq=[6,0],D=[3*Math.cos(1.17),3*Math.sin(1.17)],C=[6+D[0],D[1]];return {A,B:Bq,C,D,M:[(C[0]+D[0])/2,D[1]]}})();
 const par1=(extra=[])=>figPoly([['A',G1.A],['B',G1.B],['C',G1.C],['D',G1.D]],{h:200,extra:[...extra,pt(G1.M,'M',[0,-18])]});

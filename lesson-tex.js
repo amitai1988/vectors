@@ -4,11 +4,11 @@ function lessonTex(){
 const HEB=/[\u0590-\u05ff]/;
 const SUB='₀₁₂₃₄₅₆₇₈₉',SUP={'²':2,'³':3,'¹':1},VF={'½':'1}{2','⅓':'1}{3','⅔':'2}{3','¼':'1}{4','¾':'3}{4','⅕':'1}{5','⅖':'2}{5','⅗':'3}{5','⅘':'4}{5','⅙':'1}{6','⅚':'5}{6','⅛':'1}{8','⅜':'3}{8','⅝':'5}{8','⅞':'7}{8'};
 const MAP={'−':'-','–':'-','·':'\\cdot ','×':'\\times ','≠':'\\neq ','≤':'\\le ','≥':'\\ge ','±':'\\pm ','√':'\\surd ','∥':'\\parallel ','⟂':'\\perp ','⊥':'\\perp ','∠':'\\angle ','△':'\\triangle ','∈':'\\in ','→':'\\to ','←':'\\leftarrow ','⇒':'\\Rightarrow ','⇐':'\\Leftarrow ','∞':'\\infty ','°':'^{\\circ}','…':'\\dots ','α':'\\alpha ','β':'\\beta ','γ':'\\gamma ','λ':'\\lambda ','μ':'\\mu ','θ':'\\theta ','π':'\\pi ','ℓ':'\\ell ','′':"'",'✗':'\\times ','\u00a0':' ','\u200e':'','\u200f':'','%':'\\%','#':'\\#','&':'\\&','_':'\\_','{':'\\{','}':'\\}','?':'\\,?'};
-const str=s=>s.replace(/√(\d+)/g,'\u0005$1\u0006').replace(/(\d+)\/(\d+)/g,(m,a,b)=>`\u0001${a}\u0002${b}\u0003`).replace(/[₀-₉]+/g,m=>'_{'+[...m].map(c=>SUB.indexOf(c)).join('')+'}\u0004').replace(/[^\u0000-\u0004]/gu,c=>c==='}'||c==='{'||c==='_'?c:SUP[c]?`^{${SUP[c]}}`:VF[c]?`\\frac{${VF[c]}}`:c in MAP?MAP[c]:c).replace(/\u0001(\d+)\u0002(\d+)\u0003/g,'\\frac{$1}{$2}').replace(/\u0004/g,'').replace(/\u0005/g,'\\sqrt{').replace(/\u0006/g,'}').replace(/cos/g,'\\cos ');
+const str=s=>s.replace(/√\(([^()]*)\)/g,'\u0005$1\u0006').replace(/√(\d+)/g,'\u0005$1\u0006').replace(/(\d+)\/(\d+)/g,(m,a,b)=>`\u0001${a}\u0002${b}\u0003`).replace(/[₀-₉]+/g,m=>'_{'+[...m].map(c=>SUB.indexOf(c)).join('')+'}\u0004').replace(/[^\u0000-\u0004]/gu,c=>c==='}'||c==='{'||c==='_'?c:SUP[c]?`^{${SUP[c]}}`:VF[c]?`\\frac{${VF[c]}}`:c in MAP?MAP[c]:c).replace(/\u0001(\d+)\u0002(\d+)\u0003/g,'\\frac{$1}{$2}').replace(/\u0004/g,'').replace(/\u0005/g,'\\sqrt{').replace(/\u0006/g,'}').replace(/cos|sin|tan/g,m=>'\\'+m+' ');
 function tex(n){
  if(n.nodeType===3)return str(n.nodeValue);if(n.nodeType!==1||n.nodeName==='BR')return'';
  const c=n.classList;let t;
- if(c.contains('fr')){const[a,b]=n.children;t=`\\${n.querySelector('.v')&&n.closest('.mline')?'d':''}frac{${tex(a)}}{${tex(b)}}`}
+ if(c.contains('fr')){const[a,b]=n.children;t=`\\${(n.querySelector('.v')||/[√π]/.test(n.textContent))&&n.closest('.mline,button')?'d':''}frac{${tex(a)}}{${tex(b)}}`}
  else{t=[...n.childNodes].map(tex).join('');if(c.contains('v')){const L=n.textContent.trim();t=(L.length>1?'\\overrightarrow':'\\vec')+`{${t.trim()}}`}}
  if([...c].some(k=>k.startsWith('c-'))){const p=n.parentElement;const w=n.closest('.wt,button.pri')?null:1;if(w)t=`\\htmlStyle{color:${getComputedStyle(n).color}}{${t}}`}
  return t}
@@ -28,7 +28,7 @@ function fit(){labels();const sc=document.querySelector('.screen.on');if(!sc)ret
  sc.querySelectorAll('.opts').forEach(o=>{o.classList.remove('col');if([...o.querySelectorAll('.katex,.eqs')].some(e=>over(e)>1))o.classList.add('col')});
  sc.querySelectorAll('.eqs,.katex').forEach(e=>{if(e.matches('.eqs .katex'))return;const r=over(e);if(r>1.005){const k=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=Math.max(11.5,k/r*.985)+'px'}})}
 /* labels inside the figures: a proper arrow over every vector name (also in "2u" or "−a + b"), and no label cut at the edge */
-const NS='http://www.w3.org/2000/svg',NAME=/[A-Z]['′]?[A-Z]['′]?|[abcdehpqrsuvw]/g,EXPR=/^[\d½⅓⅔¼¾⅕⅖⅗⅘⅙.\s=()+−-]*(?:(?:[A-Z]['′]?[A-Z]['′]?|[abcdehpqrsuvw])[\d½⅓⅔¼¾⅕⅖⅗⅘⅙.\s=()+−-]*)+$/;
+const NS='http://www.w3.org/2000/svg',NAME=/[A-Z]['′]?[A-Z]['′]?|[abcdehpqrsuvwx]|^N/g,EXPR=/^[\d½⅓⅔¼¾⅕⅖⅗⅘⅙.\s=()+−-]*(?:(?:[A-Z]['′]?[A-Z]['′]?|[abcdehpqrsuvwx])[\d½⅓⅔¼¾⅕⅖⅗⅘⅙.\s=()+−-]*)+$/;
 function labels(){const sc=document.querySelector('.screen.on');if(!sc)return;
  sc.querySelectorAll('svg text').forEach(t=>{if(t._done||t.closest('.katex,.who'))return;const s=t.textContent;let bb;try{bb=t.getBBox()}catch(e){return}if(!bb.width)return;t._done=1;
   const vb=t.ownerSVGElement.viewBox.baseVal;
@@ -36,9 +36,9 @@ function labels(){const sc=document.querySelector('.screen.on');if(!sc)return;
    const h=bb.height*.36,cy=bb.y+bb.height/2;if(cy-h<vb.y+p)dy=vb.y+p-cy+h;else if(cy+h>vb.y+vb.height-p)dy=vb.y+vb.height-p-cy-h;
    if((dx||dy)&&Math.abs(dx)+Math.abs(dy)<30){t.setAttribute('x',+t.getAttribute('x')+dx);t.setAttribute('y',+t.getAttribute('y')+dy);bb=t.getBBox()}}
   const n=t.nextElementSibling;if(n&&n.tagName==='line'&&n.getAttribute('y1')===n.getAttribute('y2')&&/^1\.[89]$/.test(n.getAttribute('stroke-width'))){if(n.nextElementSibling)n.nextElementSibling.remove();n.remove()}
-  if(!EXPR.test(s))return;const col=t.getAttribute('fill');if(/^#172230$/i.test(col))return;
+  if(t.closest('.sc'))return;const col=t.getAttribute('fill');if(!EXPR.test(s)&&!/^N[₁₂]?$/.test(s))return;if(/^#(172230|55627a)$/i.test(col))return;
   const fs=parseFloat(getComputedStyle(t).fontSize)||18,cy=bb.y+bb.height/2,g=document.createElementNS(NS,'g');g.setAttribute('stroke-linecap','round');let m;NAME.lastIndex=0;
-  while(m=NAME.exec(s)){const e0=t.getExtentOfChar(m.index),e1=t.getExtentOfChar(m.index+m[0].length-1),big=/[A-Zb d]/.test(m[0]),y=cy-fs*(big?.56:.4);
+  while(m=NAME.exec(s)){const e0=t.getExtentOfChar(m.index),e1=t.getExtentOfChar(m.index+m[0].length-1),big=/[A-Zbdh]/.test(m[0]),y=cy-fs*(big?.56:.4);
    let x1=e0.x+1,x2=e1.x+e1.width+1;const w=Math.max(x2-x1,fs*.62),c=(x1+x2)/2;x1=c-w/2;x2=c+w/2;
    const l=document.createElementNS(NS,'path');l.setAttribute('d',`M${x1} ${y}H${x2}M${x2-fs*.2} ${y-fs*.15}L${x2} ${y}L${x2-fs*.2} ${y+fs*.15}`);l.setAttribute('fill','none');l.setAttribute('stroke',col);l.setAttribute('stroke-width',Math.max(1.3,fs*.075));l.setAttribute('stroke-linejoin','round');g.append(l)}
   t.after(g)})}

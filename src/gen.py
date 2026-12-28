@@ -7,7 +7,8 @@ sys.path.insert(0, HERE)
 from skin import skin
 R = os.path.dirname(HERE.rstrip('/')) + '/'
 TITLES = {2: 'חיבור, חיסור וכפל בסקלר', 3: 'צירוף לינארי', 4: 'תלות לינארית במישור', 5: 'תלות לינארית במרחב', 6: 'נקודה על ישר ונקודה במישור',
-          7: 'מכפלה סקלרית', 8: 'הוכחות בעזרת מכפלה סקלרית'}
+          7: 'מכפלה סקלרית', 8: 'הוכחות בעזרת מכפלה סקלרית', 9: 'מערכת צירים במרחב', 10: 'ישרים במרחב',
+          11: 'מישורים', 12: 'מרחקים במרחב', 13: 'זוויות במרחב', 14: 'גליל, חרוט וכדור'}
 if len(sys.argv) == 1:  # all lessons
     import subprocess
     for n in [1, *TITLES]:
@@ -73,6 +74,10 @@ tail = src[j:]
 basic_screen = nscreens - 2
 tail = tail.replace('onclick="show(11)"', f'onclick="show({basic_screen + 1})"')
 tail = tail.replace('כבשתם את תחנה 2!', f'כבשתם את תחנה {N}!')
+if N == 14:  # the last station
+    a = 'הדמות שלכם כבר מחכה לצאת לתחנה הבאה.'
+    assert a in tail
+    tail = tail.replace(a, 'זו הייתה התחנה האחרונה, והדרך לפסגה פתוחה!')
 tail = tail.replace('CourseAPI.start(2,', f'CourseAPI.start({N},')
 assert f'CourseAPI.start({N},' in tail
 shuffle = "// סדר התשובות מעורבב לכל תלמיד\nconst shuffled=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};\n"

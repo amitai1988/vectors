@@ -178,3 +178,4 @@ details.enrich[open]>summary{border-bottom:3px dotted #d8c7a4}details.enrich h4{
 .eqs[style] .katex{font-size:1.1em}
 /* a long formula never widens its box (fit() in lesson-tex.js makes it smaller) */
 .stp>div,.steplist,.widget,.steplist .stp,.tiles>div,.step,.enrich>*{min-width:0;max-width:100%}
+.check .opts.col,.q .opts.col{grid-template-columns:minmax(0,1fr)}

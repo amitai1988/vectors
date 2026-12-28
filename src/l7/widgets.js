@@ -1,6 +1,5 @@
 /* ================= lesson 7 widgets: scalar product ================= */
 const cosd=d=>Math.cos(d*Math.PI/180),sind=d=>Math.sin(d*Math.PI/180);
-const put=(id,f)=>document.getElementById(id).appendChild(f);
 
 /* ---------- W1: slide AB until it starts at B ---------- */
 const W1=(()=>{

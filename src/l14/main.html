@@ -1,0 +1,144 @@
+<main id="app">
+<!-- 0 -->
+<div class="screen" data-t="פתיחה">
+  <h2>שיעור 14 · גליל, חרוט וכדור</h2>
+  <div class="step">
+    <figure id="f0" style="margin:6px 0"></figure>
+    <div class="say"><div class="bub">הגעתם לתחנה האחרונה! נכיר שלושה גופים עגולים, ואז נחבר אותם לכל מה שלמדנו: ניצבות, מרחקים, זוויות ומישורים.</div></div>
+  </div>
+  <div class="step">
+    @legend@
+  </div>
+  <div class="step">
+    @plan מסכים 2, 5, 6 ו־7|מסכים 3, 4, הסיכום והתרגול@
+  </div>
+</div>
+
+<!-- 1 -->
+<div class="screen" data-t="גופי סיבוב" data-w="w1">
+  <span class="badge cls">בכיתה</span>
+  <h2>איך נוצר גוף עגול?</h2>
+  <div class="step">
+    <p>השרטוט תלת־ממדי: <b>גררו אותו כדי לסובב</b>. רואים צורה מישורית שמחוברת למוט (הקו השחור). בלחצנים בוחרים צורה, ובסליידר מסובבים אותה סביב המוט.</p>
+    <div class="disc"><span class="t">נחשו לפני שמסובבים</span>איזה גוף ייצור מלבן? איזה גוף ייצור משולש ישר זווית? ואיזה חצי עיגול?</div>
+    <div class="widget" id="w1">
+      <div class="wt">מסובבים צורה</div>
+      <div class="slot"></div>
+      <div class="ctl"><button class="b" data-v="0">מלבן</button><button class="b" data-v="1">משולש ישר זווית</button><button class="b" data-v="2">חצי עיגול</button></div>
+      @slider w1s סיבוב 0 360 10 60 #e8590c@
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="def"><span class="t">גופי סיבוב</span>מלבן שמסתובב סביב צלע יוצר <b>גליל</b>.<br>משולש ישר זווית שמסתובב סביב ניצב יוצר <b>חרוט</b>.<br>חצי עיגול שמסתובב סביב הקוטר יוצר <b>כדור</b>.</div>
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="screen" data-t="גליל">
+  <span class="badge self">לבד</span>
+  <h2>גליל</h2>
+  <div class="step">
+    <figure id="f2" style="margin:6px 0"></figure>
+    <p>הבסיס הוא עיגול שרדיוסו $r$, והגובה $h$ ניצב לבסיס.</p>
+    <div class="def"><span class="t">נפח ושטח של גליל</span>נפח:$$V = πr²h$$שטח המעטפת:$$M = 2πrh$$</div>
+    <div class="note">אם פורסים את המעטפת מקבלים <b>מלבן</b>. צלע אחת שלו היא $h$, והשנייה היא היקף הבסיס, $2πr$.</div>
+  </div>
+  <div class="step">
+    <h3>דוגמה</h3>
+    <figure id="f2b" style="margin:6px 0"></figure>
+    <p>חותכים גליל במישור שעובר דרך הציר. החתך הוא ריבוע שצלעו 6. מה נפח הגליל?</p>
+    <p>צלע אחת של החתך היא הקוטר, והשנייה היא הגובה:</p>
+    $$2r = 6 ;; h = 6$$
+    $$r = 3 // V = π · 9 · 6 = 54π$$
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="screen" data-t="חרוט">
+  <span class="badge self">לבד</span>
+  <h2>חרוט</h2>
+  <div class="step">
+    <figure id="f3" style="margin:6px 0"></figure>
+    <p>הקטע מהקודקוד לנקודה על היקף הבסיס נקרא <b>קו יוצר</b>, ומסמנים אותו $ℓ$. הגובה ניצב לבסיס, ולכן:</p>
+    $$ℓ² = r² + h²$$
+    <div class="def"><span class="t">נפח ושטח של חרוט</span>נפח:$$V = {πr²h/3}$$שטח המעטפת:$$M = πrℓ$$</div>
+  </div>
+  <div class="step">
+    <h3>דוגמה</h3>
+    <p>נתון חרוט שבו:</p>
+    $$r = 3 // h = 4$$
+    $$ℓ = √(9 + 16) = 5 // V = {π · 9 · 4/3} = 12π // M = π · 3 · 5 = 15π$$
+  </div>
+  <div class="step">
+    <div class="recall"><span class="t">תזכורת משיעור 13</span>הזווית בין הקו היוצר לבסיס היא הזווית בינו לבין ההיטל שלו, והוא הרדיוס. בדוגמה:$$tan α = {4/3} // α ≈ 53.13°$$</div>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="screen" data-t="כדור ומישור">
+  <span class="badge cls">בכיתה</span>
+  <h2>כדור, ומישור שחותך אותו</h2>
+  <div class="step">
+    <figure id="f4" style="margin:6px 0"></figure>
+    <div class="def"><span class="t">נפח ושטח של כדור</span>נפח:$$V = {4πR³/3}$$שטח הפנים:$$S = 4πR²$$</div>
+  </div>
+  <div class="step">
+    <h3>חותכים כדור במישור</h3>
+    <figure id="f4b" style="margin:6px 0"></figure>
+    <p>החתך הוא תמיד <b>עיגול</b>. מורידים אנך $MH$ ממרכז הכדור למישור. $H$ היא מרכז העיגול, והמשולש $MHA$ ישר זווית:</p>
+    <div class="def"><span class="t">רדיוס החתך</span>$R$ הוא רדיוס הכדור, ו־ $D$ הוא המרחק של מרכז הכדור מהמישור:$$r² = R² − D²$$</div>
+    <p>למשל, אם $R = 5$ ו־ $D = 3$:</p>
+    $$r² = 25 − 9 = 16 // r = 4$$
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="screen" data-t="כדור בתוך חרוט" data-w="w5">
+  <span class="badge cls">בכיתה</span>
+  <h2>גוף בתוך גוף</h2>
+  <div class="step">
+    <figure id="f5" style="margin:6px 0"></figure>
+    <p>בתוך חרוט חסום כדור: הוא נוגע בבסיס וגם במעטפת. נתון:</p>
+    $$r = 3 // h = 4$$
+    <p><b>מה רדיוס הכדור?</b></p>
+    <div class="method"><span class="t">הרעיון</span>חותכים את שני הגופים במישור שעובר דרך הציר. במקום שאלה במרחב, מקבלים <b>שאלה במישור</b>: עיגול חסום במשולש.</div>
+  </div>
+  <div class="step">
+    @pile w5 הפתרון@
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="screen" data-t="גוף שאינו ישר" data-w="w6">
+  <span class="badge cls">בכיתה</span>
+  <h2>ואם הגוף נטוי?</h2>
+  <div class="step">
+    <figure id="f6" style="margin:6px 0"></figure>
+    <p>במנסרה המשולשת $ABCA'B'C'$ כל המקצועות באורך 6. המקצוע $AA'$ <b>לא</b> ניצב לבסיס: הוא יוצר זווית של $60°$ עם $AB$ וגם עם $AC$. הבסיס $ABC$ הוא משולש שווה צלעות.</p>
+    <p><b>מה נפח המנסרה?</b></p>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span>הנפח הוא שטח הבסיס כפול הגובה. האם הגובה הוא 6?</div>
+  </div>
+  <div class="step">
+    <div class="method"><span class="t">מה אנחנו הולכים לעשות</span>נמצא את הגובה בעזרת וקטורים. $H$ היא רגל האנך מ־ $A'$ לבסיס, ולכן [HA':e] ניצב ל־ [a:1] ול־ [b:2].</div>
+  </div>
+  <div class="step">
+    @pile w6 הפתרון@
+  </div>
+</div>
+
+<!-- 7 -->
+<div class="screen" data-t="סיכום">
+  <h2>סיכום השיעור</h2>
+  <ul class="sumcards">
+    <li><b>גליל:</b>$$V = πr²h // M = 2πrh$$</li>
+    <li><b>חרוט:</b>$$V = {πr²h/3} // M = πrℓ // ℓ² = r² + h²$$</li>
+    <li><b>כדור:</b>$$V = {4πR³/3} // S = 4πR²$$</li>
+    <li><b>מישור שחותך כדור</b> יוצר עיגול:$$r² = R² − D²$$</li>
+    <li><b>גוף בתוך גוף:</b> חותכים במישור שעובר דרך הציר, ופותרים שאלה במישור.</li>
+    <li><b>גוף נטוי:</b> מוצאים את הגובה בעזרת וקטור שניצב לבסיס.</li>
+  </ul>
+  <p>עכשיו, לתרגול האחרון!</p>
+</div>
+
+@practice@

@@ -1,7 +1,7 @@
 // usage: node tools/test-lessons.js 2 3 4 5 6   (no numbers = all lessons)
 // Full headless pass: every screen, every check (correct answer), every practice question (correct answer).
 const path = require('path');
-const REPO = path.resolve(__dirname, ".."), LS = (process.argv.length > 2 ? process.argv.slice(2) : ["1","2","3","4","5","6","7","8"]).map(Number);
+const REPO = path.resolve(__dirname, ".."), LS = (process.argv.length > 2 ? process.argv.slice(2) : ["1","2","3","4","5","6","7","8","9","10","11","12","13","14"]).map(Number);
 const { chromium } = require(path.join(REPO, 'node_modules', 'playwright'));
 (async () => {
   const b = await chromium.launch();

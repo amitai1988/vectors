@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שיעור 14 · גליל, חרוט וכדור · שביל הווקטורים</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#172230;--blue:#2B44A0;--blue-l:#EEF2F8;--gray:#8A96A5;--bg:#F4F6FA;
+  --vec:#2f5bea;--vec2:#d6336c;--len:#e8590c;--dir:#7b3fe4;--eq:#16935a;--bad:#c92a2a;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Rubik",system-ui,sans-serif;background:var(--bg);color:var(--navy);line-height:1.9;font-size:17px}
+.credit{background:var(--navy);color:#fff;text-align:center;font-size:13.5px;padding:5px 10px}
+.topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid var(--blue);box-shadow:0 2px 8px rgba(23,34,48,.06)}
+.topbar .wrap{max-width:860px;margin:0 auto;padding:8px 14px 8px}
+.topbar .row1{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.topbar .ttl{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl a{color:var(--blue);text-decoration:none;font-weight:500}
+.topbar .cnt{font-size:13.5px;color:var(--gray);white-space:nowrap}
+.dots{display:flex;gap:4px;margin-top:6px}
+.dots button{flex:1;height:7px;border:0;border-radius:4px;background:#e1e6ef;padding:0;cursor:pointer}
+.dots button.done{background:#9fb0dd}
+.dots button.cur{background:var(--blue)}
+.dots button:disabled{cursor:default}
+main{max-width:860px;margin:0 auto;padding:14px 14px 40px}
+.screen{display:none;background:#fff;border:1px solid #dde3ec;border-radius:16px;padding:20px 22px;animation:fade .25s}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.screen h2{margin:0 0 4px;font-size:24px;color:var(--blue);line-height:1.4}
+.badge{display:inline-block;font-size:12.5px;border-radius:10px;padding:1px 10px;margin-bottom:8px;font-weight:600}
+.badge.cls{background:#FFF0C2;color:#8a6400}.badge.self{background:#DDF2E3;color:#1c6b3a}
+h3{font-size:19px;margin:16px 0 4px}
+p{margin:8px 0}
+.m{direction:ltr;unicode-bidi:isolate;font-style:normal;white-space:nowrap}
+.v{display:inline-block;position:relative;direction:ltr;unicode-bidi:isolate;font-weight:600;font-style:normal;padding-top:.28em;line-height:1;white-space:nowrap}
+.v::before{content:"";position:absolute;left:1px;right:4px;top:.06em;border-top:1.6px solid currentColor}
+.v::after{content:"";position:absolute;right:0;top:calc(.06em - 3.2px);border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:6px solid currentColor}
+.c-vec{color:var(--vec)}.c-vec2{color:var(--vec2)}.c-len{color:var(--len)}.c-dir{color:var(--dir)}.c-eq{color:var(--eq)}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.plan div{border-radius:10px;padding:10px 14px;font-size:15.5px;line-height:1.75}
+.plan .cls{background:#FFF6DC;border:1px solid #f0d58a}
+.plan .self{background:#E8F5EC;border:1px solid #a9d8b8}
+.plan b{display:block}
+.goals li{margin-bottom:4px}
+.def{background:var(--blue-l);border-right:5px solid var(--blue);border-radius:8px;padding:12px 16px;margin:12px 0}
+.def .t{font-weight:700;color:var(--blue);display:block}
+.ex{color:#4a5566;font-size:15.5px;margin-top:4px}
+.note{background:#FFF8E6;border-right:5px solid #f0b400;border-radius:8px;padding:10px 16px;margin:12px 0}
+.disc{background:#FFF1F5;border-right:5px solid var(--vec2);border-radius:8px;padding:10px 16px;margin:12px 0}
+.disc .t{font-weight:700;color:var(--vec2)}
+.widget{border:1px solid #c9d3e6;border-radius:12px;margin:14px 0;background:#fbfcfe;overflow:hidden}
+.widget .wt{background:var(--blue-l);padding:7px 14px;font-weight:600;font-size:15px;color:var(--blue);border-bottom:1px solid #dbe2ef}
+.widget .slot{background:#fff;line-height:0}
+.widget svg,.widget canvas{display:block;width:100%;touch-action:none;background:#fff}
+.widget .ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;border-top:1px solid #e3e8f1}
+.widget .status{padding:8px 14px;font-size:15.5px;border-top:1px solid #e3e8f1;line-height:1.8;min-height:44px}
+.widget .legend{padding:4px 14px 8px;font-size:13px;color:#5b6575;display:flex;gap:14px;flex-wrap:wrap;align-items:center;line-height:1.6}
+.legend .hd{display:inline-block;width:12px;height:12px;border-radius:50%;background:#FFD43B;border:2px solid #172230;vertical-align:middle;margin-left:4px}
+.legend .fx{display:inline-block;width:8px;height:8px;border-radius:50%;background:#172230;vertical-align:middle;margin-left:4px}
+button.b{font:inherit;font-size:14.5px;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:8px;padding:7px 12px;cursor:pointer;line-height:1.5}
+button.b.pri{background:var(--blue);color:#fff}
+button.b:disabled{opacity:.45;cursor:default}
+button.b.on{background:var(--blue);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:10px 0}
+.card{border:1px solid #d5ddea;border-radius:10px;padding:8px 12px;background:#fff;font-size:15.5px;line-height:1.6}
+.card .opts{display:flex;gap:6px;margin-top:6px}
+.card .opts button{flex:1;font:inherit;font-size:14px;border:1px solid #c9d3e6;background:#fff;border-radius:7px;padding:5px;cursor:pointer}
+.card .opts button.sel{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card.ok{border-color:var(--eq);background:#EEF8F1}
+.card.no{border-color:var(--bad);background:#FDEEEE}
+.card .why{font-size:13.5px;color:#4a5566;margin-top:4px;display:none}
+.card.ok .why,.card.no .why{display:block}
+/* check box */
+.check{margin-top:18px;border:2px solid #c9d3e6;border-radius:12px;padding:12px 16px;background:#FAFBFE}
+.check.done{border-color:var(--eq);background:#F2FAF4}
+.check .h{font-weight:700;color:var(--blue);font-size:15px}
+.check .cq{margin:4px 0 8px}
+.check .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.check .opts button{font:inherit;font-size:16px;border:1px solid #c9d3e6;background:#fff;border-radius:9px;padding:7px;cursor:pointer;color:var(--navy)}
+.check .opts button.ok{background:#E3F3E8;border-color:var(--eq);color:var(--eq)}
+.check .opts button.no{background:#FBE6E6;border-color:var(--bad);color:var(--bad)}
+.check .fb{margin-top:8px;font-size:15.5px;line-height:1.8}
+.check .fb.ok{color:var(--eq)}.check .fb.no{color:var(--bad)}
+.more{display:none;margin-top:10px;background:#FFF8E6;border:1px solid #f3dc9b;border-radius:10px;padding:10px 14px;font-size:15.5px}
+.more.on{display:block}
+.navbtns{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px;flex-wrap:wrap}
+.navbtns .gate{font-size:13.5px;color:var(--gray)}
+.summary li{margin-bottom:8px}
+/* practice */
+.q{border:1px solid #dde3ec;border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
+.q .qh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.q .qn{font-weight:700;color:var(--navy);font-size:17px}
+.q .tag{font-size:12.5px;color:var(--gray)}
+.q .given{margin:6px 0 2px}
+.q .ask{margin:4px 0 8px}
+.q .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.q .opts button{font:inherit;font-size:17px;border:1px solid #c9d3e6;background:#fff;border-radius:9px;padding:7px;cursor:pointer;color:var(--navy)}
+.q .opts button:hover:not(:disabled){border-color:var(--blue)}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;padding:9px 12px;margin:8px 0;border:1.5px solid #d5ddea;border-radius:14px;background:#fff}
+.mrow .mq{font-size:18px}.mrow .row{gap:6px}
+.mrow button{font:inherit;font-size:16px;min-width:40px;min-height:40px;border:1.5px solid #c9d3e6;border-radius:12px;background:#fff;color:var(--navy);padding:4px 10px;cursor:pointer}
+.mrow button.sel{background:#FFE08A;border-color:var(--navy);font-weight:600}
+.mrow.ok{border-color:var(--eq);background:#EEF8F1}.mrow.no{border-color:var(--bad);background:#FDEEEE}
+.mrow button:disabled{cursor:default;opacity:.55}.mrow button.sel:disabled{opacity:1}
+.q .opts button.ok{background:#E3F3E8;border-color:var(--eq);color:var(--eq)}
+.q .opts button.no{background:#FBE6E6;border-color:var(--bad);color:var(--bad)}
+.q input.num{font:inherit;width:120px;padding:5px 8px;border:1px solid #b9c4d6;border-radius:7px;direction:ltr;text-align:center}
+.q .fb{margin-top:8px;font-size:15.5px;line-height:1.8}
+.q .fb.ok{color:var(--eq)}.q .fb.no{color:var(--bad)}
+.q .hint,.q .sol{display:none;margin-top:8px;padding:9px 13px;border-radius:8px;font-size:15.5px;line-height:1.85}
+.q .hint{background:#FFF8E6;border:1px solid #f3dc9b}
+.q .sol{background:#F3F8F4;border:1px solid #b9dcc4}
+.q .sol .ln{display:block;margin:3px 0}
+.q .tools{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.q figure{margin:8px 0}
+.scorebar{background:var(--blue-l);border-radius:10px;padding:6px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:15px;margin:10px 0}
+.small{font-size:14.5px;color:#5b6575}
+.endbox{margin-top:16px;border:2px solid var(--eq);background:#F2FAF4;border-radius:14px;padding:16px;text-align:center;line-height:1.9;animation:fade .4s}
+.endbox .big{font-size:20px;font-weight:700;color:var(--eq)}
+.endbox .b{margin-top:10px;font-size:16px;padding:9px 18px}
+.endbox a.b{background:var(--blue);color:#fff;border-radius:8px}
+footer{text-align:center;color:var(--gray);font-size:13px;padding:10px 20px 24px}
+a.home{color:var(--blue)}
+@media (max-width:600px){
+  body{font-size:16px}
+  .screen{padding:16px 14px;border-radius:12px}
+  .screen h2{font-size:21px}
+  .plan{grid-template-columns:1fr}
+  main{padding:10px 8px 30px}
+  .widget{margin:12px -6px}
+}
+
+/* ===== עיצוב "שביל הפסגה" ===== */
+:root{--blue:#5149D6;--blue-l:#ECEAFF;--navy:#26324A;--bg:#EEF6FF;--cor:#FF6B6B;--vio:#6C63FF;--grn:#4CB782}
+body{background:linear-gradient(180deg,#DDF0FF 0,#EEF6FF 260px,#F4F8FD 100%) fixed}
+.credit{background:transparent;color:#7D8BA6;font-size:12px;padding:4px}
+.screen h2,.topbar .ttl,.check .h,.endbox .big,.widget .wt,h3{font-family:'Varela Round',Rubik,sans-serif;font-weight:400}
+.screen h2{color:var(--navy);font-size:26px}
+.topbar{background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:0;box-shadow:0 4px 18px rgba(40,60,90,.08);border-radius:0 0 22px 22px}
+.topbar .ttl{font-size:16.5px}
+.topbar .ttl a{color:var(--vio);background:var(--blue-l);border-radius:999px;padding:2px 10px;font-weight:400}
+.topbar .stn{color:var(--vio)}
+/* פס ההתקדמות כשביל עם תחנות */
+.dots{position:relative;gap:0;margin:8px 4px 2px;align-items:center;height:18px}
+.dots::before{content:"";position:absolute;left:6px;right:6px;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:repeating-linear-gradient(90deg,#D5DCE8 0 8px,transparent 8px 13px)}
+.dots button{position:relative;flex:1;height:18px;background:transparent;border-radius:0}
+.dots button::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #D5DCE8;transition:all .2s}
+.dots button.done{background:transparent}
+.dots button.done::after{background:var(--grn);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--grn)}
+.dots button.cur{background:transparent}
+.dots button.cur::after{width:18px;height:18px;margin:-9px 0 0 -9px;background:var(--vio);box-shadow:0 0 0 3px #fff,0 2px 8px rgba(108,99,255,.5)}
+.screen{border:0;border-radius:26px;box-shadow:0 10px 30px rgba(40,60,90,.09);padding:22px 24px}
+.badge{border-radius:999px;padding:2px 12px;font-weight:500}
+.def{background:#F1F0FF;border-right:0;border-radius:18px;box-shadow:inset 4px 0 0 0 var(--vio)}
+.def .t{color:var(--blue)}
+.note{background:#FFF6E2;border-right:0;border-radius:18px;box-shadow:inset 4px 0 0 0 #FFB547}
+.disc{border-right:0;border-radius:18px;box-shadow:inset 4px 0 0 0 var(--vec2)}
+.plan div{border-radius:18px}
+.widget{border:0;border-radius:20px;box-shadow:0 4px 16px rgba(40,60,90,.08);background:#fff}
+.widget .wt{background:#F1F0FF;color:var(--blue);border-bottom:0}
+button.b{border-radius:999px;padding:7px 15px;border-color:#CFCBFF;color:var(--blue)}
+button.b.pri,.endbox a.b{background:var(--cor);border-color:var(--cor);color:#fff;box-shadow:0 5px 12px rgba(255,107,107,.3)}
+button.b.on{background:var(--vio);border-color:var(--vio)}
+.navbtns button.b{font-size:16px;padding:9px 20px}
+.card{border-radius:16px;border-color:#E2E7F0}
+.card .opts button{border-radius:999px}
+.card .opts button.sel{background:var(--vio);border-color:var(--vio)}
+.check{border:0;border-radius:20px;background:#F6F5FF;box-shadow:inset 0 0 0 2px #E3E0FF}
+.check.done{background:#EFF9F2;box-shadow:inset 0 0 0 2px #BFE5CC}
+.check .opts button,.q .opts button{border-radius:14px}
+.more{border-radius:16px}
+.q{border:0;border-radius:20px;box-shadow:0 3px 14px rgba(40,60,90,.07)}
+.q .hint,.q .sol{border-radius:14px}
+.scorebar{background:#F1F0FF;border-radius:999px;padding:6px 18px}
+.endbox{border:0;border-radius:22px;background:linear-gradient(135deg,#EFF9F2,#FFF6E2);box-shadow:0 8px 24px rgba(76,183,130,.18)}
+.endbox .big{font-size:22px}
+footer a.home{color:var(--vio)}
+@media (max-width:600px){.screen{border-radius:20px;padding:16px 14px}.topbar{border-radius:0 0 18px 18px}.topbar .row1{flex-wrap:wrap;row-gap:0}.topbar .ttl{flex:1 1 100%}.topbar .cnt{font-size:12.5px}}
+
+.tbl{display:grid;gap:6px;margin:10px 0}
+.tbl div{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#F7F8FC;border-radius:14px;padding:8px 14px;flex-wrap:wrap}
+.tbl b{color:var(--blue);font-weight:500}
+.steps{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:#F7F8FC;border-radius:14px;padding:10px 16px;margin:8px 0}
+.steps .m{direction:ltr}
+
+/* ===== reading in small steps ===== */
+.screen .step{display:none}
+.screen .step.shown{display:block;animation:stepIn .35s ease}
+@keyframes stepIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.screen.chunked:not(.allshown) .check{display:none}
+.screen.chunked:not(.allshown) .navbtns #next{opacity:.35;pointer-events:none}
+.stepmore{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 4px;background:#6C63FF;color:#fff;border:0;border-radius:999px;padding:10px 26px;font:inherit;font-size:16px;cursor:pointer;box-shadow:0 5px 14px rgba(108,99,255,.3)}
+.stepmore small{opacity:.75;font-size:12.5px}
+.say{display:flex;gap:10px;align-items:flex-end;margin:10px 0}
+.say .who{flex:none;width:46px;height:46px}
+.say .who svg{width:46px;height:46px;border-radius:50%;background:#E6F4FF;display:block}
+.say .bub{position:relative;background:#fff;border-radius:18px 18px 4px 18px;padding:10px 14px;box-shadow:0 3px 12px rgba(40,60,90,.1);font-size:16.5px;line-height:1.7}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+.tiles>div{background:#fff;border-radius:18px;padding:12px;text-align:center;box-shadow:0 2px 10px rgba(40,60,90,.07)}
+.tiles>div>i{display:block;font-style:normal;font-size:28px;line-height:1.2;margin-bottom:4px}
+.tiles>div>b{display:block;font-weight:500;color:#26324A}
+.tiles>div>span{display:block;font-size:13.5px;color:#5B6680;line-height:1.5;margin-top:2px}
+.ill{display:block;width:100%;max-width:420px;margin:8px auto}
+.big1{font-family:'Varela Round',Rubik,sans-serif;font-size:21px;line-height:1.5;margin:6px 0;color:#26324A}
+.keypt{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:16px;padding:10px 14px;margin:8px 0;box-shadow:0 2px 10px rgba(40,60,90,.07)}
+.keypt>b{flex:none;width:28px;height:28px;border-radius:50%;background:#6C63FF;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:500}
+.keynote{margin-top:10px;background:#FFF6E2;border-radius:14px;padding:10px 14px;box-shadow:inset 4px 0 0 0 #FFB547;font-weight:500}
+.q.gaveup{opacity:.92}
+.tools button.warn{background:#FFF0F0;border-color:#FF6B6B;color:#c92a2a}
+#lockov{position:fixed;inset:0;z-index:90;background:rgba(238,246,255,.96);display:flex;align-items:center;justify-content:center;padding:20px}
+#lockov .lockbox{background:#fff;border-radius:26px;padding:26px 22px;max-width:380px;text-align:center;box-shadow:0 12px 34px rgba(40,60,90,.14)}
+#lockov h2{margin:6px 0;font-family:'Varela Round',Rubik,sans-serif;font-weight:400}
+
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;line-height:1.05;font-size:.82em;margin:0 .22em}
+.fr>span{display:block;text-align:center}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .18em 1px}
+.fr>span:last-child{padding:0 .18em}
+.steplist{display:flex;flex-direction:column;gap:6px;padding:10px 14px 14px}
+.stp{display:flex;gap:10px;align-items:flex-start;background:#F7F8FC;border-radius:14px;padding:8px 12px;opacity:.75}
+.stp.cur{opacity:1;background:#F1F0FF;box-shadow:inset 0 0 0 2px #E3E0FF}
+.stp>b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--vio);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500}
+.widget .ctl .status{border:0;padding:0 6px;font-size:13px;color:var(--mut)}
+.ratio{direction:ltr;unicode-bidi:isolate;display:inline-block}
+ul.sumcards{list-style:none;padding:0;margin:12px 0;display:flex;flex-direction:column;gap:12px}
+ul.sumcards li{background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 2px 10px rgba(40,60,90,.08),inset 4px 0 0 0 #6C63FF;line-height:1.9}
+details.enrich{margin:12px 0;background:#FFF9EC;border-radius:18px;padding:4px 16px;box-shadow:inset 4px 0 0 0 #FFB547}
+details.enrich>summary{cursor:pointer;padding:8px 0;font-weight:500;color:#8A5A00;list-style:none}
+details.enrich>summary::before{content:"✦ "}
+details.enrich[open]>summary{border-bottom:1px dashed #F2D9A8;margin-bottom:6px}
+/* numbered equations, one per line, no Hebrew in between */
+.mline{text-align:center;margin:8px 0;font-size:19px;line-height:1.6}
+.eqs{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;direction:ltr;unicode-bidi:isolate;font-family:Rubik,Arial,sans-serif;text-align:left}
+.eqs>span{white-space:nowrap}
+.w1q{margin:8px 14px 12px;padding:10px 12px;background:#FFF9EC;border-radius:14px;box-shadow:inset 4px 0 0 0 #FFB547;line-height:1.8}
+.w1q .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.q .part{border-top:1px dashed #dde3ee;margin-top:14px;padding-top:10px}
+.q .part .plab{color:#5149D6}
+details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:500}
+</style>
+<style id="boot-hide">main{visibility:hidden}</style>
+</head>
+<body>
+<div class="credit">פותח על ידי אמתי צוברי · © כל הזכויות שמורות</div>
+<div class="topbar"><div class="wrap">
+  <div class="row1"><span class="ttl"><a href="index.html">⛰ השביל שלי</a> · <span class="stn">תחנה 14</span> גליל, חרוט וכדור</span><span class="cnt" id="cnt"></span></div>
+  <div class="dots" id="dots"></div>
+  <div id="who" style="text-align:left;line-height:1.4;margin-top:3px"></div>
+</div></div>
+
+<main id="app">
+<!-- 0 -->
+<div class="screen" data-t="פתיחה">
+  <h2>שיעור 14 · גליל, חרוט וכדור</h2>
+  <div class="step">
+    <figure id="f0" style="margin:6px 0"></figure>
+    <div class="say"><div class="bub">הגעתם לתחנה האחרונה! נכיר שלושה גופים עגולים, ואז נחבר אותם לכל מה שלמדנו: ניצבות, מרחקים, זוויות ומישורים.</div></div>
+  </div>
+  <div class="step">
+    <h3>סמלים שתפגשו בשיעור</h3>
+    <div class="legend"><span>💡 רעיון חדש או משפט</span><span>🔁 תזכורת</span><span>🤔 חשבו / דיון</span><span>📌 לזכור</span><span>🛠️ איך פותרים</span><span>✏️ דוגמה</span><span>✅ בדיקת הבנה</span></div>
+  </div>
+  <div class="step">
+    <div class="plan">
+      <div class="cls"><b>בכיתה, יחד</b>מסכים 2, 5, 6 ו־7</div>
+      <div class="self"><b>לבד</b>מסכים 3, 4, הסיכום והתרגול</div>
+    </div>
+  </div>
+</div>
+
+<!-- 1 -->
+<div class="screen" data-t="גופי סיבוב" data-w="w1">
+  <span class="badge cls">בכיתה</span>
+  <h2>איך נוצר גוף עגול?</h2>
+  <div class="step">
+    <p>השרטוט תלת־ממדי: <b>גררו אותו כדי לסובב</b>. רואים צורה מישורית שמחוברת למוט (הקו השחור). בלחצנים בוחרים צורה, ובסליידר מסובבים אותה סביב המוט.</p>
+    <div class="disc"><span class="t">נחשו לפני שמסובבים</span><br>איזה גוף ייצור מלבן? איזה גוף ייצור משולש ישר זווית? ואיזה חצי עיגול?</div>
+    <div class="widget" id="w1">
+      <div class="wt">מסובבים צורה</div>
+      <div class="slot"></div>
+      <div class="ctl"><button class="b" data-v="0">מלבן</button><button class="b" data-v="1">משולש ישר זווית</button><button class="b" data-v="2">חצי עיגול</button></div>
+      <div class="ctl"><span>סיבוב</span><input type="range" dir="ltr" id="w1s" min="0" max="360" step="10" value="60" style="flex:1;min-width:120px;accent-color:#e8590c"><b class="m" id="w1sv"></b></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="def"><span class="t">גופי סיבוב</span>מלבן שמסתובב סביב צלע יוצר <b>גליל</b>.<br>משולש ישר זווית שמסתובב סביב ניצב יוצר <b>חרוט</b>.<br>חצי עיגול שמסתובב סביב הקוטר יוצר <b>כדור</b>.</div>
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="screen" data-t="גליל">
+  <span class="badge self">לבד</span>
+  <h2>גליל</h2>
+  <div class="step">
+    <figure id="f2" style="margin:6px 0"></figure>
+    <p>הבסיס הוא עיגול שרדיוסו <span class="m">r</span>, והגובה <span class="m">h</span> ניצב לבסיס.</p>
+    <div class="def"><span class="t">נפח ושטח של גליל</span>נפח:<div class="mline"><span class="m">V = πr²h</span></div>שטח המעטפת:<div class="mline"><span class="m">M = 2πrh</span></div></div>
+    <div class="note">אם פורסים את המעטפת מקבלים <b>מלבן</b>. צלע אחת שלו היא <span class="m">h</span>, והשנייה היא היקף הבסיס, <span class="m">2πr</span>.</div>
+  </div>
+  <div class="step">
+    <h3>דוגמה</h3>
+    <figure id="f2b" style="margin:6px 0"></figure>
+    <p>חותכים גליל במישור שעובר דרך הציר. החתך הוא ריבוע שצלעו 6. מה נפח הגליל?</p>
+    <p>צלע אחת של החתך היא הקוטר, והשנייה היא הגובה:</p>
+    <div class="mline"><span class="eqs"><span>1) <span class="m">2r = 6</span></span><span>2) <span class="m">h = 6</span></span></span></div>
+    <div class="mline"><span class="m">r = 3</span></div><div class="mline"><span class="m">V = π · 9 · 6 = 54π</span></div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="screen" data-t="חרוט">
+  <span class="badge self">לבד</span>
+  <h2>חרוט</h2>
+  <div class="step">
+    <figure id="f3" style="margin:6px 0"></figure>
+    <p>הקטע מהקודקוד לנקודה על היקף הבסיס נקרא <b>קו יוצר</b>, ומסמנים אותו <span class="m">ℓ</span>. הגובה ניצב לבסיס, ולכן:</p>
+    <div class="mline"><span class="m">ℓ² = r² + h²</span></div>
+    <div class="def"><span class="t">נפח ושטח של חרוט</span>נפח:<div class="mline"><span class="m">V = <span class="fr"><span>πr²h</span><span>3</span></span></span></div>שטח המעטפת:<div class="mline"><span class="m">M = πrℓ</span></div></div>
+  </div>
+  <div class="step">
+    <h3>דוגמה</h3>
+    <p>נתון חרוט שבו:</p>
+    <div class="mline"><span class="m">r = 3</span></div><div class="mline"><span class="m">h = 4</span></div>
+    <div class="mline"><span class="m">ℓ = √(9 + 16) = 5</span></div><div class="mline"><span class="m">V = <span class="fr"><span>π · 9 · 4</span><span>3</span></span> = 12π</span></div><div class="mline"><span class="m">M = π · 3 · 5 = 15π</span></div>
+  </div>
+  <div class="step">
+    <div class="recall"><span class="t">תזכורת משיעור 13</span>הזווית בין הקו היוצר לבסיס היא הזווית בינו לבין ההיטל שלו, והוא הרדיוס. בדוגמה:<div class="mline"><span class="m">tan α = <span class="fr"><span>4</span><span>3</span></span></span></div><div class="mline"><span class="m">α ≈ 53.13°</span></div></div>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="screen" data-t="כדור ומישור">
+  <span class="badge cls">בכיתה</span>
+  <h2>כדור, ומישור שחותך אותו</h2>
+  <div class="step">
+    <figure id="f4" style="margin:6px 0"></figure>
+    <div class="def"><span class="t">נפח ושטח של כדור</span>נפח:<div class="mline"><span class="m">V = <span class="fr"><span>4πR³</span><span>3</span></span></span></div>שטח הפנים:<div class="mline"><span class="m">S = 4πR²</span></div></div>
+  </div>
+  <div class="step">
+    <h3>חותכים כדור במישור</h3>
+    <figure id="f4b" style="margin:6px 0"></figure>
+    <p>החתך הוא תמיד <b>עיגול</b>. מורידים אנך <span class="m">MH</span> ממרכז הכדור למישור. <span class="m">H</span> היא מרכז העיגול, והמשולש <span class="m">MHA</span> ישר זווית:</p>
+    <div class="def"><span class="t">רדיוס החתך</span><span class="m">R</span> הוא רדיוס הכדור, ו־ <span class="m">D</span> הוא המרחק של מרכז הכדור מהמישור:<div class="mline"><span class="m">r² = R² − D²</span></div></div>
+    <p>למשל, אם <span class="m">R = 5</span> ו־ <span class="m">D = 3</span>:</p>
+    <div class="mline"><span class="m">r² = 25 − 9 = 16</span></div><div class="mline"><span class="m">r = 4</span></div>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="screen" data-t="כדור בתוך חרוט" data-w="w5">
+  <span class="badge cls">בכיתה</span>
+  <h2>גוף בתוך גוף</h2>
+  <div class="step">
+    <figure id="f5" style="margin:6px 0"></figure>
+    <p>בתוך חרוט חסום כדור: הוא נוגע בבסיס וגם במעטפת. נתון:</p>
+    <div class="mline"><span class="m">r = 3</span></div><div class="mline"><span class="m">h = 4</span></div>
+    <p><b>מה רדיוס הכדור?</b></p>
+    <div class="method"><span class="t">הרעיון</span>חותכים את שני הגופים במישור שעובר דרך הציר. במקום שאלה במרחב, מקבלים <b>שאלה במישור</b>: עיגול חסום במשולש.</div>
+  </div>
+  <div class="step">
+    <div class="widget" id="w5">
+      <div class="wt">הפתרון</div>
+      <div class="slot"></div>
+      <div class="steplist"></div>
+      <div class="ctl"><button class="b pri" data-a="next">השלב הבא ↓</button><button class="b" data-a="prev">חזרה שלב</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="screen" data-t="גוף שאינו ישר" data-w="w6">
+  <span class="badge cls">בכיתה</span>
+  <h2>ואם הגוף נטוי?</h2>
+  <div class="step">
+    <figure id="f6" style="margin:6px 0"></figure>
+    <p>במנסרה המשולשת <span class="m">ABCA'B'C'</span> כל המקצועות באורך 6. המקצוע <span class="m">AA'</span> <b>לא</b> ניצב לבסיס: הוא יוצר זווית של <span class="m">60°</span> עם <span class="m">AB</span> וגם עם <span class="m">AC</span>. הבסיס <span class="m">ABC</span> הוא משולש שווה צלעות.</p>
+    <p><b>מה נפח המנסרה?</b></p>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br>הנפח הוא שטח הבסיס כפול הגובה. האם הגובה הוא 6?</div>
+  </div>
+  <div class="step">
+    <div class="method"><span class="t">מה אנחנו הולכים לעשות</span>נמצא את הגובה בעזרת וקטורים. <span class="m">H</span> היא רגל האנך מ־ <span class="m">A'</span> לבסיס, ולכן <span class="v c-eq">HA'</span> ניצב ל־ <span class="v c-vec">a</span> ול־ <span class="v c-vec2">b</span>.</div>
+  </div>
+  <div class="step">
+    <div class="widget" id="w6">
+      <div class="wt">הפתרון</div>
+      <div class="slot"></div>
+      <div class="steplist"></div>
+      <div class="ctl"><button class="b pri" data-a="next">השלב הבא ↓</button><button class="b" data-a="prev">חזרה שלב</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 7 -->
+<div class="screen" data-t="סיכום">
+  <h2>סיכום השיעור</h2>
+  <ul class="sumcards">
+    <li><b>גליל:</b><div class="mline"><span class="m">V = πr²h</span></div><div class="mline"><span class="m">M = 2πrh</span></div></li>
+    <li><b>חרוט:</b><div class="mline"><span class="m">V = <span class="fr"><span>πr²h</span><span>3</span></span></span></div><div class="mline"><span class="m">M = πrℓ</span></div><div class="mline"><span class="m">ℓ² = r² + h²</span></div></li>
+    <li><b>כדור:</b><div class="mline"><span class="m">V = <span class="fr"><span>4πR³</span><span>3</span></span></span></div><div class="mline"><span class="m">S = 4πR²</span></div></li>
+    <li><b>מישור שחותך כדור</b> יוצר עיגול:<div class="mline"><span class="m">r² = R² − D²</span></div></li>
+    <li><b>גוף בתוך גוף:</b> חותכים במישור שעובר דרך הציר, ופותרים שאלה במישור.</li>
+    <li><b>גוף נטוי:</b> מוצאים את הגובה בעזרת וקטור שניצב לבסיס.</li>
+  </ul>
+  <p>עכשיו, לתרגול האחרון!</p>
+</div>
+
+<div class="screen" data-t="תרגול בסיסי">
+  <span class="badge self">לבד</span>
+  <h2>תרגול בסיסי</h2>
+  <p class="small">אפשר לנסות שוב אחרי טעות. תשובה נכונה בניסיון הראשון — נקודה שלמה; בניסיון נוסף — חצי נקודה.</p>
+  <div class="scorebar"><span>ניקוד: <b id="scB">0</b> מתוך <b id="totB">0</b></span><span id="doneB"></span></div>
+  <div id="basicQ"></div>
+</div>
+<div class="screen" data-t="תרגול מתקדם">
+  <span class="badge self">לבד</span>
+  <h2>תרגול מתקדם</h2>
+  <p class="small">בשאלות האלה יש רמז, ובחלקן אפשר לראות פתרון מלא — נסו קודם לבד!</p>
+  <div class="scorebar"><span>ניקוד: <b id="scA">0</b> מתוך <b id="totA">0</b></span><span id="doneA"></span></div>
+  <div id="advQ"></div>
+</div>
+<div class="navbtns" id="nav">
+  <button class="b" id="prev">→ הקודם</button>
+  <span class="gate" id="gate"></span>
+  <button class="b pri" id="next">הבא ←</button>
+</div>
+</main>
+
+<footer>פותח על ידי אמתי צוברי · © כל הזכויות שמורות · <a class="home" href="index.html">חזרה לשביל</a></footer>
+<script src="course-api.js"></script>
+<script type="text/plain" id="lesson-code">
+/* ================= helpers ================= */
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+const COL={vec:'#2f5bea',vec2:'#d6336c',len:'#e8590c',dir:'#7b3fe4',eq:'#16935a',bad:'#c92a2a',navy:'#172230',grid:'#e3e8f1'};
+const COARSE=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+const HR=COARSE?13:10;
+const fmt=(x,d=2)=>String(+(+x).toFixed(d));
+const vecHTML=(t,cls='c-vec')=>`<span class="v ${cls}">${t}</span>`;
+const clampBox=(p,b,m=.35)=>[Math.max(b.x0+m,Math.min(b.x1-m,p[0])),Math.max(b.y0+m,Math.min(b.y1-m,p[1]))];
+function mkSvg(slot,H){slot.innerHTML='';const W=Math.max(260,slot.clientWidth||600);H=Math.round(H);return el('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H},slot)}
+
+class Board{
+  constructor(svg,{x0,x1,y0,y1,grid=true}){
+    this.svg=svg;const vb=svg.viewBox.baseVal;this.W=vb.width;this.H=vb.height;
+    this.x0=x0;this.x1=x1;this.y0=y0;this.y1=y1;this.s=Math.min(this.W/(x1-x0),this.H/(y1-y0));
+    this.ox=(this.W-(x1-x0)*this.s)/2;this.oy=(this.H-(y1-y0)*this.s)/2;
+    this.gl=el('g',{},svg);this.dl=el('g',{},svg);this.hl=el('g',{},svg);
+    if(grid){for(let x=Math.ceil(x0);x<=x1;x++)el('line',{x1:this.X(x),y1:this.Y(y0),x2:this.X(x),y2:this.Y(y1),stroke:COL.grid,'stroke-width':1},this.gl);
+      for(let y=Math.ceil(y0);y<=y1;y++)el('line',{x1:this.X(x0),y1:this.Y(y),x2:this.X(x1),y2:this.Y(y),stroke:COL.grid,'stroke-width':1},this.gl);}
+  }
+  X(x){return this.ox+(x-this.x0)*this.s}Y(y){return this.oy+(this.y1-y)*this.s}
+  P(p){return [this.X(p[0]),this.Y(p[1])]}
+  toWorld(e){const pt=this.svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(this.svg.getScreenCTM().inverse());return [(q.x-this.ox)/this.s+this.x0,this.y1-(q.y-this.oy)/this.s]}
+  clear(){this.dl.innerHTML=''}
+  arrow(p,q,col,w=4,opt={}){
+    const [x1,y1]=this.P(p),[x2,y2]=this.P(q);const L=Math.hypot(x2-x1,y2-y1);if(L<1)return;
+    const ux=(x2-x1)/L,uy=(y2-y1)/L,h=Math.min(16,L*.45),hw=h*.5;
+    const g=el('g',{opacity:opt.op??1},this.dl);
+    el('line',{x1,y1,x2:x2-ux*h*.8,y2:y2-uy*h*.8,stroke:col,'stroke-width':w,'stroke-linecap':'round','stroke-dasharray':opt.dash||''},g);
+    el('polygon',{points:`${x2},${y2} ${x2-ux*h-uy*hw},${y2-uy*h+ux*hw} ${x2-ux*h+uy*hw},${y2-uy*h-ux*hw}`,fill:col},g);
+    return g;
+  }
+  seg(p,q,col,w=2,dash=''){const [x1,y1]=this.P(p),[x2,y2]=this.P(q);return el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w,'stroke-dasharray':dash,'stroke-linecap':'round'},this.dl)}
+  dot(p,col=COL.navy,r=4){const [x,y]=this.P(p);return el('circle',{cx:x,cy:y,r,fill:col},this.dl)}
+  text(px,py,t,{col=COL.navy,size=18,w=700,anchor='middle',vec=false,halo=true}={}){
+    const g=el('g',{},this.dl);
+    const tx=el('text',{x:px,y:py,'font-size':size*1.16,'font-weight':400,fill:col,'text-anchor':anchor,'dominant-baseline':'middle','font-family':'LxMath, Rubik, sans-serif',direction:'ltr',...(halo?{stroke:'#fff','stroke-width':4,'paint-order':'stroke'}:{})},g);
+    tx.textContent=t;
+    if(vec){let bb=tx.getBBox();if(!bb.width){const wd=t.length*size*.58;bb={x:anchor==='middle'?px-wd/2:(anchor==='end'?px-wd:px),y:py-size*.55,width:wd}}
+      const yy=bb.y-1.5;el('line',{x1:bb.x+1,y1:yy,x2:bb.x+bb.width-2,y2:yy,stroke:col,'stroke-width':1.8},g);
+      el('polygon',{points:`${bb.x+bb.width+2},${yy} ${bb.x+bb.width-5},${yy-3.6} ${bb.x+bb.width-5},${yy+3.6}`,fill:col},g)}
+    return g;
+  }
+  midLabel(p,q,t,opt={},off=18){
+    const [x1,y1]=this.P(p),[x2,y2]=this.P(q);const L=Math.hypot(x2-x1,y2-y1)||1;let nx=-(y2-y1)/L,ny=(x2-x1)/L;
+    if(off<0){nx=-nx;ny=-ny;off=-off}
+    return this.text((x1+x2)/2+nx*off,(y1+y2)/2+ny*off,t,opt);
+  }
+  handle(getP,setP,{snap=false,onTap=null}={}){
+    const c=el('circle',{r:HR,fill:'#FFD43B',stroke:COL.navy,'stroke-width':2.2,style:'cursor:grab'},this.hl);
+    const place=()=>{const [x,y]=this.P(getP());c.setAttribute('cx',x);c.setAttribute('cy',y)};place();
+    let drag=null;
+    c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,m:0};e.preventDefault()});
+    c.addEventListener('pointermove',e=>{if(!drag)return;drag.m+=Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y);drag.x=e.clientX;drag.y=e.clientY;
+      if(drag.m<4)return;let w=this.toWorld(e);if(snap)w=w.map(Math.round);setP(w)});
+    c.addEventListener('pointerup',()=>{if(!drag)return;const tap=drag.m<4;drag=null;if(tap&&onTap)onTap()});
+    c.addEventListener('pointercancel',()=>{drag=null});
+    return {el:c,place};
+  }
+}
+const lab=(B,p,n,center,dist=20,size=19)=>{const [x,y]=B.P(p),[cx,cy]=B.P(center);const L=Math.hypot(x-cx,y-cy)||1;B.text(x+(x-cx)/L*dist,y+(y-cy)/L*dist,n,{size})};
+
+const V=(t,c='')=>`<span class="v ${c}">${t}</span>`;
+const M=s=>`<span class="m">${s}</span>`;
+const EQ=(...a)=>M(a.join(' = '));
+/* ================= shared helpers (lessons 3+) ================= */
+const vsum=(p,q)=>[p[0]+q[0],p[1]+q[1]],vdif=(p,q)=>[p[0]-q[0],p[1]-q[1]],vmul=(k,p)=>[k*p[0],k*p[1]];
+const same=(p,q)=>Math.abs(p[0]-q[0])<1e-9&&Math.abs(p[1]-q[1])<1e-9;
+const lerp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+function ptLab(B,p,n,others,dist=20){const [x,y]=B.P(p);let dx=0,dy=0;others.forEach(o=>{const [ox,oy]=B.P(o);const L=Math.hypot(x-ox,y-oy)||1;dx+=(x-ox)/L;dy+=(y-oy)/L});
+  let L=Math.hypot(dx,dy);if(L<.3){dx=-.7;dy=-.7;L=1}B.text(x+dx/L*dist,y+dy/L*dist,n,{size:19})}
+// a stacked fraction: numerator centred above the bar
+const F=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+// a ratio of segments, written as a fraction (the teacher's rule): RFR('AP','PB',1,3) → AP/PB = 1/3; n = 1 → a whole number
+const RFR=(p,q,m,n)=>M(F(p,q)+(m===undefined?'':' = '+(n===undefined||n===1||n==='1'?m:F(m,n))));
+// the same from a string: 'AP : PB = 1 : 3', 'AK : KC' (no value) — a bare '2 : 1' (no segments) stays as it is
+function RSTR(t){const un=s=>s.replace(/^\((.*)\)$/,'$1');
+  let m=t.match(/^\s*([A-Z]+)\s*:\s*([A-Z]+)\s*=\s*(.+?)\s*:\s*(.+?)\s*$/);if(m)return RFR(m[1],m[2],un(m[3]),un(m[4]));
+  m=t.match(/^\s*([A-Z]+)\s*:\s*([A-Z]+)\s*$/);if(m)return RFR(m[1],m[2]);
+  return `<span class="ratio">${t}</span>`}
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+// exact rational → HTML (stacked fraction when needed)
+function Q(num,den=1){if(den<0){num=-num;den=-den}const g=gcd(Math.abs(num),den)||1;num/=g;den/=g;
+  if(den===1)return (num<0?'−':'')+Math.abs(num);return (num<0?'−':'')+F(Math.abs(num),den)}
+// coefficient in front of a vector: 1 → '', −1 → '−'
+function coef(num,den=1,first=false){if(num===0)return null;const neg=num<0;const a=Math.abs(num);
+  let body=(a===den)?'':Q(a,den);return (neg?(first?'−':'− '):(first?'':'+ '))+body}
+// k·a + t·b as HTML, with exact rationals given as [num,den]
+function combo(terms){let out=[];terms.forEach(([n,d,vec])=>{const c=coef(n,d,!out.length);if(c!==null)out.push(c+vec)});return out.length?out.join(' '):V('0')}
+
+/* Path widget: a figure with base vectors; choosing a target shows a path along known segments */
+function PathW(id,{pts,poly,base,targets,box,extraDots=[],h=330}){
+  const w=document.getElementById(id),st=w.querySelector('.status'),tb=w.querySelector('.targets');let B,ti=-1;
+  function renderT(){tb.innerHTML=targets.map((t,i)=>`<button class="b ${i===ti?'on':''}" data-t="${i}">${V(t.n)}</button>`).join('')}
+  tb.addEventListener('click',e=>{const bt=e.target.closest('[data-t]');if(!bt)return;ti=+bt.dataset.t;renderT();draw()});
+  const cen=()=>{const ps=poly.map(n=>pts[n]);return [ps.reduce((a,p)=>a+p[0],0)/ps.length,ps.reduce((a,p)=>a+p[1],0)/ps.length]};
+  function draw(){
+    B.clear();
+    el('polygon',{points:poly.map(n=>B.P(pts[n]).join(',')).join(' '),fill:'rgba(108,99,255,.05)',stroke:'#9aa7bd','stroke-width':2},B.dl);
+    if(ti<0)base.forEach(([p,q,lb,c,off])=>{B.arrow(pts[p],pts[q],c,4.5);B.midLabel(pts[p],pts[q],lb,{col:c,size:19,vec:true},off||18)});
+    else{const t=targets[ti];
+      t.path.forEach(([p,q,lb,c,off])=>{B.arrow(pts[p],pts[q],c,4,{dash:'9 6'});B.midLabel(pts[p],pts[q],lb,{col:c,size:16},off||18)});
+      B.arrow(pts[t.n[0]],pts[t.n.slice(1)],COL.eq,5.5)}
+    const C=cen();
+    poly.forEach(n=>{B.dot(pts[n]);lab(B,pts[n],n,C,18,20)});
+    extraDots.forEach(([n,off])=>{B.dot(pts[n],COL.navy,5);const p=B.P(pts[n]);B.text(p[0]+off[0],p[1]+off[1],n,{size:19})});
+    st.innerHTML=ti<0?'בחרו וקטור. הוא יופיע בירוק, והדרך לאורך הקטעים — במקווקו.':targets[ti].txt;
+  }
+  function build(slot){const W=slot.clientWidth;const svg=mkSvg(slot,Math.min(h,W*.72));B=new Board(svg,{...box,grid:false});draw()}
+  renderT();
+  return {build};
+}
+
+/* Stepper widget: a figure that develops step by step, with the written step under it */
+function Stepper(id,{box,steps,draw,h=320}){
+  const w=document.getElementById(id),st=w.querySelector('.status'),list=w.querySelector('.steplist');let B,k=0,all=false;
+  const nb=w.querySelector('[data-a=next]'),pb=w.querySelector('[data-a=prev]'),rb=w.querySelector('[data-a=reset]');
+  // "show all steps" toggle (by default only the current step is shown, in place of the previous one)
+  const ab=document.createElement('button');ab.className='b';ab.dataset.a='all';ab.textContent='📜 כל השלבים';rb.after(ab);
+  function render(){B.clear();draw(B,k);
+    const one=(s,i)=>`<div class="stp ${i===k?'cur':''}"><b>${i+1}</b><div>${s}</div></div>`;
+    list.innerHTML=all?steps.map(one).join(''):one(steps[k],k);
+    nb.disabled=k>=steps.length-1;pb.disabled=k<=0;st.textContent=`שלב ${k+1} מתוך ${steps.length}`;
+    ab.textContent=all?'רק השלב הנוכחי':'📜 כל השלבים';ab.classList.toggle('on',all)}
+  nb.onclick=()=>{if(k<steps.length-1){k++;render()}};pb.onclick=()=>{if(k>0){k--;render()}};rb.onclick=()=>{k=0;render()};
+  ab.onclick=()=>{all=!all;render()};
+  function build(slot){const W=slot.clientWidth;const svg=mkSvg(slot,Math.min(h,W*.72));B=new Board(svg,{...box,grid:false});render()}
+  return {build};
+}
+
+/* confetti burst from an element (success feedback) */
+function confetti(fromEl,n=70){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const r=fromEl.getBoundingClientRect(),x0=r.left+r.width/2,y0=r.top+r.height*.4;
+  const cols=['#6C63FF','#FF6B6B','#FFB547','#16935a','#2f5bea','#d6336c','#FFD43B'];
+  for(let i=0;i<n;i++){const p=document.createElement('span');const s=6+Math.random()*6;
+    p.style.cssText=`position:fixed;left:${x0}px;top:${y0}px;width:${s}px;height:${s*.6}px;background:${cols[i%cols.length]};border-radius:2px;pointer-events:none;z-index:9999`;
+    document.body.appendChild(p);const a=Math.random()*Math.PI*2,v=120+Math.random()*220,dx=Math.cos(a)*v,dy=Math.sin(a)*v-160;
+    p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${dx}px,${dy+260}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:1100+Math.random()*600,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>p.remove()}
+}
+// numbered equations, each on its own line: EQS('x + 1 = 3','y − 3 = 7')
+const EQS=(...l)=>'<span class="eqs">'+l.map((x,i)=>`<span>${i+1}) <span class="m">${x}</span></span>`).join('')+'</span>';
+
+/* ================= shared by lessons 7+ ================= */
+/* the short math syntax of src/mathtext.py, for text written in JS. TX(x) also walks arrays and objects (functions stay). */
+const TXC={1:'c-vec',2:'c-vec2',3:'c-dir',e:'c-eq'};
+const tx1=s=>s.replace(/\$\$([\s\S]+?)\$\$/g,(m,b)=>b.includes(';;')?'<div class="mline"><span class="eqs">'+b.split(';;').map((x,i)=>`<span>${i+1}) <span class="m">${x.trim()}</span></span>`).join('')+'</span></div>'
+  :b.split('//').map(x=>`<div class="mline"><span class="m">${x.trim()}</span></div>`).join(''))
+  .replace(/\$([^$]+)\$/g,'<span class="m">$1</span>')
+  .replace(/\{([^{}\/]+)\/([^{}]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>')
+  .replace(/\[([A-Za-z0'′₁₂]{1,5})(?::([123e]))?\]/g,(m,v,c)=>`<span class="v ${TXC[c]||''}">${v}</span>`);
+const TX=x=>typeof x==='string'?tx1(x):Array.isArray(x)?x.map(TX):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,TX(v)])):x;
+const nfmt=x=>{const r=Math.round(x*100)/100;let s=Math.abs(r).toFixed(2).replace(/0+$/,'').replace(/\.$/,'');return (r<0?'−':'')+s};
+
+/* ---- flat figures ---- */
+const vecsOn=list=>B=>list.forEach(([p,q,lb,c,off])=>{B.arrow(p,q,c,4.2);if(lb)B.midLabel(p,q,lb,{col:c,size:18,vec:true},off||18)});
+const segOn=(p,q,c,dash)=>B=>B.seg(p,q,c||COL.navy,2.2,dash?'6 5':'');
+const labsAt=(B,list)=>list.forEach(([n,p,o,c])=>{B.dot(p,c||COL.navy,c?6:4.5);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:19,col:c||COL.navy})});
+const pt=(p,n,o,c)=>B=>labsAt(B,[[n,p,o,c]]);
+const dirPx=(B,o,p)=>{const [x,y]=B.P(o),[a,b]=B.P(p),L=Math.hypot(a-x,b-y)||1;return [(a-x)/L,(b-y)/L]};
+// a right-angle mark at o, between the directions to p and to q
+const rightAt=(o,p,q,s=13,c=COL.navy)=>B=>{const [x,y]=B.P(o),u=dirPx(B,o,p),v=dirPx(B,o,q);el('polyline',{points:`${x+u[0]*s},${y+u[1]*s} ${x+(u[0]+v[0])*s},${y+(u[1]+v[1])*s} ${x+v[0]*s},${y+v[1]*s}`,fill:'none',stroke:c,'stroke-width':2},B.dl)};
+// an angle arc at o from the direction of p to the direction of q, with a label
+const arcAt=(o,p,q,lb,{r=30,c=COL.len,lr=20,size=17}={})=>B=>{const [x,y]=B.P(o),u=dirPx(B,o,p),v=dirPx(B,o,q);let a=Math.atan2(u[1],u[0]),d=Math.atan2(v[1],v[0])-a;d=Math.atan2(Math.sin(d),Math.cos(d));
+  const e=a+d,m=a+d/2;el('path',{d:`M${x} ${y}L${x+r*Math.cos(a)} ${y+r*Math.sin(a)}A${r} ${r} 0 0 ${d>0?1:0} ${x+r*Math.cos(e)} ${y+r*Math.sin(e)}Z`,fill:c,'fill-opacity':.16,stroke:c,'stroke-width':2},B.dl);
+  if(lb)B.text(x+(r+lr)*Math.cos(m),y+(r+lr)*Math.sin(m),lb,{size,col:c})};
+// two vectors from one point, with the angle between them; o.arc=false hides the arc
+const angFig=(deg,lu,lv,{u='u',v='v',arc=null,h=190,right=false,extra=[],tilt=0}={})=>{const t=tilt*Math.PI/180,a=deg*Math.PI/180+t,U=[lu*Math.cos(t),lu*Math.sin(t)],W=[lv*Math.cos(a),lv*Math.sin(a)];
+  const xs=[0,U[0],W[0]],ys=[0,U[1],W[1]];const X0=Math.min(...xs),X1=Math.max(...xs),Y0=Math.min(...ys),Y1=Math.max(...ys),k=Math.min(290/(X1-X0),(h-60)/Math.max(Y1-Y0,1)),mx=34/k,my=30/k;
+  const svg=el('svg',{viewBox:`0 0 ${(X1-X0)*k+68} ${(Y1-Y0)*k+60}`,style:`max-width:${((X1-X0)*k+68)*1.15}px;width:100%;display:block;margin:auto`});
+  const B=new Board(svg,{x0:X0-mx,x1:X1+mx,y0:Y0-my,y1:Y1+my,grid:false});
+  if(right)rightAt([0,0],U,W)(B);else if(arc!==false)arcAt([0,0],U,W,arc===null?deg+'°':arc)(B);
+  vecsOn([[[0,0],U,u,COL.vec,18],[[0,0],W,v,COL.vec2,-18]])(B);extra.forEach(f=>f(B,U,W));B.dot([0,0]);return svg};
+
+/* ---- solids: points in space, drawn flat ---- */
+function sol3({P,E=[],H=[],off={},plane,planes,ar=[],seg=[],right=[],dots=[],hide=[],max=460,dx=24,dy=15}){
+  const pr3=([x,y,z])=>[x*46+y*dx,-z*44-y*dy],Q={};for(const n in P)Q[n]=pr3(P[n]);const xs=Object.values(Q).map(p=>p[0]),ys=Object.values(Q).map(p=>p[1]);
+  const x0=Math.min(...xs)-36,y0=Math.min(...ys)-34,w=Math.max(...xs)-x0+36,h=Math.max(...ys)-y0+36;
+  const svg=el('svg',{viewBox:`${x0} ${y0} ${w} ${h}`,style:`max-width:${Math.min(max,w*1.5)}px;width:100%;display:block;margin:auto`});
+  (planes||(plane?[plane]:[])).forEach(pl=>el('polygon',{points:pl.map(n=>Q[n].join(',')).join(' '),fill:'rgba(22,147,90,.15)',stroke:'#16935a','stroke-width':1.5},svg));
+  const ln=(p,q,c,wd,da)=>el('line',{x1:Q[p][0],y1:Q[p][1],x2:Q[q][0],y2:Q[q][1],stroke:c,'stroke-width':wd,'stroke-dasharray':da||'','stroke-linecap':'round'},svg);
+  H.forEach(e=>ln(...e,'#9aa7bd',1.6,'6 5'));E.forEach(e=>ln(...e,'#172230',2));seg.forEach(([p,q,c,da])=>ln(p,q,c||COL.navy,2.6,da?'7 5':''));
+  right.forEach(([p,o,q,s=.42])=>{const V=(a,b)=>a.map((x,i)=>b[i]-x),nm=v=>{const L=Math.hypot(...v)||1;return v.map(x=>x/L*s)},u=nm(V(P[o],P[p])),v=nm(V(P[o],P[q])),A=(...k)=>pr3(P[o].map((x,i)=>x+k.reduce((t,r)=>t+r[i],0))).join(',');
+    el('polyline',{points:[A(u),A(u,v),A(v)].join(' '),fill:'none',stroke:COL.len,'stroke-width':2.2},svg)});
+  const text=(x,y,t,c)=>{const e=el('text',{x,y,'font-size':22,'font-weight':400,'text-anchor':'middle','dominant-baseline':'middle','font-family':'LxMath, Rubik, sans-serif',fill:c,direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);e.textContent=t};
+  ar.forEach(([p,q,c,lb,lo=[0,18],da])=>{const [x1,y1]=Q[p],[x2,y2]=Q[q],L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;
+    el('line',{x1,y1,x2:x2-ux*11,y2:y2-uy*11,stroke:c,'stroke-width':4.3,'stroke-linecap':'round','stroke-dasharray':da?'9 6':''},svg);
+    el('polygon',{points:`${x2},${y2} ${x2-ux*15-uy*7},${y2-uy*15+ux*7} ${x2-ux*15+uy*7},${y2-uy*15-ux*7}`,fill:c},svg);if(lb)text((x1+x2)/2+lo[0],(y1+y2)/2+lo[1],lb,c)});
+  const cx=xs.reduce((a,b)=>a+b)/xs.length,cy=ys.reduce((a,b)=>a+b)/ys.length;
+  for(const n in P){if(hide.includes(n))continue;if(dots.includes(n))el('circle',{cx:Q[n][0],cy:Q[n][1],r:4.5,fill:'#172230'},svg);const [x,y]=Q[n],L=Math.hypot(x-cx,y-cy)||1,o=off[n]||[(x-cx)/L*17,(y-cy)/L*17];text(x+o[0],y+o[1],n,'#172230')}
+  return svg}
+const BOX3=(w,d,h)=>({P:{A:[0,0,0],B:[w,0,0],C:[w,d,0],D:[0,d,0],"A'":[0,0,h],"B'":[w,0,h],"C'":[w,d,h],"D'":[0,d,h]},
+  E:[['A','B'],['B','C'],["A'","B'"],["B'","C'"],["C'","D'"],["D'","A'"],['A',"A'"],['B',"B'"],['C',"C'"]],H:[['C','D'],['D','A'],['D',"D'"]],
+  off:{A:[-14,12],B:[10,15],C:[17,6],D:[-15,-9],"A'":[-17,-6],"B'":[17,11],"C'":[17,-8],"D'":[-6,-15]}});
+const with3=(S0,o={})=>sol3({...S0,...o,P:{...S0.P,...(o.P||{})},off:{...S0.off,...(o.off||{})},E:o.E||S0.E,H:o.H||S0.H});
+const ABC3=[['A','B',COL.vec,'a',[0,20]],['A','D',COL.vec2,'b',[17,6]],['A',"A'",COL.dir,'c',[-15,0]]];
+
+/* ---- a long solution: the steps stay open one under the other ---- */
+function PileSteps(id,steps,fig){
+  steps=TX(steps);const w=document.getElementById(id),st=w.querySelector('.status'),list=w.querySelector('.steplist'),slot=w.querySelector('.slot');let k=0,all=false;
+  const nb=w.querySelector('[data-a=next]'),pb=w.querySelector('[data-a=prev]'),rb=w.querySelector('[data-a=reset]');
+  const ab=document.createElement('button');ab.className='b';ab.dataset.a='all';rb.after(ab);
+  function render(){slot.innerHTML='';slot.appendChild(fig(all?steps.length-1:k));
+    const one=(s,i)=>`<div class="stp ${i===k&&!all?'cur':''}"><b>${i+1}</b><div>${s}</div></div>`;
+    list.innerHTML=(all?steps:steps.slice(0,k+1)).map(one).join('');
+    nb.disabled=all||k>=steps.length-1;pb.disabled=all||k<=0;st.textContent=all?'':`שלב ${k+1} מתוך ${steps.length}`;
+    ab.textContent=all?'שלב אחרי שלב':'📜 כל השלבים'}
+  nb.onclick=()=>{if(k<steps.length-1){k++;render()}};pb.onclick=()=>{if(k>0){k--;render()}};rb.onclick=()=>{k=0;all=false;render()};ab.onclick=()=>{all=!all;render()};
+  render();return {build(){render()}}}
+
+/* ---- a real 3D scene that turns when dragged. make(K) builds it and returns draw(); K has the tools below ---- */
+function Space3(id,make,{home={th:.6,ph:1.12},look=[0,1.2,0],dist=12,text=()=>{}}={}){
+  const w=document.getElementById(id);let G=null,loading=false;
+  function scene(slot){const T=THREE,V3=(x,y,z)=>new T.Vector3(x,y,z),UP=V3(0,1,0);
+    const cv=document.createElement('canvas');cv.style.cssText='display:block;width:100%;cursor:grab;touch-action:pan-y';cv.setAttribute('aria-label','שרטוט תלת־ממדי');
+    const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});slot.innerHTML='';slot.appendChild(cv);r.setPixelRatio(Math.min(devicePixelRatio||1,2));
+    const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,200);sc.add(new T.HemisphereLight(0xffffff,0xb9c4dd,2.2));const sun=new T.DirectionalLight(0xffffff,1.7);sun.position.set(5,12,8);sc.add(sun);
+    const mat=(c,o=1)=>new T.MeshLambertMaterial({color:c,transparent:o<1,opacity:o}),mesh=(g,m,p)=>{const x=new T.Mesh(g,m);if(p)x.position.copy(p);sc.add(x);return x};
+    const rod=(c,rad,o=1)=>{const m=mat(c,o),s=mesh(new T.CylinderGeometry(rad,rad,1,14),m);s.aim=(p,q)=>{const d=q.clone().sub(p),L=d.length();s.scale.y=L||.001;s.position.copy(p).lerp(q,.5);s.quaternion.setFromUnitVectors(UP,d.normalize())};return s};
+    const arrow=(c,rad)=>{const g=new T.Group(),m=mat(c),s=new T.Mesh(new T.CylinderGeometry(rad,rad,1,14),m),h=new T.Mesh(new T.ConeGeometry(rad*2.9,rad*7,18),m);g.add(s,h);g.mat=m;sc.add(g);
+      g.aim=(p,q)=>{const d=q.clone().sub(p),L=d.length(),hl=rad*7;h.position.y=L-hl/2;s.scale.y=L-hl*.9;s.position.y=(L-hl*.9)/2;g.position.copy(p);g.quaternion.setFromUnitVectors(UP,d.normalize())};return g};
+    const label=(t,c='#172230',sz=.62)=>{const k=document.createElement('canvas');k.width=k.height=128;const x=k.getContext('2d');x.font='100px LxMath, Rubik, sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=16;x.lineJoin='round';x.strokeStyle='#fff';x.strokeText(t,64,68);x.fillStyle=c;x.fillText(t,64,68);
+      const tx=new T.CanvasTexture(k);tx.colorSpace=T.SRGBColorSpace;const s=new T.Sprite(new T.SpriteMaterial({map:tx,depthTest:false}));s.scale.setScalar(sz);s.renderOrder=9;sc.add(s);return s};
+    const dot=(p,c=0x172230,rad=.09)=>mesh(new T.SphereGeometry(rad,16,12),mat(c),p);
+    const floor=(R=3.4)=>{const m=mesh(new T.PlaneGeometry(2*R,2*R),new T.MeshBasicMaterial({color:0x2f5bea,transparent:true,opacity:.14,side:T.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;const gp=[];for(let i=-4;i<=4;i++){const k=i/4*R;gp.push(V3(k,0,-R),V3(k,0,R),V3(-R,0,k),V3(R,0,k))}sc.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(gp),new T.LineBasicMaterial({color:0x8fa3e8,transparent:true,opacity:.55})));return m};
+    // a right-angle mark at o between the directions u and v
+    const corner=(c,s=.42)=>{const m=new T.LineBasicMaterial({color:c}),l=new T.Line(new T.BufferGeometry(),m),b=[.985,1,1.015].map(()=>{const x=new T.Line(new T.BufferGeometry(),m);sc.add(x);return x});
+      return {set(o,u,v,on=true){b.forEach((x,i)=>{x.visible=on;const k=s*[.95,1,1.05][i],U=u.clone().normalize().multiplyScalar(k),W=v.clone().normalize().multiplyScalar(k);x.geometry.dispose();x.geometry=new T.BufferGeometry().setFromPoints([o.clone().add(U),o.clone().add(U).add(W),o.clone().add(W)])})}}};
+    let th=home.th,ph=home.ph,raf=0;const LK=V3(...look);
+    const tick=()=>{raf=0;cam.position.setFromSpherical(new T.Spherical(dist*(cam.aspect<1.15?1.15/cam.aspect*1.02:1),ph,th)).add(LK);cam.lookAt(LK);r.render(sc,cam)},ask=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+    let dr=null;cv.addEventListener('pointerdown',e=>{dr=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+    cv.addEventListener('pointermove',e=>{if(!dr)return;th-=(e.clientX-dr[0])*.011;ph=Math.max(.15,Math.min(1.75,ph-(e.clientY-dr[1])*.008));dr=[e.clientX,e.clientY];ask()});
+    for(const ev of['pointerup','pointercancel'])cv.addEventListener(ev,()=>{dr=null;cv.style.cursor='grab'});
+    // the axes of the lessons inside the 3D scene: C(x,y,z) turns a point of the lesson into a point of the scene
+    const C=(x,y,z)=>V3(y,z,x),axes=(n=4,neg=0)=>{[[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,t])=>{arrow(0x7d8ba6,.022).aim(C(-a*neg,-b*neg,-c*neg),C(a*n,b*n,c*n));label(t,'#55627a',.5).position.copy(C(a*(n+.32),b*(n+.32),c*(n+.32)))})};
+    // a flat sheet through the point o, spanned by the directions u and v
+    const sheet=(o,u,v,R=3,c=0x16935a,op=.2)=>{const a=u.clone().normalize(),n=u.clone().cross(v).normalize(),b=n.clone().cross(a),m=mesh(new T.PlaneGeometry(2*R,2*R),new T.MeshBasicMaterial({color:c,transparent:true,opacity:op,side:T.DoubleSide,depthWrite:false}),o);m.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(a,b,n));return m};
+    const draw=make({T,V3,C,axes,sheet,sc,mat,mesh,rod,arrow,label,dot,floor,corner});
+    const size=()=>{const W=slot.clientWidth;if(!W)return;const h=Math.round(Math.min(420,Math.max(280,W*.82)));cv.style.height=h+'px';r.setSize(W,h,false);cam.aspect=W/h;cam.updateProjectionMatrix();ask()};
+    size();draw();return {draw(){draw();ask()},size}}
+  function build(slot){text();if(G){G.size();return}if(loading)return;loading=true;slot.innerHTML='<div style="line-height:1.6;padding:40px 16px;text-align:center">השרטוט התלת־ממדי נטען…</div>';
+    const fail=()=>{loading=false;slot.innerHTML='<div style="line-height:1.6;padding:26px 16px;text-align:center">התלת־ממד לא נטען במכשיר הזה. אפשר להזיז את הסליידר ולעקוב אחרי הזוויות שכתובות למטה.</div>'};
+    const go=()=>{try{G=scene(slot)}catch(e){fail()}};if(window.THREE)return go();const s=document.createElement('script');s.src='three.min.js';s.onload=go;s.onerror=fail;document.head.appendChild(s)}
+  return {build,update(){text();if(G)G.draw()}}}
+
+/* ---- the axes of space, drawn flat: x comes towards us, y to the right, z up ---- */
+let PX=[.52,.4];const pA=([x,y,z],k=36)=>[y*k-x*k*PX[0],-z*k+x*k*PX[1]];
+// o: ax lengths of the axes · box a point with its dashed path box · pts {A:[x,y,z]} · ar/seg between names or points · poly lists of points
+function ax3({ax=[4,5,4],box,pts={},off={},ar=[],seg=[],poly=[],right=[],hide=[],k=36,neg=0,noax=false,px}){
+  PX=px||[.52,.4];
+  const g=p=>typeof p==='string'?pts[p]:p,all=[...Object.values(pts),...poly.flat().map(g),...(noax?[]:[[0,0,0],[ax[0],0,0],[0,ax[1],0],[0,0,ax[2]]])].map(p=>pA(p,k)),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+  const x0=Math.min(...xs)-34,y0=Math.min(...ys)-32,w=Math.max(...xs)-x0+38,h=Math.max(...ys)-y0+34;
+  const svg=el('svg',{viewBox:`${x0} ${y0} ${w} ${h}`,style:`max-width:${Math.min(460,w*1.45)}px;width:100%;display:block;margin:auto`});
+  const ln=(p,q,c,wd,da)=>{const [a,b]=pA(g(p),k),[d,e]=pA(g(q),k);return el('line',{x1:a,y1:b,x2:d,y2:e,stroke:c,'stroke-width':wd,'stroke-dasharray':da||'','stroke-linecap':'round'},svg)};
+  const text=(x,y,t,c,s=18)=>{const e=el('text',{x,y,'font-size':22,'font-weight':400,'text-anchor':'middle','dominant-baseline':'middle','font-family':'LxMath, Rubik, sans-serif',fill:c,direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);e.textContent=t;return e};
+  const arrow=(p,q,c,wd,da)=>{const [x1,y1]=pA(g(p),k),[x2,y2]=pA(g(q),k),L=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/L,uy=(y2-y1)/L,s=wd>3?15:10;el('line',{x1,y1,x2:x2-ux*s*.7,y2:y2-uy*s*.7,stroke:c,'stroke-width':wd,'stroke-linecap':'round','stroke-dasharray':da||''},svg);
+    el('polygon',{points:`${x2},${y2} ${x2-ux*s-uy*s*.46},${y2-uy*s+ux*s*.46} ${x2-ux*s+uy*s*.46},${y2-uy*s-ux*s*.46}`,fill:c},svg);return [(x1+x2)/2,(y1+y2)/2]};
+  poly.forEach(pl=>el('polygon',{points:pl.map(p=>pA(g(p),k).join(',')).join(' '),fill:'rgba(22,147,90,.15)',stroke:'#16935a','stroke-width':1.5},svg));
+  if(!noax)[[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,n],i)=>{const e=[a*ax[0],b*ax[1],c*ax[2]];if(neg)ln([0,0,0],e.map(v=>v?-neg:0),'#b9c2d3',1.4,'4 4');arrow([0,0,0],e,'#7d8ba6',1.7);const [x,y]=pA(e,k);text(x+(i===0?-10:i===1?13:0),y+(i===0?11:i===1?2:-13),n,'#55627a')});
+  if(box){const [x,y,z]=box,c='#9aa7bd';[[[x,0,0],[x,y,0]],[[0,y,0],[x,y,0]],[[x,y,0],[x,y,z]],[[0,0,z],[x,0,z]],[[0,0,z],[0,y,z]],[[x,0,z],[x,y,z]],[[0,y,z],[x,y,z]],[[x,0,0],[x,0,z]],[[0,y,0],[0,y,z]]].forEach(([p,q])=>ln(p,q,c,1.3,'4 4'))}
+  seg.forEach(([p,q,c,da,wd])=>ln(p,q,c||COL.navy,wd||2.4,da?'7 5':''));
+  right.forEach(([p,o,q,s=.4])=>{const O=g(o),nm=(a)=>{const v=g(a).map((x,i)=>x-O[i]),L=Math.hypot(...v)||1;return v.map(x=>x/L*s)},u=nm(p),v=nm(q),A=(...r)=>pA(O.map((x,i)=>x+r.reduce((t,m)=>t+m[i],0)),k).join(',');el('polyline',{points:[A(u),A(u,v),A(v)].join(' '),fill:'none',stroke:COL.len,'stroke-width':2.2},svg)});
+  ar.forEach(([p,q,c,lb,lo=[0,-16],da])=>{const [mx,my]=arrow(p,q,c,4.2,da?'9 6':'');if(lb)text(mx+lo[0],my+lo[1],lb,c)});
+  for(const n in pts){if(hide.includes(n))continue;const [x,y]=pA(pts[n],k);el('circle',{cx:x,cy:y,r:4.5,fill:'#172230'},svg);const o=off[n]||[14,-13];text(x+o[0],y+o[1],n,'#172230')}
+  return svg}
+// a flat picture with no points of its own: box [x0,x1,y0,y1], and functions that draw on it
+const flat=([x0,x1,y0,y1],extra,k=36)=>{const w=(x1-x0)*k,h=(y1-y0)*k,svg=el('svg',{viewBox:`0 0 ${w} ${h}`,style:`max-width:${Math.min(460,w*1.4)}px;width:100%;display:block;margin:auto`}),B=new Board(svg,{x0,x1,y0,y1,grid:false});extra.forEach(f=>f(B));return svg};
+/* a piece of a plane (6 by 4), with whatever stands on it: the usual picture for lines and planes */
+const PLN=(o={},w=6,d=4)=>sol3({...o,P:{p1:[0,0,0],p2:[w,0,0],p3:[w,d,0],p4:[0,d,0],...(o.P||{})},hide:['p1','p2','p3','p4',...(o.hide||[])],planes:[['p1','p2','p3','p4'],...(o.planes||[])]});
+// a row of small pictures with a title and a line under each
+const cards=list=>{const d=document.createElement('div');d.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px';list.forEach(([f,t,m])=>{const c=document.createElement('div');c.style.cssText='text-align:center;background:#f6f0fa;border-radius:16px;padding:8px 6px';c.appendChild(f);c.insertAdjacentHTML('beforeend',TX(`<b>${t}</b>${m?'<br>'+m:''}`));d.appendChild(c)});return d};
+const put=(id,f)=>document.getElementById(id).appendChild(f);
+const sld=id=>document.getElementById(id);
+// a cube or a box standing on the axes: A at the origin, AB on x, AD on y, AA' on z
+const BXA=(x,y,z)=>({A:[0,0,0],B:[x,0,0],C:[x,y,0],D:[0,y,0],"A'":[0,0,z],"B'":[x,0,z],"C'":[x,y,z],"D'":[0,y,z]});
+const boxA=(x,y,z,o={})=>{const P=BXA(x,y,z);return ax3({ax:[x+1.3,y+1.3,z+1],k:o.k||36,...o,pts:{...P,...(o.pts||{})},off:{A:[-13,-10],B:[-15,6],C:[8,17],D:[10,15],"A'":[-15,-7],"B'":[-16,-4],"C'":[17,8],"D'":[13,-13],...(o.off||{})},
+  seg:[...[['B','C'],['C','D'],["A'","B'"],["B'","C'"],["C'","D'"],["D'","A'"],['B',"B'"],['C',"C'"],['D',"D'"]].map(([p,q])=>[p,q,'#172230',0,2]),...[['A','B'],['A','D'],['A',"A'"]].map(([p,q])=>[p,q,'#9aa7bd',1,1.5]),...(o.seg||[])]})};
+
+/* ---- names used by the practice files ---- */
+const S=(...p)=>M(p.join(' '));
+const a_=V('a'),b_=V('b'),c_=V('c');
+// a line that crosses a plane at P
+const SL12=()=>PLN({P:{a:[2,.2,2.3],P:[3.2,2,0],b:[4.1,3.35,-1.72]},hide:['a','b','P'],seg:[['a','P',COL.vec],['P','b',COL.vec,1]]});
+
+/* ================= lesson 14 widgets: cylinder, cone, sphere ================= */
+const W1=(()=>{const w=document.getElementById('w1'),s=sld('w1s'),st=w.querySelector('.status'),vb=[...w.querySelectorAll('[data-v]')];let i=0,SP=null,was=false;const NM=['גליל','חרוט','כדור'];
+  const prof=()=>{const p=[];if(i===0)p.push([0,0],[1.5,0],[1.5,2.8],[0,2.8]);if(i===1)p.push([0,0],[1.7,0],[0,2.9]);if(i===2)for(let k=0;k<=28;k++){const a=-Math.PI/2+k/28*Math.PI;p.push([1.5*Math.cos(a),1.5+1.5*Math.sin(a)])}return p};
+  const text=()=>{const f=+s.value,z=f===360;sld('w1sv').textContent='';vb.forEach((b,k)=>b.classList.toggle('on',k===i));st.innerHTML=TX(`<div class="mline">$${f}°$</div>`)+(z?`<b class="c-eq">סיבוב שלם: נוצר ${NM[i]}!</b>`:'המשיכו עד לסיבוב שלם.');if(z&&!was&&typeof confetti==='function')confetti(w,26);was=z};
+  SP=Space3('w1',K=>{const T=THREE;K.rod(0x172230,.045).aim(K.V3(0,-.5,0),K.V3(0,3.6,0));const m=new T.MeshLambertMaterial({color:0x3d8bfd,transparent:true,opacity:.62,side:T.DoubleSide}),lathe=K.mesh(new T.BufferGeometry(),m),fm=new T.MeshBasicMaterial({color:0xe8590c,side:T.DoubleSide}),a=K.mesh(new T.BufferGeometry(),fm),b=K.mesh(new T.BufferGeometry(),new T.MeshBasicMaterial({color:0xe8590c,transparent:true,opacity:.4,side:T.DoubleSide}));
+    return ()=>{const p=prof(),f=Math.max(1,+s.value)*Math.PI/180;lathe.geometry.dispose();lathe.geometry=new T.LatheGeometry(p.map(([x,y])=>new T.Vector2(x,y)),64,Math.PI/2,f);const sh=new T.Shape();p.forEach(([x,y],k)=>k?sh.lineTo(x,y):sh.moveTo(x,y));for(const g of[a,b]){g.geometry.dispose();g.geometry=new T.ShapeGeometry(sh)}a.rotation.y=f;b.visible=+s.value<360;a.visible=+s.value<360}},{text,home:{th:.5,ph:1.12},look:[0,1.4,0],dist:10.5});
+  s.addEventListener('input',()=>SP.update());vb.forEach((b,k)=>b.onclick=()=>{i=k;was=false;SP.update()});return SP})();
+
+/* flat pictures of round solids, in units; e = how open the ellipses look */
+const R2=(B,cx,cy,rx,{e=.28,c=COL.navy,w=2.2,back=true,fill='none'}={})=>{const x=B.X(cx),y=B.Y(cy),a=rx*B.s,b=a*e;if(fill!=='none')el('ellipse',{cx:x,cy:y,rx:a,ry:b,fill},B.dl);el('path',{d:`M${x-a} ${y}A${a} ${b} 0 0 0 ${x+a} ${y}`,fill:'none',stroke:c,'stroke-width':w},B.dl);el('path',{d:`M${x-a} ${y}A${a} ${b} 0 0 1 ${x+a} ${y}`,fill:'none',stroke:back?'#9aa7bd':c,'stroke-width':back?1.6:w,'stroke-dasharray':back?'6 5':''},B.dl)};
+const lb=(p,t,o,c=COL.navy)=>B=>B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],t,{size:19,col:c}).setAttribute('class','sc');   // lengths, not vectors: no arrow above
+const cyl2=(r=2,h=3.6,ex=[],L=true)=>flat([-r-1,r+1,-1.1,h+1],[B=>{R2(B,0,0,r,{fill:'rgba(47,91,234,.10)'});R2(B,0,h,r,{back:false});B.seg([-r,0],[-r,h],COL.navy,2.2);B.seg([r,0],[r,h],COL.navy,2.2);if(L){B.seg([0,0],[0,h],COL.dir,2.4,'6 5');B.seg([0,0],[r,0],COL.vec2,2.6);lb([0,h/2],'h',[-14,0],COL.dir)(B);lb([r/2,0],'r',[0,-13],COL.vec2)(B)}},...ex]);
+const cone2=(r=2.2,h=3.6,ex=[],L=true)=>flat([-r-1,r+1,-1.1,h+.8],[B=>{R2(B,0,0,r,{fill:'rgba(47,91,234,.10)'});B.seg([-r,0],[0,h],COL.navy,2.2);B.seg([r,0],[0,h],L?COL.eq:COL.navy,L?3:2.2);if(L){B.seg([0,0],[0,h],COL.dir,2.4,'6 5');B.seg([0,0],[r,0],COL.vec2,2.6);rightAt([0,0],[1,0],[0,1],11,'#7d8ba6')(B);lb([0,h*.42],'h',[-14,0],COL.dir)(B);lb([r/2,0],'r',[0,15],COL.vec2)(B);lb([r/2,h/2],'ℓ',[16,-6],COL.eq)(B)}},...ex]);
+const ball2=(R=2,ex=[],L=true)=>flat([-R-.8,R+.8,-R-.6,R+.6],[B=>{el('circle',{cx:B.X(0),cy:B.Y(0),r:R*B.s,fill:'rgba(47,91,234,.08)',stroke:COL.navy,'stroke-width':2.2},B.dl);R2(B,0,0,R);if(L){B.seg([0,0],[R,0],COL.vec2,2.6);B.dot([0,0]);lb([R/2,0],'R',[0,-14],COL.vec2)(B);lb([0,0],'M',[-13,-10])(B)}},...ex],40);
+const cut2=(names=true)=>ball2(2.3,[B=>{const d=1.3,r=Math.sqrt(2.3*2.3-d*d);R2(B,0,d,r,{c:'#16935a',fill:'rgba(22,147,90,.2)'});B.seg([0,0],[0,d],COL.dir,2.8);B.seg([0,d],[r,d],COL.eq,2.8);B.seg([0,0],[r,d],COL.vec2,2.8);rightAt([0,d],[1,d],[0,0],11,'#7d8ba6')(B);B.dot([0,0]);B.dot([0,d]);B.dot([r,d]);lb([0,0],'M',[-4,17])(B);lb([0,d],'H',[-14,-8])(B);lb([r,d],'A',[16,-4])(B);lb([0,d/2],'D',[-13,2],COL.dir)(B);lb([r*.45,d],'r',[0,-13],COL.eq)(B);lb([r/2,d/2],'R',[12,12],COL.vec2)(B)}],false);
+
+// the axial section: triangle 6-5-5 with its inscribed circle
+const sec=(k=0)=>flat([-4,4.4,-.9,4.8],[B=>{const A=[-3,0],Bq=[3,0],S=[0,4],O=[0,1.5],T=[1.2,2.4];el('polygon',{points:[A,Bq,S].map(p=>B.P(p).join(',')).join(' '),fill:'rgba(47,91,234,.05)',stroke:COL.navy,'stroke-width':2.4},B.dl);el('circle',{cx:B.X(0),cy:B.Y(1.5),r:1.5*B.s,fill:'rgba(22,147,90,.14)',stroke:COL.eq,'stroke-width':2.4},B.dl);
+  B.seg(S,[0,0],COL.dir,2,'6 5');lb([1.5,0],'3',[0,15],COL.vec2)(B);if(k>=1)lb([.75,3],'5',[17,-10])(B);if(k>=2){B.seg(O,T,COL.eq,2.8);rightAt(T,O,S,11,COL.len)(B);lb([.6,1.95],'R',[-2,13],COL.eq)(B);B.dot(T);lb(T,'T',[14,2])(B)}rightAt([0,0],Bq,S,11,'#7d8ba6')(B);[[S,'S',[0,-14]],[O,'O',[-15,0]],[Bq,'B',[14,8]],[[0,0],'K',[-4,17]]].forEach(([p,n,o])=>{B.dot(p);lb(p,n,o)(B)})}],44);
+const W5=PileSteps('w5',[
+  '<b>החתך:</b> משולש שווה שוקיים, ובתוכו עיגול שרדיוסו $R$, רדיוס הכדור. $S$ הוא קודקוד החרוט, $K$ מרכז הבסיס ו־ $O$ מרכז הכדור.$$KB = 3 // SK = 4$$',
+  '<b>הקו היוצר:</b>$$SB = √(9 + 16) = 5$$',
+  '<b>משולשים דומים:</b> $T$ היא נקודת ההשקה, ולכן $OT$ ניצב ל־ $SB$. למשולשים $SOT$ ו־ $SBK$ יש זווית משותפת ב־ $S$ וזווית ישרה, ולכן הם דומים:$${OT/BK} = {SO/SB}$$',
+  '<b>מציבים:</b> $OT = R$, ו־ $SO = 4 − R$.$${R/3} = {4 − R/5} // 5R = 12 − 3R // R = 1.5$$',
+],k=>sec(k));
+
+/* ---------- W6: an oblique prism, all edges equal, 60° everywhere at A ---------- */
+const OB=(()=>{const L=4.4,k=L*Math.sqrt(3)/2,A=[0,0,0],Bq=[L,0,0],C=[L/2,k,0],H=[L/2,k/3,0],up=[L/2,k/3,L*Math.sqrt(2/3)],add=(u,v)=>u.map((t,i)=>t+v[i]);return {dx:8,dy:15,P:{A,B:Bq,C,"A'":up,"B'":add(up,Bq),"C'":add(up,C),H},
+  E:[['A','B'],["A'","B'"],["B'","C'"],["C'","A'"],['A',"A'"],['B',"B'"]],H:[['A','C'],['B','C'],['C',"C'"]],off:{A:[-15,8],B:[10,16],C:[15,-8],"A'":[-15,-9],"B'":[16,6],"C'":[2,-16],H:[14,11]}}})();
+const pr6=k=>sol3({...OB,hide:k>=1?[]:['H'],dots:k>=1?['H']:[],ar:[['A','B',COL.vec,'a',[-8,16]],['A','C',COL.vec2,'b',[2,-14]],['A',"A'",COL.dir,'c',[-16,-2]]],seg:k>=1?[['A','H',COL.len],["A'",'H',COL.eq]]:[],right:k>=1?[["A'",'H','B',.4]]:[]});
+const W6=PileSteps('w6',[
+  "<b>בסיס:</b>$$[AB] = [a:1] ;; [AC] = [b:2] ;; [AA'] = [c:3]$$כל האורכים 6, וכל הזוויות ביניהם $60°$:$$[a:1]² = [b:2]² = [c:3]² = 36 // [a:1] · [b:2] = [a:1] · [c:3] = [b:2] · [c:3] = 18$$",
+  "<b>רגל האנך:</b> $H$ במישור הבסיס, ולכן:$$[AH] = x[a:1] + y[b:2] // [HA':e] = [c:3] − x[a:1] − y[b:2]$$",
+  "<b>דורשים ניצבות</b> ל־ [a:1] ול־ [b:2]:$$18 − 36x − 18y = 0 ;; 18 − 18x − 36y = 0$$המשוואות סימטריות, ולכן $x = y$:$$54x = 18 // x = y = {1/3}$$",
+  "<b>הגובה:</b> $[HA':e]$ ניצב לבסיס, ולכן נוח לכפול אותו ב־ [c:3]:$$|[HA':e]|² = [HA':e] · [c:3] = 36 − 6 − 6 = 24$$$$HA' = √24 ≈ 4.9$$הגובה קטן מ־ 6, כי המנסרה נטויה.",
+  "<b>הנפח:</b> שטח הבסיס, משולש שווה צלעות:$$S = ½ · 6 · 6 · sin 60° ≈ 15.59$$$$V = S · HA' ≈ 76.37$$",
+],k=>pr6(k));
+const WIDGETS={w1:W1,w5:W5,w6:W6};
+
+put('f0',cards([[cyl2(1.7,3,[],false),'גליל'],[cone2(1.8,3,[],false),'חרוט'],[ball2(1.8,[],false),'כדור']]));
+put('f2',cyl2());
+put('f2b',cyl2(1.8,3.6,[B=>{el('polygon',{points:[[-1.8,0],[1.8,0],[1.8,3.6],[-1.8,3.6]].map(p=>B.P(p).join(',')).join(' '),fill:'rgba(22,147,90,.18)',stroke:COL.eq,'stroke-width':2.4},B.dl);lb([0,0],'6',[0,-14],COL.eq)(B);lb([1.8,1.8],'6',[-15,0],COL.eq)(B)}],false));
+put('f3',cone2());
+put('f4',ball2());
+put('f4b',cut2());
+put('f5',cone2(3,4,[B=>{el('circle',{cx:B.X(0),cy:B.Y(1.5),r:1.5*B.s,fill:'rgba(22,147,90,.18)',stroke:COL.eq,'stroke-width':2.2},B.dl);R2(B,0,1.5,1.5,{c:COL.eq,w:1.6});B.dot([0,1.5])}],false));
+put('f6',pr6(0));
+
+// סדר התשובות מעורבב לכל תלמיד
+const shuffled=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const CHECKS=TX({
+  1:{q:'משולש ישר זווית שניצביו 3 ו־ 7 מסתובב סביב הניצב שאורכו 7. מה מתקבל?',o:['חרוט שרדיוסו 3 וגובהו 7','חרוט שרדיוסו 7 וגובהו 3','גליל שרדיוסו 3 וגובהו 7','חרוט שהקו היוצר שלו 7'],a:0,ok:'נכון! הניצב שסביבו מסתובבים הוא הגובה, והשני הוא הרדיוס.'},
+  2:{fig:()=>cyl2(),q:'פרסו מעטפת של גליל, וקיבלו מלבן. מהן צלעות המלבן?',o:['$h$ ו־ $2πr$','$h$ ו־ $r$','$h$ ו־ $2r$','$h$ ו־ $πr²$'],a:0,ok:'נכון! הצלע שנגללה סביב הבסיס שווה להיקף שלו.'},
+  3:{fig:()=>cone2(),q:'בחרוט, איזה מהקטעים $r, h, ℓ$ הוא תמיד הארוך ביותר?',o:['$ℓ$','$h$','$r$','זה תלוי בחרוט'],a:0,ok:'נכון! הקו היוצר הוא היתר במשולש ישר הזווית.'},
+  4:{fig:()=>cut2(),q:'מזיזים את המישור כך שהוא מתקרב למרכז הכדור. מה קורה לרדיוס של עיגול החתך?',o:['הוא גדל, עד $R$','הוא קטן, עד 0','הוא לא משתנה','הוא גדל בלי גבול'],a:0,ok:'נכון! $D$ קטן, ולכן $r$ גדל. כשהמישור עובר במרכז, $r = R$.'},
+  5:{q:'כדור חסום בתוך גליל: הוא נוגע בשני הבסיסים וגם במעטפת. מה אפשר לומר על הגליל?',o:['$h = 2r$','$h = r$','$h = 3r$','אי אפשר לדעת'],a:0,ok:'נכון! בחתך דרך הציר מקבלים עיגול שחסום בריבוע.'},
+  6:{q:'למה במנסרה הנטויה הגובה קטן מאורך המקצוע הצדדי?',o:['כי המקצוע הוא משופע, והגובה הוא האנך','כי הבסיס הוא משולש','כי הזוויות הן $60°$','כי הנפח קטן יותר'],a:0,ok:'נכון! האנך הוא תמיד הקטע הקצר ביותר מנקודה למישור.'},
+});
+const BASIC=TX([
+  {t:'match',given:'לפניכם חמישה ביטויים.',ask:'לאיזה גוף מתאים כל ביטוי?',labels:['גליל','חרוט','כדור'],rows:[['$πr²h$',0],['$πrℓ$',1],['$4πR²$',2],['$2πrh$',0],['${πr²h/3}$',1]],exp:'<br>שניים מהביטויים הם נפח, ושלושה הם שטח.'},
+  {t:'num',fig:()=>cone2(),given:'בחרוט נתון:$$r = 6 // ℓ = 10$$',ask:'מהו הגובה $h$?',a:8,exp:'<br>$$h² = 100 − 36 = 64$$'},
+  {t:'num',fig:()=>cut2(),given:'מישור חותך כדור שרדיוסו 13. המרחק של מרכז הכדור מהמישור הוא 5.',ask:'מה רדיוס עיגול החתך?',a:12,exp:'<br>$$r² = 169 − 25 = 144$$'},
+  {t:'num',given:'בגליל הגדילו את הרדיוס פי 2, והקטינו את הגובה פי 2.',ask:'פי כמה גדל הנפח?',a:2,hint:'הציבו $2r$ במקום $r$, ו־ ${h/2}$ במקום $h$.',exp:'<br>$$π(2r)² · {h/2} = 2πr²h$$'},
+  {t:'mc',fig:()=>flat([-1.2,3.6,-1,5.8],[B=>{B.seg([0,-.6],[0,5.5],'#7d8ba6',2,'6 5');el('polygon',{points:[[0,0],[2,0],[2,5],[0,5]].map(p=>B.P(p).join(',')).join(' '),fill:'rgba(232,89,12,.14)',stroke:COL.len,'stroke-width':2.4},B.dl);lb([1,0],'2',[0,15])(B);lb([2,2.5],'5',[15,0])(B)}],34),given:'מלבן שצלעותיו 2 ו־ 5 מסתובב סביב הצלע שאורכה 5 (הקו המקווקו).',ask:'מה נפח הגוף שנוצר?',opts:['$20π$','$50π$','$10π$','$25π$'],a:0,exp:'<br>נוצר גליל:$$r = 2 // h = 5 // V = π · 4 · 5$$'},
+  {t:'num',given:'לגליל ולחרוט אותו רדיוס ואותו גובה.',ask:'פי כמה גדול נפח הגליל מנפח החרוט?',a:3,exp:'<br>נפח החרוט הוא שליש מנפח הגליל.'},
+]);
+const cylIn=()=>flat([-6,6,-5.9,5.9],[B=>{el('circle',{cx:B.X(0),cy:B.Y(0),r:5*B.s,fill:'rgba(47,91,234,.06)',stroke:COL.navy,'stroke-width':2.2},B.dl);R2(B,0,-3,4,{c:COL.eq,fill:'rgba(22,147,90,.14)'});R2(B,0,3,4,{c:COL.eq,back:false});B.seg([-4,-3],[-4,3],COL.eq,2.2);B.seg([4,-3],[4,3],COL.eq,2.2);B.seg([0,0],[4,3],COL.vec2,2.6);B.dot([0,0]);lb([2,1.5],'5',[6,14],COL.vec2)(B)}],22);
+const ADV=TX([
+  {fig:cylIn,given:'גליל חסום בתוך כדור: היקפי שני הבסיסים שלו נמצאים על הכדור. רדיוס הכדור הוא 5, וגובה הגליל הוא 6.',parts:[
+    {t:'num',ask:'מה רדיוס הבסיס של הגליל?',a:4,hint:'כל בסיס הוא חתך של הכדור. מה המרחק של מרכז הכדור מהבסיס?',sol:['מרכז הכדור נמצא באמצע הגובה, ולכן $D = 3$.','$r² = 25 − 9 = 16$','$r = 4$']},
+    {t:'num',ask:'נפח הגליל הוא $kπ$. מהו $k$?',a:96,exp:'$$V = π · 16 · 6 = 96π$$'},
+    {t:'num',ask:'שטח המעטפת של הגליל הוא $mπ$. מהו $m$?',a:48,exp:'$$M = 2π · 4 · 6 = 48π$$'}]},
+  {fig:()=>cone2(2,3.46),given:'בחרוט, הזווית בין הקו היוצר לבסיס היא $60°$, ונתון:$$r = 3$$',parts:[
+    {t:'num',ask:'מהו אורך הקו היוצר $ℓ$?',a:6,hint:'הזווית היא בין $ℓ$ לבין הרדיוס, במשולש ישר זווית.',exp:'$$cos 60° = {3/ℓ} // ℓ = 6$$'},
+    {t:'num',ask:'שטח המעטפת הוא $kπ$. מהו $k$?',a:18,exp:'$$M = π · 3 · 6$$'},
+    {t:'mc',ask:'מה נפח החרוט?',opts:['$9√3π$','$27π$','$18π$','$3√3π$'],a:0,hint:'קודם מצאו את $h$.',sol:['$h² = 36 − 9 = 27$','$h = √27 = 3√3$','$V = {π · 9 · 3√3/3}$','$V = 9√3π$']}]},
+  {fig:()=>cut2(),given:'מרכז הכדור הוא $M(1, −1, 2)$, והרדיוס שלו הוא 5. מישור חותך את הכדור:$$2x − y + 2z + 2 = 0$$',parts:[
+    {t:'num',ask:'מה המרחק של $M$ מהמישור?',a:3,exp:'$$D = {|2 + 1 + 4 + 2|/√(4 + 1 + 4)} = {9/3}$$'},
+    {t:'num',ask:'מה רדיוס עיגול החתך?',a:4,exp:'$$r² = 25 − 9 = 16$$'},
+    {t:'mc',ask:'מהו מרכז עיגול החתך, $H$?',opts:['$(−1, 0, 0)$','$(3, −2, 4)$','$(0, 2, 0)$','$(1, −1, 2)$'],a:0,hint:'$H$ היא רגל האנך מ־ $M$ למישור. כתבו ישר דרך $M$ בכיוון הנורמל.',sol:['$(1, −1, 2) + t(2, −1, 2)$','מציבים במישור:','$2(1 + 2t) − (−1 − t) + 2(2 + 2t) + 2 = 0$','$9 + 9t = 0$','$t = −1$','$H(−1, 0, 0)$']},
+    {t:'mc',ask:'האם הנקודה $(−1, 4, 2)$ נמצאת על עיגול החתך (על ההיקף שלו)?',opts:['לא, כי היא על המישור אבל לא במרחק 4 מ־ $H$','כן, כי היא על המישור','לא, כי היא לא על המישור','כן, כי המרחק שלה מ־ $H$ הוא 4'],a:0,hint:'בודקים שני דברים: האם היא במישור, ומה המרחק שלה מ־ $H$.',sol:['במישור: $−2 − 4 + 4 + 2 = 0$, כן.','המרחק מ־ $H$:','$√(0 + 16 + 4) = √20$','זה לא 4, ולכן היא לא על ההיקף.']}]},
+]);
+
+const LESSON_NO=14;
+/* ================= screen engine ================= */
+const screens=[...document.querySelectorAll('.screen')],N=screens.length;
+// ההתקדמות נשמרת בנפרד לכל תלמיד (חשוב במכשיר משותף)
+const keyFor=()=>'vec-l14-progress-'+(CourseAPI.preview?'preview':((CourseAPI.student&&CourseAPI.student.code)||'guest'));
+let KEY=keyFor();
+let cur=0,maxSeen=0,passed=new Set(),hadLocal=false,localT=0,doneL=false;
+function loadLocal(){cur=0;maxSeen=0;passed=new Set();hadLocal=false;localT=0;doneL=false;
+  try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){hadLocal=true;localT=s.t||0;cur=Math.min(s.cur||0,N-1);maxSeen=Math.min(s.max||0,N-1);passed=new Set(s.passed||[]);doneL=!!s.done}}catch(e){}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cur,max:maxSeen,passed:[...passed],done:doneL,t:Date.now()}))}catch(e){}};
+const gated=i=>!CourseAPI.preview&&(CHECKS[i]||screens[i].dataset.gate);
+function markPassed(i){passed.add(i);save();if(i===cur)updNav()}
+const SOLVERS={};
+// build check boxes
+screens.forEach((sc,i)=>{
+  const more=sc.querySelector('.more');
+  const c=CHECKS[i];
+  if(!c&&!more)return;
+  const box=document.createElement('div');box.className='check';
+  if(c){
+    box.innerHTML=`<div class="h">בדיקת הבנה</div><div class="cq">${c.q}</div><div class="opts">${shuffled(c.o.map((t,j)=>`<button data-j="${j}">${t}</button>`)).join('')}</div><div class="fb"></div>`;
+    if(c.fig){const f=document.createElement('figure');f.style.margin='6px 0';f.appendChild(c.fig());box.querySelector('.cq').after(f)}
+    const fb=box.querySelector('.fb');
+    let att=0;const solve=()=>{box.classList.add('done');box.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;if(+b.dataset.j===c.a)b.classList.add('ok')});fb.className='fb ok';fb.innerHTML='✔ '+c.ok};
+    SOLVERS[i]=solve;if(passed.has(i))solve();
+    box.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+      att++;CourseAPI.log({ev:'check',screen:i+1,title:sc.dataset.t,ok:+b.dataset.j===c.a,attempt:att});
+      if(+b.dataset.j===c.a){solve();markPassed(i)}else{b.classList.add('no');b.disabled=true;fb.className='fb no';fb.innerHTML='✘ לא נכון — נסו שוב'+(more?', או לחצו על "אני צריך עוד הסבר".':'.')}});
+  }else box.style.borderStyle='dashed';
+  if(more){const mb=document.createElement('button');mb.className='b';mb.style.marginTop='10px';mb.textContent='אני צריך עוד הסבר';mb.onclick=()=>{more.classList.toggle('on');mb.textContent=more.classList.contains('on')?'הסתרת ההסבר':'אני צריך עוד הסבר'};box.appendChild(mb);box.appendChild(more)}
+  sc.appendChild(box);
+});
+const nav=document.getElementById('nav');
+function updNav(){
+  const g=gated(cur)&&!passed.has(cur),stp=stopAt(cur+1);
+  document.getElementById('prev').disabled=cur===0;
+  const nx=document.getElementById('next');nx.style.visibility=cur===N-1?'hidden':'visible';nx.disabled=g||stp;
+  document.getElementById('gate').textContent=g?(screens[cur].dataset.gate==='sort'?'מיינו את כל הכרטיסים נכון כדי להמשיך':'ענו נכון על שאלת הבדיקה כדי להמשיך'):stp?'⏸ המורה עצר כאן — מחכים לכל הכיתה':'';
+  document.getElementById('cnt').textContent=`מסך ${cur+1} מתוך ${N} · ${screens[cur].dataset.t}`;
+  const dots=document.getElementById('dots');
+  dots.innerHTML=screens.map((s,i)=>`<button title="${s.dataset.t}" class="${i===cur?'cur':(i<=maxSeen?'done':'')}" ${i>maxSeen?'disabled':''} data-i="${i}"></button>`).join('');
+}
+document.getElementById('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;show(+b.dataset.i)});
+const builtW={};
+function buildWidget(i){const ids=screens[i].dataset.w;if(!ids)return;ids.split(',').forEach(id=>{const slot=document.querySelector('#'+id+' .slot');const w=slot.clientWidth;if(builtW[id]===w)return;builtW[id]=w;WIDGETS[id].build(slot)})}
+// ---- screens that are read in small steps ----
+function revealAll(sc){sc.querySelectorAll('.step').forEach(x=>x.classList.add('shown'));sc.classList.add('allshown');const b=sc.querySelector('.stepmore');if(b)b.remove()}
+function setupSteps(sc,i){const st=[...sc.querySelectorAll(':scope > .step')];if(!st.length)return;sc.classList.add('chunked');
+  if(sc.classList.contains('allshown'))return;
+  if(passed.has(i)||i<maxSeen){revealAll(sc);return}
+  let k=st.findIndex(x=>!x.classList.contains('shown'));if(k<0){revealAll(sc);return}if(k===0){st[0].classList.add('shown');k=1}
+  let btn=sc.querySelector('.stepmore');
+  const place=()=>{const n=st.findIndex(x=>!x.classList.contains('shown'));if(n<0){revealAll(sc);return}
+    if(!btn){btn=document.createElement('button');btn.className='stepmore';btn.onclick=()=>{const m=st.findIndex(x=>!x.classList.contains('shown'));st[m].classList.add('shown');buildWidget(i);place();
+      setTimeout(()=>st[m].scrollIntoView({behavior:'smooth',block:'nearest'}),30)}}
+    btn.innerHTML=`המשך ↓ <small>${n} / ${st.length}</small>`;st[n-1].after(btn)};
+  place()}
+// the student's own hiker next to the guide bubbles
+function sayAvatars(){let a=null;try{a=CourseAPI.getAvatar&&CourseAPI.getAvatar()}catch(e){}
+  const C={skin:['#FFE0C4','#F2C39B','#D9A077','#A8714A','#6E4A2E'],hairColor:['#2B2B2B','#6B4226','#C98B3F','#E8C46A','#B5452E','#7B61FF','#FF8CC6'],hatColor:['#FF6B6B','#3D8BFD','#4CB782','#FFB547','#26324A','#F5F5F5'],shirt:['#6C63FF','#FF6B6B','#3D8BFD','#4CB782','#FFB547','#FF8CC6','#26324A','#F5F5F5']};
+  a=a||{skin:1,hat:1,hatColor:0,shirt:0};const g=(k,i)=>C[k][i||0]||C[k][0];const hat=a.hat||0,hair=a.hair||0;
+  const top=hat===4?'#FFC93C':hat>0&&hat!==5?g('hatColor',a.hatColor):(hair===5?null:g('hairColor',a.hairColor));
+  const svg=`<svg viewBox="0 0 30 30"><path d="M5 30c0-7 4-10 10-10s10 3 10 10z" fill="${g('shirt',a.shirt)}"/><circle cx="15" cy="13" r="7" fill="${g('skin',a.skin)}"/>`+
+    (top?`<path d="M7.6 12.5a7.4 7.4 0 0 1 14.8 0z" fill="${top}"/>`:'')+`<circle cx="12.4" cy="14" r=".9" fill="#26324A"/><circle cx="17.6" cy="14" r=".9" fill="#26324A"/><path d="M12.6 16.6q2.4 1.8 4.8 0" stroke="#26324A" stroke-width=".8" fill="none" stroke-linecap="round"/></svg>`;
+  document.querySelectorAll('.say').forEach(el=>{if(el.querySelector('.who'))return;const w=document.createElement('div');w.className='who';w.innerHTML=svg;el.prepend(w)})}
+sayAvatars();
+let STOP=null,LOCKED=false;
+const stopAt=i=>STOP!=null&&i>=STOP&&i>maxSeen;
+function show(i){if(stopAt(i))return;
+  screens[cur].classList.remove('on');cur=i;screens[cur].classList.add('on');
+  screens[cur].appendChild(nav);setupSteps(screens[cur],cur);
+  if(cur>maxSeen)maxSeen=cur;save();updNav();buildWidget(cur);
+  CourseAPI.log({ev:'screen',screen:cur+1,title:screens[cur].dataset.t});
+  window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'});
+}
+document.getElementById('prev').onclick=()=>{if(cur>0)show(cur-1)};
+document.getElementById('next').onclick=()=>{if(cur<N-1&&!(gated(cur)&&!passed.has(cur))&&!stopAt(cur+1))show(cur+1)};
+// ---- עצירה ונעילה שהמורה קבע (מתעדכן מהשרת כל כמה שניות) ----
+function applyLocks(l){STOP=(l.stops&&l.stops[LESSON_NO]!=null)?Number(l.stops[LESSON_NO]):null;LOCKED=!!(l.lessons&&l.lessons[LESSON_NO]);
+  let ov=document.getElementById('lockov');
+  if(LOCKED&&!ov){ov=document.createElement('div');ov.id='lockov';ov.innerHTML='<div class="lockbox"><div style="font-size:44px">🔒</div><h2>השיעור עוד נעול</h2><p>המורה יפתח אותו בקרוב. הדף ייפתח מעצמו כשזה יקרה.</p><a class="b pri" href="index.html" style="text-decoration:none;display:inline-block;margin-top:8px">חזרה לשביל</a></div>';document.body.appendChild(ov)}
+  if(!LOCKED&&ov)ov.remove();
+  updNav()}
+if(CourseAPI.watchLocks)CourseAPI.watchLocks(applyLocks);
+
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>buildWidget(cur),200)});
+
+/* ================= practice figures ================= */
+function figGrid(arrows,{x1=14,y1=8}={}){
+  const u=30;const svg=el('svg',{viewBox:`0 0 ${x1*u} ${y1*u}`,style:`max-width:${x1*u*1.3}px;width:100%;display:block;margin:auto;background:#fff`});
+  const B=new Board(svg,{x0:0,x1,y0:0,y1});
+  arrows.forEach(([p,q,n,c])=>{B.arrow(p,q,c||COL.vec,4);B.midLabel(p,q,n,{col:c||COL.vec,size:19,vec:true},20)});
+  return svg;
+}
+function figPoly(pts,{close=true,extra=[],w=420,h=240,pad=1}={}){
+  const xs=pts.map(p=>p[1][0]),ys=pts.map(p=>p[1][1]);
+  const x0=Math.min(...xs)-pad,x1=Math.max(...xs)+pad,y0=Math.min(...ys)-pad,y1=Math.max(...ys)+pad;
+  const s=Math.min(w/(x1-x0),h/(y1-y0));
+  const svg=el('svg',{viewBox:`0 0 ${(x1-x0)*s} ${(y1-y0)*s}`,style:`max-width:${w*1.3}px;width:100%;display:block;margin:auto;background:#fff`});
+  const B=new Board(svg,{x0,x1,y0,y1,grid:false});
+  if(close)el('polygon',{points:pts.map(p=>B.P(p[1]).join(',')).join(' '),fill:'rgba(43,68,160,.04)',stroke:'#172230','stroke-width':2},B.dl);
+  extra.forEach(f=>f(B));
+  const cx=xs.reduce((a,b)=>a+b)/xs.length,cy=ys.reduce((a,b)=>a+b)/ys.length;
+  pts.forEach(([n,p])=>{B.dot(p);lab(B,p,n,[cx,cy],18,20)});
+  return svg;
+}
+function boxFig(opt={}){
+  const svg=el('svg',{viewBox:'0 0 460 280',style:'max-width:480px;width:100%;display:block;margin:auto;background:#fff'});
+  const pr=(x,y,z)=>[48+x*46+y*24,240-z*44-y*15];
+  const a=6.2,b=3,h=3.6;
+  const P={A:pr(0,0,0),B:pr(a,0,0),C:pr(a,b,0),D:pr(0,b,0),"A'":pr(0,0,h),"B'":pr(a,0,h),"C'":pr(a,b,h),"D'":pr(0,b,h)};
+  const XP=opt.pts||{};for(const n in XP){const [x,y,z]=XP[n][0];P[n]=pr(x*a,y*b,z*h)}
+  if(opt.plane)el('polygon',{points:opt.plane.map(n=>P[n].join(',')).join(' '),fill:opt.planeCol||'rgba(22,147,90,.15)',stroke:'#16935a','stroke-width':1.5},svg);
+  const ln=(p,q,dash)=>el('line',{x1:P[p][0],y1:P[p][1],x2:P[q][0],y2:P[q][1],stroke:dash?'#9aa7bd':'#172230','stroke-width':dash?1.5:2,'stroke-dasharray':dash?'6 5':''},svg);
+  [['A','B'],['B','C'],["A'","B'"],["B'","C'"],["C'","D'"],["D'","A'"],['A',"A'"],['B',"B'"],['C',"C'"]].forEach(e=>ln(...e));
+  [['C','D'],['D','A'],['D',"D'"]].forEach(e=>ln(...e,true));
+  const ar=(p,q,col,lb,lo,dash)=>{const [x1,y1]=P[p],[x2,y2]=P[q];const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;
+      el('line',{x1,y1,x2:x2-ux*11,y2:y2-uy*11,stroke:col,'stroke-width':4.5,'stroke-linecap':'round','stroke-dasharray':dash||''},svg);
+      el('polygon',{points:`${x2},${y2} ${x2-ux*15-uy*7},${y2-uy*15+ux*7} ${x2-ux*15+uy*7},${y2-uy*15-ux*7}`,fill:col},svg);
+      if(!lb)return;
+      if(!lo){const cx=(x1+x2)/2,cy=(y1+y2)/2;let nx=-uy,ny=ux;const bc=[250,160];if((cx-bc[0])*nx+(cy-bc[1])*ny<0){nx=-nx;ny=-ny}lo=[nx*17,ny*17]}
+      const t=el('text',{x:(x1+x2)/2+lo[0],y:(y1+y2)/2+lo[1],'font-size':22,'font-weight':400,'text-anchor':'middle','dominant-baseline':'middle','font-family':'LxMath, Rubik, sans-serif',fill:col,direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=lb;
+      if(lb.length===1){const tx=(x1+x2)/2+lo[0],ty=(y1+y2)/2+lo[1],wd=11,yy=ty-13;   // arrow drawn above the letter (no combining character)
+        el('line',{x1:tx-wd/2,y1:yy,x2:tx+wd/2-2,y2:yy,stroke:col,'stroke-width':1.9},svg);
+        el('polygon',{points:`${tx+wd/2+3},${yy} ${tx+wd/2-4},${yy-3.6} ${tx+wd/2-4},${yy+3.6}`,fill:col},svg)}};
+  if(opt.vecs){ar('A','B',COL.vec,'a',[0,22]);ar('A','D',COL.vec2,'b',[18,8]);ar('A',"A'",COL.dir,'c',[-14,0])}
+  (opt.path||[]).forEach(([p,q,col,lb,lo])=>ar(p,q,col,lb,lo));
+  if(opt.hl){const [p,q,lb,lo]=opt.hl;ar(p,q,COL.eq,lb===undefined?'?':lb,lo,'9 6')}
+  const off={A:[-14,12],B:[10,15],C:[17,6],D:[-17,-4],"A'":[-17,-6],"B'":[6,-14],"C'":[17,-8],"D'":[-6,-15]};
+  if(opt.mid){P.M=pr(a/2,0,0);P.N=pr(a/2,b,h);off.M=[0,17];off.N=[0,-15]}
+  for(const n in XP)off[n]=XP[n][1];
+  for(const n in P){if(n==='M'||n==='N'||XP[n])el('circle',{cx:P[n][0],cy:P[n][1],r:4.5,fill:'#172230'},svg);
+    const t=el('text',{x:P[n][0]+off[n][0],y:P[n][1]+off[n][1],'font-size':22,'font-weight':400,'text-anchor':'middle','dominant-baseline':'middle','font-family':'LxMath, Rubik, sans-serif',fill:'#172230',direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=n}
+  return svg;
+}
+
+const hexPts=()=>{const out=[];'ABCDEF'.split('').forEach((n,i)=>{const a=(200-60*i)*Math.PI/180;out.push([n,[3*Math.cos(a),3*Math.sin(a)]])});return out};
+
+
+function mountPractice(list,root,scId,totId,doneId,endHTML,sec){
+  // a question may have parts (סעיפים): one card, one figure, each part answered and scored on its own
+  let score=0,done=0;const tot=list.reduce((s,q)=>s+(q.parts?q.parts.length:1),0);document.getElementById(totId).textContent=tot;
+  const endBox=document.createElement('div');endBox.className='endbox';
+  const upd=()=>{document.getElementById(scId).textContent=fmt(score,1);document.getElementById(doneId).textContent=`נענו ${done} מתוך ${tot}`;
+    if(done===tot&&!endBox.dataset.shown){endBox.dataset.shown=1;endBox.innerHTML=`<div class="big">🎉 סיימתם את כל השאלות — כל הכבוד!</div><div>הניקוד שלכם: <b>${fmt(score,1)}</b> מתוך <b>${tot}</b>.</div>`+endHTML;root.after(endBox);
+      setTimeout(()=>endBox.scrollIntoView({behavior:'smooth',block:'center'}),400)}};
+  const TAG={mc:'בחירה',tf:'נכון / לא נכון',num:'תשובה פתוחה',match:'התאמה',proof:'הוכחה'};let qn=0;
+  list.forEach((Q0,i)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML=`<div class="qh"><span class="qn">${i+1}.</span><span class="tag">${Q0.parts?'שאלה בסעיפים':TAG[Q0.t]}</span></div>`+
+      (Q0.given?`<div class="given">${Q0.given}</div>`:'')+`<div class="figslot"></div>`;
+    if(Q0.fig){const f=document.createElement('figure');f.appendChild(Q0.fig());d.querySelector('.figslot').appendChild(f)}
+    const ask=(q,box,lab)=>{const a=document.createElement('div');a.className='ask';a.innerHTML=(lab?`<b class="plab">${lab}.</b> `:'')+(q.t==='tf'?'האם הטענה נכונה? ':'')+(q.ask||'');box.appendChild(a)};
+    if(Q0.parts)Q0.parts.forEach((p,j)=>{const s=document.createElement('div');s.className='part';d.appendChild(s);ask(p,s,'אבגדה'[j]);answer(p,s,++qn)});
+    else{ask(Q0,d);answer(Q0,d,++qn)}
+    root.appendChild(d);
+  });
+  function answer(q,d,qno){
+    let tries=0,solved=false,kb=null;
+    const fb=document.createElement('div');fb.className='fb';
+    const showKey=()=>{if(q.key&&!kb){kb=document.createElement('div');kb.className='keynote';kb.innerHTML='⭐ '+q.key;fb.after(kb)}};
+    const finish=(ok)=>{if(solved)return;if(ok){solved=true;score+=tries===0?1:.5;done++;upd();showKey()}tries++;
+      CourseAPI.log({ev:'q',sec,q:qno,ok,attempt:tries,score:fmt(score,1),done,tot});if(ok&&done===tot&&sec==='adv'){CourseAPI.log({ev:'done'});doneL=true;save()}};
+    if(q.t==='mc'||q.t==='tf'){
+      const opts=q.t==='tf'?['נכון','לא נכון']:q.opts;const ans=q.t==='tf'?(q.a?0:1):q.a;
+      const o=document.createElement('div');o.className='opts';const bts=opts.map((t,j)=>`<button data-j="${j}">${t}</button>`);o.innerHTML=(q.t==='mc'?shuffled(bts):bts).join('');d.appendChild(o);
+      o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||solved||b.disabled)return;const j=+b.dataset.j;
+        if(j===ans){b.classList.add('ok');finish(true);o.querySelectorAll('button').forEach(x=>x.disabled=true);fb.className='fb ok';fb.innerHTML='✔ נכון! '+(q.exp||'')}
+        else{b.classList.add('no');b.disabled=true;finish(false);fb.className='fb no';fb.innerHTML='✘ לא נכון — נסו שוב.'}});
+    }else if(q.t==='num'){
+      const r=document.createElement('div');r.className='row';r.innerHTML=`תשובה: <input class="num" inputmode="decimal"> <button class="b pri">בדיקה</button>`;d.appendChild(r);
+      const inp=r.querySelector('input');const chk=()=>{if(solved)return;const raw=inp.value.trim().replace(',','.').replace(/\s/g,'');const fr=raw.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);const v=fr?(+fr[1])/(+fr[2]):parseFloat(raw);if(isNaN(v)){fb.className='fb no';fb.textContent='כתבו מספר.';return}
+        if(Math.abs(v-q.a)<1e-6){finish(true);inp.disabled=true;fb.className='fb ok';fb.innerHTML='✔ נכון!'+(q.exp?' '+q.exp:'')}else{finish(false);fb.className='fb no';fb.innerHTML='✘ לא נכון — נסו שוב.'}};
+      r.querySelector('button').onclick=chk;inp.addEventListener('keydown',e=>{if(e.key==='Enter')chk()});
+    }else if(q.t==='match'){                       // rows: [[html, index of the right label]…]; all rows are checked together, as one question
+      const g=document.createElement('div');g.className='match';d.appendChild(g);const pick=q.rows.map(()=>null);
+      g.innerHTML=shuffled(q.rows.map((r,i)=>`<div class="mrow" data-i="${i}"><div class="mq">${r[0]}</div><div class="row">${q.labels.map((l,j)=>`<button data-j="${j}">${l}</button>`).join('')}</div></div>`)).join('');
+      const r=document.createElement('div');r.className='row';r.innerHTML='<button class="b pri">בדיקה</button>';d.appendChild(r);
+      g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||solved||b.disabled)return;const w=b.closest('.mrow');pick[+w.dataset.i]=+b.dataset.j;w.classList.remove('no');w.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))});
+      r.querySelector('button').onclick=()=>{if(solved)return;if(pick.some(x=>x===null)){fb.className='fb no';fb.textContent='בחרו תשובה בכל השורות.';return}
+        let ok=true;g.querySelectorAll('.mrow').forEach(w=>{const i=+w.dataset.i,good=pick[i]===q.rows[i][1];w.classList.toggle('ok',good);w.classList.toggle('no',!good);if(good)w.querySelectorAll('button').forEach(x=>x.disabled=true);else ok=false});
+        if(ok){finish(true);r.querySelector('button').disabled=true;fb.className='fb ok';fb.innerHTML='✔ נכון! '+(q.exp||'')}else{finish(false);fb.className='fb no';fb.innerHTML='✘ השורות הירוקות נכונות. תקנו את האחרות ובדקו שוב.'}};
+    }else if(q.t==='proof'){
+      const r=document.createElement('div');r.className='row';r.innerHTML=`<button class="b">כתבתי הוכחה במחברת ✓</button>`;d.appendChild(r);
+      r.querySelector('button').onclick=e=>{if(solved)return;finish(true);e.target.disabled=true;fb.className='fb ok';fb.textContent='כל הכבוד! השוו להוכחה המלאה.'};
+    }
+    d.appendChild(fb);
+    if(q.hint||q.sol){const tl=document.createElement('div');tl.className='tools';
+      if(q.hint)tl.innerHTML+=`<button class="b" data-x="hint">💡 רמז</button>`;
+      if(q.sol)tl.innerHTML+=`<button class="b" data-x="sol">הצגת פתרון</button>`;
+      d.appendChild(tl);
+      const hn=document.createElement('div');hn.className='hint';hn.innerHTML=q.hint||'';d.appendChild(hn);
+      const sn=document.createElement('div');sn.className='sol';sn.innerHTML=(q.sol||[]).map(l=>`<span class="ln">${l}</span>`).join('');d.appendChild(sn);
+      if(q.solFig){const f=document.createElement('figure');f.appendChild(q.solFig());sn.prepend(f)}
+      // הצגת פתרון לפני שענו = ויתור: השאלה נסגרת ונרשמת כלא נענתה
+      const giveUp=()=>{solved=true;done++;upd();d.classList.add('gaveup');
+        d.querySelectorAll('.opts button,.row button,.row input').forEach(x=>x.disabled=true);
+        fb.className='fb no';fb.innerHTML='השאלה נסגרה, כי הוצג הפתרון. עברו עליו בעיון — ובשאלה הבאה נסו קודם לבד.';showKey();
+        CourseAPI.log({ev:'q',sec,q:qno,ok:false,gaveUp:true,attempt:tries+1,score:fmt(score,1),done,tot});
+        if(done===tot&&sec==='adv'){CourseAPI.log({ev:'done'});doneL=true;save()}};
+      tl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+        if(b.dataset.x==='sol'&&!solved){
+          if(!b.dataset.warn){b.dataset.warn=1;b.classList.add('warn');b.innerHTML='בטוחים? אם תציגו את הפתרון, לא תוכלו לענות על השאלה — לחצו שוב';return}
+          giveUp();b.classList.remove('warn');b.textContent='הצגת פתרון'}
+        const n=b.dataset.x==='hint'?hn:sn;n.style.display=n.style.display==='block'?'none':'block'});
+    }
+  }
+  upd();
+}
+
+mountPractice(BASIC,document.getElementById('basicQ'),'scB','totB','doneB',`<button class="b pri" onclick="show(9)">לתרגול המתקדם ←</button>`,'basic');
+mountPractice(ADV,document.getElementById('advQ'),'scA','totA','doneA',`<div style="margin-top:6px">כבשתם את תחנה 14! 🚩 זו הייתה התחנה האחרונה, והדרך לפסגה פתוחה!</div><a class="b pri" style="display:inline-block;text-decoration:none;margin-top:10px" href="index.html">חזרה לשביל ←</a>`,'adv');
+CourseAPI.start(14,(prog,resetAt)=>{
+  KEY=keyFor();loadLocal();
+  // המורה איפס/ה את ההתקדמות — מוחקים גם את מה שנשמר במכשיר
+  if(resetAt&&hadLocal&&localT<resetAt){try{localStorage.removeItem(KEY)}catch(e){}loadLocal()}
+  if(prog){maxSeen=Math.max(maxSeen,Math.min(N-1,(prog.max||1)-1));(prog.passed||[]).forEach(n=>passed.add(n-1));if(!hadLocal)cur=maxSeen}
+  if(CourseAPI.preview)maxSeen=N-1;
+  passed.forEach(i=>{if(SOLVERS[i])SOLVERS[i]()});
+  save();show(cur);
+});
+</script>
+<!-- ui-extras: icon language for boxes, stacked fractions, no dashes next to math -->
+<style id="ui-extras">
+.def,.note,.disc,.recall,.method{position:relative;padding-inline-start:52px!important}
+.def::before,.note::before,.disc::before,.recall::before,.method::before{position:absolute;inset-inline-start:10px;top:10px;width:32px;height:32px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 1px 4px rgba(40,60,90,.15)}
+.def::before{content:'💡'}
+.note::before{content:'📌'}
+.disc::before{content:'🤔'}
+.recall::before{content:'🔁'}
+.method::before{content:'🛠️'}
+.recall{background:#EEF8F2;border-radius:18px;box-shadow:inset 4px 0 0 0 #16935a;padding:10px 16px;margin:12px 0}
+.recall .t{font-weight:700;color:#16935a;display:block}
+.method{background:#F3F6FB;border-radius:18px;box-shadow:inset 4px 0 0 0 #5b6b85;padding:10px 16px;margin:12px 0}
+.method .t{font-weight:700;color:#3d4b63;display:block}
+.check .h::before{content:'✅ '}
+h3.exh::before{content:'✏️ '}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:#4a5566;margin:8px 0}
+.legend span{white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;line-height:1.05;font-size:.82em;margin:0 .22em}
+.fr>span{display:block;text-align:center}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .18em 1px}
+.fr>span:last-child{padding:0 .18em}
+</style>
+<script type="text/plain" id="extras-code">
+(()=>{
+  const VF={'½':[1,2],'⅓':[1,3],'⅔':[2,3],'¼':[1,4],'¾':[3,4],'⅕':[1,5],'⅖':[2,5],'⅗':[3,5],'⅘':[4,5],'⅙':[1,6],'⅚':[5,6],'⅛':[1,8],'⅜':[3,8],'⅝':[5,8],'⅞':[7,8]};
+  const VFRE=/[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞]/;
+  const isMath=n=>n&&n.nodeType===1&&n.matches&&n.matches('.m,.v,.ratio,.fr,.eqs');
+  const skip=n=>{for(let p=n.parentNode;p&&p!==document;p=p.parentNode){const t=p.nodeName;if(t==='svg'||t==='SVG'||t==='SCRIPT'||t==='STYLE'||t==='TEXTAREA'||t==='INPUT'||(p.classList&&p.classList.contains('fr')))return true}return false};
+  const inM=n=>{for(let p=n.parentNode;p&&p!==document;p=p.parentNode)if(p.classList&&p.classList.contains('m'))return true;return false};
+  function fixText(t){
+    if(!t.parentNode||skip(t))return;
+    let s=t.nodeValue,ch=false;
+    // a dash right after / right before math looks like a minus sign
+    if(s.indexOf('—')>=0){
+      if(isMath(t.previousSibling)&&/^\s*—\s*/.test(s)){s=s.replace(/^\s*—\s*/,', ');ch=true}
+      if(isMath(t.nextSibling)&&/\s*—\s*$/.test(s)){s=s.replace(/\s*—\s*$/,', ');ch=true}
+    }
+    const frac=VFRE.test(s)||(inM(t)&&/\b\d+\/\d+\b/.test(s));
+    if(!frac){if(ch)t.nodeValue=s;return}
+    const re=inM(t)?/([½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])|\b(\d+)\/(\d+)\b/g:/([½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])/g;
+    const frag=document.createDocumentFragment();let last=0,m;
+    while((m=re.exec(s))){if(m.index>last)frag.appendChild(document.createTextNode(s.slice(last,m.index)));
+      const [a,b]=m[1]?VF[m[1]]:[m[2],m[3]];const f=document.createElement('span');f.className='fr';f.innerHTML=`<span>${a}</span><span>${b}</span>`;frag.appendChild(f);last=re.lastIndex}
+    if(last<s.length)frag.appendChild(document.createTextNode(s.slice(last)));
+    t.parentNode.replaceChild(frag,t);
+  }
+  function walk(root){
+    if(root.nodeType===3){fixText(root);return}
+    if(root.nodeType!==1||skip(root)||root.nodeName==='svg')return;
+    if(root.nodeName==='H3'&&/^\s*דוגמה/.test(root.textContent))root.classList.add('exh');
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const list=[];let n;while((n=w.nextNode()))list.push(n);
+    list.forEach(fixText);
+    root.querySelectorAll&&root.querySelectorAll('h3').forEach(h=>{if(/^\s*דוגמה/.test(h.textContent))h.classList.add('exh')});
+  }
+  const go=()=>{walk(document.body);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(walk))).observe(document.body,{childList:true,subtree:true})};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
+<link rel="stylesheet" href="katex/katex.min.css?v=273f4869">
+<link rel="stylesheet" href="lesson-skin.css?v=717267bd">
+<script src="katex/katex.min.js?v=f4e1ebdc"></script>
+<script src="lesson-skin.js?v=a94e244c"></script>
+<script src="lesson-tex.js?v=4e17fd85"></script>
+<script src="lesson-boot.js?v=7f4b9c8d"></script>
+</body>
+</html>
