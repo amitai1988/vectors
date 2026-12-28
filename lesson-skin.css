@@ -187,11 +187,15 @@ details.enrich[open]>summary{border-bottom:3px dotted #d8c7a4}details.enrich h4{
 ul.sumcards li.key{background:#ffd35c;border-width:3px}
 /* ---- the figure stays with the steps of a long solution ---- */
 .widget.pile,.widget.pile1{overflow:visible}.pile .wt,.pile1 .wt{border-radius:16px 16px 0 0}.pile .ctl{border-radius:0 0 16px 16px}
-.mini{position:sticky;height:0;z-index:15;visibility:hidden}.mini.on{visibility:visible}
-.mini .mc{position:absolute;left:0;right:0;top:0;background:#fff;border-bottom:2.5px solid var(--ink);box-shadow:0 6px 12px rgba(58,42,82,.16)}
-.q>.mini .mc{left:-4px;right:-4px;border:2.5px solid var(--ink);border-top:0;border-radius:0 0 16px 16px}
-.mini .mf{height:clamp(104px,19vh,170px);padding:5px 10px 5px 82px}.mini .mf svg{display:block;width:100%;height:100%;max-width:none;overflow:visible}
+.mini{position:fixed;z-index:15;display:none;box-sizing:border-box;background:#fff;border:2.5px solid var(--ink);border-top:0;border-radius:0 0 16px 16px;box-shadow:0 6px 12px rgba(58,42,82,.16)}.mini.on{display:block}
+.mini .mf{height:clamp(104px,19vh,170px);padding:5px 10px 5px 82px;display:flex;gap:8px}.mini .mf svg{display:block;flex:1 1 0;min-width:0;width:100%;height:100%;overflow:hidden}
 .mini .mb{position:absolute;left:7px;bottom:7px;font:500 13.5px Rubik,sans-serif;background:var(--sand);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:3px 9px;min-height:32px;cursor:pointer}
-.mini.shut .mf{display:none}.mini.shut .mc{background:none;border:0;box-shadow:none;height:44px}
+.mini.side{border-top:2.5px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink)}.mini.side .mf{height:clamp(180px,30vh,250px);padding:12px 12px 44px}
+.mini.shut,.mini.side.shut{background:none;border:0;box-shadow:none;height:44px;pointer-events:none}.mini.shut .mf{display:none}.mini.shut .mb{pointer-events:auto}
+.screen>.step,.endbox{scroll-margin:calc(118px + var(--mini,0px)) 0 16px}
 @media(min-width:760px){.pile .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:start}
- .two>.slot{grid-column:1;grid-row:1;position:sticky;top:120px;padding:14px 6px}.two>.steplist{grid-column:2;grid-row:1;padding:14px 6px 14px 14px}.two>.mini{display:none}}
+ .two>.slot{grid-column:1;grid-row:1;position:sticky;top:120px;padding:14px 6px}.two>.steplist{grid-column:2;grid-row:1;padding:14px 6px 14px 14px}
+ /* a practice question: the figure on the left, the text and the answers on the right */
+ .one>.q.on:has(.figslot figure){display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:26px;align-items:start}
+ .q.on:has(.figslot figure)>*{grid-column:1}.q.on:has(.figslot figure)>.qh{grid-column:1/-1}.q.on:has(.figslot figure)>.figslot{grid-column:2;grid-row:2/span 40;position:sticky;top:120px}
+ .q.on .figslot figure{margin:0}}

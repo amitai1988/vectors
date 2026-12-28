@@ -69,21 +69,44 @@ $a('#basicQ,#advQ').forEach(root=>{const qs=$a(':scope>.q',root),n=qs.length;let
  pg.onclick=e=>{const b=e.target.closest('button');if(b)to(+b.dataset.i)};nv.children[0].onclick=()=>to(k-1);nv.children[1].onclick=()=>to(k+1);
  for(const ev of['click','keydown'])root.addEventListener(ev,()=>setTimeout(draw,0));draw()});
 
-/* ---- a long solution: a small copy of the figure follows the student, as long as the figure itself is off the screen.
-   (On a wide screen the figure of a step-by-step solution simply stands beside the steps, see .pile in lesson-skin.css.) ---- */
-const minis=[],top0=()=>$q('.topbar').offsetHeight;
-function follow(box,src,after){const m=document.createElement('div');m.className='mini';m.innerHTML='<div class="mc"><div class="mf" aria-hidden="true"></div><button class="mb" type="button"></button></div>';after.after(m);
- const f=$q('.mf',m),b=$q('.mb',m);let shut=false,last='';
- const it={box,src,m,card:m.firstChild,on:false,copy(){const g=src.querySelector('svg');if(!g||!it.on||shut)return;const h=g.outerHTML;if(h!==last){last=h;f.innerHTML=h;const s=f.firstChild;if(!s.getAttribute('viewBox')){const r=g.getBoundingClientRect();s.setAttribute('viewBox',`0 0 ${g.getAttribute('width')||r.width} ${g.getAttribute('height')||r.height}`)}s.removeAttribute('width');s.removeAttribute('height');s.removeAttribute('style')}},
-  check(){const T=top0(),r=box.getBoundingClientRect();let on=false;if(r.height&&src.querySelector('svg')){const s=src.getBoundingClientRect();on=s.bottom<T+40&&r.bottom>T+(shut?60:it.card.offsetHeight||170)+70}
-   m.style.top=T+'px';if(on!==it.on){it.on=on;m.classList.toggle('on',on)}if(on)it.copy()}};
- const name=()=>{b.textContent=shut?'הצגת השרטוט':'הסתרה';m.classList.toggle('shut',shut)};b.onclick=()=>{shut=!shut;name();it.copy()};name();minis.push(it);return it}
-$a('.widget').forEach(w=>{const list=$q('.steplist',w),slot=$q('.slot',w);if(!list||!slot)return;let box=w;if(list.nextElementSibling&&list.nextElementSibling.classList.contains('ctl')){w.classList.add('pile');box=document.createElement('div');box.className='two';slot.before(box);box.append(slot,list)}else w.classList.add('pile1');const it=follow(box,slot,slot);
+/* ---- the figure stays with the text that explains it, everywhere in the lesson: explanations, solutions, checks, practice.
+   As long as the figure itself is off the screen and a long text about it goes on, a small copy is shown: at the top of the
+   sheet, or beside the sheet when the window is wide enough. Solutions in steps and practice questions stand in two columns
+   on a wide screen (.two and .q in lesson-skin.css), so there the figure itself never leaves. ---- */
+const top0=()=>$q('.topbar').offsetHeight,mini=document.createElement('div'),hid=new WeakSet();let now=null,last='';
+mini.className='mini';mini.innerHTML='<div class="mf" aria-hidden="true"></div><button class="mb" type="button"></button>';document.body.append(mini);
+const mf=mini.firstChild,mb=mini.lastChild;
+$a('.widget').forEach(w=>{const list=$q('.steplist',w),slot=$q('.slot',w);if(!list||!slot)return;
+ if(!(list.nextElementSibling&&list.nextElementSibling.classList.contains('ctl'))){w.classList.add('pile1');return}
+ w.classList.add('pile');const box=document.createElement('div');box.className='two';slot.before(box);box.append(slot,list);
  // after "next step", bring the whole new step into view, under the figure
- const nb=$q('[data-a=next]',w),ctl=$q('.ctl',w);if(nb)nb.addEventListener('click',()=>setTimeout(()=>{if(box!==w&&list.children.length>1){const s=list.lastElementChild.getBoundingClientRect(),c=ctl.getBoundingClientRect(),room=top0()+(innerWidth>=760?14:it.on?it.card.offsetHeight+10:14),d=Math.min(s.top-room,c.bottom-innerHeight+12);if(d>4)scrollBy({top:d,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}},60))});
-$a('.q').forEach(q=>{if(!$q('.part',q))return;const g=$q('figure',q);if(g&&!g.closest('.part'))follow(q,g,g.closest('.figslot')||g)});
-let mq=0;const look=()=>{if(!mq)mq=requestAnimationFrame(()=>{mq=0;minis.forEach(i=>i.check())})};
-for(const ev of['scroll','resize','click','toggle'])addEventListener(ev,look,{capture:true,passive:true});new MutationObserver(look).observe(document.getElementById('app'),{childList:true,subtree:true});
+ const nb=$q('[data-a=next]',w),ctl=$q('.ctl',w);if(nb)nb.addEventListener('click',()=>setTimeout(()=>{if(list.children.length<2)return;const s=list.lastElementChild.getBoundingClientRect(),c=ctl.getBoundingClientRect(),room=top0()+(now&&!mini.classList.contains('side')?mini.offsetHeight+10:14),d=Math.min(s.top-room,c.bottom-innerHeight+12);
+  if(d>4)scrollBy({top:d,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},60))});
+/* how far the text about a figure goes: until the next figure, applet, check or heading, inside the same frame */
+const STOP='figure,.widget,.check,.navbtns,.stepmore,h3,.sumcards,.legend,.plan,.qnav,.endbox,.proofs',FRAME='.screen,.check,.q,details,.pf,.widget';
+function textEnd(src){let y=0;const own=src.closest('.widget,.check,.q,details,.pf');
+ if(own&&own.matches('.widget')&&src.matches('.slot')&&$q('.steplist',own))return own.getBoundingClientRect().bottom;
+ if(own&&own.matches('.q'))return own.getBoundingClientRect().bottom;
+ for(let n=src;n&&!n.matches(FRAME)||n===src;n=n.parentElement){for(let e=n.nextElementSibling;e;e=e.nextElementSibling){if(e.matches(STOP))return y;const r=e.getBoundingClientRect(),k=$q(STOP,e);
+   if(k&&k.offsetParent){return Math.max(y,k.previousElementSibling||k.getBoundingClientRect().top>r.top+30?k.getBoundingClientRect().top:0)}if(r.height)y=Math.max(y,r.bottom)}}
+ return y}
+const pics=e=>[...e.querySelectorAll('svg')].filter(g=>!g.closest('.katex,.who')&&!g.parentElement.closest('svg'));
+function findFig(){const sc=screens[cur],T=top0();let best=null;
+ for(const e of $a('figure,.widget .slot',sc)){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();if(!r.height||r.bottom>=T+40)continue;const g=pics(e);if(!g.length||g.length>3)continue;
+  const end=textEnd(e);if(end<T+(hid.has(e)?60:180)+60)continue;const steps=e.matches('.slot')&&e.closest('.pile,.pile1')||e.closest('.q')&&$q('.part',e.closest('.q'));
+  if(!steps&&end-r.bottom<(innerHeight-T)*.5)continue;best=e}
+ return best}
+function look1(){const T=top0(),e=findFig();if(e!==now){now=e;last='';mini.classList.toggle('on',!!e)}
+ document.documentElement.style.setProperty('--mini',e&&!hid.has(e)&&!mini.classList.contains('side')?mini.offsetHeight+'px':'0px');if(!e)return;
+ const sh=hid.has(e),r=screens[cur].getBoundingClientRect(),side=r.left>=215;mini.classList.toggle('side',side);mini.classList.toggle('shut',sh);mb.textContent=sh?'הצגת השרטוט':'הסתרה';
+ mini.style.top=T+(side?16:0)+'px';if(side){const w=Math.min(320,r.left-26);mini.style.width=w+'px';mini.style.left=r.left-w-14+'px'}else{mini.style.left=r.left+8+'px';mini.style.width=r.width-16+'px'}
+ if(sh)return;const g=pics(e),h=g.map(x=>x.outerHTML).join('');if(h===last)return;last=h;mf.innerHTML=h;
+ // only the drawing itself, without the empty space around it
+ [...mf.children].forEach((s,i)=>{const o=g[i],q=o.getBoundingClientRect(),v=o.viewBox.baseVal&&o.viewBox.baseVal.width?o.viewBox.baseVal:{x:0,y:0,width:q.width,height:q.height},b=o.getBBox(),p=6,x0=Math.max(v.x,b.x-p),y0=Math.max(v.y,b.y-p),x1=Math.min(v.x+v.width,b.x+b.width+p),y1=Math.min(v.y+v.height,b.y+b.height+p);
+  s.setAttribute('viewBox',`${x0} ${y0} ${Math.max(10,x1-x0)} ${Math.max(10,y1-y0)}`);for(const a of['width','height','style'])s.removeAttribute(a)})}
+mb.onclick=()=>{if(now){hid.has(now)?hid.delete(now):hid.add(now);last='';look1()}};
+let mq=0;const look=()=>{if(!mq)mq=requestAnimationFrame(()=>{mq=0;look1()})};
+for(const ev of['scroll','resize','click','toggle'])addEventListener(ev,look,{capture:true,passive:true});new MutationObserver(look).observe(document.getElementById('app'),{childList:true,subtree:true,attributes:true,attributeFilter:['class','open','hidden']});
 
 /* the screen that is already open may have been rebuilt above */
 {const b=$q('.stepmore',screens[cur]);if(b)b.remove();if(typeof setupSteps==='function')setupSteps(screens[cur],cur);buildWidget(cur)}
