@@ -39,8 +39,8 @@ const base7=(lb='')=>[arcAt(TA,TB,TC,lb,{r:24,lr:20,size:15}),vecsOn([[TA,TB,'a'
 const W6=PileSteps('w6',[
   '<b>בסיס:</b>$$[AB:1] = [a:1] // [AC:2] = [b:2]$$המספרים שנצטרך:$$[a:1]² = 4² = 16 ;; [b:2]² = 6² = 36 ;; [a:1] · [b:2] = 4 · 6 · cos 60° = 12$$',
   '<b>מביעים את [AM:e]:</b>$$[AM:e] = ½[a:1] + ½[b:2]$$',
-  '<b>מעלים בריבוע ופותחים סוגריים:</b>$$|[AM:e]|² = (½[a:1] + ½[b:2])² // |[AM:e]|² = ¼([a:1]² + 2[a:1] · [b:2] + [b:2]²)$$מציבים:$$|[AM:e]|² = ¼(16 + 2 · 12 + 36) // |[AM:e]|² = ¼ · 76 = 19$$',
-  '<b>מוציאים שורש:</b>$$AM = √19 ≈ 4.36$$',
+  '<b>משפט המפתח:</b>$$|[AM:e]| = √([AM:e]²) // = √((½[a:1] + ½[b:2])²)$$פותחים סוגריים בתוך השורש:$$= √(¼[a:1]² + ½[a:1] · [b:2] + ¼[b:2]²)$$',
+  '<b>מציבים את המספרים:</b>$$= √(¼ · 16 + ½ · 12 + ¼ · 36) // = √(4 + 6 + 9)$$ולכן:$$AM = √19 ≈ 4.36$$',
 ],k=>k===0?triM(base7('60°'),false):triM(k===1?[vecsOn([[TA,lerp(TA,TB,.5),'½a',COL.vec,20],[lerp(TA,TB,.5),TM,'½b',COL.vec2,18]])]:base7()));
 
 /* ---------- W7: the angle between two face diagonals of a cube ---------- */
@@ -49,7 +49,7 @@ const W7=PileSteps('w7',[
   "<b>בסיס:</b> נסמן את אורך המקצוע ב־ $1$.$$[AB] = [a:1] ;; [AD] = [b:2] ;; [AA'] = [c:3]$$כל האורכים שווים 1, וכל המכפלות ביניהם 0:$$[a:1]² = [b:2]² = [c:3]² = 1 // [a:1] · [b:2] = [a:1] · [c:3] = [b:2] · [c:3] = 0$$",
   "<b>מביעים את שני האלכסונים:</b>$$[AC] = [a:1] + [b:2] ;; [AB'] = [a:1] + [c:3]$$",
   "<b>המכפלה:</b>$$[AC] · [AB'] = ([a:1] + [b:2]) · ([a:1] + [c:3])$$פותחים סוגריים:$$= [a:1]² + [a:1] · [c:3] + [b:2] · [a:1] + [b:2] · [c:3]$$$$= 1 + 0 + 0 + 0 = 1$$",
-  "<b>האורכים:</b>$$|[AC]|² = ([a:1] + [b:2])² = 1 + 0 + 1 = 2 // |[AC]| = √2$$באותו אופן:$$|[AB']| = √2$$",
+  "<b>האורכים,</b> לפי משפט המפתח:$$|[AC]| = √(([a:1] + [b:2])²) // = √([a:1]² + 2[a:1] · [b:2] + [b:2]²) // = √(1 + 0 + 1) = √2$$באותו אופן:$$|[AB']| = √2$$",
   "<b>הזווית:</b>$$cos α = {1/√2 · √2} = ½ // α = 60°$$בדיקה: גם $B'C$ הוא אלכסון של פאה, ולכן המשולש $AB'C$ <b>שווה צלעות</b>.",
 ],k=>k===0?with3(CU,{ar:ABC3}):k===1?with3(CU,{ar:[...ABC3,['A','C',COL.eq,'',0],['A',"B'",COL.eq,'',0]]}):with3(CU,{ar:[AC7,AB7],...(k===4?{plane:['A',"B'",'C']}:{})}));
 const WIDGETS={w1:W1,w3:W3,w6:W6,w7:W7};
@@ -66,7 +66,8 @@ put('f2b',angFig(60,3,4,{tilt:-8,extra:[(B,U,W)=>{B.midLabel([0,0],U,'3',{size:1
 put('f4',(()=>{const svg=el('svg',{viewBox:'0 0 400 110',style:'max-width:420px;width:100%;display:block;margin:auto'}),B=new Board(svg,{x0:0,x1:9,y0:-1,y1:1.5,grid:false});B.arrow([1.4,-.2],[7.6,.6],COL.vec,4.5);B.midLabel([1.4,-.2],[7.6,.6],'u',{col:COL.vec,size:20,vec:true},-20);return svg})());
 const parS=(la,lb,g,extra=[],names=true)=>{const D=[lb*cosd(g),lb*sind(g)],Bq=[la,0],C=[la+D[0],D[1]];return figPoly(names?[['A',[0,0]],['B',Bq],['C',C],['D',D]]:[['',[0,0]],['',Bq],['',C],['',D]],{h:200,pad:.9,extra:extra.map(f=>B=>f(B,{A:[0,0],B:Bq,C,D}))})};
 put('f5',parS(3,2,60,[(B,P)=>{vecsOn([[P.A,P.B,'b',COL.vec2,18],[P.A,P.D,'a',COL.vec,-18]])(B);B.arrow(P.A,P.C,COL.eq,4.5);B.midLabel(P.A,P.C,'a + b',{col:COL.eq,size:16,vec:true},-18)}],false));
-const sameDot=()=>{const O=[0,0];return figPoly([['',O],['',[7,0]],['',[3.4,3.4]]],{h:200,close:false,pad:.8,extra:[B=>{B.seg([3.4,3.6],[3.4,-.3],'#9aa7bd',2,'6 5');rightAt([3.4,0],[7,0],[3.4,3],12,'#7d8ba6')(B);vecsOn([[O,[7,0],'u',COL.vec,18],[O,[3.4,3.2],'v',COL.vec2,-18],[O,[3.4,1.3],'w',COL.dir,-16]])(B)}]})};
+const sameDot=()=>{const O=[0,0],V2=[3.4,3.4],W2=[3.4,1.2];return figPoly([['',O],['',[7,0]],['',V2]],{h:215,close:false,pad:.8,extra:[B=>{B.seg([3.4,3.9],[3.4,0],'#9aa7bd',2,'6 5');rightAt([3.4,0],[7,0],[3.4,3],13,COL.len)(B);
+  vecsOn([[O,[7,0],'u',COL.vec,18],[O,V2,'v',COL.vec2,-18],[O,W2,'w',COL.dir,-16]])(B);B.arrow(W2,V2,COL.eq,4.6);B.text(B.X(3.4)+38,B.Y(2.4),'v − w',{size:18,col:COL.eq})}]})};
 put('f5b',sameDot());
 put('f5c',(()=>{const A=[0,0],Bq=[6,0],C=[2.4,3.6];return figPoly([['',A],['',Bq],['',C]],{h:190,extra:[arcAt(A,Bq,C,'α',{r:28}),vecsOn([[A,Bq,'a',COL.vec,18],[A,C,'b',COL.vec2,-18]]),B=>{B.arrow(C,Bq,COL.eq,4);B.midLabel(C,Bq,'a − b',{col:COL.eq,size:16,vec:true},-22)}]})})());
 put('f6',triM([arcAt(TA,TB,TC,'',{r:24,lr:20,size:15}),B=>{B.midLabel(TA,TB,'4',{size:17},16);B.midLabel(TA,TC,'6',{size:17},-16);B.midLabel(TA,TM,'?',{size:19,col:COL.eq},14)}]));

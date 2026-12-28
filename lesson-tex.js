@@ -9,6 +9,7 @@ function tex(n){
  if(n.nodeType===3)return str(n.nodeValue);if(n.nodeType!==1||n.nodeName==='BR')return'';
  const c=n.classList;let t;
  if(c.contains('fr')){const[a,b]=n.children;t=`\\${(n.querySelector('.v')||/[√π]/.test(n.textContent))&&n.closest('.mline,button')?'d':''}frac{${tex(a)}}{${tex(b)}}`}
+ else if(c.contains('rt'))t=`\\sqrt{${tex(n.querySelector('.ri'))}}`;
  else{t=[...n.childNodes].map(tex).join('');if(c.contains('v')){const L=n.textContent.trim();t=(L.length>1?'\\overrightarrow':'\\vec')+`{${t.trim()}}`}}
  if([...c].some(k=>k.startsWith('c-'))){const p=n.parentElement;const w=n.closest('.wt,button.pri')?null:1;if(w)t=`\\htmlStyle{color:${getComputedStyle(n).color}}{${t}}`}
  return t}

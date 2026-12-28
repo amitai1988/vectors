@@ -6,7 +6,10 @@ const tx1=s=>s.replace(/\$\$([\s\S]+?)\$\$/g,(m,b)=>b.includes(';;')?'<div class
   .replace(/\$([^$]+)\$/g,'<span class="m">$1</span>')
   .replace(/\{([^{}\/]+)\/([^{}]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>')
   .replace(/\[([A-Za-z0'′₁₂]{1,5})(?::([123e]))?\]/g,(m,v,c)=>`<span class="v ${TXC[c]||''}">${v}</span>`);
-const TX=x=>typeof x==='string'?tx1(x):Array.isArray(x)?x.map(TX):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,TX(v)])):x;
+// √(…) that holds a vector or inner brackets: one root over all of it (as _roots in mathtext.py)
+const roots=s=>{let i=s.indexOf('√(');while(i>=0){let d=0,j=i+1;for(;j<s.length;j++){if(s[j]==='(')d++;else if(s[j]===')'&&--d===0)break}if(j>=s.length)break;const x=s.slice(i+2,j);
+  if(x){s=s.slice(0,i)+'<span class="rt">√(<span class="ri">'+x+'</span>)</span>'+s.slice(j+1);i=s.indexOf('√(',i+20)}else i=s.indexOf('√(',j)}return s};
+const TX=x=>typeof x==='string'?roots(tx1(x)):Array.isArray(x)?x.map(TX):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,TX(v)])):x;
 const nfmt=x=>{const r=Math.round(x*100)/100;let s=Math.abs(r).toFixed(2).replace(/0+$/,'').replace(/\.$/,'');return (r<0?'−':'')+s};
 
 /* ---- flat figures ---- */

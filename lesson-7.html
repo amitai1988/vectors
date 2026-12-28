@@ -268,7 +268,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <div class="step">
     <div class="say"><div class="bub">עד עכשיו חיברנו וקטורים וכפלנו אותם במספר. היום נלמד פעולה חדשה, שמחברת בין וקטורים לבין <b>אורכים וזוויות</b>.</div></div>
     <h3>סמלים שתפגשו בשיעור</h3>
-    <div class="legend"><span>💡 רעיון חדש או משפט</span><span>🔁 תזכורת</span><span>🤔 חשבו / דיון</span><span>📌 לזכור</span><span>🛠️ איך פותרים</span><span>✏️ דוגמה</span><span>✅ בדיקת הבנה</span></div>
+    <div class="legend"><span>🔑 משפט מפתח</span><span>💡 רעיון חדש או משפט</span><span>🔁 תזכורת</span><span>🤔 חשבו / דיון</span><span>📌 לזכור</span><span>🛠️ איך פותרים</span><span>✏️ דוגמה</span><span>✅ בדיקת הבנה</span></div>
   </div>
   <div class="step">
     <div class="plan">
@@ -359,14 +359,16 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <div class="step">
     <p>הזווית היא <span class="m">0°</span>, ו־ <span class="m">cos 0° = 1</span>. לכן:</p>
     <div class="mline"><span class="m"><span class="v c-vec">u</span> · <span class="v c-vec">u</span> = |<span class="v c-vec">u</span>| · |<span class="v c-vec">u</span>| · 1 = |<span class="v c-vec">u</span>|²</span></div>
-    <div class="def"><span class="t">האורך של וקטור</span>המכפלה של וקטור בעצמו היא האורך שלו בריבוע:<div class="mline"><span class="m"><span class="v c-vec">u</span>² = |<span class="v c-vec">u</span>|²</span></div>(במקום <span class="m"><span class="v c-vec">u</span> · <span class="v c-vec">u</span></span> כותבים בקיצור <span class="m"><span class="v c-vec">u</span>²</span>.)</div>
+    <p>במקום <span class="m"><span class="v c-vec">u</span> · <span class="v c-vec">u</span></span> כותבים בקיצור <span class="m"><span class="v c-vec">u</span>²</span>. מוציאים שורש, ומקבלים את הכלי החשוב ביותר לחישוב אורכים:</p>
+    <div class="def key"><span class="t">משפט המפתח</span><b>האורך של וקטור שווה לשורש של המכפלה הסקלרית שלו בעצמו.</b><div class="mline"><span class="m">|<span class="v c-vec">u</span>| = <span class="rt">√(<span class="ri"><span class="v c-vec">u</span> · <span class="v c-vec">u</span></span>)</span> = <span class="rt">√(<span class="ri"><span class="v c-vec">u</span>²</span>)</span></span></div></div>
+    <div class="note">המשפט הזה ילווה אותנו עד סוף הנושא. בכל פעם ששואלים על <b>אורך</b>, מתחילים ממנו.</div>
   </div>
   <div class="step">
     <h3>דוגמה</h3>
     <p>נתון:</p>
     <div class="mline"><span class="m"><span class="v c-vec">u</span>² = 49</span></div>
-    <p>האורך של <span class="v c-vec">u</span> הוא השורש:</p>
-    <div class="mline"><span class="m">|<span class="v c-vec">u</span>| = 7</span></div>
+    <p>האורך של <span class="v c-vec">u</span>:</p>
+    <div class="mline"><span class="m">|<span class="v c-vec">u</span>| = <span class="rt">√(<span class="ri"><span class="v c-vec">u</span>²</span>)</span> = √49 = 7</span></div>
   </div>
 </div>
 
@@ -384,20 +386,31 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     <figure id="f5" style="margin:6px 0"></figure>
     <p>נתון:</p>
     <div class="mline"><span class="m">|<span class="v c-vec">a</span>| = 2</span></div><div class="mline"><span class="m">|<span class="v c-vec2">b</span>| = 3</span></div><div class="mline"><span class="m"><span class="v c-vec">a</span> · <span class="v c-vec2">b</span> = 3</span></div>
-    <p>מה האורך של <span class="m"><span class="v c-vec">a</span> + <span class="v c-vec2">b</span></span>? מתחילים מהאורך בריבוע, ופותחים סוגריים:</p>
-    <div class="mline"><span class="m">(<span class="v c-vec">a</span> + <span class="v c-vec2">b</span>)² = <span class="v c-vec">a</span>² + 2<span class="v c-vec">a</span> · <span class="v c-vec2">b</span> + <span class="v c-vec2">b</span>²</span></div><div class="mline"><span class="m">(<span class="v c-vec">a</span> + <span class="v c-vec2">b</span>)² = 4 + 2 · 3 + 9 = 19</span></div><div class="mline"><span class="m">|<span class="v c-vec">a</span> + <span class="v c-vec2">b</span>| = √19</span></div>
+    <p>מה האורך של <span class="m"><span class="v c-vec">a</span> + <span class="v c-vec2">b</span></span>?</p>
+    <p>🔑 מתחילים ממשפט המפתח:</p>
+    <div class="mline"><span class="m">|<span class="v c-vec">a</span> + <span class="v c-vec2">b</span>| = <span class="rt">√(<span class="ri">(<span class="v c-vec">a</span> + <span class="v c-vec2">b</span>)²</span>)</span></span></div>
+    <p>פותחים סוגריים <b>בתוך השורש</b>:</p>
+    <div class="mline"><span class="m">= <span class="rt">√(<span class="ri"><span class="v c-vec">a</span>² + 2<span class="v c-vec">a</span> · <span class="v c-vec2">b</span> + <span class="v c-vec2">b</span>²</span>)</span></span></div>
+    <p>מציבים את המספרים:</p>
+    <div class="mline"><span class="m">= <span class="rt">√(<span class="ri">4 + 2 · 3 + 9</span>)</span> = √19</span></div>
   </div>
   <div class="step">
-    <div class="note"><b>הבדל אחד מאלגברה:</b> אי אפשר "לצמצם" בווקטור. אם<div class="mline"><span class="m"><span class="v c-vec">u</span> · <span class="v c-vec2">v</span> = <span class="v c-vec">u</span> · <span class="v c-dir">w</span></span></div>לא בטוח ש־ <span class="v c-vec2">v</span> ו־ <span class="v c-dir">w</span> שווים. בשרטוט, שתי המכפלות שוות:</div>
+    <div class="note"><b>הבדל אחד מאלגברה:</b> אי אפשר "לצמצם" בווקטור. אם<div class="mline"><span class="m"><span class="v c-vec">u</span> · <span class="v c-vec2">v</span> = <span class="v c-vec">u</span> · <span class="v c-dir">w</span></span></div>לא בטוח ש־ <span class="v c-vec2">v</span> ו־ <span class="v c-dir">w</span> שווים.</div>
+    <p>הנה דוגמה. <span class="v c-vec2">v</span> ו־ <span class="v c-dir">w</span> שונים, אבל הראשים של שניהם על <b>אותו אנך</b> ל־ <span class="v c-vec">u</span>:</p>
     <figure id="f5b" style="margin:6px 0"></figure>
-    <p>ההפרש ביניהם פשוט ניצב ל־ <span class="v c-vec">u</span>:</p>
+    <p>החץ הירוק מחבר בין הראשים, ולכן הוא <span class="m"><span class="v c-vec2">v</span> − <span class="v c-dir">w</span></span>. הוא ניצב ל־ <span class="v c-vec">u</span>, ולכן:</p>
     <div class="mline"><span class="m"><span class="v c-vec">u</span> · (<span class="v c-vec2">v</span> − <span class="v c-dir">w</span>) = 0</span></div>
+    <p>פותחים סוגריים:</p>
+    <div class="mline"><span class="m"><span class="v c-vec">u</span> · <span class="v c-vec2">v</span> − <span class="v c-vec">u</span> · <span class="v c-dir">w</span> = 0</span></div><div class="mline"><span class="m"><span class="v c-vec">u</span> · <span class="v c-vec2">v</span> = <span class="v c-vec">u</span> · <span class="v c-dir">w</span></span></div>
+    <p>המכפלות שוות, למרות שהווקטורים שונים.</p>
   </div>
   <div class="step">
     <details class="enrich"><summary>העשרה למי שרוצה: מאיפה מוכר לנו החישוב הזה?</summary>
     <figure id="f5c" style="margin:6px 0"></figure>
-    <p>במשולש שצלעותיו <span class="v c-vec">a</span> ו־ <span class="v c-vec2">b</span>, הצלע השלישית היא <span class="m"><span class="v c-vec">a</span> − <span class="v c-vec2">b</span></span>. נחשב את האורך שלה בריבוע:</p>
-    <div class="mline"><span class="m">(<span class="v c-vec">a</span> − <span class="v c-vec2">b</span>)² = <span class="v c-vec">a</span>² − 2<span class="v c-vec">a</span> · <span class="v c-vec2">b</span> + <span class="v c-vec2">b</span>²</span></div><div class="mline"><span class="m">(<span class="v c-vec">a</span> − <span class="v c-vec2">b</span>)² = |<span class="v c-vec">a</span>|² + |<span class="v c-vec2">b</span>|² − 2|<span class="v c-vec">a</span>| · |<span class="v c-vec2">b</span>| · cos α</span></div>
+    <p>במשולש שצלעותיו <span class="v c-vec">a</span> ו־ <span class="v c-vec2">b</span>, הצלע השלישית היא <span class="m"><span class="v c-vec">a</span> − <span class="v c-vec2">b</span></span>. נחשב את האורך שלה:</p>
+    <div class="mline"><span class="m">|<span class="v c-vec">a</span> − <span class="v c-vec2">b</span>| = <span class="rt">√(<span class="ri">(<span class="v c-vec">a</span> − <span class="v c-vec2">b</span>)²</span>)</span></span></div><div class="mline"><span class="m">= <span class="rt">√(<span class="ri"><span class="v c-vec">a</span>² − 2<span class="v c-vec">a</span> · <span class="v c-vec2">b</span> + <span class="v c-vec2">b</span>²</span>)</span></span></div>
+    <p>מעלים בריבוע את שני האגפים, וכותבים את המכפלה לפי ההגדרה:</p>
+    <div class="mline"><span class="m">|<span class="v c-vec">a</span> − <span class="v c-vec2">b</span>|² = |<span class="v c-vec">a</span>|² + |<span class="v c-vec2">b</span>|² − 2|<span class="v c-vec">a</span>| · |<span class="v c-vec2">b</span>| · cos α</span></div>
     <p>זה בדיוק <b>משפט הקוסינוסים</b>.</p>
     </details>
   </div>
@@ -412,11 +425,12 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     <p>במשולש <span class="m">ABC</span> הקטע <span class="m">AM</span> הוא תיכון, ונתון:</p>
     <div class="mline"><span class="m">AB = 4</span></div><div class="mline"><span class="m">AC = 6</span></div><div class="mline"><span class="m">∠BAC = 60°</span></div>
     <p><b>מה האורך של <span class="m">AM</span>?</b></p>
+    <div class="recall"><span class="t">🔑 משפט המפתח</span>אורך של וקטור הוא השורש של המכפלה הסקלרית שלו בעצמו:<div class="mline"><span class="m">|<span class="v">u</span>| = <span class="rt">√(<span class="ri"><span class="v">u</span>²</span>)</span></span></div></div>
     <div class="method"><span class="t">איך מחשבים אורך של קטע</span>
     <div class="keypt"><b>1</b><div>בוחרים וקטורי בסיס שאת האורכים שלהם ואת הזווית ביניהם יודעים.</div></div>
     <div class="keypt"><b>2</b><div>מביעים את הווקטור שרוצים בעזרתם.</div></div>
-    <div class="keypt"><b>3</b><div>מעלים אותו בריבוע ופותחים סוגריים.</div></div>
-    <div class="keypt"><b>4</b><div>מוציאים שורש.</div></div></div>
+    <div class="keypt"><b>3</b><div>כותבים את האורך לפי משפט המפתח, ופותחים סוגריים בתוך השורש.</div></div>
+    <div class="keypt"><b>4</b><div>מציבים את המספרים בתוך השורש, ומחשבים.</div></div></div>
   </div>
   <div class="step">
     <div class="widget" id="w6">
@@ -425,6 +439,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
       <div class="steplist"></div>
       <div class="ctl"><button class="b pri" data-a="next">השלב הבא ↓</button><button class="b" data-a="prev">חזרה שלב</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
     </div>
+    <div class="note">אפשר לפתור את השאלה הזו גם בטריגונומטריה, עם משפט הקוסינוסים. אבל אנחנו עוסקים בווקטורים, ולכן נשתמש בכלי החדש.</div>
   </div>
 </div>
 
@@ -460,7 +475,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <ul class="sumcards">
     <li><b>מכפלה סקלרית</b> היא מספר:<div class="mline"><span class="m"><span class="v">u</span> · <span class="v">v</span> = |<span class="v">u</span>| · |<span class="v">v</span>| · cos α</span></div><span class="m">α</span> היא הזווית בין הווקטורים כשהם יוצאים מאותה נקודה.</li>
     <li><b>ניצבים:</b> אם <span class="v">u</span> ו־ <span class="v">v</span> ניצבים, אז (וגם להפך):<div class="mline"><span class="m"><span class="v">u</span> · <span class="v">v</span> = 0</span></div></li>
-    <li><b>אורך:</b><div class="mline"><span class="m">|<span class="v">u</span>|² = <span class="v">u</span> · <span class="v">u</span></span></div>מביעים את הווקטור בעזרת וקטורי הבסיס, מעלים בריבוע, ומוציאים שורש.</li>
+    <li class="key"><b>🔑 משפט המפתח, אורך:</b><div class="mline"><span class="m">|<span class="v">u</span>| = <span class="rt">√(<span class="ri"><span class="v">u</span> · <span class="v">u</span></span>)</span> = <span class="rt">√(<span class="ri"><span class="v">u</span>²</span>)</span></span></div>מביעים את הווקטור בעזרת וקטורי הבסיס, פותחים סוגריים בתוך השורש, ומציבים.</li>
     <li><b>זווית:</b><div class="mline"><span class="m">cos α = <span class="fr"><span><span class="v">u</span> · <span class="v">v</span></span><span>|<span class="v">u</span>| · |<span class="v">v</span>|</span></span></span></div></li>
     <li>פותחים סוגריים כמו באלגברה, אבל לא "מצמצמים" בווקטור.</li>
   </ul>
@@ -646,7 +661,10 @@ const tx1=s=>s.replace(/\$\$([\s\S]+?)\$\$/g,(m,b)=>b.includes(';;')?'<div class
   .replace(/\$([^$]+)\$/g,'<span class="m">$1</span>')
   .replace(/\{([^{}\/]+)\/([^{}]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>')
   .replace(/\[([A-Za-z0'′₁₂]{1,5})(?::([123e]))?\]/g,(m,v,c)=>`<span class="v ${TXC[c]||''}">${v}</span>`);
-const TX=x=>typeof x==='string'?tx1(x):Array.isArray(x)?x.map(TX):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,TX(v)])):x;
+// √(…) that holds a vector or inner brackets: one root over all of it (as _roots in mathtext.py)
+const roots=s=>{let i=s.indexOf('√(');while(i>=0){let d=0,j=i+1;for(;j<s.length;j++){if(s[j]==='(')d++;else if(s[j]===')'&&--d===0)break}if(j>=s.length)break;const x=s.slice(i+2,j);
+  if(x){s=s.slice(0,i)+'<span class="rt">√(<span class="ri">'+x+'</span>)</span>'+s.slice(j+1);i=s.indexOf('√(',i+20)}else i=s.indexOf('√(',j)}return s};
+const TX=x=>typeof x==='string'?roots(tx1(x)):Array.isArray(x)?x.map(TX):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,TX(v)])):x;
 const nfmt=x=>{const r=Math.round(x*100)/100;let s=Math.abs(r).toFixed(2).replace(/0+$/,'').replace(/\.$/,'');return (r<0?'−':'')+s};
 
 /* ---- flat figures ---- */
@@ -820,8 +838,8 @@ const base7=(lb='')=>[arcAt(TA,TB,TC,lb,{r:24,lr:20,size:15}),vecsOn([[TA,TB,'a'
 const W6=PileSteps('w6',[
   '<b>בסיס:</b>$$[AB:1] = [a:1] // [AC:2] = [b:2]$$המספרים שנצטרך:$$[a:1]² = 4² = 16 ;; [b:2]² = 6² = 36 ;; [a:1] · [b:2] = 4 · 6 · cos 60° = 12$$',
   '<b>מביעים את [AM:e]:</b>$$[AM:e] = ½[a:1] + ½[b:2]$$',
-  '<b>מעלים בריבוע ופותחים סוגריים:</b>$$|[AM:e]|² = (½[a:1] + ½[b:2])² // |[AM:e]|² = ¼([a:1]² + 2[a:1] · [b:2] + [b:2]²)$$מציבים:$$|[AM:e]|² = ¼(16 + 2 · 12 + 36) // |[AM:e]|² = ¼ · 76 = 19$$',
-  '<b>מוציאים שורש:</b>$$AM = √19 ≈ 4.36$$',
+  '<b>משפט המפתח:</b>$$|[AM:e]| = √([AM:e]²) // = √((½[a:1] + ½[b:2])²)$$פותחים סוגריים בתוך השורש:$$= √(¼[a:1]² + ½[a:1] · [b:2] + ¼[b:2]²)$$',
+  '<b>מציבים את המספרים:</b>$$= √(¼ · 16 + ½ · 12 + ¼ · 36) // = √(4 + 6 + 9)$$ולכן:$$AM = √19 ≈ 4.36$$',
 ],k=>k===0?triM(base7('60°'),false):triM(k===1?[vecsOn([[TA,lerp(TA,TB,.5),'½a',COL.vec,20],[lerp(TA,TB,.5),TM,'½b',COL.vec2,18]])]:base7()));
 
 /* ---------- W7: the angle between two face diagonals of a cube ---------- */
@@ -830,7 +848,7 @@ const W7=PileSteps('w7',[
   "<b>בסיס:</b> נסמן את אורך המקצוע ב־ $1$.$$[AB] = [a:1] ;; [AD] = [b:2] ;; [AA'] = [c:3]$$כל האורכים שווים 1, וכל המכפלות ביניהם 0:$$[a:1]² = [b:2]² = [c:3]² = 1 // [a:1] · [b:2] = [a:1] · [c:3] = [b:2] · [c:3] = 0$$",
   "<b>מביעים את שני האלכסונים:</b>$$[AC] = [a:1] + [b:2] ;; [AB'] = [a:1] + [c:3]$$",
   "<b>המכפלה:</b>$$[AC] · [AB'] = ([a:1] + [b:2]) · ([a:1] + [c:3])$$פותחים סוגריים:$$= [a:1]² + [a:1] · [c:3] + [b:2] · [a:1] + [b:2] · [c:3]$$$$= 1 + 0 + 0 + 0 = 1$$",
-  "<b>האורכים:</b>$$|[AC]|² = ([a:1] + [b:2])² = 1 + 0 + 1 = 2 // |[AC]| = √2$$באותו אופן:$$|[AB']| = √2$$",
+  "<b>האורכים,</b> לפי משפט המפתח:$$|[AC]| = √(([a:1] + [b:2])²) // = √([a:1]² + 2[a:1] · [b:2] + [b:2]²) // = √(1 + 0 + 1) = √2$$באותו אופן:$$|[AB']| = √2$$",
   "<b>הזווית:</b>$$cos α = {1/√2 · √2} = ½ // α = 60°$$בדיקה: גם $B'C$ הוא אלכסון של פאה, ולכן המשולש $AB'C$ <b>שווה צלעות</b>.",
 ],k=>k===0?with3(CU,{ar:ABC3}):k===1?with3(CU,{ar:[...ABC3,['A','C',COL.eq,'',0],['A',"B'",COL.eq,'',0]]}):with3(CU,{ar:[AC7,AB7],...(k===4?{plane:['A',"B'",'C']}:{})}));
 const WIDGETS={w1:W1,w3:W3,w6:W6,w7:W7};
@@ -847,7 +865,8 @@ put('f2b',angFig(60,3,4,{tilt:-8,extra:[(B,U,W)=>{B.midLabel([0,0],U,'3',{size:1
 put('f4',(()=>{const svg=el('svg',{viewBox:'0 0 400 110',style:'max-width:420px;width:100%;display:block;margin:auto'}),B=new Board(svg,{x0:0,x1:9,y0:-1,y1:1.5,grid:false});B.arrow([1.4,-.2],[7.6,.6],COL.vec,4.5);B.midLabel([1.4,-.2],[7.6,.6],'u',{col:COL.vec,size:20,vec:true},-20);return svg})());
 const parS=(la,lb,g,extra=[],names=true)=>{const D=[lb*cosd(g),lb*sind(g)],Bq=[la,0],C=[la+D[0],D[1]];return figPoly(names?[['A',[0,0]],['B',Bq],['C',C],['D',D]]:[['',[0,0]],['',Bq],['',C],['',D]],{h:200,pad:.9,extra:extra.map(f=>B=>f(B,{A:[0,0],B:Bq,C,D}))})};
 put('f5',parS(3,2,60,[(B,P)=>{vecsOn([[P.A,P.B,'b',COL.vec2,18],[P.A,P.D,'a',COL.vec,-18]])(B);B.arrow(P.A,P.C,COL.eq,4.5);B.midLabel(P.A,P.C,'a + b',{col:COL.eq,size:16,vec:true},-18)}],false));
-const sameDot=()=>{const O=[0,0];return figPoly([['',O],['',[7,0]],['',[3.4,3.4]]],{h:200,close:false,pad:.8,extra:[B=>{B.seg([3.4,3.6],[3.4,-.3],'#9aa7bd',2,'6 5');rightAt([3.4,0],[7,0],[3.4,3],12,'#7d8ba6')(B);vecsOn([[O,[7,0],'u',COL.vec,18],[O,[3.4,3.2],'v',COL.vec2,-18],[O,[3.4,1.3],'w',COL.dir,-16]])(B)}]})};
+const sameDot=()=>{const O=[0,0],V2=[3.4,3.4],W2=[3.4,1.2];return figPoly([['',O],['',[7,0]],['',V2]],{h:215,close:false,pad:.8,extra:[B=>{B.seg([3.4,3.9],[3.4,0],'#9aa7bd',2,'6 5');rightAt([3.4,0],[7,0],[3.4,3],13,COL.len)(B);
+  vecsOn([[O,[7,0],'u',COL.vec,18],[O,V2,'v',COL.vec2,-18],[O,W2,'w',COL.dir,-16]])(B);B.arrow(W2,V2,COL.eq,4.6);B.text(B.X(3.4)+38,B.Y(2.4),'v − w',{size:18,col:COL.eq})}]})};
 put('f5b',sameDot());
 put('f5c',(()=>{const A=[0,0],Bq=[6,0],C=[2.4,3.6];return figPoly([['',A],['',Bq],['',C]],{h:190,extra:[arcAt(A,Bq,C,'α',{r:28}),vecsOn([[A,Bq,'a',COL.vec,18],[A,C,'b',COL.vec2,-18]]),B=>{B.arrow(C,Bq,COL.eq,4);B.midLabel(C,Bq,'a − b',{col:COL.eq,size:16,vec:true},-22)}]})})());
 put('f6',triM([arcAt(TA,TB,TC,'',{r:24,lr:20,size:15}),B=>{B.midLabel(TA,TB,'4',{size:17},16);B.midLabel(TA,TC,'6',{size:17},-16);B.midLabel(TA,TM,'?',{size:19,col:COL.eq},14)}]));
@@ -863,9 +882,9 @@ const CHECKS=TX({
   1:{fig:()=>eqTri(4,[vecsOn([[[0,0],[4,0],'AB',COL.vec,20],[[4,0],[2,3.464],'BC',COL.vec2,20]])]),q:'המשולש $ABC$ שווה צלעות. מה הזווית בין [AB] ל־ [BC]?',o:['$120°$','$60°$','$90°$','$180°$'],a:0,ok:'נכון! הווקטור [AB] נגמר ב־ $B$, ולכן הזווית היא $180° − 60°$.'},
   2:{fig:()=>angFig(120,2,5,{tilt:0}),q:'נתון:$$|[u]| = 2 // |[v]| = 5$$והזווית ביניהם $120°$. מה המכפלה $[u] · [v]$?',o:['$−5$','$5$','$10$','וקטור שאורכו $5$'],a:0,ok:'נכון! $cos 120° = −½$, ולכן $2 · 5 · (−½) = −5$. התוצאה היא מספר, והוא יכול להיות שלילי.'},
   3:{q:'נתון:$$[u] · [v] = −3$$מה נכון לגבי הזווית בין [u] ל־ [v]?',o:['היא קהה','היא חדה','היא ישרה','אי אפשר לדעת בלי האורכים'],a:0,ok:'נכון! האורכים חיוביים, ולכן $cos α$ שלילי והזווית קהה.'},
-  4:{q:'נתון:$$|[u]| = 5$$מה המכפלה $[u] · (−2[u])$?',o:['$−50$','$−10$','$50$','$25$'],a:0,ok:'נכון! $−2[u]² = −2 · 25 = −50$.'},
+  4:{q:'נתון:$$|[u]| = 5$$מה המכפלה $[u] · (−2[u])$?',o:['$−50$','$−10$','$50$','$25$'],a:0,ok:'נכון! קודם "פותחים סוגריים": מוציאים את המספר החוצה, ואז מחשבים:$$[u] · (−2[u]) = −2[u]² // = −2 · 25 = −50$$'},
   5:{q:'פתחו סוגריים ופשטו:$$([a] − [b]) · ([a] + [b])$$',o:['$|[a]|² − |[b]|²$','$|[a]|² + |[b]|²$','$|[a]|² − 2[a] · [b] + |[b]|²$','$0$'],a:0,ok:'נכון! בדיוק כמו נוסחת הכפל המקוצר. האיברים $[a] · [b]$ מתבטלים.'},
-  6:{fig:()=>parS(5,3,60,[(B,P)=>{vecsOn([[P.A,P.B,'a',COL.vec,18],[P.A,P.D,'b',COL.vec2,-18]])(B);B.arrow(P.D,P.B,COL.eq,4,{dash:'9 6'});B.midLabel(P.D,P.B,'?',{col:COL.eq,size:19},-16)}]),q:'במקבילית $ABCD$ רוצים לחשב את האורך של $DB$. איזה חישוב מתאים?',o:['$([a] − [b])²$, ואז שורש','$|[a]| − |[b]|$','$([a] + [b])²$, ואז שורש','$[a] · [b]$'],a:0,ok:'נכון! $[DB] = [a] − [b]$, ואת האורך מחשבים דרך הריבוע.'},
+  6:{fig:()=>parS(5,3,60,[(B,P)=>{vecsOn([[P.A,P.B,'a',COL.vec,18],[P.A,P.D,'b',COL.vec2,-18]])(B);B.arrow(P.D,P.B,COL.eq,4,{dash:'9 6'});B.midLabel(P.D,P.B,'?',{col:COL.eq,size:19},-16)}]),q:'במקבילית $ABCD$ רוצים לחשב את האורך של $DB$. איזה חישוב מתאים?',o:['$√(([a] − [b])²)$','$|[a]| − |[b]|$','$√(([a] + [b])²)$','$[a] · [b]$'],a:0,ok:'נכון! $[DB] = [a] − [b]$, ולפי משפט המפתח האורך הוא:$$DB = √(([a] − [b])²)$$'},
   7:{q:'חישבנו וקיבלנו:$$[u] · [v] = 6 ;; |[u]| = 3 ;; |[v]| = 4$$מהי הזווית בין [u] ל־ [v]?',o:['$60°$','$30°$','$120°$','$90°$'],a:0,ok:'נכון! $cos α = {6/3 · 4} = ½$.'},
 });
 
@@ -883,8 +902,9 @@ const BASIC=TX([
     rows:[['$[AB] · [AD]$',1],['$[AB] · [AC]$',0],['$[AC] · [BD]$',1],['$[AB] · [BD]$',2],['$[AB] · [CD]$',2]],hint:'מזיזים את הווקטורים כך ששניהם יוצאים מאותה נקודה, ובודקים: הזווית חדה, ישרה או קהה?',
     exp:'<br>[AB] ו־ [CD] בכיוונים מנוגדים (זווית של $180°$), ולכן המכפלה שלילית.'},
   {t:'num',fig:()=>eqTri(4,[vecsOn([[[4,0],[0,0],'BA',COL.vec,-20],[[0,0],[2,3.464],'AC',COL.vec2,-20]])]),given:'במשולש שווה צלעות $ABC$ אורך הצלע הוא $4$.',ask:'חשבו את $[BA] · [AC]$.',a:-8,hint:'[BA] נגמר בנקודה $A$, ו־ [AC] מתחיל בה. מה הזווית ביניהם?',exp:'<br>הזווית היא $120°$:$$4 · 4 · (−½) = −8$$'},
-  {t:'num',fig:()=>parS(5,3,60,[(B,P)=>{vecsOn([[P.A,P.B,'b',COL.vec2,18],[P.A,P.D,'a',COL.vec,-18]])(B);B.arrow(P.A,P.C,COL.eq,4,{dash:'9 6'});B.midLabel(P.A,P.C,'?',{col:COL.eq,size:19},-16)}],false),given:'נתון:$$|[a]| = 3 ;; |[b]| = 5 ;; [a] · [b] = 7.5$$',ask:'מה האורך של $[a] + [b]$?',a:7,hint:'קודם מחשבים את $([a] + [b])²$.',exp:'<br>$$([a] + [b])² = 9 + 2 · 7.5 + 25 = 49$$'},
-  {t:'tf',fig:sameDot,given:'הטענה:<br>אם $[u] · [v] = [u] · [w]$, אז $[v] = [w]$.',ask:'',a:false,exp:'<br>בשרטוט שתי המכפלות שוות, אבל [v] ו־ [w] שונים. ההפרש ביניהם ניצב ל־ [u].'},
+  {t:'num',fig:()=>parS(5,3,60,[(B,P)=>{vecsOn([[P.A,P.B,'b',COL.vec2,18],[P.A,P.D,'a',COL.vec,-18]])(B);B.arrow(P.A,P.C,COL.eq,4,{dash:'9 6'});B.midLabel(P.A,P.C,'?',{col:COL.eq,size:19},-16)}],false),given:'נתון:$$|[a]| = 3 ;; |[b]| = 5 ;; [a] · [b] = 7.5$$',ask:'מה האורך של $[a] + [b]$?',a:7,hint:'משפט המפתח:$$|[a] + [b]| = √(([a] + [b])²)$$',exp:'<br>$$|[a] + [b]| = √([a]² + 2[a] · [b] + [b]²) // = √(9 + 2 · 7.5 + 25) = √49 = 7$$'},
+  {t:'mc',given:'דני קיבל שלושה וקטורים, שאינם וקטור האפס, ומתקיים:$$[u] · (3[v] − 2[w]) = [u] · [v]$$הוא פתר כך:$$3[u] · [v] − 2[u] · [w] = [u] · [v] ;; 2[u] · [v] = 2[u] · [w] ;; [u] · [v] = [u] · [w]$$והסיק:$$[v] = [w]$$',ask:'האם דני צודק?',opts:['לא. שלוש השורות נכונות, אבל המסקנה לא','כן. כל השורות נכונות, וגם המסקנה','לא. כבר בשורה 1 יש טעות','לא. המעבר משורה 2 לשורה 3 שגוי'],a:0,hint:'עוברים שורה שורה. באיזה מעבר דני "צמצם" בווקטור?',
+    exp:'<br>שורות 1 עד 3 הן אלגברה רגילה עם מספרים. אבל משורה 3 אפשר להסיק רק:$$[u] · ([v] − [w]) = 0$$כלומר $[v] − [w]$ ניצב ל־ [u], או ש־ [v] ו־ [w] שווים. אי אפשר לדעת.'},
   {t:'num',given:'נתון:$$|[a]| = 2 ;; [a] · [b] = 2$$הווקטור $[a] + t[b]$ ניצב לווקטור [a].',ask:'מהו $t$?',a:-2,hint:'ניצבים, ולכן המכפלה הסקלרית היא 0:$$([a] + t[b]) · [a] = 0$$',exp:'<br>$$[a]² + t[a] · [b] = 0 // 4 + 2t = 0 // t = −2$$'},
   {t:'mc',given:'נתון:$$|[a]| = 3 ;; |[b]| = 4 ;; [a] · [b] = −6$$',ask:'מה הזווית בין [a] ל־ [b]?',opts:['$120°$','$60°$','$150°$','$30°$'],a:0,exp:'<br>$$cos α = {−6/3 · 4} = −½$$'},
 ]);
@@ -893,7 +913,7 @@ const ADV=TX([
     given:'במשולש $ABC$ נתון:$$AB = 3 ;; AC = 6 ;; ∠BAC = 60°$$הנקודה $D$ על הצלע $BC$, ומתקיים:$${BD/DC} = {1/2}$$נסמן:$$[AB] = [a] // [AC] = [b]$$',parts:[
     {t:'mc',ask:'הביעו את [AD] בעזרת [a] ו־ [b].',opts:['$⅔[a] + ⅓[b]$','$⅓[a] + ⅔[b]$','$½[a] + ½[b]$','$[a] + ⅓[b]$'],a:0,exp:'$$[AD] = [AB] + ⅓[BC] // [AD] = [a] + ⅓([b] − [a]) // [AD] = ⅔[a] + ⅓[b]$$'},
     {t:'num',ask:'חשבו את $[a] · [b]$.',a:9,exp:'$$3 · 6 · ½ = 9$$'},
-    {t:'num',ask:'חשבו את $|[AD]|²$.',a:12,hint:'$$(⅔[a] + ⅓[b])²$$נוח להוציא גורם משותף:$$⅓(2[a] + [b])$$',sol:['$[AD] = ⅓(2[a] + [b])$','מעלים בריבוע:','$|[AD]|² = {1/9}(4[a]² + 4[a] · [b] + [b]²)$','מציבים:','$|[AD]|² = {1/9}(4 · 9 + 4 · 9 + 36)$','$|[AD]|² = {1/9} · 108 = 12$']},
+    {t:'mc',ask:'מה האורך של $AD$?',opts:['$√12$','$√8$','$12$','$√20$'],a:0,hint:'משפט המפתח:$$|[AD]| = √((⅔[a] + ⅓[b])²)$$',sol:['לפי משפט המפתח:','$|[AD]| = √((⅔[a] + ⅓[b])²)$','פותחים סוגריים בתוך השורש:','$= √({4/9}[a]² + {4/9}[a] · [b] + {1/9}[b]²)$','מציבים:','$= √({4/9} · 9 + {4/9} · 9 + {1/9} · 36)$','$= √(4 + 4 + 4) = √12$']},
     {t:'mc',ask:'מה הזווית בין [AD] ל־ [AB]?',opts:['$30°$','$45°$','$20°$','$60°$'],a:0,hint:'צריך שלושה מספרים: $[AD] · [a]$, האורך של [AD] והאורך של [a].',sol:['$[AD] · [a] = ⅔[a]² + ⅓[a] · [b]$','$[AD] · [a] = 6 + 3 = 9$','האורכים:','$|[AD]| = √12$','$|[a]| = 3$','הזווית:','$cos α = {9/3 · √12} ≈ 0.866$','$α = 30°$','כלומר $AD$ חוצה את הזווית $A$.']}]},
   {fig:()=>p37([(B,P)=>{segOn(P.D,P.B)(B);segOn(P.A,KE)(B);arcAt(P.A,P.B,P.D,'60°',{r:24,lr:18,size:14})(B);vecsOn([[P.A,P.B,'a',COL.vec,18],[P.A,P.D,'b',COL.vec2,-18]])(B);pt(KE,'E',[18,2])(B)}]),
     given:'במקבילית $ABCD$ נתון:$$AB = 4 ;; AD = 5 ;; ∠BAD = 60°$$נסמן:$$[AB] = [a] // [AD] = [b]$$הנקודה $E$ על הצלע $BC$, ומתקיים:$$[BE] = k[BC]$$',parts:[
@@ -904,14 +924,14 @@ const ADV=TX([
     given:'בפירמידה המשולשת $ABCD$ כל המקצועות שווים 2 (כל הפאות הן משולשים שווי צלעות). נסמן:$$[AB] = [a] ;; [AC] = [b] ;; [AD] = [c]$$$M$ אמצע $BC$, ו־ $N$ אמצע $AD$.',parts:[
     {t:'num',ask:'חשבו את $[a] · [b]$.',a:2,hint:'הזווית בין [a] ל־ [b] היא זווית במשולש שווה צלעות.',exp:'$$2 · 2 · ½ = 2$$באותו אופן גם $[a] · [c] = 2$ וגם $[b] · [c] = 2$.'},
     {t:'mc',ask:'הביעו את [MN] בעזרת [a], [b], [c].',opts:['$½[c] − ½[a] − ½[b]$','$½[a] + ½[b] − ½[c]$','$½[c] − [a] − [b]$','$½[a] + ½[b] + ½[c]$'],a:0,hint:'$$[MN] = [MA] + [AN]$$',exp:'$$[AM] = ½[a] + ½[b] // [MN] = −½[a] − ½[b] + ½[c]$$'},
-    {t:'num',ask:'חשבו את $|[MN]|²$.',a:2,hint:'$$|[MN]|² = ¼([c] − [a] − [b])²$$כשמעלים שלושה איברים בריבוע, מקבלים שלושה ריבועים ושלוש מכפלות כפולות.',sol:['$|[MN]|² = ¼([c] − [a] − [b])²$','$= ¼([a]² + [b]² + [c]² − 2[a] · [c] − 2[b] · [c] + 2[a] · [b])$','מציבים:','$= ¼(4 + 4 + 4 − 4 − 4 + 4)$','$= ¼ · 8 = 2$']},
+    {t:'mc',ask:'מה האורך של $MN$?',opts:['$√2$','$√3$','$2$','$√6$'],a:0,hint:'משפט המפתח. נוח להוציא קודם ½ החוצה:$$|[MN]| = ½√(([c] − [a] − [b])²)$$כשמעלים שלושה איברים בריבוע, מקבלים שלושה ריבועים ושלוש מכפלות כפולות.',sol:['לפי משפט המפתח:','$|[MN]| = ½√(([c] − [a] − [b])²)$','פותחים סוגריים בתוך השורש:','$([c] − [a] − [b])² = [a]² + [b]² + [c]² − 2[a] · [c] − 2[b] · [c] + 2[a] · [b]$','מציבים:','$|[MN]| = ½√(4 + 4 + 4 − 4 − 4 + 4)$','$|[MN]| = ½√8 = √2$']},
     {t:'mc',ask:'מה הזווית בין [MN] ל־ [AD]?',opts:['$90°$','$60°$','$45°$','$30°$'],a:0,hint:'חשבו את $[MN] · [c]$.',sol:['$[MN] · [c] = ½[c]² − ½[a] · [c] − ½[b] · [c]$','$[MN] · [c] = 2 − 1 − 1 = 0$','המכפלה היא 0, ולכן הם ניצבים.']}]},
   {fig:()=>with3(BX7,{ar:[...ABC3],seg:[['A',"C'",COL.eq],['D',"B'",COL.len]]}),
     given:"בתיבה $ABCDA'B'C'D'$ נתון:$$AB = 1 ;; AD = 2 ;; AA' = 2$$נסמן:$$[AB] = [a] ;; [AD] = [b] ;; [AA'] = [c]$$",parts:[
     {t:'mc',ask:"הביעו את [AC'] ואת [DB'] בעזרת [a], [b], [c].",opts:["<div>$[AC'] = [a] + [b] + [c]$</div><div>$[DB'] = [a] − [b] + [c]$</div>","<div>$[AC'] = [a] + [b] + [c]$</div><div>$[DB'] = [b] − [a] + [c]$</div>","<div>$[AC'] = [a] + [c]$</div><div>$[DB'] = [a] − [b]$</div>","<div>$[AC'] = [a] + [b] + [c]$</div><div>$[DB'] = [a] + [b] − [c]$</div>"],a:0,exp:"$$[DB'] = [DA] + [AB] + [BB'] // [DB'] = −[b] + [a] + [c]$$"},
-    {t:'num',ask:"מה האורך של האלכסון $AC'$?",a:3,hint:'בתיבה כל המכפלות בין וקטורי הבסיס הן 0.',exp:"$$|[AC']|² = [a]² + [b]² + [c]² = 1 + 4 + 4 = 9$$"},
+    {t:'num',ask:"מה האורך של האלכסון $AC'$?",a:3,hint:'בתיבה כל המכפלות בין וקטורי הבסיס הן 0.',exp:"$$|[AC']| = √(([a] + [b] + [c])²) // = √([a]² + [b]² + [c]²) // = √(1 + 4 + 4) = 3$$"},
     {t:'num',ask:"חשבו את $[AC'] · [DB']$.",a:1,exp:"$$([a] + [b] + [c]) · ([a] − [b] + [c]) = [a]² − [b]² + [c]² = 1 − 4 + 4$$"},
-    {t:'num',ask:"$β$ היא הזווית בין [AC'] ל־ [DB']. מהו $cos β$? (אפשר לכתוב שבר.)",a:1/9,hint:"גם האורך של $DB'$ הוא 3. כל אלכסוני התיבה שווים.",sol:["$|[DB']|² = 1 + 4 + 4 = 9$","$|[DB']| = 3$","הזווית:","$cos β = {1/3 · 3} = {1/9}$"]}]},
+    {t:'num',ask:"$β$ היא הזווית בין [AC'] ל־ [DB']. מהו $cos β$? (אפשר לכתוב שבר.)",a:1/9,hint:"גם האורך של $DB'$ הוא 3. כל אלכסוני התיבה שווים.",sol:["$|[DB']| = √(([a] − [b] + [c])²)$","$= √(1 + 4 + 4) = 3$","הזווית:","$cos β = {1/3 · 3} = {1/9}$"]}]},
 ]);
 
 const LESSON_NO=7;
@@ -1195,10 +1215,10 @@ h3.exh::before{content:'✏️ '}
 })();
 </script>
 <link rel="stylesheet" href="katex/katex.min.css?v=273f4869">
-<link rel="stylesheet" href="lesson-skin.css?v=717267bd">
+<link rel="stylesheet" href="lesson-skin.css?v=50b579ec">
 <script src="katex/katex.min.js?v=f4e1ebdc"></script>
-<script src="lesson-skin.js?v=a94e244c"></script>
-<script src="lesson-tex.js?v=4e17fd85"></script>
+<script src="lesson-skin.js?v=f94fdff9"></script>
+<script src="lesson-tex.js?v=54bc107b"></script>
 <script src="lesson-boot.js?v=7f4b9c8d"></script>
 </body>
 </html>

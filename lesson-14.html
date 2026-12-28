@@ -327,7 +327,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     <h3>דוגמה</h3>
     <p>נתון חרוט שבו:</p>
     <div class="mline"><span class="m">r = 3</span></div><div class="mline"><span class="m">h = 4</span></div>
-    <div class="mline"><span class="m">ℓ = √(9 + 16) = 5</span></div><div class="mline"><span class="m">V = <span class="fr"><span>π · 9 · 4</span><span>3</span></span> = 12π</span></div><div class="mline"><span class="m">M = π · 3 · 5 = 15π</span></div>
+    <div class="mline"><span class="m">ℓ = <span class="rt">√(<span class="ri">9 + 16</span>)</span> = 5</span></div><div class="mline"><span class="m">V = <span class="fr"><span>π · 9 · 4</span><span>3</span></span> = 12π</span></div><div class="mline"><span class="m">M = π · 3 · 5 = 15π</span></div>
   </div>
   <div class="step">
     <div class="recall"><span class="t">תזכורת משיעור 13</span>הזווית בין הקו היוצר לבסיס היא הזווית בינו לבין ההיטל שלו, והוא הרדיוס. בדוגמה:<div class="mline"><span class="m">tan α = <span class="fr"><span>4</span><span>3</span></span></span></div><div class="mline"><span class="m">α ≈ 53.13°</span></div></div>
@@ -585,7 +585,10 @@ const tx1=s=>s.replace(/\$\$([\s\S]+?)\$\$/g,(m,b)=>b.includes(';;')?'<div class
   .replace(/\$([^$]+)\$/g,'<span class="m">$1</span>')
   .replace(/\{([^{}\/]+)\/([^{}]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>')
   .replace(/\[([A-Za-z0'′₁₂]{1,5})(?::([123e]))?\]/g,(m,v,c)=>`<span class="v ${TXC[c]||''}">${v}</span>`);
-const TX=x=>typeof x==='string'?tx1(x):Array.isArray(x)?x.map(TX):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,TX(v)])):x;
+// √(…) that holds a vector or inner brackets: one root over all of it (as _roots in mathtext.py)
+const roots=s=>{let i=s.indexOf('√(');while(i>=0){let d=0,j=i+1;for(;j<s.length;j++){if(s[j]==='(')d++;else if(s[j]===')'&&--d===0)break}if(j>=s.length)break;const x=s.slice(i+2,j);
+  if(x){s=s.slice(0,i)+'<span class="rt">√(<span class="ri">'+x+'</span>)</span>'+s.slice(j+1);i=s.indexOf('√(',i+20)}else i=s.indexOf('√(',j)}return s};
+const TX=x=>typeof x==='string'?roots(tx1(x)):Array.isArray(x)?x.map(TX):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,TX(v)])):x;
 const nfmt=x=>{const r=Math.round(x*100)/100;let s=Math.abs(r).toFixed(2).replace(/0+$/,'').replace(/\.$/,'');return (r<0?'−':'')+s};
 
 /* ---- flat figures ---- */
@@ -752,7 +755,7 @@ const W6=PileSteps('w6',[
   "<b>בסיס:</b>$$[AB] = [a:1] ;; [AC] = [b:2] ;; [AA'] = [c:3]$$כל האורכים 6, וכל הזוויות ביניהם $60°$:$$[a:1]² = [b:2]² = [c:3]² = 36 // [a:1] · [b:2] = [a:1] · [c:3] = [b:2] · [c:3] = 18$$",
   "<b>רגל האנך:</b> $H$ במישור הבסיס, ולכן:$$[AH] = x[a:1] + y[b:2] // [HA':e] = [c:3] − x[a:1] − y[b:2]$$",
   "<b>דורשים ניצבות</b> ל־ [a:1] ול־ [b:2]:$$18 − 36x − 18y = 0 ;; 18 − 18x − 36y = 0$$המשוואות סימטריות, ולכן $x = y$:$$54x = 18 // x = y = {1/3}$$",
-  "<b>הגובה:</b> $[HA':e]$ ניצב לבסיס, ולכן נוח לכפול אותו ב־ [c:3]:$$|[HA':e]|² = [HA':e] · [c:3] = 36 − 6 − 6 = 24$$$$HA' = √24 ≈ 4.9$$הגובה קטן מ־ 6, כי המנסרה נטויה.",
+  "<b>הגובה,</b> לפי משפט המפתח:$$|[HA':e]| = √([HA':e] · [HA':e])$$$[HA':e]$ ניצב ל־ [a:1] ול־ [b:2], ולכן בתוך השורש נשארת רק המכפלה שלו ב־ [c:3]:$$= √([HA':e] · [c:3]) // = √(36 − 6 − 6)$$ולכן:$$HA' = √24 ≈ 4.9$$הגובה קטן מ־ 6, כי המנסרה נטויה.",
   "<b>הנפח:</b> שטח הבסיס, משולש שווה צלעות:$$S = ½ · 6 · 6 · sin 60° ≈ 15.59$$$$V = S · HA' ≈ 76.37$$",
 ],k=>pr6(k));
 const WIDGETS={w1:W1,w5:W5,w6:W6};
@@ -1082,10 +1085,10 @@ h3.exh::before{content:'✏️ '}
 })();
 </script>
 <link rel="stylesheet" href="katex/katex.min.css?v=273f4869">
-<link rel="stylesheet" href="lesson-skin.css?v=717267bd">
+<link rel="stylesheet" href="lesson-skin.css?v=50b579ec">
 <script src="katex/katex.min.js?v=f4e1ebdc"></script>
-<script src="lesson-skin.js?v=a94e244c"></script>
-<script src="lesson-tex.js?v=4e17fd85"></script>
+<script src="lesson-skin.js?v=f94fdff9"></script>
+<script src="lesson-tex.js?v=54bc107b"></script>
 <script src="lesson-boot.js?v=7f4b9c8d"></script>
 </body>
 </html>

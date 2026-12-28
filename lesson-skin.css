@@ -179,3 +179,19 @@ details.enrich[open]>summary{border-bottom:3px dotted #d8c7a4}details.enrich h4{
 /* a long formula never widens its box (fit() in lesson-tex.js makes it smaller) */
 .stp>div,.steplist,.widget,.steplist .stp,.tiles>div,.step,.enrich>*{min-width:0;max-width:100%}
 .check .opts.col,.q .opts.col{grid-template-columns:minmax(0,1fr)}
+
+/* ---- the key theorem (length of a vector) ---- */
+.def.key{background:#ffd35c;box-shadow:0 6px 0 var(--ink),inset 0 0 0 4px #fff3cf;padding:18px 20px}
+.def.key::before{content:"🔑"}.def.key .t{font-size:22px}.def.key b{font-weight:600}
+.def.key .katex{font-size:1.35em}
+ul.sumcards li.key{background:#ffd35c;border-width:3px}
+/* ---- the figure stays with the steps of a long solution ---- */
+.widget.pile,.widget.pile1{overflow:visible}.pile .wt,.pile1 .wt{border-radius:16px 16px 0 0}.pile .ctl{border-radius:0 0 16px 16px}
+.mini{position:sticky;height:0;z-index:15;visibility:hidden}.mini.on{visibility:visible}
+.mini .mc{position:absolute;left:0;right:0;top:0;background:#fff;border-bottom:2.5px solid var(--ink);box-shadow:0 6px 12px rgba(58,42,82,.16)}
+.q>.mini .mc{left:-4px;right:-4px;border:2.5px solid var(--ink);border-top:0;border-radius:0 0 16px 16px}
+.mini .mf{height:clamp(104px,19vh,170px);padding:5px 10px 5px 82px}.mini .mf svg{display:block;width:100%;height:100%;max-width:none;overflow:visible}
+.mini .mb{position:absolute;left:7px;bottom:7px;font:500 13.5px Rubik,sans-serif;background:var(--sand);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:3px 9px;min-height:32px;cursor:pointer}
+.mini.shut .mf{display:none}.mini.shut .mc{background:none;border:0;box-shadow:none;height:44px}
+@media(min-width:760px){.pile .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:start}
+ .two>.slot{grid-column:1;grid-row:1;position:sticky;top:120px;padding:14px 6px}.two>.steplist{grid-column:2;grid-row:1;padding:14px 6px 14px 14px}.two>.mini{display:none}}

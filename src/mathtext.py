@@ -5,9 +5,26 @@ $$x // y$$ two lines                       $$x ;; y$$     numbered equations, on
 import re
 COL = {'1': 'c-vec', '2': 'c-vec2', '3': 'c-dir', 'e': 'c-eq'}
 
+def _roots(s):
+    """√(…) that holds a vector or inner brackets: mark the inside, so that lesson-tex.js draws one root over all of it"""
+    i = s.find('√(')
+    while i >= 0:
+        d, j = 0, i + 1
+        while j < len(s):
+            d += {'(': 1, ')': -1}.get(s[j], 0)
+            if d == 0: break
+            j += 1
+        if j >= len(s): break
+        x = s[i + 2:j]
+        if x:
+            s = s[:i] + '<span class="rt">√(<span class="ri">' + x + '</span>)</span>' + s[j + 1:]
+            i = s.find('√(', i + 20)
+        else: i = s.find('√(', j)
+    return s
+
 def _in(s):
     s = re.sub(r'\{([^{}/]+)/([^{}]+)\}', r'<span class="fr"><span>\1</span><span>\2</span></span>', s)
-    return re.sub(r"\[([A-Za-z0'′₁₂]{1,5})(?::([123e]))?\]", lambda m: f'<span class="v {COL.get(m[2], "")}">'.replace(' "', '"') + m[1] + '</span>', s)
+    return _roots(re.sub(r"\[([A-Za-z0'′₁₂]{1,5})(?::([123e]))?\]", lambda m: f'<span class="v {COL.get(m[2], "")}">'.replace(' "', '"') + m[1] + '</span>', s))
 
 def _block(m):
     b = m[1]

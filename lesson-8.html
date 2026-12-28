@@ -625,7 +625,10 @@ const tx1=s=>s.replace(/\$\$([\s\S]+?)\$\$/g,(m,b)=>b.includes(';;')?'<div class
   .replace(/\$([^$]+)\$/g,'<span class="m">$1</span>')
   .replace(/\{([^{}\/]+)\/([^{}]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>')
   .replace(/\[([A-Za-z0'′₁₂]{1,5})(?::([123e]))?\]/g,(m,v,c)=>`<span class="v ${TXC[c]||''}">${v}</span>`);
-const TX=x=>typeof x==='string'?tx1(x):Array.isArray(x)?x.map(TX):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,TX(v)])):x;
+// √(…) that holds a vector or inner brackets: one root over all of it (as _roots in mathtext.py)
+const roots=s=>{let i=s.indexOf('√(');while(i>=0){let d=0,j=i+1;for(;j<s.length;j++){if(s[j]==='(')d++;else if(s[j]===')'&&--d===0)break}if(j>=s.length)break;const x=s.slice(i+2,j);
+  if(x){s=s.slice(0,i)+'<span class="rt">√(<span class="ri">'+x+'</span>)</span>'+s.slice(j+1);i=s.indexOf('√(',i+20)}else i=s.indexOf('√(',j)}return s};
+const TX=x=>typeof x==='string'?roots(tx1(x)):Array.isArray(x)?x.map(TX):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,TX(v)])):x;
 const nfmt=x=>{const r=Math.round(x*100)/100;let s=Math.abs(r).toFixed(2).replace(/0+$/,'').replace(/\.$/,'');return (r<0?'−':'')+s};
 
 /* ---- flat figures ---- */
@@ -851,7 +854,7 @@ const RT8={P:{A:[0,0,0],B:[3,0,0],C:[3,6.4,0],S:[0,0,4]},E:[['A','B'],['B','C'],
 const BASIC=TX([
   {t:'mc',fig:()=>with3(BQ,{plane:['A','B',"B'","A'"]}),given:"נתונה תיבה $ABCDA'B'C'D'$.",ask:"איזה ישר ניצב למישור $ABB'A'$ (הצבוע)?",opts:['$AD$','$AC$',"$AC'$","$DD'$"],a:0,exp:"<br>$AD$ ניצב ל־ $AB$ וגם ל־ $AA'$, שני ישרים במישור."},
   {t:'num',given:'נתון:$$[h] · [u] = 0 ;; [h] · [v] = 4 ;; [w] = 3[u] − ½[v]$$',ask:'חשבו את $[h] · [w]$.',a:-2,exp:'<br>$$[h] · [w] = 3 · 0 − ½ · 4 = −2$$'},
-  {t:'mc',given:'לשני וקטורים [a] ו־ [b] (שאינם וקטור האפס) מתקיים:$$|[a] + [b]| = |[a] − [b]|$$',ask:'מה נובע מזה?',opts:['[a] ו־ [b] ניצבים','[a] ו־ [b] באותו כיוון','$|[a]| = |[b]|$','$[a] = [b]$'],a:0,hint:'העלו את שני האגפים בריבוע ופתחו סוגריים.',
+  {t:'mc',given:'לשני וקטורים [a] ו־ [b] (שאינם וקטור האפס) מתקיים:$$|[a] + [b]| = |[a] − [b]|$$',ask:'מה נובע מזה?',opts:['[a] ו־ [b] ניצבים','[a] ו־ [b] באותו כיוון','$|[a]| = |[b]|$','$[a] = [b]$'],a:0,hint:'כתבו כל אורך לפי משפט המפתח:$$√(([a] + [b])²) = √(([a] − [b])²)$$',
     exp:'<br>$$[a]² + 2[a] · [b] + [b]² = [a]² − 2[a] · [b] + [b]² // 4[a] · [b] = 0$$לכן מקבילית שאלכסוניה שווים היא מלבן.'},
   {t:'match',fig:()=>sol3({...RPY,right:[['S','A','B',.42]]}),given:'בפירמידה $SABCD$ הבסיס $ABCD$ הוא מלבן, והמקצוע $SA$ ניצב לבסיס.',ask:'אילו מהזוויות ישרות?',labels:['ישרה','לא ישרה'],
     rows:[['$∠SAC$',0],['$∠SBC$',0],['$∠SCB$',1],['$∠SDC$',0],['$∠SBA$',1]],hint:'$SA$ ניצב לכל ישר בבסיס. לזוויות עם $SB$ ועם $SD$ השתמשו במשפט שלושת האנכים.',
@@ -1173,10 +1176,10 @@ h3.exh::before{content:'✏️ '}
 })();
 </script>
 <link rel="stylesheet" href="katex/katex.min.css?v=273f4869">
-<link rel="stylesheet" href="lesson-skin.css?v=717267bd">
+<link rel="stylesheet" href="lesson-skin.css?v=50b579ec">
 <script src="katex/katex.min.js?v=f4e1ebdc"></script>
-<script src="lesson-skin.js?v=a94e244c"></script>
-<script src="lesson-tex.js?v=4e17fd85"></script>
+<script src="lesson-skin.js?v=f94fdff9"></script>
+<script src="lesson-tex.js?v=54bc107b"></script>
 <script src="lesson-boot.js?v=7f4b9c8d"></script>
 </body>
 </html>

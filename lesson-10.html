@@ -585,7 +585,10 @@ const tx1=s=>s.replace(/\$\$([\s\S]+?)\$\$/g,(m,b)=>b.includes(';;')?'<div class
   .replace(/\$([^$]+)\$/g,'<span class="m">$1</span>')
   .replace(/\{([^{}\/]+)\/([^{}]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>')
   .replace(/\[([A-Za-z0'′₁₂]{1,5})(?::([123e]))?\]/g,(m,v,c)=>`<span class="v ${TXC[c]||''}">${v}</span>`);
-const TX=x=>typeof x==='string'?tx1(x):Array.isArray(x)?x.map(TX):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,TX(v)])):x;
+// √(…) that holds a vector or inner brackets: one root over all of it (as _roots in mathtext.py)
+const roots=s=>{let i=s.indexOf('√(');while(i>=0){let d=0,j=i+1;for(;j<s.length;j++){if(s[j]==='(')d++;else if(s[j]===')'&&--d===0)break}if(j>=s.length)break;const x=s.slice(i+2,j);
+  if(x){s=s.slice(0,i)+'<span class="rt">√(<span class="ri">'+x+'</span>)</span>'+s.slice(j+1);i=s.indexOf('√(',i+20)}else i=s.indexOf('√(',j)}return s};
+const TX=x=>typeof x==='string'?roots(tx1(x)):Array.isArray(x)?x.map(TX):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,TX(v)])):x;
 const nfmt=x=>{const r=Math.round(x*100)/100;let s=Math.abs(r).toFixed(2).replace(/0+$/,'').replace(/\.$/,'');return (r<0?'−':'')+s};
 
 /* ---- flat figures ---- */
@@ -787,7 +790,7 @@ const ADV=TX([
     {t:'mc',ask:'איזו הצגה מתארת את הישר $AM$?',opts:['$[x] = (1, 2, 3) + t(2, −1, 0)$','$[x] = (1, 2, 3) + t(3, 1, 3)$','$[x] = (3, 1, 3) + t(1, 2, 3)$','$[x] = (1, 2, 3) + t(−2, 2, 4)$'],a:0,hint:'קודם מוצאים את $M$, אמצע $BC$.',exp:'$$M(3, 1, 3) // [AM] = (2, −1, 0)$$'},
     {t:'mc',ask:'איזו נקודה כללית נמצאת על הישר $BC$?',opts:['$(4 − s, s, 1 + 2s)$','$(4 − s, 2s, 1 + 2s)$','$(4 + 2s, 2s, 1 + 5s)$','$(1 − s, 2 + s, 3 + 2s)$'],a:0,hint:'את וקטור הכיוון אפשר לקצר: במקום $(−2, 2, 4)$ בוחרים $(−1, 1, 2)$.',exp:'$$[BC] = (−2, 2, 4)$$בוחרים וקטור באותו כיוון:$$(4, 0, 1) + s(−1, 1, 2)$$'},
     {t:'num',ask:'עבור איזה $s$ מתקבלת הנקודה $H$?',a:1.5,hint:'$$[AH] · (−1, 1, 2) = 0$$',sol:['$[AH] = (3 − s, s − 2, 2s − 2)$','$AH$ ניצב ל־ $BC$, ולכן:','$−(3 − s) + (s − 2) + 2(2s − 2) = 0$','$6s − 9 = 0$','$s = 1.5$']},
-    {t:'num',ask:'חשבו את $|[AH]|²$.',a:3.5,exp:'$$[AH] = (1.5, −0.5, 1) // 2.25 + 0.25 + 1 = 3.5$$'}]},
+    {t:'mc',ask:'מה אורך הגובה $AH$?',opts:['$√(3.5)$','$√3$','$3.5$','$2$'],a:0,exp:'$$[AH] = (1.5, −0.5, 1) // |[AH]| = √(2.25 + 0.25 + 1) = √(3.5)$$'}]},
   {fig:()=>cb10(),given:"אורך המקצוע של הקובייה $ABCDA'B'C'D'$ הוא 2. $M$ היא אמצע $BC$. הקובייה מונחת על הצירים, עם $A$ בראשית.",parts:[
     {t:'mc',ask:"אילו הצגות מתאימות לישרים $A'M$ ו־ $BD'$?",opts:['<div>$(0, 0, 2) + t(2, 1, −2)$</div><div>$(2, 0, 0) + s(−2, 2, 2)$</div>','<div>$(0, 0, 2) + t(2, 1, 2)$</div><div>$(2, 0, 0) + s(−2, 2, 2)$</div>','<div>$(0, 0, 2) + t(1, 2, −2)$</div><div>$(2, 0, 0) + s(2, 2, 2)$</div>','<div>$(2, 1, 0) + t(0, 0, 2)$</div><div>$(0, 2, 2) + s(2, 0, 0)$</div>'],a:0,hint:"$$A'(0, 0, 2) ;; M(2, 1, 0) ;; B(2, 0, 0) ;; D'(0, 2, 2)$$",exp:"$$[A'M] = (2, 1, −2) // [BD'] = (−2, 2, 2)$$"},
     {t:'num',ask:'פתרו את משוואות 1 ו־2. מהו $s$? (אפשר לכתוב שבר.)',a:1/3,hint:'$$2t = 2 − 2s ;; t = 2s$$',sol:['$2t = 2 − 2s$','$t = 2s$','מציבים:','$4s = 2 − 2s$','$6s = 2$','$s = {1/3}$']},
@@ -1075,10 +1078,10 @@ h3.exh::before{content:'✏️ '}
 })();
 </script>
 <link rel="stylesheet" href="katex/katex.min.css?v=273f4869">
-<link rel="stylesheet" href="lesson-skin.css?v=717267bd">
+<link rel="stylesheet" href="lesson-skin.css?v=50b579ec">
 <script src="katex/katex.min.js?v=f4e1ebdc"></script>
-<script src="lesson-skin.js?v=a94e244c"></script>
-<script src="lesson-tex.js?v=4e17fd85"></script>
+<script src="lesson-skin.js?v=f94fdff9"></script>
+<script src="lesson-tex.js?v=54bc107b"></script>
 <script src="lesson-boot.js?v=7f4b9c8d"></script>
 </body>
 </html>

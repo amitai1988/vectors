@@ -315,9 +315,9 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   </div>
   <div class="step">
     <p>אם עושים את אותו חישוב באופן כללי, מקבלים נוסחה:</p>
-    <div class="def"><span class="t">מרחק הנקודה <span class="m">P(x₀, y₀, z₀)</span> מהמישור <span class="m">ax + by + cz + d = 0</span></span><div class="mline"><span class="m">D = <span class="fr"><span>|ax₀ + by₀ + cz₀ + d|</span><span>√(a² + b² + c²)</span></span></span></div></div>
+    <div class="def"><span class="t">מרחק הנקודה <span class="m">P(x₀, y₀, z₀)</span> מהמישור <span class="m">ax + by + cz + d = 0</span></span><div class="mline"><span class="m">D = <span class="fr"><span>|ax₀ + by₀ + cz₀ + d|</span><span><span class="rt">√(<span class="ri">a² + b² + c²</span>)</span></span></span></span></div></div>
     <p>מציבים את הנקודה במשוואת המישור, ומחלקים באורך של הנורמל. בדוגמה שלנו:</p>
-    <div class="mline"><span class="m">D = <span class="fr"><span>|8 − 1 + 6 − 4|</span><span>√(4 + 1 + 4)</span></span> = <span class="fr"><span>9</span><span>3</span></span> = 3</span></div>
+    <div class="mline"><span class="m">D = <span class="fr"><span>|8 − 1 + 6 − 4|</span><span><span class="rt">√(<span class="ri">4 + 1 + 4</span>)</span></span></span> = <span class="fr"><span>9</span><span>3</span></span> = 3</span></div>
   </div>
   <div class="step">
     <details class="enrich"><summary>העשרה למי שרוצה: למה הנוסחה נכונה?</summary>
@@ -366,7 +366,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     <p>מה המרחק בין שני המישורים?</p>
     <div class="mline"><span class="eqs"><span>1) <span class="m">2x − y + 2z − 4 = 0</span></span><span>2) <span class="m">4x − 2y + 4z + 10 = 0</span></span></span></div>
     <p>הנורמלים באותו כיוון, ולכן המישורים מקבילים. בוחרים נקודה נוחה במישור הראשון, למשל <span class="m">(2, 0, 0)</span>, ומחשבים את המרחק שלה מהמישור השני:</p>
-    <div class="mline"><span class="m">D = <span class="fr"><span>|4 · 2 + 10|</span><span>√(16 + 4 + 16)</span></span> = <span class="fr"><span>18</span><span>6</span></span> = 3</span></div>
+    <div class="mline"><span class="m">D = <span class="fr"><span>|4 · 2 + 10|</span><span><span class="rt">√(<span class="ri">16 + 4 + 16</span>)</span></span></span> = <span class="fr"><span>18</span><span>6</span></span> = 3</span></div>
   </div>
 </div>
 
@@ -398,7 +398,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <h2>סיכום השיעור</h2>
   <ul class="sumcards">
     <li><b>מרחק</b> הוא תמיד הדרך הקצרה ביותר, והיא תמיד אנך.</li>
-    <li><b>נקודה ומישור:</b><div class="mline"><span class="m">D = <span class="fr"><span>|ax₀ + by₀ + cz₀ + d|</span><span>√(a² + b² + c²)</span></span></span></div></li>
+    <li><b>נקודה ומישור:</b><div class="mline"><span class="m">D = <span class="fr"><span>|ax₀ + by₀ + cz₀ + d|</span><span><span class="rt">√(<span class="ri">a² + b² + c²</span>)</span></span></span></span></div></li>
     <li><b>נקודה וישר:</b> נקודה כללית על הישר, דורשים ניצבות, ומחשבים אורך.</li>
     <li><b>מקבילים:</b> בוחרים נקודה אחת, ומחשבים את המרחק שלה.</li>
     <li><b>ישרים מצטלבים:</b> בונים מישור שמכיל אחד מהם ומקביל לשני, ומחשבים מרחק של נקודה ממישור.</li>
@@ -581,7 +581,10 @@ const tx1=s=>s.replace(/\$\$([\s\S]+?)\$\$/g,(m,b)=>b.includes(';;')?'<div class
   .replace(/\$([^$]+)\$/g,'<span class="m">$1</span>')
   .replace(/\{([^{}\/]+)\/([^{}]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>')
   .replace(/\[([A-Za-z0'′₁₂]{1,5})(?::([123e]))?\]/g,(m,v,c)=>`<span class="v ${TXC[c]||''}">${v}</span>`);
-const TX=x=>typeof x==='string'?tx1(x):Array.isArray(x)?x.map(TX):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,TX(v)])):x;
+// √(…) that holds a vector or inner brackets: one root over all of it (as _roots in mathtext.py)
+const roots=s=>{let i=s.indexOf('√(');while(i>=0){let d=0,j=i+1;for(;j<s.length;j++){if(s[j]==='(')d++;else if(s[j]===')'&&--d===0)break}if(j>=s.length)break;const x=s.slice(i+2,j);
+  if(x){s=s.slice(0,i)+'<span class="rt">√(<span class="ri">'+x+'</span>)</span>'+s.slice(j+1);i=s.indexOf('√(',i+20)}else i=s.indexOf('√(',j)}return s};
+const TX=x=>typeof x==='string'?roots(tx1(x)):Array.isArray(x)?x.map(TX):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,TX(v)])):x;
 const nfmt=x=>{const r=Math.round(x*100)/100;let s=Math.abs(r).toFixed(2).replace(/0+$/,'').replace(/\.$/,'');return (r<0?'−':'')+s};
 
 /* ---- flat figures ---- */
@@ -1063,10 +1066,10 @@ h3.exh::before{content:'✏️ '}
 })();
 </script>
 <link rel="stylesheet" href="katex/katex.min.css?v=273f4869">
-<link rel="stylesheet" href="lesson-skin.css?v=717267bd">
+<link rel="stylesheet" href="lesson-skin.css?v=50b579ec">
 <script src="katex/katex.min.js?v=f4e1ebdc"></script>
-<script src="lesson-skin.js?v=a94e244c"></script>
-<script src="lesson-tex.js?v=4e17fd85"></script>
+<script src="lesson-skin.js?v=f94fdff9"></script>
+<script src="lesson-tex.js?v=54bc107b"></script>
 <script src="lesson-boot.js?v=7f4b9c8d"></script>
 </body>
 </html>

@@ -69,6 +69,22 @@ $a('#basicQ,#advQ').forEach(root=>{const qs=$a(':scope>.q',root),n=qs.length;let
  pg.onclick=e=>{const b=e.target.closest('button');if(b)to(+b.dataset.i)};nv.children[0].onclick=()=>to(k-1);nv.children[1].onclick=()=>to(k+1);
  for(const ev of['click','keydown'])root.addEventListener(ev,()=>setTimeout(draw,0));draw()});
 
+/* ---- a long solution: a small copy of the figure follows the student, as long as the figure itself is off the screen.
+   (On a wide screen the figure of a step-by-step solution simply stands beside the steps, see .pile in lesson-skin.css.) ---- */
+const minis=[],top0=()=>$q('.topbar').offsetHeight;
+function follow(box,src,after){const m=document.createElement('div');m.className='mini';m.innerHTML='<div class="mc"><div class="mf" aria-hidden="true"></div><button class="mb" type="button"></button></div>';after.after(m);
+ const f=$q('.mf',m),b=$q('.mb',m);let shut=false,last='';
+ const it={box,src,m,card:m.firstChild,on:false,copy(){const g=src.querySelector('svg');if(!g||!it.on||shut)return;const h=g.outerHTML;if(h!==last){last=h;f.innerHTML=h;const s=f.firstChild;if(!s.getAttribute('viewBox')){const r=g.getBoundingClientRect();s.setAttribute('viewBox',`0 0 ${g.getAttribute('width')||r.width} ${g.getAttribute('height')||r.height}`)}s.removeAttribute('width');s.removeAttribute('height');s.removeAttribute('style')}},
+  check(){const T=top0(),r=box.getBoundingClientRect();let on=false;if(r.height&&src.querySelector('svg')){const s=src.getBoundingClientRect();on=s.bottom<T+40&&r.bottom>T+(shut?60:it.card.offsetHeight||170)+70}
+   m.style.top=T+'px';if(on!==it.on){it.on=on;m.classList.toggle('on',on)}if(on)it.copy()}};
+ const name=()=>{b.textContent=shut?'הצגת השרטוט':'הסתרה';m.classList.toggle('shut',shut)};b.onclick=()=>{shut=!shut;name();it.copy()};name();minis.push(it);return it}
+$a('.widget').forEach(w=>{const list=$q('.steplist',w),slot=$q('.slot',w);if(!list||!slot)return;let box=w;if(list.nextElementSibling&&list.nextElementSibling.classList.contains('ctl')){w.classList.add('pile');box=document.createElement('div');box.className='two';slot.before(box);box.append(slot,list)}else w.classList.add('pile1');const it=follow(box,slot,slot);
+ // after "next step", bring the whole new step into view, under the figure
+ const nb=$q('[data-a=next]',w),ctl=$q('.ctl',w);if(nb)nb.addEventListener('click',()=>setTimeout(()=>{if(box!==w&&list.children.length>1){const s=list.lastElementChild.getBoundingClientRect(),c=ctl.getBoundingClientRect(),room=top0()+(innerWidth>=760?14:it.on?it.card.offsetHeight+10:14),d=Math.min(s.top-room,c.bottom-innerHeight+12);if(d>4)scrollBy({top:d,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}},60))});
+$a('.q').forEach(q=>{if(!$q('.part',q))return;const g=$q('figure',q);if(g&&!g.closest('.part'))follow(q,g,g.closest('.figslot')||g)});
+let mq=0;const look=()=>{if(!mq)mq=requestAnimationFrame(()=>{mq=0;minis.forEach(i=>i.check())})};
+for(const ev of['scroll','resize','click','toggle'])addEventListener(ev,look,{capture:true,passive:true});new MutationObserver(look).observe(document.getElementById('app'),{childList:true,subtree:true});
+
 /* the screen that is already open may have been rebuilt above */
 {const b=$q('.stepmore',screens[cur]);if(b)b.remove();if(typeof setupSteps==='function')setupSteps(screens[cur],cur);buildWidget(cur)}
 updNav();
