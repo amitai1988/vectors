@@ -280,12 +280,13 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <h2>נקודה במרחב</h2>
   <div class="step">
     <figure id="f1" style="margin:6px 0"></figure>
-    <div class="def"><span class="t">נקודה במרחב</span>כל נקודה מתוארת בשלושה מספרים, תמיד באותו סדר:<div class="mline"><span class="m">P(x, y, z)</span></div></div>
+    <div class="def"><span class="t">מערכת צירים במרחב</span>שלושה ישרים שניצבים זה לזה ונפגשים בנקודה אחת: <b>ציר <span class="m">x</span></b>, <b>ציר <span class="m">y</span></b> ו<b>ציר <span class="m">z</span></b>. נקודת המפגש <span class="m">O</span> נקראת <b>הראשית</b>.</div>
+    <div class="def"><span class="t">נקודה במרחב</span>כל נקודה מתוארת בשלושה מספרים, תמיד באותו סדר:<div class="mline"><span class="m">P(x, y, z)</span></div>המספרים האלה נקראים <b>שיעורי הנקודה</b>.</div>
     <p>איך מגיעים לנקודה <span class="m">P(2, 3, 2)</span>? מתחילים בראשית <span class="m">O</span>, הולכים 2 בכיוון ציר <span class="m">x</span>, אחר כך 3 בכיוון ציר <span class="m">y</span>, ובסוף עולים 2 בכיוון ציר <span class="m">z</span>.</p>
   </div>
   <div class="step">
-    <p>השרטוט תלת־ממדי: <b>גררו אותו כדי לסובב</b>. בסליידרים בוחרים את שלושת המספרים, ורואים את המסלול אל הנקודה <span class="m">P</span>.</p>
-    <div class="disc"><span class="t">נסו</span><br>1) הביאו את <span class="m">P</span> אל ציר <span class="m">z</span>. מה המספרים שלה?<br>2) הביאו את <span class="m">P</span> אל ה"רצפה", המישור שבו נמצאים ציר <span class="m">x</span> וציר <span class="m">y</span>. איזה מספר חייב להיות 0?</div>
+    <p>השרטוט תלת־ממדי: <b>גררו אותו כדי לסובב</b>. בסליידרים בוחרים את שלושת השיעורים, ורואים את המסלול אל הנקודה <span class="m">P</span>.</p>
+    <div class="disc"><span class="t">נסו</span><br>1) הביאו את <span class="m">P</span> אל ציר <span class="m">z</span>. אילו משלושת השיעורים שלה חייבים להיות 0?<br>2) הביאו את <span class="m">P</span> אל ה"רצפה", המישור שבו נמצאים ציר <span class="m">x</span> וציר <span class="m">y</span>. איזה שיעור חייב להיות 0?</div>
     <div class="widget" id="w1">
       <div class="wt">בחרו את הנקודה</div>
       <div class="slot"></div>
@@ -296,7 +297,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     </div>
   </div>
   <div class="step">
-    <div class="note">המספר שהוא 0 אומר לאן <b>לא</b> זזנו. אם <span class="m">z = 0</span>, הנקודה על הרצפה (מישור <span class="m">xy</span>). אם גם <span class="m">x = 0</span> וגם <span class="m">y = 0</span>, הנקודה על ציר <span class="m">z</span>.</div>
+    <div class="note">שיעור שהוא 0 אומר לאן <b>לא</b> זזנו. אם <span class="m">z = 0</span>, הנקודה על הרצפה (מישור <span class="m">xy</span>). אם גם <span class="m">x = 0</span> וגם <span class="m">y = 0</span>, הנקודה על ציר <span class="m">z</span>.</div>
   </div>
 </div>
 
@@ -308,7 +309,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     <figure id="f2" style="margin:6px 0"></figure>
     <p>נתונות שתי נקודות:</p>
     <div class="mline"><span class="m">A(3, 1, 1)</span></div><div class="mline"><span class="m">B(1, 4, 3)</span></div>
-    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br>כמה צריך לזוז בכל אחד מהכיוונים כדי להגיע מ־ <span class="m">A</span> אל <span class="m">B</span>?</div>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br>כמה צריך לזוז בכיוון ציר <span class="m">x</span>, כמה בכיוון ציר <span class="m">y</span> וכמה בכיוון ציר <span class="m">z</span>, כדי להגיע מ־ <span class="m">A</span> אל <span class="m">B</span>?</div>
   </div>
   <div class="step">
     <p>בכל כיוון מחסרים: <b>סוף פחות התחלה</b>.</p>
@@ -316,7 +317,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     <div class="def"><span class="t">וקטור לפי שתי נקודות</span>מחסרים את הנקודה שבה הווקטור <b>מתחיל</b> מהנקודה שבה הוא <b>נגמר</b>:<div class="mline"><span class="m"><span class="v">AB</span> = B − A</span></div></div>
   </div>
   <div class="step">
-    <div class="note">זו לא נוסחה חדשה. הולכים מ־ <span class="m">A</span> אל <span class="m">B</span> דרך הראשית:<div class="mline"><span class="m"><span class="v">AB</span> = <span class="v">AO</span> + <span class="v">OB</span> = <span class="v">OB</span> − <span class="v">OA</span></span></div>לכן לווקטור שיוצא מהראשית יש אותם מספרים כמו לנקודה שהוא מגיע אליה.</div>
+    <div class="note">זו לא נוסחה חדשה. הולכים מ־ <span class="m">A</span> אל <span class="m">B</span> דרך הראשית:<div class="mline"><span class="m"><span class="v">AB</span> = <span class="v">AO</span> + <span class="v">OB</span> = <span class="v">OB</span> − <span class="v">OA</span></span></div>לכן לווקטור שיוצא מהראשית יש אותם שיעורים כמו לנקודה שהוא מגיע אליה.</div>
   </div>
 </div>
 
@@ -384,11 +385,11 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     <p>נתון:</p>
     <div class="mline"><span class="m">A(1, 4, 0)</span></div><div class="mline"><span class="m">B(7, 1, 3)</span></div><div class="mline"><span class="m"><span class="fr"><span>AP</span><span>PB</span></span> = <span class="fr"><span>1</span><span>2</span></span></span></div>
     <div class="mline"><span class="m">P = <span class="fr"><span>2</span><span>3</span></span>(1, 4, 0) + <span class="fr"><span>1</span><span>3</span></span>(7, 1, 3)</span></div>
-    <p>מחשבים כל מספר בנפרד:</p>
+    <p>מחשבים כל שיעור בנפרד:</p>
     <div class="mline"><span class="m">P(3, 3, 1)</span></div>
   </div>
   <div class="step">
-    <div class="def"><span class="t">אמצע קטע</span>אם <span class="m">M</span> אמצע <span class="m">AB</span>, אז כל מספר שלה הוא הממוצע של שני המספרים:<div class="mline"><span class="m">M = <span class="fr"><span>A + B</span><span>2</span></span></span></div></div>
+    <div class="def"><span class="t">אמצע קטע</span>אם <span class="m">M</span> אמצע <span class="m">AB</span>, אז כל שיעור שלה הוא הממוצע של השיעורים המתאימים:<div class="mline"><span class="m">M = <span class="fr"><span>A + B</span><span>2</span></span></span></div></div>
   </div>
 </div>
 
@@ -403,7 +404,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     <div class="note">בשאלה אין צירים. <b>אנחנו</b> בוחרים אותם: שמים קודקוד אחד בראשית, ומניחים את המקצועות שיוצאים ממנו על הצירים. כך יוצאים הרבה אפסים.</div>
   </div>
   <div class="step">
-    <div class="method"><span class="t">מה אנחנו הולכים לעשות</span><div class="keypt"><b>1</b><div>ממקמים את הקובייה על הצירים, ורושמים את הנקודות.</div></div><div class="keypt"><b>2</b><div>מחשבים את הווקטורים שיוצאים מקודקוד הזווית.</div></div><div class="keypt"><b>3</b><div>מוצאים את הזווית בעזרת מכפלה סקלרית (שיעור 7).</div></div></div>
+    <div class="method"><span class="t">מה אנחנו הולכים לעשות</span><div class="keypt"><b>1</b><div>ממקמים את הקובייה על הצירים, ורושמים את הנקודות.</div></div><div class="keypt"><b>2</b><div>מחשבים את הווקטורים שיוצאים מקודקוד הזווית.</div></div><div class="keypt"><b>3</b><div>מחשבים את הזווית בין שני הווקטורים, לפי הנוסחה משיעור 7.</div></div></div>
   </div>
   <div class="step">
     <div class="widget" id="w6">
@@ -412,6 +413,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
       <div class="steplist"></div>
       <div class="ctl"><button class="b pri" data-a="next">השלב הבא ↓</button><button class="b" data-a="prev">חזרה שלב</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
     </div>
+    <div class="note">אפשר לפתור את השאלה הזו גם בטריגונומטריה, עם משפט הקוסינוסים במשולש <span class="m">AMA'</span>. כאן אנחנו מתאמנים בשימוש בצירים.</div>
   </div>
 </div>
 
@@ -753,8 +755,8 @@ const CB=o=>boxA(2,2,2,{k:62,ax:[2.9,2.9,2.7],...o,pts:{M:[2,2,1],...(o.pts||{})
 const W6=PileSteps('w6',[
   "<b>ממקמים:</b> שמים את $A$ בראשית, את $AB$ על ציר $x$, את $AD$ על ציר $y$ ואת $AA'$ על ציר $z$.$$A(0, 0, 0) ;; A'(0, 0, 2) ;; C(2, 2, 0) ;; C'(2, 2, 2)$$$M$ אמצע $CC'$, ולכן:$$M(2, 2, 1)$$",
   "<b>הווקטורים</b> יוצאים מקודקוד הזווית, $M$:$$[MA:1] = A − M = (−2, −2, −1)$$$$[MA':2] = A' − M = (−2, −2, 1)$$",
-  "<b>המכפלה והאורכים:</b>$$[MA:1] · [MA':2] = 4 + 4 − 1 = 7 ;; |[MA:1]| = √(4 + 4 + 1) = 3 ;; |[MA':2]| = √(4 + 4 + 1) = 3$$",
-  "<b>הזווית:</b>$$cos α = {7/3 · 3} = {7/9} // α ≈ 38.94°$$",
+  "<b>המכפלה הסקלרית, והאורכים</b> (כל אחד כשורש של המכפלה הסקלרית):$$[MA:1] · [MA':2] = 4 + 4 − 1 = 7 ;; |[MA:1]| = √(4 + 4 + 1) = 3 ;; |[MA':2]| = √(4 + 4 + 1) = 3$$",
+  "<b>הזווית,</b> לפי הנוסחה לזווית בין וקטורים:$$cos α = {7/3 · 3} = {7/9} // α ≈ 38.94°$$",
 ],k=>CB({ar:k>=1?[['M','A',COL.vec,'',0],['M',"A'",COL.vec2,'',0]]:[]}));
 const WIDGETS={w1:W1,w6:W6};
 
@@ -783,25 +785,25 @@ const BASIC=TX([
   {t:'match',fig:()=>ax3({ax:[3,4,3],k:42}),given:'לפניכם חמש נקודות.',ask:'התאימו לכל נקודה את המקום שלה.',labels:['על ציר','במישור $xy$','במישור אחר של הצירים','באף אחד מהם'],rows:[['$(0, 0, −2)$',0],['$(1, 4, 0)$',1],['$(0, 2, 5)$',2],['$(1, 1, 1)$',3],['$(3, 0, 0)$',0]],hint:'מסתכלים איפה מופיע 0, וכמה פעמים.',exp:'<br>$(0, 2, 5)$ נמצאת במישור $yz$, כי $x = 0$.'},
   {t:'num',given:'נתון:$$A(1, −2, 3) // B(3, 1, 9)$$',ask:'חשבו את אורך הקטע $AB$.',a:7,exp:'<br>$$[AB] = (2, 3, 6) // |[AB]| = √(4 + 9 + 36) = 7$$'},
   {t:'mc',given:'נתון:$$[u] = (1, 0, −2) // [v] = (3, −1, 1)$$',ask:'מהו $2[u] − [v]$?',opts:['$(−1, 1, −5)$','$(5, −1, −3)$','$(−1, −1, −5)$','$(−1, 1, −3)$'],a:0,exp:'<br>$$(2, 0, −4) − (3, −1, 1) = (−1, 1, −5)$$'},
-  {t:'num',given:'הווקטורים $[u] = (2, k, −1)$ ו־ $[v] = (3, 1, 4)$ ניצבים.',ask:'מהו $k$?',a:-2,hint:'אם הם ניצבים, המכפלה הסקלרית היא 0.',exp:'<br>$$6 + k − 4 = 0$$'},
-  {t:'tf',given:'נתון:$$A(1, 2, 3) ;; B(2, 4, 2) ;; C(4, 8, 0)$$הטענה:<br>הנקודות $A, B, C$ נמצאות על ישר אחד.',ask:'',a:true,exp:'<br>$$[AB] = (1, 2, −1) // [AC] = (3, 6, −3)$$לכן $[AC] = 3[AB]$, ושניהם יוצאים מ־ $A$.'},
+  {t:'num',given:'הווקטורים $[u] = (2, k, −1)$ ו־ $[v] = (3, 1, 4)$ ניצבים.',ask:'מהו $k$?',a:-2,hint:'אם הם ניצבים, המכפלה הסקלרית היא 0.',exp:'<br>$$[u] · [v] = 2 · 3 + k · 1 + (−1) · 4 = 0 // 6 + k − 4 = 0 // k = −2$$'},
+  {t:'tf',given:'נתון:$$A(1, 2, 3) ;; B(2, 4, 2) ;; C(4, 8, 0)$$הטענה:<br>הנקודות $A, B, C$ נמצאות על ישר אחד.',ask:'',a:true,exp:'<br>$$[AB] = (1, 2, −1) // [AC] = (3, 6, −3)$$לכן $[AC] = 3[AB]$. שני הווקטורים באותו כיוון ויוצאים מאותה נקודה, ולכן שלוש הנקודות על ישר אחד.'},
   {t:'mc',fig:()=>ax3({ax:[2.2,2.4,2.2],k:70,ar:[[[0,0,0],[1,1,0],COL.vec,'u',[0,18]],[[0,0,0],[0,1,1],COL.vec2,'v',[-8,-14]]]}),given:'נתון:$$[u] = (1, 1, 0) // [v] = (0, 1, 1)$$',ask:'מה הזווית בין הווקטורים?',opts:['$60°$','$45°$','$90°$','$30°$'],a:0,exp:'<br>$$cos α = {1/√2 · √2} = ½$$'},
 ]);
 const bx9=(o={})=>boxA(1.5,3,3,{k:46,pts:{N:[1.5,3,.75]},off:{N:[15,0]},...o});
 const ADV=TX([
   {given:'במשולש $ABC$ נתון:$$A(1, 0, 2) ;; B(3, 1, 4) ;; C(0, −2, 4)$$',fig:()=>figPoly([['A',[0,0]],['B',[3.4,1.2]],['C',[-1.2,3.4]]],{h:200,extra:[vecsOn([[[0,0],[3.4,1.2],'AB',COL.vec,20],[[0,0],[-1.2,3.4],'AC',COL.vec2,-24]])]}),parts:[
     {t:'mc',ask:'מהם הווקטורים [AB] ו־ [AC]?',opts:['<div>$[AB] = (2, 1, 2)$</div><div>$[AC] = (−1, −2, 2)$</div>','<div>$[AB] = (−2, −1, −2)$</div><div>$[AC] = (1, 2, −2)$</div>','<div>$[AB] = (4, 1, 6)$</div><div>$[AC] = (1, −2, 6)$</div>','<div>$[AB] = (2, 1, 2)$</div><div>$[AC] = (1, −2, 2)$</div>'],a:0,exp:'סוף פחות התחלה.'},
-    {t:'num',ask:'חשבו את $[AB] · [AC]$.',a:0,exp:'$$−2 − 2 + 4 = 0$$לכן הזווית $A$ ישרה.'},
-    {t:'num',ask:'חשבו את שטח המשולש $ABC$.',a:4.5,hint:'הזווית $A$ ישרה. מה האורכים של $AB$ ושל $AC$?',sol:['$|[AB]| = √(4 + 1 + 4) = 3$','$|[AC]| = √(1 + 4 + 4) = 3$','הזווית ישרה, ולכן:','$S = {3 · 3/2} = 4.5$']},
-    {t:'mc',ask:'המרובע $ABDC$ הוא ריבוע. מהי הנקודה $D$?',opts:['$(2, −1, 6)$','$(4, 3, 2)$','$(−2, −3, 2)$','$(3, −1, 8)$'],a:0,hint:'$$[BD] = [AC]$$',sol:['$[BD] = [AC] = (−1, −2, 2)$','מתחילים מ־ $B$ ומוסיפים:','$D = (3, 1, 4) + (−1, −2, 2)$','$D(2, −1, 6)$']}]},
+    {t:'num',ask:'חשבו את $[AB] · [AC]$.',a:0,exp:'$$2 · (−1) + 1 · (−2) + 2 · 2 = 0$$המכפלה היא 0, ולכן הזווית $A$ ישרה.'},
+    {t:'num',ask:'חשבו את שטח המשולש $ABC$.',a:4.5,hint:'הזווית $A$ ישרה. מה האורכים של $AB$ ושל $AC$?',sol:['$|[AB]| = √(4 + 1 + 4) = 3$','$|[AC]| = √(1 + 4 + 4) = 3$','המשולש ישר זווית, ולכן השטח הוא חצי ממכפלת הניצבים:','$S = {3 · 3/2} = 4.5$']},
+    {t:'mc',pre:'הנקודה $D$ היא הקודקוד הרביעי של הריבוע $ABDC$.',ask:'מהי הנקודה $D$?',opts:['$(2, −1, 6)$','$(4, 3, 2)$','$(−2, −3, 2)$','$(3, −1, 8)$'],a:0,hint:'$$[BD] = [AC]$$',sol:['$[BD] = [AC] = (−1, −2, 2)$','מתחילים מ־ $B$ ומוסיפים:','$D = (3, 1, 4) + (−1, −2, 2)$','$D(2, −1, 6)$']}]},
   {given:'נתון:$$A(1, 2, 0) ;; B(7, −1, 3) ;; C(4, 2, 0)$$הנקודה $P$ על הקטע $AB$, ומתקיים:$$[AP] = k[AB]$$',fig:()=>figPoly([['A',[0,0]],['B',[7.3,0]],['C',[2.4,2.6]]],{h:190,close:false,extra:[segOn([0,0],[7.3,0]),segOn([2.4,2.6],[2.4,0],COL.eq,1),pt([2.4,0],'P',[0,20],'#c92a2a')]}),parts:[
     {t:'mc',ask:'הביעו את הנקודה $P$ בעזרת $k$.',opts:['$(1 + 6k, 2 − 3k, 3k)$','$(6k, −3k, 3k)$','$(1 + 7k, 2 − k, 3k)$','$(1 − 6k, 2 + 3k, −3k)$'],a:0,hint:'$$P = A + k[AB]$$',exp:'$$[AB] = (6, −3, 3) // P = (1, 2, 0) + k(6, −3, 3)$$'},
-    {t:'num',ask:'עבור איזה $k$ הקטע $CP$ ניצב ל־ $AB$? (אפשר לכתוב שבר.)',a:1/3,hint:'חשבו את [CP] בעזרת $k$, ודרשו:$$[CP] · [AB] = 0$$',sol:['$[CP] = P − C = (6k − 3, −3k, 3k)$','ניצבים, ולכן:','$6(6k − 3) − 3(−3k) + 3 · 3k = 0$','$36k − 18 + 9k + 9k = 0$','$54k = 18$','$k = {1/3}$']},
+    {t:'num',ask:'מהו $k$, אם נתון שהקטע $CP$ ניצב ל־ $AB$? (אפשר לכתוב שבר.)',a:1/3,hint:'חשבו את [CP] בעזרת $k$, ודרשו:$$[CP] · [AB] = 0$$',sol:['$[CP] = P − C = (6k − 3, −3k, 3k)$','$CP$ ניצב ל־ $AB$, ולכן $[CP] · [AB] = 0$:','$6(6k − 3) − 3(−3k) + 3 · 3k = 0$','$36k − 18 + 9k + 9k = 0$','$54k = 18$','$k = {1/3}$']},
     {t:'mc',ask:'מה האורך של $CP$ עבור ה־ $k$ שמצאתם?',opts:['$√3$','$3$','$1$','$√11$'],a:0,exp:'$$P(3, 1, 1) // [CP] = (−1, −1, 1) // |[CP]| = √(1 + 1 + 1) = √3$$'}]},
-  {fig:()=>bx9(),given:"בתיבה $ABCDA'B'C'D'$ נתון:$$AB = 2 ;; AD = 4 ;; AA' = 4$$הנקודה $N$ על המקצוע $CC'$. ממקמים את התיבה כמו בשרטוט, עם $A$ בראשית.",parts:[
-    {t:'mc',ask:'נסמן $CN = n$. מהי הנקודה $N$?',opts:['$(2, 4, n)$','$(4, 2, n)$','$(2, n, 4)$','$(0, 4, n)$'],a:0,exp:'$C(2, 4, 0)$, וממנה עולים $n$ בכיוון ציר $z$.'},
+  {fig:()=>bx9(),given:"בתיבה $ABCDA'B'C'D'$ נתון:$$AB = 2 ;; AD = 4 ;; AA' = 4$$הנקודה $N$ נמצאת על המקצוע $CC'$.<br>ממקמים את התיבה כמו בשרטוט, עם $A$ בראשית.",parts:[
+    {t:'mc',pre:'נסמן:$$CN = n$$',ask:'מהי הנקודה $N$? (הביעו בעזרת $n$.)',opts:['$(2, 4, n)$','$(4, 2, n)$','$(2, n, 4)$','$(0, 4, n)$'],a:0,exp:'$C(2, 4, 0)$, וממנה עולים $n$ בכיוון ציר $z$.'},
     {t:'mc',ask:"מהם הווקטורים [A'N] ו־ [BD']?",opts:["<div>$[A'N] = (2, 4, n − 4)$</div><div>$[BD'] = (−2, 4, 4)$</div>","<div>$[A'N] = (2, 4, n)$</div><div>$[BD'] = (−2, 4, 4)$</div>","<div>$[A'N] = (2, 4, 4 − n)$</div><div>$[BD'] = (2, 4, 4)$</div>","<div>$[A'N] = (2, 4, n − 4)$</div><div>$[BD'] = (2, −4, −4)$</div>"],a:0,hint:"$$A'(0, 0, 4) ;; B(2, 0, 0) ;; D'(0, 4, 4)$$",exp:'סוף פחות התחלה.'},
-    {t:'num',ask:"עבור איזה $n$ הישר $A'N$ ניצב ל־ $BD'$?",a:1,sol:["$[A'N] · [BD'] = 0$",'$−4 + 16 + 4(n − 4) = 0$','$4n − 4 = 0$','$n = 1$']},
+    {t:'num',ask:"עבור איזה $n$ הישר $A'N$ ניצב ל־ $BD'$?",a:1,sol:["$[A'N] · [BD'] = 0$",'$2 · (−2) + 4 · 4 + (n − 4) · 4 = 0$','$−4 + 16 + 4n − 16 = 0$','$4n − 4 = 0$','$n = 1$']},
     {t:'mc',ask:"מה האורך של $A'N$ עבור ה־ $n$ שמצאתם?",opts:['$√29$','$√11$','$29$','$√21$'],a:0,exp:"$$[A'N] = (2, 4, −3) // |[A'N]| = √(4 + 16 + 9) = √29$$"}]},
 ]);
 
@@ -965,7 +967,7 @@ function mountPractice(list,root,scId,totId,doneId,endHTML,sec){
       (Q0.given?`<div class="given">${Q0.given}</div>`:'')+`<div class="figslot"></div>`;
     if(Q0.fig){const f=document.createElement('figure');f.appendChild(Q0.fig());d.querySelector('.figslot').appendChild(f)}
     const ask=(q,box,lab)=>{const a=document.createElement('div');a.className='ask';a.innerHTML=(lab?`<b class="plab">${lab}.</b> `:'')+(q.t==='tf'?'האם הטענה נכונה? ':'')+(q.ask||'');box.appendChild(a)};
-    if(Q0.parts)Q0.parts.forEach((p,j)=>{const s=document.createElement('div');s.className='part';d.appendChild(s);ask(p,s,'אבגדה'[j]);answer(p,s,++qn)});
+    if(Q0.parts)Q0.parts.forEach((p,j)=>{const s=document.createElement('div');s.className='part';d.appendChild(s);if(p.pre)s.insertAdjacentHTML('beforeend',`<div class="given">${p.pre}</div>`);ask(p,s,'אבגדה'[j]);answer(p,s,++qn)});
     else{ask(Q0,d);answer(Q0,d,++qn)}
     root.appendChild(d);
   });

@@ -1074,7 +1074,7 @@ function mountPractice(list,root,scId,totId,doneId,endHTML,sec){
       (Q0.given?`<div class="given">${Q0.given}</div>`:'')+`<div class="figslot"></div>`;
     if(Q0.fig){const f=document.createElement('figure');f.appendChild(Q0.fig());d.querySelector('.figslot').appendChild(f)}
     const ask=(q,box,lab)=>{const a=document.createElement('div');a.className='ask';a.innerHTML=(lab?`<b class="plab">${lab}.</b> `:'')+(q.t==='tf'?'האם הטענה נכונה? ':'')+(q.ask||'');box.appendChild(a)};
-    if(Q0.parts)Q0.parts.forEach((p,j)=>{const s=document.createElement('div');s.className='part';d.appendChild(s);ask(p,s,'אבגדה'[j]);answer(p,s,++qn)});
+    if(Q0.parts)Q0.parts.forEach((p,j)=>{const s=document.createElement('div');s.className='part';d.appendChild(s);if(p.pre)s.insertAdjacentHTML('beforeend',`<div class="given">${p.pre}</div>`);ask(p,s,'אבגדה'[j]);answer(p,s,++qn)});
     else{ask(Q0,d);answer(Q0,d,++qn)}
     root.appendChild(d);
   });

@@ -71,7 +71,7 @@ const out=await p.evaluate(()=>{
     blocks.push({kind:'h3',segs:[{s:'t',t:`שאלה ${i+1} (${tag})`}]});
     if(q.fig)blocks.push({kind:'p',segs:[{s:'t',t:'[שרטוט]'}],note:true});
     if(q.given){const d=html(q.given);flow(d,{});d.remove()}
-    if(q.parts)q.parts.forEach((p,j)=>{blocks.push({kind:'p',segs:[{s:'t',t:`סעיף ${LET[j]}`,b:true}]});body(p)});
+    if(q.parts)q.parts.forEach((p,j)=>{if(p.pre){const g=html(p.pre);flow(g,{});g.remove()}blocks.push({kind:'p',segs:[{s:'t',t:`סעיף ${LET[j]}`,b:true}]});body(p)});
     else body(q);
   }
   function body(q){

@@ -16,15 +16,15 @@ const W4=(()=>{const w=document.getElementById('w4'),tb=w.querySelector('.target
 
 // two lines drawn flat; k: how far the solution is
 const cross=(kind,k=0)=>{const svg=el('svg',{viewBox:'0 0 360 190',style:'max-width:400px;width:100%;display:block;margin:auto'}),B=new Board(svg,{x0:0,x1:9,y0:0,y1:4.75,grid:false});
-  const a=[.6,.8],b=[8.4,3.9],c=[.8,4],d=[8.2,.7],X=(()=>{const D=(b[0]-a[0])*(d[1]-c[1])-(b[1]-a[1])*(d[0]-c[0]),t=((c[0]-a[0])*(d[1]-c[1])-(c[1]-a[1])*(d[0]-c[0]))/D;return lerp(a,b,t)})();
+  const a=[.6,.8],b=[8.4,3.9-(kind==='par'?.9:0)],c=kind==='par'?[.6,2.3]:[.8,4],d=kind==='par'?[8.4,4.5]:[8.2,.7],X=(()=>{const D=(b[0]-a[0])*(d[1]-c[1])-(b[1]-a[1])*(d[0]-c[0]),t=((c[0]-a[0])*(d[1]-c[1])-(c[1]-a[1])*(d[0]-c[0]))/D;return lerp(a,b,t)})();
   B.seg(a,b,COL.vec,3);if(kind==='skew'){B.seg(c,lerp(c,X,.88),COL.vec2,3);B.seg(lerp(d,X,.88),d,COL.vec2,3)}else B.seg(c,d,COL.vec2,3);
   if(k===1){B.arrow(a,lerp(a,b,.28),COL.vec,4.6);B.arrow(c,lerp(c,d,.28),COL.vec2,4.6)}
   if(k>=2)labsAt(B,[['P',X,[0,-20],'#c92a2a']]);B.text(B.X(b[0])-4,B.Y(b[1])+20,'ℓ₁',{col:COL.vec});B.text(B.X(d[0])-2,B.Y(d[1])-18,'ℓ₂',{col:COL.vec2});return svg};
 const W6=PileSteps('w6',[
   '<b>וקטורי הכיוון:</b>$$[u:1] = (1, 2, −1) ;; [v:2] = (1, −1, 3)$$אף אחד אינו כפולה של השני, ולכן הישרים נחתכים או מצטלבים.',
-  '<b>משווים את שני הישרים</b>, כל כיוון בנפרד:$$1 + t = 4 + s ;; 2t = 3 − s ;; 2 − t = 3 + 3s$$',
+  '<b>מחפשים נקודה משותפת:</b> $t$ ו־ $s$ שנותנים אותה נקודה בשני הישרים. משווים כל שיעור בנפרד:$$1 + t = 4 + s ;; 2t = 3 − s ;; 2 − t = 3 + 3s$$',
   '<b>פותרים את משוואות 1 ו־2:</b>$$t = 3 + s // 2(3 + s) = 3 − s // 3s = −3$$ולכן:$$s = −1 // t = 2$$',
-  '<b>בודקים במשוואה 3:</b>$$2 − 2 = 0 // 3 + 3 · (−1) = 0$$המשוואה מתקיימת, ולכן הישרים <b>נחתכים</b>.',
+  '<b>בודקים במשוואה 3:</b>$$2 − 2 = 0 // 3 + 3 · (−1) = 0$$אותם $t$ ו־ $s$ מתאימים לשלוש המשוואות, ולכן הישרים <b>נחתכים</b>.',
   '<b>נקודת החיתוך:</b> מציבים $t = 2$ בישר הראשון:$$(1, 0, 2) + 2(1, 2, −1) = (3, 4, 0)$$אפשר לבדוק: גם $s = −1$ בישר השני נותן $(3, 4, 0)$.',
 ],k=>cross('x',k===0?1:k>=3?2:0));
 const WIDGETS={w1:W1,w4:W4,w6:W6};
@@ -36,4 +36,5 @@ const line2=(list,ar)=>flat([-.6,9.6,-.7,3.4],[segOn([0,0],[9,2.7],'#9aa7bd'),..
 put('f2',line2([['A',.25],['B',.72]],[[[2.25,.675],[6.48,1.944],'AB',COL.vec,20]]));
 put('f3',(()=>{const f=flat([-.6,9.6,-.7,3.4],[segOn([0,0],[9,2.7],'#9aa7bd'),vecsOn([[[1.8,.54],[3.8,1.14],'u',COL.vec,18]]),pt([1.8,.54],'A',[-2,-19]),pt([7,2.1],'P',[-2,-19],'#c92a2a'),pt([7.3,.7],'Q',[14,8],'#c92a2a')]);return f})());
 put('f4',cross('skew'));
+put('f5',cards([[cross('par'),'מקבילים'],[cross('x'),'נחתכים'],[cross('skew'),'מצטלבים']]));
 put('f6',cross('x'));
