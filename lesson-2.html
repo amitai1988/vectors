@@ -101,6 +101,12 @@ button.b.on{background:var(--blue);color:#fff}
 .q .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
 .q .opts button{font:inherit;font-size:17px;border:1px solid #c9d3e6;background:#fff;border-radius:9px;padding:7px;cursor:pointer;color:var(--navy)}
 .q .opts button:hover:not(:disabled){border-color:var(--blue)}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;padding:9px 12px;margin:8px 0;border:1.5px solid #d5ddea;border-radius:14px;background:#fff}
+.mrow .mq{font-size:18px}.mrow .row{gap:6px}
+.mrow button{font:inherit;font-size:16px;min-width:40px;min-height:40px;border:1.5px solid #c9d3e6;border-radius:12px;background:#fff;color:var(--navy);padding:4px 10px;cursor:pointer}
+.mrow button.sel{background:#FFE08A;border-color:var(--navy);font-weight:600}
+.mrow.ok{border-color:var(--eq);background:#EEF8F1}.mrow.no{border-color:var(--bad);background:#FDEEEE}
+.mrow button:disabled{cursor:default;opacity:.55}.mrow button.sel:disabled{opacity:1}
 .q .opts button.ok{background:#E3F3E8;border-color:var(--eq);color:var(--eq)}
 .q .opts button.no{background:#FBE6E6;border-color:var(--bad);color:var(--bad)}
 .q input.num{font:inherit;width:120px;padding:5px 8px;border:1px solid #b9c4d6;border-radius:7px;direction:ltr;text-align:center}
@@ -1187,7 +1193,7 @@ function mountPractice(list,root,scId,totId,doneId,endHTML,sec){
   const upd=()=>{document.getElementById(scId).textContent=fmt(score,1);document.getElementById(doneId).textContent=`נענו ${done} מתוך ${tot}`;
     if(done===tot&&!endBox.dataset.shown){endBox.dataset.shown=1;endBox.innerHTML=`<div class="big">🎉 סיימתם את כל השאלות — כל הכבוד!</div><div>הניקוד שלכם: <b>${fmt(score,1)}</b> מתוך <b>${tot}</b>.</div>`+endHTML;root.after(endBox);
       setTimeout(()=>endBox.scrollIntoView({behavior:'smooth',block:'center'}),400)}};
-  const TAG={mc:'בחירה',tf:'נכון / לא נכון',num:'תשובה פתוחה',proof:'הוכחה'};let qn=0;
+  const TAG={mc:'בחירה',tf:'נכון / לא נכון',num:'תשובה פתוחה',match:'התאמה',proof:'הוכחה'};let qn=0;
   list.forEach((Q0,i)=>{
     const d=document.createElement('div');d.className='q';
     d.innerHTML=`<div class="qh"><span class="qn">${i+1}.</span><span class="tag">${Q0.parts?'שאלה בסעיפים':TAG[Q0.t]}</span></div>`+
@@ -1215,6 +1221,14 @@ function mountPractice(list,root,scId,totId,doneId,endHTML,sec){
       const inp=r.querySelector('input');const chk=()=>{if(solved)return;const raw=inp.value.trim().replace(',','.').replace(/\s/g,'');const fr=raw.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);const v=fr?(+fr[1])/(+fr[2]):parseFloat(raw);if(isNaN(v)){fb.className='fb no';fb.textContent='כתבו מספר.';return}
         if(Math.abs(v-q.a)<1e-6){finish(true);inp.disabled=true;fb.className='fb ok';fb.innerHTML='✔ נכון!'+(q.exp?' '+q.exp:'')}else{finish(false);fb.className='fb no';fb.innerHTML='✘ לא נכון — נסו שוב.'}};
       r.querySelector('button').onclick=chk;inp.addEventListener('keydown',e=>{if(e.key==='Enter')chk()});
+    }else if(q.t==='match'){                       // rows: [[html, index of the right label]…]; all rows are checked together, as one question
+      const g=document.createElement('div');g.className='match';d.appendChild(g);const pick=q.rows.map(()=>null);
+      g.innerHTML=shuffled(q.rows.map((r,i)=>`<div class="mrow" data-i="${i}"><div class="mq">${r[0]}</div><div class="row">${q.labels.map((l,j)=>`<button data-j="${j}">${l}</button>`).join('')}</div></div>`)).join('');
+      const r=document.createElement('div');r.className='row';r.innerHTML='<button class="b pri">בדיקה</button>';d.appendChild(r);
+      g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||solved||b.disabled)return;const w=b.closest('.mrow');pick[+w.dataset.i]=+b.dataset.j;w.classList.remove('no');w.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))});
+      r.querySelector('button').onclick=()=>{if(solved)return;if(pick.some(x=>x===null)){fb.className='fb no';fb.textContent='בחרו תשובה בכל השורות.';return}
+        let ok=true;g.querySelectorAll('.mrow').forEach(w=>{const i=+w.dataset.i,good=pick[i]===q.rows[i][1];w.classList.toggle('ok',good);w.classList.toggle('no',!good);if(good)w.querySelectorAll('button').forEach(x=>x.disabled=true);else ok=false});
+        if(ok){finish(true);r.querySelector('button').disabled=true;fb.className='fb ok';fb.innerHTML='✔ נכון! '+(q.exp||'')}else{finish(false);fb.className='fb no';fb.innerHTML='✘ השורות הירוקות נכונות. תקנו את האחרות ובדקו שוב.'}};
     }else if(q.t==='proof'){
       const r=document.createElement('div');r.className='row';r.innerHTML=`<button class="b">כתבתי הוכחה במחברת ✓</button>`;d.appendChild(r);
       r.querySelector('button').onclick=e=>{if(solved)return;finish(true);e.target.disabled=true;fb.className='fb ok';fb.textContent='כל הכבוד! השוו להוכחה המלאה.'};

@@ -101,6 +101,12 @@ button.b.on{background:var(--blue);color:#fff}
 .q .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
 .q .opts button{font:inherit;font-size:17px;border:1px solid #c9d3e6;background:#fff;border-radius:9px;padding:7px;cursor:pointer;color:var(--navy)}
 .q .opts button:hover:not(:disabled){border-color:var(--blue)}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;padding:9px 12px;margin:8px 0;border:1.5px solid #d5ddea;border-radius:14px;background:#fff}
+.mrow .mq{font-size:18px}.mrow .row{gap:6px}
+.mrow button{font:inherit;font-size:16px;min-width:40px;min-height:40px;border:1.5px solid #c9d3e6;border-radius:12px;background:#fff;color:var(--navy);padding:4px 10px;cursor:pointer}
+.mrow button.sel{background:#FFE08A;border-color:var(--navy);font-weight:600}
+.mrow.ok{border-color:var(--eq);background:#EEF8F1}.mrow.no{border-color:var(--bad);background:#FDEEEE}
+.mrow button:disabled{cursor:default;opacity:.55}.mrow button.sel:disabled{opacity:1}
 .q .opts button.ok{background:#E3F3E8;border-color:var(--eq);color:var(--eq)}
 .q .opts button.no{background:#FBE6E6;border-color:var(--bad);color:var(--bad)}
 .q input.num{font:inherit;width:120px;padding:5px 8px;border:1px solid #b9c4d6;border-radius:7px;direction:ltr;text-align:center}
@@ -251,18 +257,18 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <span class="badge cls">בכיתה</span>
   <h2>נקודה על ישר</h2>
   <div class="step">
-    <div class="recall"><span class="t">תזכורת משיעור 4</span>ראינו בשיעורים הקודמים שנקודה <span class="m">P</span> נמצאת על ישר <span class="m">AB</span> כאשר:<div class="mline"><span class="m"><span class="v">AP</span> = k<span class="v">AB</span></span></div></div>
-    <p>היום נסתכל על הנקודה <span class="m">P</span> מנקודה <span class="m">O</span> אחרת.</p>
+    <div class="recall"><span class="t">תזכורת משיעור 4</span>ראינו בשיעורים הקודמים שנקודה <span class="m">P</span> נמצאת על ישר <span class="m">AB</span> אם מתקיים:<div class="mline"><span class="m"><span class="v">AP</span> = k<span class="v">AB</span></span></div></div>
+    <p>עכשיו נרחיב מעט את הרעיון הזה.</p>
   </div>
   <div class="step">
     <p>נתונות נקודות <span class="m">A</span>, <span class="m">B</span> ונקודה <span class="m">O</span> שאינה על הישר <span class="m">AB</span>.</p>
-    <p>הווקטורים <span class="v c-vec">OA</span> ו־ <span class="v c-vec2">OB</span> אינם באותו כיוון, ולכן כל וקטור במישור נבנה מהם (שיעור 3). גם <span class="v c-eq">OP</span>:</p>
+    <p>הווקטורים <span class="v c-vec">OA</span> ו־ <span class="v c-vec2">OB</span> אינם באותו כיוון, ולכן כל וקטור במישור נבנה מהם (שיעור 3). את הווקטור <span class="v c-eq">OP</span> ניתן לכתוב כצירוף לינארי של <span class="v c-vec">OA</span> ו־ <span class="v c-vec2">OB</span>:</p>
     <div class="mline"><span class="m"><span class="v c-eq">OP</span> = α<span class="v c-vec">OA</span> + β<span class="v c-vec2">OB</span></span></div>
-    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br>מה הם <span class="m">α</span> ו־ <span class="m">β</span> כאשר:<br>1) הנקודה <span class="m">P</span> היא <span class="m">A</span>?<br>2) הנקודה <span class="m">P</span> היא <span class="m">B</span>?<br>3) הנקודה <span class="m">P</span> היא אמצע הקטע <span class="m">AB</span>?</div>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br>מה הם <span class="m">α</span> ו־ <span class="m">β</span> כאשר:<br>1) הנקודה <span class="m">P</span> היא בעצם הנקודה <span class="m">A</span>?<br>2) הנקודה <span class="m">P</span> היא בעצם הנקודה <span class="m">B</span>?<br>3) הנקודה <span class="m">P</span> היא אמצע הקטע <span class="m">AB</span>?</div>
   </div>
   <div class="step">
     <p>בשרטוט הנקודות <span class="m">O</span>, <span class="m">A</span>, <span class="m">B</span> קבועות. גררו את הנקודה <span class="m">P</span> (העיגול הצהוב). מתחת לשרטוט רואים את הצירוף של <span class="v c-eq">OP</span> ואת <b>סכום המקדמים</b>.</p>
-    <p>הזיזו את <span class="m">P</span> לכמה מקומות על הישר <span class="m">AB</span>, וגם מחוץ לו. מה משותף לכל הנקודות שעל הישר?</p>
+    <p>הזיזו את <span class="m">P</span> לכמה מקומות כך שהיא תהיה מונחת על הישר <span class="m">AB</span>, וגם מחוצה לו. מה ניתן לראות על המקדמים כאשר הנקודה <span class="m">P</span> נמצאת על הישר <span class="m">AB</span>?</p>
     <div class="widget" id="w1">
       <div class="wt">גררו את <span class="m">P</span></div>
       <div class="slot"></div>
@@ -278,13 +284,14 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
       וגם להפך: אם סכום המקדמים הוא 1, אז <span class="m">P</span> על הישר <span class="m">AB</span>.</div>
   </div>
   <div class="step">
-    <h3>למה זה נכון?</h3>
+    <div class="note">המקדם <span class="m">β</span> של <span class="v c-vec2">OB</span> הוא בדיוק ה־ <span class="m">k</span> מהתזכורת:<div class="mline"><span class="m"><span class="v">AP</span> = β<span class="v">AB</span></span></div>נשתמש בזה במסך הבא.</div>
+    <details class="enrich"><summary>העשרה למי שרוצה: למה זה נכון?</summary>
     <p><span class="m">P</span> על הישר <span class="m">AB</span>, ולכן:</p>
     <div class="mline"><span class="m"><span class="v">AP</span> = β<span class="v">AB</span></span></div>
     <p>הולכים מ־ <span class="m">O</span> אל <span class="m">P</span> דרך <span class="m">A</span>:</p>
     <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + <span class="v">AP</span></span></span><span>2) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + β<span class="v">AB</span></span></span><span>3) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + β(<span class="v c-vec2">OB</span> − <span class="v c-vec">OA</span>)</span></span><span>4) <span class="m"><span class="v c-eq">OP</span> = (1 − β)<span class="v c-vec">OA</span> + β<span class="v c-vec2">OB</span></span></span></span></div>
     <p>המקדם של <span class="v c-vec">OA</span> הוא <span class="m">1 − β</span>, ולכן סכום המקדמים הוא 1.</p>
-    <div class="say"><div class="bub">ובדרך גילינו עוד דבר: המקדם <span class="m">β</span> של <span class="v c-vec2">OB</span> הוא בדיוק ה־ <span class="m">k</span> מ־ <span class="m"><span class="v">AP</span> = k<span class="v">AB</span></span>. נשתמש בזה במסך הבא.</div></div>
+    </details>
   </div>
 </div>
 
@@ -327,10 +334,16 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <div class="step">
     <figure id="l6q2" style="margin:6px 0"></figure>
     <p>מקבילית <span class="m">ABCD</span>. <span class="m">E</span> אמצע <span class="m">BC</span>.<br>הקטעים <span class="m">AE</span> ו־ <span class="m">BD</span> נחתכים ב־ <span class="m">K</span>.</p>
-    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br><b>באיזה יחס <span class="m">K</span> מחלקת את <span class="m">AE</span>? ואת <span class="m">BD</span>?</b></div>
+    <p><b>באיזה יחס <span class="m">K</span> מחלקת את <span class="m">AE</span>? ואת <span class="m">BD</span>?</b></p>
+    <div class="note">בעזרת משפט תלס אפשר לדעת את היחס די בקלות. כאן נלמד <b>טכניקה חדשה</b>, עם וקטורים, שתעזור לנו גם במרחב.</div>
   </div>
   <div class="step">
-    <div class="note"><b>רמז:</b> הנקודה <span class="m">K</span> נמצאת על שני ישרים.<br>1) <span class="m">K</span> על <span class="m">AE</span>, ולכן <span class="m"><span class="v">AK</span> = λ<span class="v">AE</span></span>.<br>2) <span class="m">K</span> על הישר <span class="m">BD</span>. נסתכל עליה מהנקודה <span class="m">A</span>: אם נכתוב את <span class="v">AK</span> בעזרת <span class="v">AB</span> ו־ <span class="v">AD</span>, סכום המקדמים יהיה 1.</div>
+    <div class="method"><span class="t">הרעיון בראשי פרקים</span>
+    <div class="keypt"><b>1</b><div>נביע את הווקטור <span class="v">AE</span> בעזרת <span class="v c-vec">a</span> ו־ <span class="v c-vec2">b</span>.</div></div>
+    <div class="keypt"><b>2</b><div><span class="m">K</span> על הישר <span class="m">AE</span>, ולכן נכתוב:<div class="mline"><span class="m"><span class="v c-eq">AK</span> = λ<span class="v">AE</span></span></div></div></div>
+    <div class="keypt"><b>3</b><div><span class="m">K</span> נמצאת גם על הישר <span class="m">BD</span>. נסתכל עליה מהנקודה <span class="m">A</span>: כשכותבים את <span class="v c-eq">AK</span> בעזרת <span class="v">AB</span> ו־ <span class="v">AD</span>, סכום המקדמים הוא 1.</div></div>
+    <div class="keypt"><b>4</b><div>נפתור את המשוואה, נמצא את <span class="m">λ</span>, וממנו את היחס.</div></div>
+    </div>
   </div>
   <div class="step">
     <div class="widget" id="w2">
@@ -343,6 +356,9 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <div class="step">
     <div class="say"><div class="bub">שימו לב: את התפקיד של <span class="m">O</span> מהמשפט מילאה כאן הנקודה <span class="m">A</span>. הנקודה שממנה מסתכלים יכולה להיות כל נקודה שאינה על הישר, וגם קודקוד של הצורה.</div></div>
   </div>
+  <div class="step">
+    <div class="recall"><span class="t">אפשר גם אחרת: יחידות ההצגה (שיעור 3)</span>נסמן:<div class="mline"><span class="m"><span class="v">BK</span> = μ<span class="v">BD</span></span></div>וכותבים את <span class="v c-eq">AK</span> בשתי דרכים:<div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v c-eq">AK</span> = λ<span class="v c-vec">a</span> + ½λ<span class="v c-vec2">b</span></span></span><span>2) <span class="m"><span class="v c-eq">AK</span> = (1 − μ)<span class="v c-vec">a</span> + μ<span class="v c-vec2">b</span></span></span></span></div>משווים את המקדמים של <span class="v c-vec">a</span> ושל <span class="v c-vec2">b</span>:<div class="mline"><span class="eqs"><span>1) <span class="m">λ = 1 − μ</span></span><span>2) <span class="m">½λ = μ</span></span></span></div>ופותרים. מקבלים אותה תשובה.</div>
+  </div>
 </div>
 
 <!-- 3 -->
@@ -350,16 +366,18 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <span class="badge cls">בכיתה</span>
   <h2>ובמרחב: נקודה במישור</h2>
   <div class="step">
-    <div class="recall"><span class="t">תזכורת משיעור 5</span>הנקודה <span class="m">P</span> נמצאת במישור <span class="m">ABC</span> כאשר:<div class="mline"><span class="m"><span class="v">AP</span> = k<span class="v">AB</span> + t<span class="v">AC</span></span></div></div>
+    <div class="recall"><span class="t">תזכורת משיעור 5</span>הנקודה <span class="m">P</span> נמצאת במישור <span class="m">ABC</span> כאשר ניתן לכתוב את <span class="v">AP</span> כצירוף לינארי של שני וקטורים הפורשים את המישור:<div class="mline"><span class="m"><span class="v">AP</span> = k<span class="v">AB</span> + t<span class="v">AC</span></span></div></div>
     <p>גם כאן נסתכל מנקודה <span class="m">O</span> שאינה במישור <span class="m">ABC</span>. הווקטורים <span class="v c-vec">OA</span>, <span class="v c-vec2">OB</span>, <span class="v c-dir">OC</span> אינם במישור אחד, ולכן כל וקטור במרחב נבנה מהם:</p>
     <div class="mline"><span class="m"><span class="v c-eq">OP</span> = α<span class="v c-vec">OA</span> + β<span class="v c-vec2">OB</span> + γ<span class="v c-dir">OC</span></span></div>
     <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br>לפי מה שראינו בישר, מה לדעתכם צריך להתקיים כדי ש־ <span class="m">P</span> תהיה במישור <span class="m">ABC</span>?</div>
   </div>
   <div class="step">
-    <p>בשרטוט: הנקודה <span class="m">O</span> והווקטורים אל <span class="m">A</span>, <span class="m">B</span>, <span class="m">C</span>. המשולש <span class="m">ABC</span> צבוע. בסליידרים למטה בוחרים את <span class="m">α</span>, <span class="m">β</span>, <span class="m">γ</span>, ורואים איפה נמצאת <span class="m">P</span>: לפני המישור, עליו או מעבר לו.</p>
+    <p>השרטוט תלת־ממדי: <b>גררו אותו כדי לסובב</b>. רואים את הנקודה <span class="m">O</span>, את הווקטורים אל <span class="m">A</span>, <span class="m">B</span>, <span class="m">C</span> ואת המישור <span class="m">ABC</span>.</p>
+    <p>בסליידרים בוחרים את <span class="m">α</span>, <span class="m">β</span>, <span class="m">γ</span>, ורואים איפה נמצאת <span class="m">P</span>. ב"מבט מהצד" המישור נראה כמו קו, וקל לראות אם <span class="m">P</span> עליו.</p>
     <div class="widget" id="w3">
       <div class="wt">בחרו את המקדמים</div>
       <div class="slot"></div>
+      <div class="ctl"><button class="b" data-v="home">מבט רגיל</button><button class="b" data-v="side">מבט מהצד</button></div>
       <div class="ctl"><span class="m">α =</span><input type="range" dir="ltr" id="w3a" min="-5" max="15" step="1" value="2" style="flex:1;min-width:110px;accent-color:#2f5bea"><b class="m" id="w3av"></b></div>
       <div class="ctl"><span class="m">β =</span><input type="range" dir="ltr" id="w3b" min="-5" max="15" step="1" value="3" style="flex:1;min-width:110px;accent-color:#d6336c"><b class="m" id="w3bv"></b></div>
       <div class="ctl"><span class="m">γ =</span><input type="range" dir="ltr" id="w3g" min="-5" max="15" step="1" value="2" style="flex:1;min-width:110px;accent-color:#7b3fe4"><b class="m" id="w3gv"></b></div>
@@ -375,11 +393,12 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
       וגם להפך: אם סכום המקדמים הוא 1, אז <span class="m">P</span> במישור <span class="m">ABC</span>.</div>
   </div>
   <div class="step">
-    <h3>למה זה נכון?</h3>
+    <details class="enrich"><summary>העשרה למי שרוצה: למה זה נכון?</summary>
     <p>אותו רעיון כמו בישר. הולכים מ־ <span class="m">O</span> אל <span class="m">P</span> דרך <span class="m">A</span>:</p>
-    <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + <span class="v">AP</span></span></span><span>2) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + k<span class="v">AB</span> + t<span class="v">AC</span></span></span><span>3) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + k(<span class="v c-vec2">OB</span> − <span class="v c-vec">OA</span>) + t(<span class="v c-dir">OC</span> − <span class="v c-vec">OA</span>)</span></span><span>4) <span class="m"><span class="v c-eq">OP</span> = (1 − k − t)<span class="v c-vec">OA</span> + k<span class="v c-vec2">OB</span> + t<span class="v c-dir">OC</span></span></span></span></div>
+    <div class="mline" style="font-size:15.5px"><span class="eqs"><span>1) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + <span class="v">AP</span></span></span><span>2) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + k<span class="v">AB</span> + t<span class="v">AC</span></span></span><span>3) <span class="m"><span class="v c-eq">OP</span> = <span class="v c-vec">OA</span> + k(<span class="v c-vec2">OB</span> − <span class="v c-vec">OA</span>) + t(<span class="v c-dir">OC</span> − <span class="v c-vec">OA</span>)</span></span><span>4) <span class="m"><span class="v c-eq">OP</span> = (1 − k − t)<span class="v c-vec">OA</span> + k<span class="v c-vec2">OB</span> + t<span class="v c-dir">OC</span></span></span></span></div>
     <p>סכום המקדמים:</p>
     <div class="mline"><span class="m">(1 − k − t) + k + t = 1</span></div>
+    </details>
   </div>
 </div>
 
@@ -390,10 +409,15 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <div class="step">
     <figure id="l6q4" style="margin:6px 0"></figure>
     <p>תיבה <span class="m">ABCDA'B'C'D'</span>.<br>האלכסון <span class="m">AC'</span> חותך את המישור <span class="m">B'D'C</span> (הצבוע) בנקודה <span class="m">G</span>.</p>
-    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br><b>באיזה יחס <span class="m">G</span> מחלקת את האלכסון <span class="m">AC'</span>?</b></div>
+    <p><b>באיזה יחס <span class="m">G</span> מחלקת את האלכסון <span class="m">AC'</span>?</b></p>
   </div>
   <div class="step">
-    <div class="note"><b>רמז:</b><br>1) <span class="m">G</span> על <span class="m">AC'</span>, ולכן <span class="m"><span class="v">AG</span> = t<span class="v">AC'</span></span>.<br>2) <span class="m">G</span> במישור <span class="m">B'D'C</span>. נסתכל עליה מ־ <span class="m">A</span>: אם נכתוב את <span class="v">AG</span> בעזרת <span class="v">AB'</span>, <span class="v">AD'</span>, <span class="v">AC</span>, סכום המקדמים יהיה 1.</div>
+    <div class="method"><span class="t">מה אנחנו הולכים לעשות</span>
+    <div class="keypt"><b>1</b><div>נביע את הווקטור <span class="v">AC'</span> בעזרת <span class="v c-vec">a</span>, <span class="v c-vec2">b</span>, <span class="v c-dir">c</span>.</div></div>
+    <div class="keypt"><b>2</b><div><span class="m">G</span> על הישר <span class="m">AC'</span>, ולכן נכתוב:<div class="mline"><span class="m"><span class="v c-eq">AG</span> = t<span class="v">AC'</span></span></div></div></div>
+    <div class="keypt"><b>3</b><div>נכתוב את <span class="v c-eq">AG</span> גם בעזרת הווקטורים מ־ <span class="m">A</span> אל שלוש הנקודות של המישור:<div class="mline"><span class="m"><span class="v">AB'</span>, <span class="v">AD'</span>, <span class="v">AC</span></span></div></div></div>
+    <div class="keypt"><b>4</b><div><span class="m">G</span> במישור, ולכן סכום המקדמים הוא 1. מכאן נמצא את <span class="m">t</span>, וממנו את היחס.</div></div>
+    </div>
   </div>
   <div class="step">
     <div class="widget" id="w4">
@@ -402,6 +426,9 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
       <div class="steplist"></div>
       <div class="ctl"><button class="b pri" data-a="next">השלב הבא ↓</button><button class="b" data-a="prev">חזרה שלב</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
     </div>
+  </div>
+  <div class="step">
+    <div class="recall"><span class="t">אפשר גם אחרת: יחידות ההצגה</span><span class="m">G</span> במישור, ולכן יש <span class="m">x</span> ו־ <span class="m">y</span> כך שמתקיים:<div class="mline"><span class="m"><span class="v c-eq">AG</span> = <span class="v">AC</span> + x<span class="v">CB'</span> + y<span class="v">CD'</span></span></div>מציבים את וקטורי הבסיס, ומקבלים את <span class="v c-eq">AG</span> בשתי דרכים:<div class="mline" style="font-size:15.5px"><span class="eqs"><span>1) <span class="m"><span class="v c-eq">AG</span> = t<span class="v c-vec">a</span> + t<span class="v c-vec2">b</span> + t<span class="v c-dir">c</span></span></span><span>2) <span class="m"><span class="v c-eq">AG</span> = (1 − y)<span class="v c-vec">a</span> + (1 − x)<span class="v c-vec2">b</span> + (x + y)<span class="v c-dir">c</span></span></span></span></div>משווים את המקדמים של <span class="v c-vec">a</span>, של <span class="v c-vec2">b</span> ושל <span class="v c-dir">c</span>, ופותרים. מקבלים אותה תשובה.</div>
   </div>
   <div class="step">
     <div class="method"><span class="t">איך מוצאים נקודת חיתוך בעזרת סכום המקדמים</span>
@@ -678,42 +705,73 @@ const W2=(()=>{
   return PileSteps('w2',steps,fig);
 })();
 
-/* ---------- W3: P = αA + βB + γC in space, the plane ABC ---------- */
+/* ---------- W3: P = αA + βB + γC in space, a real 3D scene that can be turned ---------- */
 const W3=(()=>{
-  const w=document.getElementById('w3'),st=w.querySelector('.status');let svg;
-  const pr=([x,y,z])=>[170+y*55-x*32,205-z*52+x*21];
-  const O=[0,0,0],A=[3,0,0],Bq=[0,3.6,0],C=[0,0,3];
+  const w=document.getElementById('w3'),st=w.querySelector('.status');
   const sl=['a','b','g'].map(n=>document.getElementById('w3'+n)),out=['a','b','g'].map(n=>document.getElementById('w3'+n+'v'));
-  const T=(p,q,col,wd=4,dash='')=>{const [x1,y1]=pr(p),[x2,y2]=pr(q);const L=Math.hypot(x2-x1,y2-y1);if(L<2)return;const ux=(x2-x1)/L,uy=(y2-y1)/L,hh=Math.min(14,L*.45),hw=hh*.5;
-    el('line',{x1,y1,x2:x2-ux*hh*.8,y2:y2-uy*hh*.8,stroke:col,'stroke-width':wd,'stroke-linecap':'round','stroke-dasharray':dash},svg);
-    el('polygon',{points:`${x2},${y2} ${x2-ux*hh-uy*hw},${y2-uy*hh+ux*hw} ${x2-ux*hh+uy*hw},${y2-uy*hh-ux*hw}`,fill:col},svg)};
-  const txt=(p,o,t,col=COL.navy,size=18)=>{const [x,y]=pr(p);const e=el('text',{x:x+o[0],y:y+o[1],'font-size':size,'font-weight':700,'text-anchor':'middle','dominant-baseline':'middle','font-family':'Rubik, Arial, sans-serif',fill:col,direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);e.textContent=t};
-  const add=(...v)=>v.reduce((s,p)=>[s[0]+p[0],s[1]+p[1],s[2]+p[2]],[0,0,0]),mul=(k,p)=>p.map(c=>k*c);
-  function draw(){
-    const [a,b,g]=sl.map(s=>+s.value);out.forEach((o,i)=>o.textContent=nfmt([a,b,g][i]/10));
-    const s10=a+b+g,on=s10===10,P=add(mul(a/10,A),mul(b/10,Bq),mul(g/10,C));
-    svg.innerHTML='';
-    // the plane: the triangle ABC, a bit enlarged around its centre
-    const G=[1,1.2,1],big=[A,Bq,C].map(p=>add(G,mul(1.9,add(p,mul(-1,G)))));
-    el('polygon',{points:big.map(p=>pr(p).join(',')).join(' '),fill:on?'rgba(22,147,90,.12)':'rgba(47,91,234,.07)',stroke:'none'},svg);
-    el('polygon',{points:[A,Bq,C].map(p=>pr(p).join(',')).join(' '),fill:on?'rgba(22,147,90,.22)':'rgba(47,91,234,.14)',stroke:on?COL.eq:'#8fa3e8','stroke-width':2},svg);
-    T(O,A,COL.vec,3.6);T(O,Bq,COL.vec2,3.6);T(O,C,COL.dir,3.6);
-    // where the line OP meets the plane
-    if(!on&&s10>0){const P0=mul(10/s10,P);const [x,y]=pr(P0);el('line',{x1:pr(O)[0],y1:pr(O)[1],x2:x,y2:y,stroke:'#9aa7bd','stroke-width':1.6,'stroke-dasharray':'4 5'},svg);
-      el('circle',{cx:x,cy:y,r:5,fill:'#fff',stroke:COL.navy,'stroke-width':2},svg)}
-    // the path αOA, βOB, γOC (dashed), then OP
-    const p1=mul(a/10,A),p2=add(p1,mul(b/10,Bq));
-    T(O,p1,COL.vec,2.4,'6 5');T(p1,p2,COL.vec2,2.4,'6 5');T(p2,P,COL.dir,2.4,'6 5');
-    T(O,P,COL.eq,4.6);
-    txt(O,[-14,12],'O');txt(A,[-10,16],'A');txt(Bq,[14,-12],'B');txt(C,[-14,-6],'C');
-    const [px,py]=pr(P);el('circle',{cx:px,cy:py,r:5.5,fill:on?COL.eq:'#c92a2a'},svg);txt(P,[16,-14],'P',on?COL.eq:'#c92a2a');
-    const sum=nfmt(s10/10);
-    st.innerHTML=`<div class="mline">${M('α + β + γ = '+sum)}</div>`+(on?`<b class="c-eq">סכום המקדמים 1: הנקודה P במישור ABC.</b>`
-      :s10<10?`הסכום קטן מ־1: הנקודה ${M('P')} <b>לא</b> במישור. היא בצד של ${M('O')} (העיגול הלבן: איפה הישר ${M('OP')} פוגש את המישור).`
-      :`הסכום גדול מ־1: הנקודה ${M('P')} <b>לא</b> במישור. היא מעבר למישור (העיגול הלבן: איפה הישר ${M('OP')} פוגש את המישור).`);
+  const vb=[...w.querySelectorAll('[data-v]')];
+  let G=null,loading=false;                                  // the 3D scene, once it is ready
+  function text(){
+    const [a,b,g]=sl.map(s=>+s.value),s10=a+b+g,on=s10===10;out.forEach((o,i)=>o.textContent=nfmt([a,b,g][i]/10));
+    st.innerHTML=`<div class="mline">${M('α + β + γ = '+nfmt(s10/10))}</div>`+(on?`<b class="c-eq">סכום המקדמים 1: הנקודה P במישור ABC.</b>`
+      :s10<10?`הסכום קטן מ־1: הנקודה ${M('P')} <b>לא</b> במישור. היא באותו צד של המישור כמו ${M('O')}.`
+      :`הסכום גדול מ־1: הנקודה ${M('P')} <b>לא</b> במישור. היא מעבר למישור, בצד השני מ־ ${M('O')}.`);
   }
-  sl.forEach(s=>s.addEventListener('input',()=>{if(svg)draw()}));
-  function build(slot){slot.innerHTML='';svg=el('svg',{viewBox:'0 0 460 330',style:'width:100%;max-width:520px;display:block;margin:auto;background:#fff'},slot);draw()}
+  function scene3(slot){
+    const T=THREE,V3=(x,y,z)=>new T.Vector3(x,y,z),UP=V3(0,1,0);
+    const cv=document.createElement('canvas');cv.style.cssText='display:block;width:100%;cursor:grab;touch-action:pan-y';cv.setAttribute('aria-label','שרטוט תלת־ממדי: הנקודה O, המישור ABC והנקודה P');
+    const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});slot.innerHTML='';slot.appendChild(cv);r.setPixelRatio(Math.min(devicePixelRatio||1,2));
+    const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,200);
+    sc.add(new T.HemisphereLight(0xffffff,0xb9c4dd,2.2));const sun=new T.DirectionalLight(0xffffff,1.7);sun.position.set(5,12,8);sc.add(sun);
+    const O=V3(0,0,0),E=[V3(3.1,1.7,1.0),V3(-1.0,1.9,3.0),V3(-1.5,2.9,-1.9)],C3=[COL.vec,COL.vec2,COL.dir];
+    const n=E[1].clone().sub(E[0]).cross(E[2].clone().sub(E[0])).normalize();if(n.y<0)n.negate();
+    const cen=E[0].clone().add(E[1]).add(E[2]).divideScalar(3),u=E[0].clone().sub(cen).normalize(),vv3=n.clone().cross(u);
+    const mat=(c,o=1)=>new T.MeshLambertMaterial({color:c,transparent:o<1,opacity:o});
+    const mesh=(g,m,p)=>{const x=new T.Mesh(g,m);if(p)x.position.copy(p);sc.add(x);return x};
+    /* the plane: a large sheet with a grid, and the triangle ABC on it */
+    const R=4.3,basis=new T.Matrix4().makeBasis(u,vv3,n);
+    const sheetM=new T.MeshBasicMaterial({color:0x2f5bea,transparent:true,opacity:.13,side:T.DoubleSide,depthWrite:false});
+    const sheet=mesh(new T.PlaneGeometry(2*R,2*R),sheetM,cen);sheet.quaternion.setFromRotationMatrix(basis);
+    const gp=[];for(let i=-4;i<=4;i++){const k=i/4*R;gp.push(V3(k,-R,0),V3(k,R,0),V3(-R,k,0),V3(R,k,0))}
+    const gridM=new T.LineBasicMaterial({color:0x8fa3e8,transparent:true,opacity:.55});const grid=new T.LineSegments(new T.BufferGeometry().setFromPoints(gp),gridM);grid.position.copy(cen);grid.quaternion.copy(sheet.quaternion);sc.add(grid);
+    const tg=new T.BufferGeometry().setFromPoints(E);tg.setIndex([0,1,2]);const triM=new T.MeshBasicMaterial({color:0x2f5bea,transparent:true,opacity:.24,side:T.DoubleSide,depthWrite:false});mesh(tg,triM);
+    const edgeM=mat(0x4d6fd6);E.forEach((p,i)=>{const q=E[(i+1)%3],d=q.clone().sub(p),c=mesh(new T.CylinderGeometry(.03,.03,d.length(),8),edgeM,p.clone().lerp(q,.5));c.quaternion.setFromUnitVectors(UP,d.normalize())});
+    const arrow=(c,rad,o=1)=>{const g=new T.Group(),m=mat(c,o),s=new T.Mesh(new T.CylinderGeometry(rad,rad,1,14),m),h=new T.Mesh(new T.ConeGeometry(rad*2.9,rad*7,18),m);g.add(s,h);sc.add(g);
+      g.aim=(p,q)=>{const d=q.clone().sub(p),L=d.length();g.visible=L>.06;if(!g.visible)return;const hl=Math.min(rad*7,L*.6);h.scale.setScalar(hl/(rad*7));h.position.y=L-hl/2;s.scale.y=L-hl*.9;s.position.y=(L-hl*.9)/2;g.position.copy(p);g.quaternion.setFromUnitVectors(UP,d.normalize())};return g};
+    const label=(t,c,sz=.62)=>{const k=document.createElement('canvas');k.width=k.height=128;const x=k.getContext('2d');x.font='700 84px Rubik, Arial, sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=16;x.lineJoin='round';x.strokeStyle='#fff';x.strokeText(t,64,68);x.fillStyle=c;x.fillText(t,64,68);
+      const tx=new T.CanvasTexture(k);tx.colorSpace=T.SRGBColorSpace;const s=new T.Sprite(new T.SpriteMaterial({map:tx,depthTest:false}));s.scale.setScalar(sz);s.renderOrder=9;sc.add(s);return s};
+    E.forEach((p,i)=>{arrow(C3[i],.05).aim(O,p);mesh(new T.SphereGeometry(.09,16,12),mat(0x172230),p);const o=p.clone().sub(cen).normalize().multiplyScalar(.42);label('ABC'[i],'#172230').position.copy(p).add(o).add(V3(0,.16,0))});
+    mesh(new T.SphereGeometry(.1,16,12),mat(0x172230),O);label('O','#172230').position.set(0,-.38,0);
+    const path=C3.map(c=>arrow(c,.032,.5)),op=arrow(COL.eq,.075),ball=mesh(new T.SphereGeometry(.17,22,16),mat(0xc92a2a)),lpOn=label('P',COL.eq,.75),lpOff=label('P','#c92a2a',.75);
+    const hit=mesh(new T.SphereGeometry(.1,16,12),mat(0xffffff)),ringM=new T.MeshBasicMaterial({color:0x172230,side:T.DoubleSide}),ring=mesh(new T.RingGeometry(.12,.16,26),ringM);ring.quaternion.copy(sheet.quaternion);
+    const rest=new T.LineSegments(new T.BufferGeometry(),new T.LineBasicMaterial({color:0x55627a}));sc.add(rest);
+    /* camera: angles around the middle of the picture; "from the side" looks along the plane, so the plane is seen as a line */
+    const HOME={th:.62,ph:1.12},side=(()=>{ // of all the directions inside the plane, the one that keeps A, B, C and the middle apart
+      let best=0,d=null;for(let k=0;k<60;k++){const a=k/60*Math.PI,q=u.clone().multiplyScalar(Math.cos(a)).addScaledVector(vv3,Math.sin(a)),x=q.clone().cross(n),t=[...E,cen].map(p=>p.dot(x)).sort((p,q)=>p-q);const g=Math.min(t[1]-t[0],t[2]-t[1],t[3]-t[2]);if(g>best){best=g;d=q}}if(d.z<0)d.negate();const s=new T.Spherical().setFromVector3(d);return{th:s.theta,ph:s.phi}})();
+    let th=HOME.th,ph=HOME.ph,goal=null,flat=false,P=V3(0,0,0),dist=13,look=V3(0,1.6,0),raf=0;
+    const ask=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+    function tick(){raf=0;let more=false;if(goal){let d=goal.th-th;d=Math.atan2(Math.sin(d),Math.cos(d));th+=d*.16;ph+=(goal.ph-ph)*.16;more=Math.abs(d)+Math.abs(goal.ph-ph)>.002;if(!more){th=goal.th;ph=goal.ph;goal=null}}
+      const far=Math.max(0,P.distanceTo(cen)-3.2),want=13.4+far*2.1,wl=flat?cen:V3(0,1.75,0).lerp(P,Math.min(.4,far*.07));dist+=(want-dist)*.2;look.lerp(wl,.2);if(Math.abs(want-dist)>.01||look.distanceTo(wl)>.005)more=true;
+      cam.position.setFromSpherical(new T.Spherical(dist*(cam.aspect<1.15?1.15/cam.aspect*1.02:1),ph,th)).add(look);cam.lookAt(look);r.render(sc,cam);if(more)ask()}
+    function draw(){const c=sl.map(s=>+s.value),s10=c[0]+c[1]+c[2],on=s10===10;P=V3(0,0,0);
+      c.forEach((k,i)=>{const q=P.clone().addScaledVector(E[i],k/10);path[i].aim(P,q);P=q});op.aim(O,P);ball.position.copy(P);ball.material.color.set(on?COL.eq:0xc92a2a);
+      const o=P.clone().normalize().multiplyScalar(.2).add(V3(.32,.36,0));lpOn.visible=on;lpOff.visible=!on;lpOn.position.copy(P).add(o);lpOff.position.copy(P).add(o);
+      for(const m of[sheetM,triM])m.color.set(on?0x16935a:0x2f5bea);gridM.color.set(on?0x5cb98a:0x8fa3e8);edgeM.color.set(on?0x16935a:0x4d6fd6);
+      const show=!on&&s10>0;hit.visible=ring.visible=rest.visible=show;if(show){const X=P.clone().multiplyScalar(10/s10);hit.position.copy(X);ring.position.copy(X);const from=s10<10?P:X,to=s10<10?X:P,pp=[];if(s10<10){for(let i=0;i<14;i+=2)pp.push(from.clone().lerp(to,i/14),from.clone().lerp(to,(i+1)/14))}rest.geometry.dispose();rest.geometry=new T.BufferGeometry().setFromPoints(pp.length?pp:[X,X])}
+      ask()}
+    const mark=v=>{flat=v==='side';vb.forEach(b=>b.classList.toggle('on',b.dataset.v===v))};
+    vb.forEach(b=>b.onclick=()=>{goal=b.dataset.v==='side'?{...side}:{...HOME};mark(b.dataset.v);ask()});mark('home');
+    let dr=null;cv.addEventListener('pointerdown',e=>{dr=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);goal=null;cv.style.cursor='grabbing'});
+    cv.addEventListener('pointermove',e=>{if(!dr)return;th-=(e.clientX-dr[0])*.011;ph=Math.max(.15,Math.min(2.2,ph-(e.clientY-dr[1])*.008));dr=[e.clientX,e.clientY];mark('');ask()});
+    for(const ev of['pointerup','pointercancel'])cv.addEventListener(ev,()=>{dr=null;cv.style.cursor='grab'});
+    const size=()=>{const W=slot.clientWidth;if(!W)return;const h=Math.round(Math.min(430,Math.max(300,W*.86)));cv.style.height=h+'px';r.setSize(W,h,false);cam.aspect=W/h;cam.updateProjectionMatrix();ask()};
+    size();draw();return{draw,size}}
+  sl.forEach(s=>s.addEventListener('input',()=>{text();if(G)G.draw()}));
+  function build(slot){text();if(G){G.size();return}if(loading)return;loading=true;
+    slot.innerHTML='<div style="line-height:1.6;padding:40px 16px;text-align:center">השרטוט התלת־ממדי נטען…</div>';
+    const fail=()=>{loading=false;slot.innerHTML='<div style="line-height:1.6;padding:26px 16px;text-align:center">התלת־ממד לא נטען במכשיר הזה. אפשר להזיז את הסליידרים ולעקוב אחרי סכום המקדמים.</div>'};
+    const go=()=>{try{G=scene3(slot)}catch(e){fail()}};
+    if(window.THREE)return go();const s=document.createElement('script');s.src='three.min.js';s.onload=go;s.onerror=fail;document.head.appendChild(s)}
   return {build};
 })();
 
@@ -845,17 +903,26 @@ const CHECKS={
 };
 
 /* ================= practice (lesson 6) ================= */
+// the line AB with numbered places on it, for matching coefficients to a place (no P in the figure)
+const placesFig=()=>{const O=[4.6,0],A=[2.6,4.6],Bq=[6.4,3.8];const svg=el('svg',{viewBox:'0 0 460 240',style:'max-width:520px;width:100%;display:block;margin:auto'});
+  const B=new Board(svg,{x0:0,x1:12.2,y0:-.8,y1:6,grid:false});B.seg(lerp(A,Bq,-.68),lerp(A,Bq,2.4),'#9aa7bd',2);
+  vecsOn([[O,A,'OA',COL.vec,-20],[O,Bq,'OB',COL.vec2,20]])(B);labsAt(B,[['O',O,[0,18]],['A',A,[0,-19]],['B',Bq,[0,-19]]]);
+  [[-.5,'1'],[.25,'2'],[.5,'3'],[2,'4']].forEach(([t,n])=>{const [x,y]=B.P(lerp(A,Bq,t));el('circle',{cx:x,cy:y,r:12,fill:'#FFE08A',stroke:COL.navy,'stroke-width':2},B.dl);B.text(x,y+1,n,{size:16,halo:false})});
+  return svg};
+const twoEyes=()=>{const A=[0,3],Bq=[8,4],P=lerp(A,Bq,2/5),O=[1,-.6],Mq=[7.4,-.2];return figPoly([['A',A],['B',Bq],['O',O],['M',Mq]],{h:220,close:false,extra:[B=>B.seg(A,Bq,'#9aa7bd',2),B=>{B.arrow(O,P,COL.eq,4);B.arrow(Mq,P,COL.eq,4,{dash:'9 6'});B.midLabel(Mq,P,'?',{col:COL.eq,size:19},16)},B=>labsAt(B,[['P',P,[0,-19],'#c92a2a']])]})};
 const BASIC=[
-  {t:'mc',fig:()=>OABfig(.5,false),given:`נתון:${ML(V('OP')+' = ½'+V('OA')+' + ½'+V('OB'))}`,ask:`מהי הנקודה ${M('P')}?`,opts:[`אמצע הקטע ${M('AB')}`,M('O'),`נקודה שאינה על הישר ${M('AB')}`,M('A')],a:0,exp:'סכום המקדמים 1, והמקדמים שווים. זו נוסחת האמצע משיעור 3.'},
-  {t:'tf',given:`נתון:${ML(V('OP')+' = 2'+V('OA')+' − '+V('OB'))}הטענה:<br>${M('P')} נמצאת על הישר ${M('AB')}.`,ask:'',a:true,exp:`<br>סכום המקדמים:${ML('2 + (−1) = 1')}המקדם של ${V('OA')} חיובי, ולכן ${M('P')} נמצאת מעבר ל־ ${M('A')}.`},
-  {t:'tf',given:`נתון:${ML(V('OP')+' = 0.7'+V('OA')+' + 0.4'+V('OB'))}הטענה:<br>${M('P')} נמצאת על הקטע ${M('AB')}.`,ask:'',a:false,exp:`<br>סכום המקדמים:${ML('0.7 + 0.4 = 1.1')}הסכום אינו 1, ולכן ${M('P')} בכלל לא על הישר ${M('AB')}.`},
-  {t:'mc',fig:()=>OABfig(1/3),given:`הנקודה ${M('P')} על הקטע ${M('AB')}, ומתקיים:<div class="mline">${RFR('AP','PB',1,2)}</div>`,ask:`מהו ${V('OP')}?`,opts:[S(Q(2,3)+V('OA'),'+',Q(1,3)+V('OB')),S(Q(1,3)+V('OA'),'+',Q(2,3)+V('OB')),S('½'+V('OA'),'+','½'+V('OB')),S(V('OA'),'+',Q(1,3)+V('OB'))],a:0,
-    exp:`<br>${M('P')} קרובה ל־ ${M('A')}, ולכן המקדם הגדול שייך ל־ ${V('OA')}.`},
-  {t:'tf',fig:()=>OABfig(3/5,false),given:`נתון:${ML(V('OP')+' = '+Q(2,5)+V('OA')+' + '+Q(3,5)+V('OB'))}הטענה:<div class="mline">${RFR('AP','PB',3,2)}</div>`,ask:'',a:true,exp:`<br>${ML(V('AP')+' = '+Q(3,5)+V('AB'))}המקדם של ${V('OB')} הוא החלק שהלכנו מ־ ${M('A')}.`},
+  {t:'match',fig:placesFig,given:`על הישר ${M('AB')} מסומנים ארבעה מקומות. לפניכם כמה אפשרויות לווקטור ${V('OP')}.`,ask:`התאימו לכל אפשרות את המקום של הנקודה ${M('P')}.`,
+    labels:['1','2','3','4','לא על הישר'],
+    rows:[[S('½'+V('OA'),'+','½'+V('OB')),2],[S('−'+V('OA'),'+','2'+V('OB')),3],[S('¾'+V('OA'),'+','¼'+V('OB')),1],[S('½'+V('OA'),'+','¼'+V('OB')),4],[S(Q(3,2)+V('OA'),'−','½'+V('OB')),0]],
+    hint:'קודם בודקים את סכום המקדמים. אם הוא 1, המקדם של '+V('OB')+' אומר כמה מתקדמים מ־ '+M('A')+' לכיוון '+M('B')+'.',
+    exp:`<br>רק בצירוף אחד סכום המקדמים אינו 1:${ML('½ + ¼ = ¾')}לכן שם ${M('P')} לא על הישר ${M('AB')}.`},
   {t:'num',given:`הנקודה ${M('P')} על הישר ${M('AB')}, ומתקיים:${ML(V('OP')+' = 2t'+V('OA')+' + (t + ½)'+V('OB'))}`,ask:`מהו ${M('t')}? (אפשר לכתוב שבר.)`,a:1/6,exp:`<br>סכום המקדמים הוא 1:${ML('2t + t + ½ = 1')}${ML('3t = ½')}${ML('t = '+Q(1,6))}`},
-  {t:'tf',fig:()=>triF([baseT,pt(lerp(TB,TC,2/3),'P',[4,20],'#c92a2a')]),given:`במשולש ${M('ABC')}:${ML(V('AB')+' = '+a_)}${ML(V('AC')+' = '+b_)}הנקודה ${M('P')} מקיימת:${ML(V('AP')+' = '+Q(1,3)+a_+' + '+Q(2,3)+b_)}הטענה:<br>${M('P')} על הצלע ${M('BC')}.`,ask:'',a:true,
-    exp:`<br>מסתכלים מ־ ${M('A')}: ${a_} ו־ ${b_} הם הווקטורים אל ${M('B')} ואל ${M('C')}, וסכום המקדמים ${M(Q(1,3)+' + '+Q(2,3)+' = 1')}. שני המקדמים חיוביים, ולכן ${M('P')} על הקטע ${M('BC')}.`},
-  {t:'tf',fig:tetraFig,given:`נתון:${ML(V('OP')+' = ½'+V('OA')+' + ¼'+V('OB')+' + ¼'+V('OC'))}הטענה:<br>${M('P')} נמצאת במישור ${M('ABC')}.`,ask:'',a:true,exp:`<br>סכום המקדמים:${ML('½ + ¼ + ¼ = 1')}`},
+  {t:'mc',fig:twoEyes,given:`הנקודות ${M('A')}, ${M('B')}, ${M('P')} על ישר אחד, ומתקיים:${ML(V('OP')+' = '+Q(3,5)+V('OA')+' + '+Q(2,5)+V('OB'))}מסתכלים על ${M('P')} מנקודה אחרת, ${M('M')}.`,ask:`מהו ${V('MP')}?`,
+    opts:[S(Q(3,5)+V('MA'),'+',Q(2,5)+V('MB')),S(Q(2,5)+V('MA'),'+',Q(3,5)+V('MB')),S('½'+V('MA'),'+','½'+V('MB')),'אי אפשר לדעת בלי נתונים על '+M('M')],a:0,
+    exp:`<br>המקום של ${M('P')} על הישר לא השתנה:${ML(V('AP')+' = '+Q(2,5)+V('AB'))}לכן גם המקדמים לא משתנים, מכל נקודה שמסתכלים.`},
+  {t:'mc',fig:()=>triF([baseT]),given:`במשולש ${M('ABC')}:${ML(V('AB')+' = '+a_)}${ML(V('AC')+' = '+b_)}הנקודה ${M('P')} מקיימת:${ML(V('AP')+' = '+Q(1,3)+a_+' + '+Q(2,3)+b_)}`,ask:`איפה נמצאת הנקודה ${M('P')}?`,
+    opts:[`<div>על הצלע ${M('BC')},</div><div>${RFR('BP','PC',2)}</div>`,`<div>על הצלע ${M('BC')},</div><div>${RFR('BP','PC',1,2)}</div>`,`בתוך המשולש ${M('ABC')}`,`מחוץ למשולש ${M('ABC')}`],a:0,
+    exp:`<br>מסתכלים מ־ ${M('A')}. סכום המקדמים הוא 1, ולכן ${M('P')} על הישר ${M('BC')}:${ML(Q(1,3)+' + '+Q(2,3)+' = 1')}המקדם של ${b_} אומר כמה התקדמנו מ־ ${M('B')} אל ${M('C')}:${ML(V('BP')+' = '+Q(2,3)+V('BC'))}`},
   {t:'num',fig:tetraFig,given:`הנקודה ${M('P')} נמצאת במישור ${M('ABC')}, ומתקיים:${ML(V('OP')+' = '+Q(1,3)+V('OA')+' + '+Q(1,3)+V('OB')+' + t'+V('OC'))}`,ask:`מהו ${M('t')}? (אפשר לכתוב שבר.)`,a:1/3,
     exp:`<br>${ML(Q(1,3)+' + '+Q(1,3)+' + t = 1')}${ML('t = '+Q(1,3))}(זו נקודת מפגש התיכונים של המשולש ${M('ABC')}.)`},
   {t:'tf',fig:()=>boxFig({vecs:true,plane:['B','D',"A'"]}),given:`בתיבה ${M("ABCDA'B'C'D'")} נתון:${boxV}הנקודה ${M('P')} מקיימת:${ML(V('AP')+' = ½'+a_+' + ¼'+b_+' + ¼'+c_)}הטענה:<br>${M('P')} נמצאת במישור ${M("BDA'")} (הצבוע).`,ask:'',a:true,
@@ -1082,7 +1149,7 @@ function mountPractice(list,root,scId,totId,doneId,endHTML,sec){
   const upd=()=>{document.getElementById(scId).textContent=fmt(score,1);document.getElementById(doneId).textContent=`נענו ${done} מתוך ${tot}`;
     if(done===tot&&!endBox.dataset.shown){endBox.dataset.shown=1;endBox.innerHTML=`<div class="big">🎉 סיימתם את כל השאלות — כל הכבוד!</div><div>הניקוד שלכם: <b>${fmt(score,1)}</b> מתוך <b>${tot}</b>.</div>`+endHTML;root.after(endBox);
       setTimeout(()=>endBox.scrollIntoView({behavior:'smooth',block:'center'}),400)}};
-  const TAG={mc:'בחירה',tf:'נכון / לא נכון',num:'תשובה פתוחה',proof:'הוכחה'};let qn=0;
+  const TAG={mc:'בחירה',tf:'נכון / לא נכון',num:'תשובה פתוחה',match:'התאמה',proof:'הוכחה'};let qn=0;
   list.forEach((Q0,i)=>{
     const d=document.createElement('div');d.className='q';
     d.innerHTML=`<div class="qh"><span class="qn">${i+1}.</span><span class="tag">${Q0.parts?'שאלה בסעיפים':TAG[Q0.t]}</span></div>`+
@@ -1110,6 +1177,14 @@ function mountPractice(list,root,scId,totId,doneId,endHTML,sec){
       const inp=r.querySelector('input');const chk=()=>{if(solved)return;const raw=inp.value.trim().replace(',','.').replace(/\s/g,'');const fr=raw.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);const v=fr?(+fr[1])/(+fr[2]):parseFloat(raw);if(isNaN(v)){fb.className='fb no';fb.textContent='כתבו מספר.';return}
         if(Math.abs(v-q.a)<1e-6){finish(true);inp.disabled=true;fb.className='fb ok';fb.innerHTML='✔ נכון!'+(q.exp?' '+q.exp:'')}else{finish(false);fb.className='fb no';fb.innerHTML='✘ לא נכון — נסו שוב.'}};
       r.querySelector('button').onclick=chk;inp.addEventListener('keydown',e=>{if(e.key==='Enter')chk()});
+    }else if(q.t==='match'){                       // rows: [[html, index of the right label]…]; all rows are checked together, as one question
+      const g=document.createElement('div');g.className='match';d.appendChild(g);const pick=q.rows.map(()=>null);
+      g.innerHTML=shuffled(q.rows.map((r,i)=>`<div class="mrow" data-i="${i}"><div class="mq">${r[0]}</div><div class="row">${q.labels.map((l,j)=>`<button data-j="${j}">${l}</button>`).join('')}</div></div>`)).join('');
+      const r=document.createElement('div');r.className='row';r.innerHTML='<button class="b pri">בדיקה</button>';d.appendChild(r);
+      g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||solved||b.disabled)return;const w=b.closest('.mrow');pick[+w.dataset.i]=+b.dataset.j;w.classList.remove('no');w.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))});
+      r.querySelector('button').onclick=()=>{if(solved)return;if(pick.some(x=>x===null)){fb.className='fb no';fb.textContent='בחרו תשובה בכל השורות.';return}
+        let ok=true;g.querySelectorAll('.mrow').forEach(w=>{const i=+w.dataset.i,good=pick[i]===q.rows[i][1];w.classList.toggle('ok',good);w.classList.toggle('no',!good);if(good)w.querySelectorAll('button').forEach(x=>x.disabled=true);else ok=false});
+        if(ok){finish(true);r.querySelector('button').disabled=true;fb.className='fb ok';fb.innerHTML='✔ נכון! '+(q.exp||'')}else{finish(false);fb.className='fb no';fb.innerHTML='✘ השורות הירוקות נכונות. תקנו את האחרות ובדקו שוב.'}};
     }else if(q.t==='proof'){
       const r=document.createElement('div');r.className='row';r.innerHTML=`<button class="b">כתבתי הוכחה במחברת ✓</button>`;d.appendChild(r);
       r.querySelector('button').onclick=e=>{if(solved)return;finish(true);e.target.disabled=true;fb.className='fb ok';fb.textContent='כל הכבוד! השוו להוכחה המלאה.'};

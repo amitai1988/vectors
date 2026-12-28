@@ -31,6 +31,7 @@ const { chromium } = require(path.join(REPO, 'node_modules', 'playwright'));
         for (const [q, d, lab] of items) { res.q++;
           if (q.t === 'mc' || q.t === 'tf') { const j = q.t === 'tf' ? (q.a ? 0 : 1) : q.a; d.querySelector(`.opts button[data-j="${j}"]`).click() }
           else if (q.t === 'num') { const inp = d.querySelector('input'); inp.value = String(q.a); d.querySelector('.row button').click() }
+          else if (q.t === 'match') { q.rows.forEach((r, i) => d.querySelector(`.mrow[data-i="${i}"] button[data-j="${r[1]}"]`).click()); d.querySelector(':scope > .row button').click() }
           else if (q.t === 'proof') d.querySelector('.row button').click();
           await sleep(20);
           if (d.querySelector('.fb.ok')) res.qOk++; else res.fails.push(`${id} #${lab}`);
