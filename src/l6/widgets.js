@@ -64,7 +64,7 @@ const PA=[0,0],PB=[6,0],PC=[8,4],PD=[2,4];
 const W2=(()=>{
   const E=[7,2],K=lerp(PA,E,2/3);
   const steps=[
-    `<b>בסיס:</b>${ML(vv('AB')+' = '+av)}${ML(vv('AD')+' = '+bv)}`,
+    `<b>הווקטורים הידועים:</b>${ML(vv('AB')+' = '+av)}${ML(vv('AD')+' = '+bv)}`,
     `<b>${M('K')} על ${M('AE')}</b>, ולכן:${ML(vv('AK','c-eq')+' = λ'+vv('AE'))}נבנה את ${vv('AE')}:${ML(vv('AE')+' = '+vv('AB','c-vec')+' + '+vv('BE','c-vec2'))}${ML(vv('AE')+' = '+av+' + ½'+bv)}נציב:${ML(vv('AK','c-eq')+' = λ'+av+' + ½λ'+bv)}`,
     `<b>${M('K')} על הישר ${M('BD')}.</b> מסתכלים מ־ ${M('A')}: הווקטורים אל הנקודות ${M('B')} ו־ ${M('D')} הם:${ML(vv('AB')+' = '+av)}${ML(vv('AD')+' = '+bv)}ולכן:${ML(vv('AK','c-eq')+' = λ'+vv('AB','c-vec')+' + ½λ'+vv('AD','c-vec2'))}${M('K')} על הישר ${M('BD')}, ולכן סכום המקדמים הוא 1:${ML('λ + ½λ = 1')}`,
     `<b>פותרים:</b>${ML('1½λ = 1')}${ML('λ = ⅔')}`,
@@ -159,7 +159,7 @@ const Gp={G:[[2/3,2/3,2/3],[-6,18]]};
 const PL4=["B'","D'",'C'];
 const W4=(()=>{
   const steps=[
-    `<b>בסיס:</b><div class="mline">${EQS(vv('AB')+' = '+av,vv('AD')+' = '+bv,vv("AA'")+' = '+cv)}</div>`,
+    `<b>הווקטורים הידועים:</b><div class="mline">${EQS(vv('AB')+' = '+av,vv('AD')+' = '+bv,vv("AA'")+' = '+cv)}</div>`,
     `<b>${M('G')} על ${M("AC'")}</b>, ולכן:${ML(vv('AG','c-eq')+' = t'+vv("AC'"))}נבנה את ${vv("AC'")} חץ אחרי חץ:${ML(vv("AC'")+' = '+av+' + '+bv+' + '+cv)}נציב:${ML(vv('AG','c-eq')+' = t'+av+' + t'+bv+' + t'+cv)}`,
     `<b>${M('G')} במישור ${M("B'D'C")}.</b> מסתכלים מ־ ${M('A')}. הווקטורים אל הנקודות ${M("B'")}, ${M("D'")}, ${M('C')} הם:<div class="mline">${EQS(vv("AB'")+' = '+av+' + '+cv,vv("AD'")+' = '+bv+' + '+cv,vv('AC')+' = '+av+' + '+bv)}</div>מחפשים מקדמים ${M('x, y, z')} כך ש:${ML(vv('AG','c-eq')+' = x'+vv("AB'",'c-vec')+' + y'+vv("AD'",'c-vec2')+' + z'+vv('AC','c-dir'))}`,
     `<b>מסדרים לפי ${av}, ${bv}, ${cv}:</b>${ML(vv('AG','c-eq')+' = (x + z)'+av+' + (y + z)'+bv+' + (x + y)'+cv)}לפי יחידות ההצגה נשווה מקדמים מול שלב 2:<div class="mline">${EQS('x + z = t','y + z = t','x + y = t')}</div>שלוש המשוואות סימטריות, ולכן:${ML('x = y = z = ½t')}${ML(vv('AG','c-eq')+' = ½t'+vv("AB'",'c-vec')+' + ½t'+vv("AD'",'c-vec2')+' + ½t'+vv('AC','c-dir'))}`,

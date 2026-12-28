@@ -16,7 +16,8 @@ function tex(n){
 const outer=n=>{let r=null;for(let p=n;p&&p.nodeType===1;p=p.parentElement){if(p.classList.contains('katex'))return null;if(p.matches('.m,.v,.ratio'))r=p}return r};
 function set(n){if(!n.isConnected||n.closest('svg')||[...n.children].some(c=>c.classList.contains('katex'))||!n.textContent.trim())return;
  if(HEB.test(n.textContent)){n.querySelectorAll('.v,.m').forEach(set);return}
- const self=tex(n);try{const h=katex.renderToString(self,{throwOnError:true,strict:false,trust:c=>c.command==='\\htmlStyle'});if(n.classList.contains('v')&&!n.classList.contains('m')){n.classList.remove('v');n.classList.add('m','vv')}n.innerHTML=h;n.classList.add('tx')}catch(e){console.warn('LaTeX',self,e.message)}}
+ // a little air between the arrow of a vector and the power after it
+ const self=tex(n).replace(/(\\(vec|overrightarrow)\{[^{}]*\}\}?)\^\{(?=\d)/g,(m,v,k)=>v+`\\mkern${k==='vec'?3.5:2}mu\\vphantom{\\${k}{b}}^{`);try{const h=katex.renderToString(self,{throwOnError:true,strict:false,trust:c=>c.command==='\\htmlStyle'});if(n.classList.contains('v')&&!n.classList.contains('m')){n.classList.remove('v');n.classList.add('m','vv')}n.innerHTML=h;n.classList.add('tx')}catch(e){console.warn('LaTeX',self,e.message)}}
 /* single Latin letters and point names written inside a Hebrew sentence */
 function bare(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:t=>/[A-Za-z]/.test(t.nodeValue)&&!t.parentElement.closest('.m,.v,.fr,.ratio,.katex,svg,script,style,input,.demo')?1:2}),l=[];while(w.nextNode())l.push(w.currentNode);
  l.forEach(t=>{const f=document.createDocumentFragment();let k=0;t.nodeValue.replace(/[A-Za-z][A-Za-z'′₀-₉]*/g,(m,i)=>{f.append(t.nodeValue.slice(k,i));const s=document.createElement('span');s.className='m';s.textContent=m;f.append(s);k=i+m.length});f.append(t.nodeValue.slice(k));t.replaceWith(f)})}

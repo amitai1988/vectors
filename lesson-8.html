@@ -285,8 +285,8 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   </div>
   <div class="step">
     <div class="method"><span class="t">איך מוכיחים ששני קטעים ניצבים</span>
-    <div class="keypt"><b>1</b><div>בוחרים וקטורי בסיס, ורושמים מה הנתון אומר עליהם.</div></div>
-    <div class="keypt"><b>2</b><div>מביעים את שני הווקטורים בעזרת הבסיס.</div></div>
+    <div class="keypt"><b>1</b><div>בוחרים וקטורים ידועים, ורושמים מה הנתון אומר עליהם.</div></div>
+    <div class="keypt"><b>2</b><div>מביעים את שני הווקטורים בעזרת הווקטורים הידועים.</div></div>
     <div class="keypt"><b>3</b><div>מחשבים את המכפלה הסקלרית שלהם, ומראים שהיא 0.</div></div></div>
   </div>
   <div class="step">
@@ -296,18 +296,22 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
       <div class="steplist"></div>
       <div class="ctl"><button class="b pri" data-a="next">השלב הבא ↓</button><button class="b" data-a="prev">חזרה שלב</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
     </div>
-    <div class="note">בדרך כלל לא צריך לדעת את <span class="m"><span class="v c-vec">a</span> · <span class="v c-vec2">b</span></span>. כאן האיברים האלה התבטלו, ולכן הטענה נכונה בכל מקבילית כזו, בכל זווית.</div>
+    <div class="note">בדרך כלל לא צריך לדעת את התוצאה של הביטוי <span class="m"><span class="v c-vec">a</span> · <span class="v c-vec2">b</span></span>. כאן הביטוי הזה התבטל, ולכן הטענה נכונה בכל מקבילית כזו, עבור כל זווית.</div>
   </div>
 </div>
 
 <!-- 2 -->
 <div class="screen" data-t="ישר ניצב למישור" data-w="w2">
   <span class="badge cls">בכיתה</span>
-  <h2>מתי עמוד עומד ישר?</h2>
+  <h2>מתי עמוד עומד "ישר"?</h2>
   <div class="step">
-    <p>השרטוט תלת־ממדי: <b>גררו אותו כדי לסובב</b>. רואים עמוד (כחול) שעומד על הרצפה, וישר (ורוד) שמצויר על הרצפה ועובר דרך תחתית העמוד.</p>
-    <p>בלחצנים בוחרים עמוד זקוף או עמוד נטוי. בסליידר מסובבים את הישר על הרצפה, ורואים את הזווית בינו לבין העמוד.</p>
-    <div class="disc"><span class="t">נסו לגלות</span><br>1) בעמוד הזקוף, מה קורה לזווית כשמסובבים את הישר?<br>2) בעמוד הנטוי, האם יש ישר על הרצפה שניצב לעמוד?<br>3) האם מספיק לבדוק ישר <b>אחד</b> כדי לדעת שהעמוד זקוף?</div>
+    <figure id="f2" style="margin:6px 0"></figure>
+    <p>עמוד עומד "ישר" כשהוא ניצב לרצפה. אבל הרצפה היא מישור, ולא ישר. מה זה אומר, ישר שניצב למישור?</p>
+    <div class="def"><span class="t">ישר ניצב למישור</span>ישר ניצב למישור אם הוא ניצב <b>לכל</b> הישרים שבמישור.</div>
+  </div>
+  <div class="step">
+    <p>השרטוט למטה תלת־ממדי: <b>גררו אותו כדי לסובב</b>. רואים עמוד (כחול) שעומד על הרצפה, וישר (ורוד) שמצויר על הרצפה ועובר דרך תחתית העמוד.</p>
+    <div class="disc"><span class="t">נסו לגלות</span><br>1) בעמוד הזקוף, מה קורה לזווית כשמסובבים את הישר הוורוד?<br>2) בעמוד הנטוי, האם יש ישר על מישור הרצפה שניצב לעמוד?<br>3) האם מספיק שהעמוד ניצב לישר <b>אחד</b> במישור הרצפה, כדי לקבוע שהוא ניצב לכל המישור?</div>
     <div class="widget" id="w2">
       <div class="wt">העמוד והרצפה</div>
       <div class="slot"></div>
@@ -317,22 +321,21 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     </div>
   </div>
   <div class="step">
-    <div class="def"><span class="t">ישר ניצב למישור</span>ישר ניצב למישור אם הוא ניצב <b>לכל</b> הישרים שבמישור.</div>
-    <p>ישר אחד לא מספיק: גם העמוד הנטוי ניצב לישר אחד על הרצפה.</p>
+    <div class="note">ישר אחד לא מספיק: גם העמוד הנטוי ניצב לישר אחד על הרצפה, אבל הוא לא ניצב למישור הרצפה.</div>
   </div>
 </div>
 
 <!-- 3 -->
 <div class="screen" data-t="שני ישרים מספיקים">
   <span class="badge cls">בכיתה</span>
-  <h2>כמה ישרים צריך לבדוק?</h2>
+  <h2>האם צריך להוכיח ניצבות לכל הישרים?</h2>
   <div class="step">
     <figure id="f3" style="margin:6px 0"></figure>
-    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br>במישור יש אינסוף ישרים. אי אפשר לבדוק את כולם. כמה ישרים מספיק לבדוק?<br>רמז: כמה וקטורים צריך כדי לבנות את כל הווקטורים במישור?</div>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br>לפי ההגדרה, כדי להוכיח שישר ניצב למישור צריך להוכיח שהוא ניצב לכל הישרים שבמישור. אבל במישור יש אינסוף ישרים!<br>ראינו שלא מספיק להוכיח שהוא ניצב לישר אחד. <b>לכמה ישרים במישור מספיק להוכיח שהוא ניצב, כדי שנדע בוודאות שהוא ניצב לכולם?</b><br>רמז: כמה וקטורים צריך כדי לבנות את כל הווקטורים במישור?</div>
   </div>
   <div class="step">
     <div class="def"><span class="t">משפט</span>אם ישר ניצב ל<b>שני</b> ישרים במישור, שאינם באותו כיוון, אז הוא ניצב למישור כולו.</div>
-    <p>בווקטורים: אם <span class="m"><span class="v c-vec">u</span></span> ו־ <span class="m"><span class="v c-vec2">v</span></span> פורשים את המישור, מספיק לבדוק:</p>
+    <p>בווקטורים: אם <span class="m"><span class="v c-vec">u</span></span> ו־ <span class="m"><span class="v c-vec2">v</span></span> הם שני וקטורים במישור, שאינם באותו כיוון, מספיק להוכיח שהווקטור <span class="m"><span class="v c-dir">h</span></span> מאונך לשניהם:</p>
     <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v c-dir">h</span> · <span class="v c-vec">u</span> = 0</span></span><span>2) <span class="m"><span class="v c-dir">h</span> · <span class="v c-vec2">v</span> = 0</span></span></span></div>
   </div>
   <div class="step">
@@ -354,7 +357,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     <figure id="f4" style="margin:6px 0"></figure>
     <p>בקובייה <span class="m">ABCDA'B'C'D'</span> העברנו את האלכסון <span class="m">AC'</span> ואת המישור <span class="m">A'BD</span> (הצבוע).</p>
     <p><b>הוכיחו: האלכסון <span class="m">AC'</span> ניצב למישור <span class="m">A'BD</span>.</b></p>
-    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br>לפי המשפט מספיק לבדוק שני וקטורים במישור. אילו שניים הייתם בוחרים?</div>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br>לפי המשפט, מספיק להוכיח שהאלכסון <span class="m">AC'</span> מאונך לשני וקטורים במישור <span class="m">A'BD</span>, שאינם באותו כיוון. אילו שני וקטורים הייתם בוחרים?</div>
   </div>
   <div class="step">
     <div class="widget" id="w4">
@@ -367,8 +370,8 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <div class="step">
     <div class="method"><span class="t">איך מוכיחים שישר ניצב למישור</span>
     <div class="keypt"><b>1</b><div>בוחרים שני וקטורים במישור, שאינם באותו כיוון.</div></div>
-    <div class="keypt"><b>2</b><div>מביעים אותם ואת הווקטור של הישר בעזרת וקטורי הבסיס.</div></div>
-    <div class="keypt"><b>3</b><div>מראים ש<b>שתי</b> המכפלות הסקלריות הן 0.</div></div></div>
+    <div class="keypt"><b>2</b><div>מביעים אותם, וגם את הווקטור שעל הישר, בעזרת הווקטורים הידועים.</div></div>
+    <div class="keypt"><b>3</b><div>מוכיחים שהווקטור שעל הישר מאונך <b>לשניהם</b>: המכפלה הסקלרית שלו עם כל אחד מהם היא 0.</div></div></div>
   </div>
 </div>
 
@@ -378,10 +381,10 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   <h2>משפט שלושת האנכים</h2>
   <div class="step">
     <figure id="f5" style="margin:6px 0"></figure>
-    <p>הנקודה <span class="m">P</span> נמצאת מעל המישור. נכיר שלושה שמות:</p>
-    <div class="keypt"><b>1</b><div><span class="c-dir"><b>אנך</b></span> הוא <span class="m">PH</span>, הקטע שניצב למישור.</div></div>
-    <div class="keypt"><b>2</b><div><span class="c-eq"><b>משופע</b></span> הוא <span class="m">PA</span>, הקטע מ־ <span class="m">P</span> לנקודה אחרת במישור.</div></div>
-    <div class="keypt"><b>3</b><div><span class="c-vec"><b>היטל</b></span> הוא <span class="m">HA</span>, ה"צל" של המשופע על המישור.</div></div>
+    <p>הנקודה <span class="m">P</span> נמצאת מחוץ למישור. נכיר שלושה מושגים:</p>
+    <div class="keypt"><b>1</b><div><span class="m">PH</span> הוא <span class="c-dir"><b>אנך</b></span> למישור: הוא ניצב למישור.</div></div>
+    <div class="keypt"><b>2</b><div><span class="m">PA</span> הוא <span class="c-eq"><b>משופע</b></span> למישור: הוא יוצא מ־ <span class="m">P</span> אל נקודה אחרת במישור, ולא ניצב לו.</div></div>
+    <div class="keypt"><b>3</b><div><span class="m">HA</span> הוא <span class="c-vec"><b>ההיטל</b></span> של המשופע <span class="m">PA</span> על המישור: ה"צל" שלו.</div></div>
   </div>
   <div class="step">
     <p>השרטוט תלת־ממדי: <b>גררו אותו כדי לסובב</b>. הישר הוורוד נמצא במישור ועובר דרך <span class="m">A</span>. בסליידר מסובבים אותו, ורואים שתי זוויות: בינו לבין ההיטל, ובינו לבין המשופע.</p>
@@ -428,7 +431,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
   </div>
   <div class="step">
     <div class="method"><span class="t">איך משתמשים במשפט שלושת האנכים</span>
-    <div class="keypt"><b>1</b><div>מוצאים את האנך למישור.</div></div>
+    <div class="keypt"><b>1</b><div>מוצאים את האנך למישור (ישר שמאונך לשני ישרים במישור, שאינם באותו כיוון).</div></div>
     <div class="keypt"><b>2</b><div>מזהים את המשופע ואת ההיטל שלו: שניהם מתחילים באותה נקודה במישור.</div></div>
     <div class="keypt"><b>3</b><div>מוצאים ישר במישור שניצב לאחד מהם, ומסיקים שהוא ניצב גם לשני.</div></div></div>
   </div>
@@ -438,7 +441,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
 <div class="screen" data-t="סיכום">
   <h2>סיכום השיעור</h2>
   <ul class="sumcards">
-    <li><b>להוכיח ששני קטעים ניצבים:</b> מביעים אותם בעזרת וקטורי הבסיס, ומראים שהמכפלה הסקלרית היא 0.</li>
+    <li><b>להוכיח ששני קטעים ניצבים:</b> מביעים אותם בעזרת הווקטורים הידועים, ומראים שהמכפלה הסקלרית היא 0.</li>
     <li><b>ישר ניצב למישור</b> אם הוא ניצב לכל הישרים שבמישור.</li>
     <li>כדי להוכיח שישר ניצב למישור, מספיק להראות שהוא ניצב ל<b>שני</b> ישרים במישור, שאינם באותו כיוון.</li>
     <li><b>משפט שלושת האנכים:</b> אם ישר במישור ניצב להיטל של משופע, אז הוא ניצב גם למשופע, וגם להפך.</li>
@@ -656,7 +659,7 @@ function sol3({P,E=[],H=[],off={},plane,planes,ar=[],seg=[],right=[],dots=[],hid
   const pr3=([x,y,z])=>[x*46+y*dx,-z*44-y*dy],Q={};for(const n in P)Q[n]=pr3(P[n]);const xs=Object.values(Q).map(p=>p[0]),ys=Object.values(Q).map(p=>p[1]);
   const x0=Math.min(...xs)-36,y0=Math.min(...ys)-34,w=Math.max(...xs)-x0+36,h=Math.max(...ys)-y0+36;
   const svg=el('svg',{viewBox:`${x0} ${y0} ${w} ${h}`,style:`max-width:${Math.min(max,w*1.5)}px;width:100%;display:block;margin:auto`});
-  (planes||(plane?[plane]:[])).forEach(pl=>el('polygon',{points:pl.map(n=>Q[n].join(',')).join(' '),fill:'rgba(22,147,90,.15)',stroke:'#16935a','stroke-width':1.5},svg));
+  (planes||(plane?[plane]:[])).forEach(pl=>el('polygon',{points:pl.map(n=>Q[n].join(',')).join(' '),fill:'rgba(22,147,90,.22)',stroke:'#16935a','stroke-width':1.5},svg));
   const ln=(p,q,c,wd,da)=>el('line',{x1:Q[p][0],y1:Q[p][1],x2:Q[q][0],y2:Q[q][1],stroke:c,'stroke-width':wd,'stroke-dasharray':da||'','stroke-linecap':'round'},svg);
   H.forEach(e=>ln(...e,'#9aa7bd',1.6,'6 5'));E.forEach(e=>ln(...e,'#172230',2));seg.forEach(([p,q,c,da])=>ln(p,q,c||COL.navy,2.6,da?'7 5':''));
   right.forEach(([p,o,q,s=.42])=>{const V=(a,b)=>a.map((x,i)=>b[i]-x),nm=v=>{const L=Math.hypot(...v)||1;return v.map(x=>x/L*s)},u=nm(V(P[o],P[p])),v=nm(V(P[o],P[q])),A=(...k)=>pr3(P[o].map((x,i)=>x+k.reduce((t,r)=>t+r[i],0))).join(',');
@@ -734,7 +737,7 @@ function ax3({ax=[4,5,4],box,pts={},off={},ar=[],seg=[],poly=[],right=[],hide=[]
   const text=(x,y,t,c,s=18)=>{const e=el('text',{x,y,'font-size':22,'font-weight':400,'text-anchor':'middle','dominant-baseline':'middle','font-family':'LxMath, Rubik, sans-serif',fill:c,direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);e.textContent=t;return e};
   const arrow=(p,q,c,wd,da)=>{const [x1,y1]=pA(g(p),k),[x2,y2]=pA(g(q),k),L=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/L,uy=(y2-y1)/L,s=wd>3?15:10;el('line',{x1,y1,x2:x2-ux*s*.7,y2:y2-uy*s*.7,stroke:c,'stroke-width':wd,'stroke-linecap':'round','stroke-dasharray':da||''},svg);
     el('polygon',{points:`${x2},${y2} ${x2-ux*s-uy*s*.46},${y2-uy*s+ux*s*.46} ${x2-ux*s+uy*s*.46},${y2-uy*s-ux*s*.46}`,fill:c},svg);return [(x1+x2)/2,(y1+y2)/2]};
-  poly.forEach(pl=>el('polygon',{points:pl.map(p=>pA(g(p),k).join(',')).join(' '),fill:'rgba(22,147,90,.15)',stroke:'#16935a','stroke-width':1.5},svg));
+  poly.forEach(pl=>el('polygon',{points:pl.map(p=>pA(g(p),k).join(',')).join(' '),fill:'rgba(22,147,90,.22)',stroke:'#16935a','stroke-width':1.5},svg));
   if(!noax)[[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,n],i)=>{const e=[a*ax[0],b*ax[1],c*ax[2]];if(neg)ln([0,0,0],e.map(v=>v?-neg:0),'#b9c2d3',1.4,'4 4');arrow([0,0,0],e,'#7d8ba6',1.7);const [x,y]=pA(e,k);text(x+(i===0?-10:i===1?13:0),y+(i===0?11:i===1?2:-13),n,'#55627a')});
   if(box){const [x,y,z]=box,c='#9aa7bd';[[[x,0,0],[x,y,0]],[[0,y,0],[x,y,0]],[[x,y,0],[x,y,z]],[[0,0,z],[x,0,z]],[[0,0,z],[0,y,z]],[[x,0,z],[x,y,z]],[[0,y,z],[x,y,z]],[[x,0,0],[x,0,z]],[[0,y,0],[0,y,z]]].forEach(([p,q])=>ln(p,q,c,1.3,'4 4'))}
   seg.forEach(([p,q,c,da,wd])=>ln(p,q,c||COL.navy,wd||2.4,da?'7 5':''));
@@ -767,7 +770,7 @@ const G1=(()=>{const A=[0,0],Bq=[6,0],D=[3*Math.cos(1.17),3*Math.sin(1.17)],C=[6
 const par1=(extra=[])=>figPoly([['A',G1.A],['B',G1.B],['C',G1.C],['D',G1.D]],{h:200,extra:[...extra,pt(G1.M,'M',[0,-18])]});
 const base1=vecsOn([[G1.A,G1.B,'2a',COL.vec,18],[G1.A,G1.D,'b',COL.vec2,-18]]);
 const W1=PileSteps('w1',[
-  '<b>בסיס:</b> $M$ אמצע $DC$, ולכן נוח לבחור את חצי הצלע:$$[DM] = [MC] = [a:1] // [AD] = [b:2]$$הצלע $AB$ ארוכה פי 2 מ־ $AD$, ולכן האורכים <b>שווים</b>:$$|[a:1]| = |[b:2]|$$',
+  '<b>בוחרים וקטורים ידועים:</b> $M$ אמצע $DC$, ולכן נוח לבחור את חצי הצלע:$$[DM] = [MC] = [a:1] // [AD] = [b:2]$$הצלע $AB$ ארוכה פי 2 מ־ $AD$, ולכן האורכים <b>שווים</b>:$$|[a:1]| = |[b:2]|$$',
   '<b>מביעים את שני הווקטורים:</b>$$[AM] = [AD] + [DM] = [b:2] + [a:1]$$$$[BM] = [BC] + [CM] = [b:2] − [a:1]$$',
   '<b>מחשבים את המכפלה:</b>$$[AM] · [BM] = ([b:2] + [a:1]) · ([b:2] − [a:1])$$$$[AM] · [BM] = |[b:2]|² − |[a:1]|²$$האורכים שווים, ולכן:$$[AM] · [BM] = 0$$',
   '<b>מסקנה:</b> המכפלה היא 0, ולכן $AM$ ניצב ל־ $BM$. מ.ש.ל.',
@@ -790,10 +793,10 @@ const W2=(()=>{
 /* ---------- W4: the diagonal of a cube and the plane A'BD ---------- */
 const CU={...BOX3(4,4,4),dx:18,dy:7},PL=["A'",'B','D'],DG=['A',"C'",COL.eq];
 const W4=PileSteps('w4',[
-  "<b>בסיס:</b>$$[AB] = [a:1] ;; [AD] = [b:2] ;; [AA'] = [c:3]$$בקובייה כל המכפלות ביניהם הן 0, וכל האורכים שווים:$$[a:1]² = [b:2]² = [c:3]²$$",
-  "<b>בוחרים שני וקטורים במישור</b>, ומביעים:$$[BD] = [b:2] − [a:1] ;; [BA'] = [c:3] − [a:1]$$ואת האלכסון:$$[AC':e] = [a:1] + [b:2] + [c:3]$$",
-  "<b>מכפלה ראשונה:</b>$$[AC':e] · [BD] = ([a:1] + [b:2] + [c:3]) · ([b:2] − [a:1])$$המכפלות של וקטורים שונים הן 0, ונשאר:$$[AC':e] · [BD] = [b:2]² − [a:1]² = 0$$",
-  "<b>מכפלה שנייה:</b>$$[AC':e] · [BA'] = ([a:1] + [b:2] + [c:3]) · ([c:3] − [a:1])$$$$[AC':e] · [BA'] = [c:3]² − [a:1]² = 0$$",
+  "<b>הווקטורים הידועים:</b>$$[AB] = [a:1] ;; [AD] = [b:2] ;; [AA'] = [c:3]$$בקובייה כל המכפלות ביניהם הן 0, וכל האורכים שווים:$$[a:1]² = [b:2]² = [c:3]²$$",
+  "<b>בוחרים שני וקטורים במישור.</b> נוכיח שהאלכסון $AC'$ מאונך לשניהם. מביעים:$$[BD] = [b:2] − [a:1] ;; [BA'] = [c:3] − [a:1]$$ואת האלכסון:$$[AC':e] = [a:1] + [b:2] + [c:3]$$",
+  "<b>האלכסון $AC'$ מאונך ל־ $BD$:</b>$$[AC':e] · [BD] = ([a:1] + [b:2] + [c:3]) · ([b:2] − [a:1])$$המכפלות של וקטורים שונים הן 0, ונשאר:$$[AC':e] · [BD] = [b:2]² − [a:1]² = 0$$",
+  "<b>האלכסון $AC'$ מאונך ל־ $BA'$:</b>$$[AC':e] · [BA'] = ([a:1] + [b:2] + [c:3]) · ([c:3] − [a:1])$$$$[AC':e] · [BA'] = [c:3]² − [a:1]² = 0$$",
   "<b>מסקנה:</b> $AC'$ ניצב לשני ישרים במישור $A'BD$, שאינם באותו כיוון. לכן הוא ניצב למישור כולו. מ.ש.ל.",
 ],k=>k===0?with3(CU,{ar:ABC3}):with3(CU,{plane:PL,seg:k===1?[DG]:[],ar:[...(k>1?[['A',"C'",COL.eq,'',0]]:[]),...(k===1||k===2||k===4?[['B','D',COL.len,'',0]]:[]),...(k===1||k===3||k===4?[['B',"A'",COL.dir,'',0]]:[])]}));
 
@@ -818,7 +821,7 @@ const W6=PileSteps('w6',[
   '<b>המשופע וההיטל:</b> $SC$ הוא משופע, וההיטל שלו על הבסיס הוא $AC$.',
   '<b>הישר במישור:</b> נתון שהזווית $ACB$ ישרה, ולכן $BC$ ניצב להיטל $AC$.',
   '<b>לפי משפט שלושת האנכים</b>, $BC$ ניצב גם למשופע $SC$. לכן הזווית $SCB$ ישרה.',
-  '<b>האורך של $SC$:</b> המשולש $SAC$ ישר זווית, כי $SA$ ניצב לבסיס.$$SC² = SA² + AC² = 16 + 9 = 25 // SC = 5$$',
+  '<b>האורך של $SC$:</b> המשולש $SAC$ ישר זווית, כי $SA$ ניצב לבסיס. לפי משפט פיתגורס:$$SC² = SA² + AC² = 16 + 9 = 25 // SC = 5$$',
   '<b>השטח:</b> במשולש $SBC$ הזווית $C$ ישרה:$$S = {SC · BC/2} = {5 · 6/2} = 15$$',
 ],k=>with3(PY6,{seg:[['S','A',COL.dir],...(k>=1?[['S','C',COL.eq],['A','C',COL.vec]]:[]),...(k>=2?[['B','C',COL.vec2]]:[])],right:[['S','A','C',.42],...(k>=2?[RC]:[]),...(k>=3?[R2]:[])],...(k===5?{plane:['S','C','B']}:{})}));
 const WIDGETS={w1:W1,w2:W2,w4:W4,w5:W5,w6:W6};
@@ -826,6 +829,7 @@ const WIDGETS={w1:W1,w2:W2,w4:W4,w5:W5,w6:W6};
 /* ---------- figures ---------- */
 put('f1',par1([segOn(G1.A,G1.M),segOn(G1.B,G1.M)]));
 const FL={P:{a:[0,0,0],b:[5.4,0,0],c:[5.4,4.4,0],d:[0,4.4,0],O:[2.4,1.9,0],h:[2.4,1.9,3],u:[4.8,1.5,0],v:[2.9,4,0]},hide:['a','b','c','d','O','h','u','v'],planes:[['a','b','c','d']],dots:[]};
+put('f2',sol3({P:{a:[0,0,0],b:[6,0,0],c:[6,4.2,0],d:[0,4.2,0],O:[3,2.1,0],T:[3,2.1,3.2],p1:[.8,1.2,0],q1:[5.2,3,0],p2:[1.6,3.7,0],q2:[4.4,.5,0],p3:[.7,2.6,0],q3:[5.3,1.6,0]},hide:['a','b','c','d','O','T','p1','q1','p2','q2','p3','q3'],planes:[['a','b','c','d']],dots:['O'],seg:[['p1','q1',COL.vec2],['p2','q2',COL.vec2],['p3','q3',COL.vec2],['O','T',COL.vec]]}));
 put('f3',sol3({...FL,ar:[['O','u',COL.vec,'u',[8,18]],['O','v',COL.vec2,'v',[-16,-2]],['O','h',COL.dir,'h',[-16,0]]],right:[['h','O','u',.4],['h','O','v',.4]]}));
 put('f4',with3(CU,{plane:PL,seg:[DG]}));
 put('f5',sol3({P:{a:[0,0,0],b:[6,0,0],c:[6,4,0],d:[0,4,0],H:[1.4,2,0],A:[4.4,2,0],P:[1.4,2,3.2]},hide:['a','b','c','d'],planes:[['a','b','c','d']],dots:['H','A','P'],off:{H:[-15,8],A:[16,8],P:[0,-17]},seg:[['P','H',COL.dir],['H','A',COL.vec],['P','A',COL.eq]],right:[['P','H','A',.4]]}));
@@ -840,10 +844,10 @@ const BQ=BOX3(5,3.6,3.4);
 // S above A, isosceles base AB = AC, M the middle of BC (BC in front)
 const ISO={P:{A:[3,4,0],B:[0,0,0],C:[6,0,0],S:[3,4,3],M:[3,0,0]},E:[['B','C'],['S','B'],['S','C']],H:[['A','B'],['A','C'],['S','A']],off:{A:[17,-2],B:[-15,8],C:[15,8],S:[0,-16],M:[0,18]},dots:['M']};
 const CHECKS=TX({
-  1:{fig:rhomb,q:'במעוין $ABCD$ מחשבים את המכפלה של האלכסונים:$$[AC] · [BD] = ([a] + [b]) · ([b] − [a]) = |[b]|² − |[a]|²$$למה התוצאה היא 0?',o:['כי במעוין כל הצלעות שוות','כי [a] ו־ [b] ניצבים','כי [a] ו־ [b] שווים','כי האלכסונים שווים'],a:0,ok:'נכון! $|[a]| = |[b]|$, ולכן אלכסוני המעוין ניצבים. הזווית בין [a] ל־ [b] לא חשובה.'},
+  1:{fig:rhomb,q:'במעוין $ABCD$ מחשבים את המכפלה של האלכסונים:$$[AC] · [BD] = ([a] + [b]) · ([b] − [a]) = |[b]|² − |[a]|²$$הסבירו: למה התוצאה היא 0?',o:['כי במעוין כל הצלעות שוות','כי [a] ו־ [b] ניצבים','כי [a] ו־ [b] שווים','כי האלכסונים שווים'],a:0,ok:'נכון! $|[a]| = |[b]|$, ולכן אלכסוני המעוין ניצבים. הזווית בין [a] ל־ [b] לא חשובה.'},
   2:{fig:()=>with3(BQ,{plane:['A','B','C','D'],ar:[['A',"B'",COL.vec2,'',0]]}),q:"בתיבה, הישר $AB'$ ניצב ל־ $AD$. האם הוא ניצב למישור $ABCD$ (הצבוע)?",o:['לא, כי הוא לא ניצב לכל הישרים במישור, למשל ל־ $AB$','כן, כי הוא ניצב לישר במישור','כן, כי הוא יוצא מ־ $A$'],a:0,ok:"נכון! $AB'$ הוא כמו העמוד הנטוי: הוא ניצב לישר אחד, אבל לא לכולם."},
   3:{q:'נתון:$$[h] · [u] = 0 ;; [h] · [v] = 0$$מה המכפלה $[h] · (3[u] − 2[v])$?',o:['$0$','$1$','$5$','אי אפשר לדעת'],a:0,ok:'נכון! פותחים סוגריים: $3 · 0 − 2 · 0 = 0$. לכן [h] ניצב לכל צירוף של [u] ו־ [v].'},
-  4:{fig:()=>with3({...BQ,dx:18,dy:7},{plane:["A'",'B','D'],seg:[['A',"C'",COL.eq]]}),q:"הקובייה הוחלפה בתיבה שכל מידותיה שונות. האם ההוכחה עדיין עובדת?",o:['לא, כי $[b]² − [a]²$ כבר לא 0','כן, כי גם בתיבה וקטורי הבסיס ניצבים','כן, כי האלכסון לא השתנה'],a:0,ok:'נכון! בתיבה המכפלות עדיין 0, אבל האורכים שונים, ולכן ההפרש אינו 0.'},
+  4:{fig:()=>with3({...BQ,dx:18,dy:7},{plane:["A'",'B','D'],seg:[['A',"C'",COL.eq]]}),q:"הקובייה הוחלפה בתיבה שכל מידותיה שונות. האם ההוכחה עדיין עובדת?",o:['לא, כי $[b]² − [a]²$ כבר לא 0','כן, כי גם בתיבה [a], [b] ו־ [c] ניצבים זה לזה','כן, כי האלכסון לא השתנה'],a:0,ok:'נכון! בתיבה המכפלות עדיין 0, אבל האורכים שונים, ולכן ההפרש אינו 0.'},
   5:{fig:()=>sol3({...ISO,seg:[['A','M',COL.vec],['S','M',COL.eq]],right:[['S','A','M',.42]]}),q:'$SA$ ניצב למישור $ABC$, ו־ $AB = AC$. הנקודה $M$ היא אמצע $BC$. איזה קטע ניצב ל־ $BC$ לפי משפט שלושת האנכים?',o:['$SM$','$SB$','$SC$','אף אחד מהם'],a:0,ok:'נכון! התיכון $AM$ במשולש שווה שוקיים הוא גם גובה, ולכן $BC$ ניצב להיטל $AM$. לכן הוא ניצב גם למשופע $SM$.'},
   6:{fig:()=>with3(BQ,{seg:[['D',"B'",COL.eq],['B','C',COL.vec2],['B','D',COL.vec]]}),q:"בתיבה, $DB'$ הוא משופע למישור $ABCD$. מה ההיטל שלו על המישור?",o:['$DB$','$DC$',"$D'B'$",'$BC$'],a:0,ok:"נכון! $B'B$ הוא האנך, ולכן ה\"צל\" של $DB'$ על הבסיס הוא $DB$."},
 });
@@ -853,8 +857,8 @@ const RPY={P:{A:[0,0,0],B:[5,0,0],C:[5,3.6,0],D:[0,3.6,0],S:[0,0,4]},E:[['A','B'
 const RT8={P:{A:[0,0,0],B:[3,0,0],C:[3,6.4,0],S:[0,0,4]},E:[['A','B'],['B','C'],['S','A'],['S','B'],['S','C']],H:[['A','C']],off:{A:[-14,12],B:[10,16],C:[17,4],S:[-4,-16]}};
 const BASIC=TX([
   {t:'mc',fig:()=>with3(BQ,{plane:['A','B',"B'","A'"]}),given:"נתונה תיבה $ABCDA'B'C'D'$.",ask:"איזה ישר ניצב למישור $ABB'A'$ (הצבוע)?",opts:['$AD$','$AC$',"$AC'$","$DD'$"],a:0,exp:"<br>$AD$ ניצב ל־ $AB$ וגם ל־ $AA'$, שני ישרים במישור."},
-  {t:'num',given:'נתון:$$[h] · [u] = 0 ;; [h] · [v] = 4 ;; [w] = 3[u] − ½[v]$$',ask:'חשבו את $[h] · [w]$.',a:-2,exp:'<br>$$[h] · [w] = 3 · 0 − ½ · 4 = −2$$'},
-  {t:'mc',given:'לשני וקטורים [a] ו־ [b] (שאינם וקטור האפס) מתקיים:$$|[a] + [b]| = |[a] − [b]|$$',ask:'מה נובע מזה?',opts:['[a] ו־ [b] ניצבים','[a] ו־ [b] באותו כיוון','$|[a]| = |[b]|$','$[a] = [b]$'],a:0,hint:'כתבו כל אורך לפי משפט המפתח:$$√(([a] + [b])²) = √(([a] − [b])²)$$',
+  {t:'num',given:'נתון:$$[h] · [u] = 0 ;; [h] · [v] = 4 ;; [w] = 3[u] − ½[v]$$',ask:'חשבו את $[h] · [w]$.<div class="guide"><b>הדרכה:</b> הציבו את [w] במכפלה, ופתחו סוגריים.</div>',a:-2,exp:'<br>$$[h] · [w] = 3 · 0 − ½ · 4 = −2$$'},
+  {t:'mc',given:'לשני וקטורים [a] ו־ [b] (שאינם וקטור האפס) מתקיים:$$|[a] + [b]| = |[a] − [b]|$$',ask:'מה נובע מזה?<div class="guide"><b>הדרכה:</b> כתבו כל אגף כשורש של המכפלה הסקלרית של הווקטור בעצמו.</div>',opts:['[a] ו־ [b] ניצבים','[a] ו־ [b] באותו כיוון','$|[a]| = |[b]|$','$[a] = [b]$'],a:0,hint:'$$√(([a] + [b])²) = √(([a] − [b])²)$$פתחו סוגריים בתוך כל שורש, והשוו.',
     exp:'<br>$$[a]² + 2[a] · [b] + [b]² = [a]² − 2[a] · [b] + [b]² // 4[a] · [b] = 0$$לכן מקבילית שאלכסוניה שווים היא מלבן.'},
   {t:'match',fig:()=>sol3({...RPY,right:[['S','A','B',.42]]}),given:'בפירמידה $SABCD$ הבסיס $ABCD$ הוא מלבן, והמקצוע $SA$ ניצב לבסיס.',ask:'אילו מהזוויות ישרות?',labels:['ישרה','לא ישרה'],
     rows:[['$∠SAC$',0],['$∠SBC$',0],['$∠SCB$',1],['$∠SDC$',0],['$∠SBA$',1]],hint:'$SA$ ניצב לכל ישר בבסיס. לזוויות עם $SB$ ועם $SD$ השתמשו במשפט שלושת האנכים.',
@@ -883,8 +887,8 @@ const ADV=TX([
   {fig:()=>with3(SB8,{plane:['A','C',"C'","A'"],ar:ABC3,seg:[['B','D',COL.navy],['A',"C'",COL.eq]]}),
     given:"בתיבה $ABCDA'B'C'D'$ הבסיס $ABCD$ הוא ריבוע. נסמן:$$[AB] = [a] ;; [AD] = [b] ;; [AA'] = [c]$$",parts:[
     {t:'mc',ask:'הביעו את [BD] ואת [AC] בעזרת [a] ו־ [b].',opts:['<div>$[BD] = [b] − [a]$</div><div>$[AC] = [a] + [b]$</div>','<div>$[BD] = [a] − [b]$</div><div>$[AC] = [a] + [b]$</div>','<div>$[BD] = [a] + [b]$</div><div>$[AC] = [b] − [a]$</div>','<div>$[BD] = [b]$</div><div>$[AC] = [a]$</div>'],a:0,exp:'$$[BD] = [BA] + [AD] = −[a] + [b]$$'},
-    {t:'mc',ask:"רוצים להוכיח ש־ $BD$ ניצב למישור $ACC'A'$ (הצבוע). אילו שתי מכפלות מספיק לבדוק?",opts:["$[BD] · [AC]$ ו־ $[BD] · [AA']$","$[BD] · [AC]$ ו־ $[BD] · [A'C']$","רק $[BD] · [AC]$","$[BD] · [AB]$ ו־ $[BD] · [AD]$"],a:0,exp:"$AC$ ו־ $A'C'$ באותו כיוון, ולכן הם נחשבים כמו ישר אחד. $AB$ ו־ $AD$ בכלל לא במישור הזה."},
-    {t:'proof',ask:"הוכיחו: $BD$ ניצב למישור $ACC'A'$.",hint:'חשבו את שתי המכפלות. מה ידוע על [a] ו־ [b] בריבוע?',sol:['$[BD] · [AC] = ([b] − [a]) · ([a] + [b])$','$[BD] · [AC] = |[b]|² − |[a]|² = 0$','(כי הבסיס הוא ריבוע)',"$[BD] · [AA'] = ([b] − [a]) · [c]$","$[BD] · [AA'] = [b] · [c] − [a] · [c] = 0$",'(כי בתיבה וקטורי הבסיס ניצבים)',"$BD$ ניצב לשני ישרים במישור, שאינם באותו כיוון, ולכן הוא ניצב למישור. מ.ש.ל."]},
+    {t:'mc',ask:"רוצים להוכיח ש־ $BD$ ניצב למישור $ACC'A'$ (הצבוע). אילו שתי מכפלות מספיק להראות שהן 0?",opts:["$[BD] · [AC]$ ו־ $[BD] · [AA']$","$[BD] · [AC]$ ו־ $[BD] · [A'C']$","רק $[BD] · [AC]$","$[BD] · [AB]$ ו־ $[BD] · [AD]$"],a:0,exp:"$AC$ ו־ $A'C'$ באותו כיוון, ולכן הם נחשבים כמו ישר אחד. $AB$ ו־ $AD$ בכלל לא במישור הזה."},
+    {t:'proof',ask:"הוכיחו: $BD$ ניצב למישור $ACC'A'$.",hint:'חשבו את שתי המכפלות. מה ידוע על [a] ו־ [b] בריבוע?',sol:['$[BD] · [AC] = ([b] − [a]) · ([a] + [b])$','$[BD] · [AC] = |[b]|² − |[a]|² = 0$','(כי הבסיס הוא ריבוע)',"$[BD] · [AA'] = ([b] − [a]) · [c]$","$[BD] · [AA'] = [b] · [c] − [a] · [c] = 0$",'(כי בתיבה [a], [b] ו־ [c] ניצבים זה לזה)',"$BD$ ניצב לשני ישרים במישור, שאינם באותו כיוון, ולכן הוא ניצב למישור. מ.ש.ל."]},
     {t:'mc',ask:"מה הזווית בין $BD$ לבין אלכסון התיבה $AC'$?",opts:['$90°$','$60°$','$45°$','תלוי בגובה התיבה'],a:0,exp:"$AC'$ נמצא במישור $ACC'A'$, ו־ $BD$ ניצב לכל ישר במישור הזה."}]},
   {fig:()=>sol3({...ISO,P:{...ISO.P,H:Hh},off:{...ISO.off,H:[-17,2]},dots:['M','H'],seg:[['A','M',COL.vec,1],['S','M',COL.eq],['A','H',COL.dir,1]],right:[['S','A','M',.42],['A','H','M',.36]]}),
     given:'בפירמידה $SABC$ המקצוע $SA$ ניצב לבסיס. נתון:$$SA = 3 ;; AB = AC = 5 ;; BC = 6$$$M$ אמצע $BC$, ו־ $AH$ הוא הגובה ל־ $SM$ במשולש $SAM$.',parts:[
@@ -1195,10 +1199,10 @@ h3.exh::before{content:'✏️ '}
 })();
 </script>
 <link rel="stylesheet" href="katex/katex.min.css?v=273f4869">
-<link rel="stylesheet" href="lesson-skin.css?v=bd2c44f7">
+<link rel="stylesheet" href="lesson-skin.css?v=dab5d378">
 <script src="katex/katex.min.js?v=f4e1ebdc"></script>
 <script src="lesson-skin.js?v=d436fc1a"></script>
-<script src="lesson-tex.js?v=54bc107b"></script>
+<script src="lesson-tex.js?v=1868757c"></script>
 <script src="lesson-boot.js?v=7f4b9c8d"></script>
 </body>
 </html>
