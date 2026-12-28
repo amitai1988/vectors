@@ -1,0 +1,238 @@
+<main id="app">
+<!-- 0 -->
+<div class="screen" data-t="פתיחה">
+  <h2>שיעור 7 · מכפלה סקלרית</h2>
+  <div class="step">
+    <figure id="f0" style="margin:6px 0"></figure>
+    <p>במשולש $ABC$ נתון:</p>
+    $$AB = 4 // AC = 6 // ∠BAC = 60°$$
+    <p>הקטע $AM$ הוא תיכון. לפי שיעור 3:</p>
+    $$[AM:e] = ½[AB:1] + ½[AC:2]$$
+    <div class="disc"><span class="t">חשבו</span>אנחנו יודעים <b>לבנות</b> את הווקטור [AM:e]. אבל מה <b>האורך</b> שלו?</div>
+  </div>
+  <div class="step">
+    <div class="say"><div class="bub">עד עכשיו חיברנו וקטורים וכפלנו אותם במספר. היום נלמד פעולה חדשה, שמחברת בין וקטורים לבין <b>אורכים וזוויות</b>.</div></div>
+    <h3>סמלים שתפגשו בשיעור</h3>
+    <div class="legend"><span>💡 רעיון חדש או משפט</span><span>🔁 תזכורת</span><span>🤔 חשבו / דיון</span><span>📌 לזכור</span><span>🛠️ איך פותרים</span><span>✏️ דוגמה</span><span>✅ בדיקת הבנה</span></div>
+  </div>
+  <div class="step">
+    <div class="plan">
+      <div class="cls"><b>בכיתה, יחד</b>מסכים 2–4 ומסך 7</div>
+      <div class="self"><b>לבד</b>מסכים 5, 6, 8, הסיכום והתרגול</div>
+    </div>
+  </div>
+</div>
+
+<!-- 1 -->
+<div class="screen" data-t="זווית בין וקטורים" data-w="w1">
+  <span class="badge cls">בכיתה</span>
+  <h2>זווית בין וקטורים</h2>
+  <div class="step">
+    <figure id="f1" style="margin:6px 0"></figure>
+    <div class="def"><span class="t">הזווית בין שני וקטורים</span>הזווית שנוצרת כששני הווקטורים יוצאים <b>מאותה נקודה</b>. היא תמיד בין $0°$ ל־ $180°$.</div>
+  </div>
+  <div class="step">
+    <h3>ואם הם לא יוצאים מאותה נקודה?</h3>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span>במשולש $ABC$ שבשרטוט, הזווית $B$ היא $50°$. האם זו הזווית בין הווקטורים [AB:1] ו־ [BC:2]?</div>
+    <p>בשרטוט, הווקטור [AB:1] <b>נגמר</b> בנקודה $B$, והווקטור [BC:2] <b>מתחיל</b> בה. הזיזו את הסליידר: הווקטור [AB:1] יזוז בלי להסתובב, עד ששניהם יצאו מהנקודה $B$.</p>
+    <div class="widget" id="w1">
+      <div class="wt">מזיזים את [AB]</div>
+      <div class="slot"></div>
+      <div class="ctl"><span>הזזה</span><input type="range" dir="ltr" id="w1s" min="0" max="100" step="1" value="0" style="flex:1;min-width:140px;accent-color:#2f5bea"></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="note">לפני שקובעים את הזווית, בודקים ששני הווקטורים יוצאים מאותה נקודה. אם אחד מתחיל במקום שהשני נגמר, הזווית ביניהם משלימה את זווית המשולש ל־ $180°$.</div>
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="screen" data-t="מהי מכפלה סקלרית">
+  <span class="badge cls">בכיתה</span>
+  <h2>מהי מכפלה סקלרית?</h2>
+  <div class="step">
+    <figure id="f2" style="margin:6px 0"></figure>
+    <div class="def"><span class="t">מכפלה סקלרית</span>מכפילים את האורכים של שני הווקטורים, וכופלים בקוסינוס של הזווית ביניהם:$$[u:1] · [v:2] = |[u:1]| · |[v:2]| · cos α$$</div>
+    <div class="note">התוצאה היא <b>מספר</b> (סקלר), לא וקטור. מכאן השם.</div>
+  </div>
+  <div class="step">
+    <h3>דוגמה</h3>
+    <figure id="f2b" style="margin:6px 0"></figure>
+    <p>נתון:</p>
+    $$|[u:1]| = 3 // |[v:2]| = 4 // α = 60°$$
+    <p>נציב בהגדרה:</p>
+    $$[u:1] · [v:2] = 3 · 4 · cos 60° // [u:1] · [v:2] = 3 · 4 · ½ = 6$$
+  </div>
+  <div class="step">
+    <div class="disc"><span class="t">חשבו</span>בהגדרה הסימן $·$ מופיע שלוש פעמים. האם הוא אומר בכולן אותו דבר?</div>
+    <div class="note">הנקודה שבין [u:1] ל־ [v:2] היא הפעולה החדשה, בין <b>וקטורים</b>. הנקודות בצד ימין הן כפל רגיל, בין <b>מספרים</b>.</div>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="screen" data-t="הסימן של המכפלה" data-w="w3">
+  <span class="badge cls">בכיתה</span>
+  <h2>מה הסימן של המכפלה מספר לנו?</h2>
+  <div class="step">
+    <p>בשרטוט הווקטור [u:1] קבוע. גררו את הראש של [v:2] (העיגול הצהוב), וראו איך משתנות הזווית והמכפלה.</p>
+    <div class="disc"><span class="t">נסו למצוא</span>1) מתי המכפלה חיובית?<br>2) מתי היא שלילית?<br>3) מתי היא בדיוק 0?</div>
+    <div class="widget" id="w3">
+      <div class="wt">גררו את [v]</div>
+      <div class="slot"></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="step">
+    <p>האורכים תמיד חיוביים, ולכן הסימן נקבע רק לפי $cos α$:</p>
+    <figure id="f3" style="margin:6px 0"></figure>
+  </div>
+  <div class="step">
+    <div class="def"><span class="t">משפט: וקטורים ניצבים</span>אם [u:1] ו־ [v:2] ניצבים, אז:$$[u:1] · [v:2] = 0$$וגם להפך: אם המכפלה היא 0 (ואף אחד מהם אינו וקטור האפס), אז הם ניצבים.</div>
+    <div class="note">זה הכלי החשוב ביותר בשיעור. כדי לבדוק אם שני וקטורים ניצבים, בודקים אם המכפלה הסקלרית שלהם היא 0.</div>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="screen" data-t="אורך של וקטור">
+  <span class="badge self">לבד</span>
+  <h2>וקטור כפול עצמו</h2>
+  <div class="step">
+    <figure id="f4" style="margin:6px 0"></figure>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span>מה הזווית בין הווקטור [u:1] לבין עצמו? ומה זה אומר על המכפלה $[u:1] · [u:1]$?</div>
+  </div>
+  <div class="step">
+    <p>הזווית היא $0°$, ו־ $cos 0° = 1$. לכן:</p>
+    $$[u:1] · [u:1] = |[u:1]| · |[u:1]| · 1 = |[u:1]|²$$
+    <div class="def"><span class="t">האורך של וקטור</span>המכפלה של וקטור בעצמו היא האורך שלו בריבוע:$$[u:1]² = |[u:1]|²$$(במקום $[u:1] · [u:1]$ כותבים בקיצור $[u:1]²$.)</div>
+  </div>
+  <div class="step">
+    <h3>דוגמה</h3>
+    <p>נתון:</p>
+    $$[u:1]² = 49$$
+    <p>האורך של [u:1] הוא השורש:</p>
+    $$|[u:1]| = 7$$
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="screen" data-t="חוקי המכפלה">
+  <span class="badge self">לבד</span>
+  <h2>איך מחשבים עם מכפלה סקלרית?</h2>
+  <div class="step">
+    <div class="say"><div class="bub">חדשות טובות: פותחים סוגריים בדיוק כמו באלגברה!</div></div>
+    <div class="def"><span class="t">חוקי המכפלה</span>
+    <b>חילוף</b>$$[u:1] · [v:2] = [v:2] · [u:1]$$<b>מספר יוצא החוצה</b>$$(k[u:1]) · [v:2] = k([u:1] · [v:2])$$<b>פילוג</b>$$[u:1] · ([v:2] + [w:3]) = [u:1] · [v:2] + [u:1] · [w:3]$$</div>
+  </div>
+  <div class="step">
+    <h3>דוגמה</h3>
+    <figure id="f5" style="margin:6px 0"></figure>
+    <p>נתון:</p>
+    $$|[a:1]| = 2 // |[b:2]| = 3 // [a:1] · [b:2] = 3$$
+    <p>מה האורך של $[a:1] + [b:2]$? מתחילים מהאורך בריבוע, ופותחים סוגריים:</p>
+    $$([a:1] + [b:2])² = [a:1]² + 2[a:1] · [b:2] + [b:2]² // ([a:1] + [b:2])² = 4 + 2 · 3 + 9 = 19 // |[a:1] + [b:2]| = √19$$
+  </div>
+  <div class="step">
+    <div class="note"><b>הבדל אחד מאלגברה:</b> אי אפשר "לצמצם" בווקטור. אם$$[u:1] · [v:2] = [u:1] · [w:3]$$לא בטוח ש־ [v:2] ו־ [w:3] שווים. בשרטוט, שתי המכפלות שוות:</div>
+    <figure id="f5b" style="margin:6px 0"></figure>
+    <p>ההפרש ביניהם פשוט ניצב ל־ [u:1]:</p>
+    $$[u:1] · ([v:2] − [w:3]) = 0$$
+  </div>
+  <div class="step">
+    <details class="enrich"><summary>העשרה למי שרוצה: מאיפה מוכר לנו החישוב הזה?</summary>
+    <figure id="f5c" style="margin:6px 0"></figure>
+    <p>במשולש שצלעותיו [a:1] ו־ [b:2], הצלע השלישית היא $[a:1] − [b:2]$. נחשב את האורך שלה בריבוע:</p>
+    $$([a:1] − [b:2])² = [a:1]² − 2[a:1] · [b:2] + [b:2]² // ([a:1] − [b:2])² = |[a:1]|² + |[b:2]|² − 2|[a:1]| · |[b:2]| · cos α$$
+    <p>זה בדיוק <b>משפט הקוסינוסים</b>.</p>
+    </details>
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="screen" data-t="חישוב אורך" data-w="w6">
+  <span class="badge cls">בכיתה</span>
+  <h2>חוזרים לתיכון</h2>
+  <div class="step">
+    <figure id="f6" style="margin:6px 0"></figure>
+    <p>במשולש $ABC$ הקטע $AM$ הוא תיכון, ונתון:</p>
+    $$AB = 4 // AC = 6 // ∠BAC = 60°$$
+    <p><b>מה האורך של $AM$?</b></p>
+    <div class="method"><span class="t">איך מחשבים אורך של קטע</span>
+    <div class="keypt"><b>1</b><div>בוחרים וקטורי בסיס שאת האורכים שלהם ואת הזווית ביניהם יודעים.</div></div>
+    <div class="keypt"><b>2</b><div>מביעים את הווקטור שרוצים בעזרתם.</div></div>
+    <div class="keypt"><b>3</b><div>מעלים אותו בריבוע ופותחים סוגריים.</div></div>
+    <div class="keypt"><b>4</b><div>מוציאים שורש.</div></div></div>
+  </div>
+  <div class="step">
+    <div class="widget" id="w6">
+      <div class="wt">הפתרון</div>
+      <div class="slot"></div>
+      <div class="steplist"></div>
+      <div class="ctl"><button class="b pri" data-a="next">השלב הבא ↓</button><button class="b" data-a="prev">חזרה שלב</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 7 -->
+<div class="screen" data-t="חישוב זווית" data-w="w7">
+  <span class="badge self">לבד</span>
+  <h2>חישוב זווית במרחב</h2>
+  <div class="step">
+    <figure id="f7" style="margin:6px 0"></figure>
+    <p>בקובייה $ABCDA'B'C'D'$ העברנו שני אלכסונים של פאות: $AC$ ו־ $AB'$.</p>
+    <p><b>מה הזווית ביניהם?</b></p>
+    <div class="disc"><span class="t">נחשו לפני שממשיכים</span>האם הזווית ישרה? קטנה מ־ $90°$? מהשרטוט קשה לדעת.</div>
+  </div>
+  <div class="step">
+    <p>בהגדרה של המכפלה הסקלרית מבודדים את $cos α$:</p>
+    <div class="def"><span class="t">הזווית בין שני וקטורים</span>$$cos α = {[u:1] · [v:2]/|[u:1]| · |[v:2]|}$$</div>
+    <p>לכן צריך שלושה מספרים: המכפלה, ושני האורכים.</p>
+  </div>
+  <div class="step">
+    <div class="widget" id="w7">
+      <div class="wt">הפתרון</div>
+      <div class="slot"></div>
+      <div class="steplist"></div>
+      <div class="ctl"><button class="b pri" data-a="next">השלב הבא ↓</button><button class="b" data-a="prev">חזרה שלב</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
+    </div>
+    <div class="note">בקובייה (וגם בתיבה) וקטורי הבסיס ניצבים זה לזה. לכן כל המכפלות ביניהם הן 0, והחישוב מתקצר מאוד.</div>
+  </div>
+</div>
+
+<!-- 8 -->
+<div class="screen" data-t="סיכום">
+  <h2>סיכום השיעור</h2>
+  <ul class="sumcards">
+    <li><b>מכפלה סקלרית</b> היא מספר:$$[u] · [v] = |[u]| · |[v]| · cos α$$$α$ היא הזווית בין הווקטורים כשהם יוצאים מאותה נקודה.</li>
+    <li><b>ניצבים:</b> אם [u] ו־ [v] ניצבים, אז (וגם להפך):$$[u] · [v] = 0$$</li>
+    <li><b>אורך:</b>$$|[u]|² = [u] · [u]$$מביעים את הווקטור בעזרת וקטורי הבסיס, מעלים בריבוע, ומוציאים שורש.</li>
+    <li><b>זווית:</b>$$cos α = {[u] · [v]/|[u]| · |[v]|}$$</li>
+    <li>פותחים סוגריים כמו באלגברה, אבל לא "מצמצמים" בווקטור.</li>
+  </ul>
+  <p>עכשיו, לתרגול!</p>
+</div>
+
+<!-- 9 -->
+<div class="screen" data-t="תרגול בסיסי">
+  <span class="badge self">לבד</span>
+  <h2>תרגול בסיסי</h2>
+  <p class="small">אפשר לנסות שוב אחרי טעות. תשובה נכונה בניסיון הראשון — נקודה שלמה; בניסיון נוסף — חצי נקודה.</p>
+  <div class="scorebar"><span>ניקוד: <b id="scB">0</b> מתוך <b id="totB">0</b></span><span id="doneB"></span></div>
+  <div id="basicQ"></div>
+</div>
+
+<!-- 10 -->
+<div class="screen" data-t="תרגול מתקדם">
+  <span class="badge self">לבד</span>
+  <h2>תרגול מתקדם</h2>
+  <p class="small">בשאלות האלה יש רמז, ובחלקן אפשר לראות פתרון מלא — נסו קודם לבד!</p>
+  <div class="scorebar"><span>ניקוד: <b id="scA">0</b> מתוך <b id="totA">0</b></span><span id="doneA"></span></div>
+  <div id="advQ"></div>
+</div>
+
+<div class="navbtns" id="nav">
+  <button class="b" id="prev">→ הקודם</button>
+  <span class="gate" id="gate"></span>
+  <button class="b pri" id="next">הבא ←</button>
+</div>
+</main>

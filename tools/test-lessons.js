@@ -1,7 +1,7 @@
-// usage: node tools/test-lessons.js 2 3 4 5 6   (no numbers = all lessons 2..6)
+// usage: node tools/test-lessons.js 2 3 4 5 6   (no numbers = all lessons)
 // Full headless pass: every screen, every check (correct answer), every practice question (correct answer).
 const path = require('path');
-const REPO = path.resolve(__dirname, ".."), LS = (process.argv.length > 2 ? process.argv.slice(2) : ["2","3","4","5","6"]).map(Number);
+const REPO = path.resolve(__dirname, ".."), LS = (process.argv.length > 2 ? process.argv.slice(2) : ["1","2","3","4","5","6","7","8"]).map(Number);
 const { chromium } = require(path.join(REPO, 'node_modules', 'playwright'));
 (async () => {
   const b = await chromium.launch();
@@ -27,7 +27,7 @@ const { chromium } = require(path.join(REPO, 'node_modules', 'playwright'));
       for (const [list, id] of [[BASIC, 'basicQ'], [ADV, 'advQ']]) {
         const qs = [...document.getElementById(id).querySelectorAll(':scope > .q')];
         const items = [];
-        list.forEach((q, k) => { if (q.parts) { const ps = qs[k].querySelectorAll(':scope > .part'); q.parts.forEach((p, j) => items.push([p, ps[j], `${k + 1}${'אבגד'[j]}`])) } else items.push([q, qs[k], `${k + 1}`]) });
+        list.forEach((q, k) => { if (q.parts) { const ps = qs[k].querySelectorAll(':scope > .part'); q.parts.forEach((p, j) => items.push([p, ps[j], `${k + 1}${'אבגדה'[j]}`])) } else items.push([q, qs[k], `${k + 1}`]) });
         for (const [q, d, lab] of items) { res.q++;
           if (q.t === 'mc' || q.t === 'tf') { const j = q.t === 'tf' ? (q.a ? 0 : 1) : q.a; d.querySelector(`.opts button[data-j="${j}"]`).click() }
           else if (q.t === 'num') { const inp = d.querySelector('input'); inp.value = String(q.a); d.querySelector('.row button').click() }

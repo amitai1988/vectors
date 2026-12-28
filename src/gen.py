@@ -6,7 +6,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
 sys.path.insert(0, HERE)
 from skin import skin
 R = os.path.dirname(HERE.rstrip('/')) + '/'
-TITLES = {2: 'חיבור, חיסור וכפל בסקלר', 3: 'צירוף לינארי', 4: 'תלות לינארית במישור', 5: 'תלות לינארית במרחב', 6: 'נקודה על ישר ונקודה במישור'}
+TITLES = {2: 'חיבור, חיסור וכפל בסקלר', 3: 'צירוף לינארי', 4: 'תלות לינארית במישור', 5: 'תלות לינארית במרחב', 6: 'נקודה על ישר ונקודה במישור',
+          7: 'מכפלה סקלרית', 8: 'הוכחות בעזרת מכפלה סקלרית'}
 if len(sys.argv) == 1:  # all lessons
     import subprocess
     for n in [1, *TITLES]:
@@ -23,6 +24,10 @@ D = D if os.path.isabs(D) else HERE + D
 main = open(D + '/main.html', encoding='utf-8').read()
 widgets = open(D + '/widgets.js', encoding='utf-8').read()
 practice = open(D + '/practice.js', encoding='utf-8').read()
+if N >= 7:  # short math syntax (see src/mathtext.py) and the helpers shared by lessons 7+
+    from mathtext import mt
+    main = mt(main)
+    common += '\n' + open(HERE + 'common7.js', encoding='utf-8').read()
 nscreens = main.count('<div class="screen"')
 
 head = src[:src.index('<main id="app">')]

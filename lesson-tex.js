@@ -4,11 +4,11 @@ function lessonTex(){
 const HEB=/[\u0590-\u05ff]/;
 const SUB='₀₁₂₃₄₅₆₇₈₉',SUP={'²':2,'³':3,'¹':1},VF={'½':'1}{2','⅓':'1}{3','⅔':'2}{3','¼':'1}{4','¾':'3}{4','⅕':'1}{5','⅖':'2}{5','⅗':'3}{5','⅘':'4}{5','⅙':'1}{6','⅚':'5}{6','⅛':'1}{8','⅜':'3}{8','⅝':'5}{8','⅞':'7}{8'};
 const MAP={'−':'-','–':'-','·':'\\cdot ','×':'\\times ','≠':'\\neq ','≤':'\\le ','≥':'\\ge ','±':'\\pm ','√':'\\surd ','∥':'\\parallel ','⟂':'\\perp ','⊥':'\\perp ','∠':'\\angle ','△':'\\triangle ','∈':'\\in ','→':'\\to ','←':'\\leftarrow ','⇒':'\\Rightarrow ','⇐':'\\Leftarrow ','∞':'\\infty ','°':'^{\\circ}','…':'\\dots ','α':'\\alpha ','β':'\\beta ','γ':'\\gamma ','λ':'\\lambda ','μ':'\\mu ','θ':'\\theta ','π':'\\pi ','ℓ':'\\ell ','′':"'",'✗':'\\times ','\u00a0':' ','\u200e':'','\u200f':'','%':'\\%','#':'\\#','&':'\\&','_':'\\_','{':'\\{','}':'\\}','?':'\\,?'};
-const str=s=>s.replace(/(\d+)\/(\d+)/g,(m,a,b)=>`\u0001${a}\u0002${b}\u0003`).replace(/[₀-₉]+/g,m=>'_{'+[...m].map(c=>SUB.indexOf(c)).join('')+'}\u0004').replace(/[^\u0000-\u0004]/gu,c=>c==='}'||c==='{'||c==='_'?c:SUP[c]?`^{${SUP[c]}}`:VF[c]?`\\frac{${VF[c]}}`:c in MAP?MAP[c]:c).replace(/\u0001(\d+)\u0002(\d+)\u0003/g,'\\frac{$1}{$2}').replace(/\u0004/g,'');
+const str=s=>s.replace(/√(\d+)/g,'\u0005$1\u0006').replace(/(\d+)\/(\d+)/g,(m,a,b)=>`\u0001${a}\u0002${b}\u0003`).replace(/[₀-₉]+/g,m=>'_{'+[...m].map(c=>SUB.indexOf(c)).join('')+'}\u0004').replace(/[^\u0000-\u0004]/gu,c=>c==='}'||c==='{'||c==='_'?c:SUP[c]?`^{${SUP[c]}}`:VF[c]?`\\frac{${VF[c]}}`:c in MAP?MAP[c]:c).replace(/\u0001(\d+)\u0002(\d+)\u0003/g,'\\frac{$1}{$2}').replace(/\u0004/g,'').replace(/\u0005/g,'\\sqrt{').replace(/\u0006/g,'}').replace(/cos/g,'\\cos ');
 function tex(n){
  if(n.nodeType===3)return str(n.nodeValue);if(n.nodeType!==1||n.nodeName==='BR')return'';
  const c=n.classList;let t;
- if(c.contains('fr')){const[a,b]=n.children;t=`\\frac{${tex(a)}}{${tex(b)}}`}
+ if(c.contains('fr')){const[a,b]=n.children;t=`\\${n.querySelector('.v')&&n.closest('.mline')?'d':''}frac{${tex(a)}}{${tex(b)}}`}
  else{t=[...n.childNodes].map(tex).join('');if(c.contains('v')){const L=n.textContent.trim();t=(L.length>1?'\\overrightarrow':'\\vec')+`{${t.trim()}}`}}
  if([...c].some(k=>k.startsWith('c-'))){const p=n.parentElement;const w=n.closest('.wt,button.pri')?null:1;if(w)t=`\\htmlStyle{color:${getComputedStyle(n).color}}{${t}}`}
  return t}
@@ -28,7 +28,7 @@ function fit(){labels();const sc=document.querySelector('.screen.on');if(!sc)ret
  sc.querySelectorAll('.opts').forEach(o=>{o.classList.remove('col');if([...o.querySelectorAll('.katex,.eqs')].some(e=>over(e)>1))o.classList.add('col')});
  sc.querySelectorAll('.eqs,.katex').forEach(e=>{if(e.matches('.eqs .katex'))return;const r=over(e);if(r>1.005){const k=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=Math.max(11.5,k/r*.985)+'px'}})}
 /* labels inside the figures: a proper arrow over every vector name (also in "2u" or "−a + b"), and no label cut at the edge */
-const NS='http://www.w3.org/2000/svg',NAME=/[A-Z]['′]?[A-Z]['′]?|[abcdepqrsuvw]/g,EXPR=/^[\d½⅓⅔¼¾⅕⅖⅗⅘⅙.\s=()+−-]*(?:(?:[A-Z]['′]?[A-Z]['′]?|[abcdepqrsuvw])[\d½⅓⅔¼¾⅕⅖⅗⅘⅙.\s=()+−-]*)+$/;
+const NS='http://www.w3.org/2000/svg',NAME=/[A-Z]['′]?[A-Z]['′]?|[abcdehpqrsuvw]/g,EXPR=/^[\d½⅓⅔¼¾⅕⅖⅗⅘⅙.\s=()+−-]*(?:(?:[A-Z]['′]?[A-Z]['′]?|[abcdehpqrsuvw])[\d½⅓⅔¼¾⅕⅖⅗⅘⅙.\s=()+−-]*)+$/;
 function labels(){const sc=document.querySelector('.screen.on');if(!sc)return;
  sc.querySelectorAll('svg text').forEach(t=>{if(t._done||t.closest('.katex,.who'))return;const s=t.textContent;let bb;try{bb=t.getBBox()}catch(e){return}if(!bb.width)return;t._done=1;
   const vb=t.ownerSVGElement.viewBox.baseVal;

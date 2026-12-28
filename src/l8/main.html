@@ -1,0 +1,217 @@
+<main id="app">
+<!-- 0 -->
+<div class="screen" data-t="פתיחה">
+  <h2>שיעור 8 · הוכחות בעזרת מכפלה סקלרית</h2>
+  <div class="step">
+    <div class="recall"><span class="t">תזכורת משיעור 7</span>שני וקטורים (שאינם וקטור האפס) ניצבים בדיוק כאשר:$$[u:1] · [v:2] = 0$$</div>
+    <div class="say"><div class="bub">זה אומר שאפשר <b>להוכיח</b> ששני קטעים ניצבים בלי לחפש זוויות בשרטוט: פשוט מחשבים מכפלה. היום נעשה את זה במישור, וגם במרחב.</div></div>
+  </div>
+  <div class="step">
+    <h3>סמלים שתפגשו בשיעור</h3>
+    <div class="legend"><span>💡 רעיון חדש או משפט</span><span>🔁 תזכורת</span><span>🤔 חשבו / דיון</span><span>📌 לזכור</span><span>🛠️ איך פותרים</span><span>✏️ דוגמה</span><span>✅ בדיקת הבנה</span></div>
+  </div>
+  <div class="step">
+    <div class="plan">
+      <div class="cls"><b>בכיתה, יחד</b>מסכים 2–6</div>
+      <div class="self"><b>לבד</b>מסך 7, הסיכום והתרגול</div>
+    </div>
+  </div>
+</div>
+
+<!-- 1 -->
+<div class="screen" data-t="הוכחה במישור" data-w="w1">
+  <span class="badge cls">בכיתה</span>
+  <h2>להוכיח ששני קטעים ניצבים</h2>
+  <div class="step">
+    <figure id="f1" style="margin:6px 0"></figure>
+    <p>במקבילית $ABCD$ הצלע $AB$ ארוכה פי 2 מהצלע $AD$. הנקודה $M$ היא אמצע $DC$.</p>
+    <p><b>הוכיחו: $AM$ ניצב ל־ $BM$.</b></p>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span>לא נתונה אף זווית במקבילית. איך בכל זאת אפשר להוכיח שהזווית $AMB$ ישרה?</div>
+  </div>
+  <div class="step">
+    <div class="method"><span class="t">איך מוכיחים ששני קטעים ניצבים</span>
+    <div class="keypt"><b>1</b><div>בוחרים וקטורי בסיס, ורושמים מה הנתון אומר עליהם.</div></div>
+    <div class="keypt"><b>2</b><div>מביעים את שני הווקטורים בעזרת הבסיס.</div></div>
+    <div class="keypt"><b>3</b><div>מחשבים את המכפלה הסקלרית שלהם, ומראים שהיא 0.</div></div></div>
+  </div>
+  <div class="step">
+    <div class="widget" id="w1">
+      <div class="wt">ההוכחה</div>
+      <div class="slot"></div>
+      <div class="steplist"></div>
+      <div class="ctl"><button class="b pri" data-a="next">השלב הבא ↓</button><button class="b" data-a="prev">חזרה שלב</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
+    </div>
+    <div class="note">בדרך כלל לא צריך לדעת את $[a:1] · [b:2]$. כאן האיברים האלה התבטלו, ולכן הטענה נכונה בכל מקבילית כזו, בכל זווית.</div>
+  </div>
+</div>
+
+<!-- 2 -->
+<div class="screen" data-t="ישר ניצב למישור" data-w="w2">
+  <span class="badge cls">בכיתה</span>
+  <h2>מתי עמוד עומד ישר?</h2>
+  <div class="step">
+    <p>השרטוט תלת־ממדי: <b>גררו אותו כדי לסובב</b>. רואים עמוד (כחול) שעומד על הרצפה, וישר (ורוד) שמצויר על הרצפה ועובר דרך תחתית העמוד.</p>
+    <p>בלחצנים בוחרים עמוד זקוף או עמוד נטוי. בסליידר מסובבים את הישר על הרצפה, ורואים את הזווית בינו לבין העמוד.</p>
+    <div class="disc"><span class="t">נסו לגלות</span>1) בעמוד הזקוף, מה קורה לזווית כשמסובבים את הישר?<br>2) בעמוד הנטוי, האם יש ישר על הרצפה שניצב לעמוד?<br>3) האם מספיק לבדוק ישר <b>אחד</b> כדי לדעת שהעמוד זקוף?</div>
+    <div class="widget" id="w2">
+      <div class="wt">העמוד והרצפה</div>
+      <div class="slot"></div>
+      <div class="ctl"><button class="b" data-v="up">עמוד זקוף</button><button class="b" data-v="tilt">עמוד נטוי</button></div>
+      <div class="ctl"><span>סיבוב הישר</span><input type="range" dir="ltr" id="w2s" min="0" max="180" step="5" value="30" style="flex:1;min-width:140px;accent-color:#d6336c"></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="def"><span class="t">ישר ניצב למישור</span>ישר ניצב למישור אם הוא ניצב <b>לכל</b> הישרים שבמישור.</div>
+    <p>ישר אחד לא מספיק: גם העמוד הנטוי ניצב לישר אחד על הרצפה.</p>
+  </div>
+</div>
+
+<!-- 3 -->
+<div class="screen" data-t="שני ישרים מספיקים">
+  <span class="badge cls">בכיתה</span>
+  <h2>כמה ישרים צריך לבדוק?</h2>
+  <div class="step">
+    <figure id="f3" style="margin:6px 0"></figure>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span>במישור יש אינסוף ישרים. אי אפשר לבדוק את כולם. כמה ישרים מספיק לבדוק?<br>רמז: כמה וקטורים צריך כדי לבנות את כל הווקטורים במישור?</div>
+  </div>
+  <div class="step">
+    <div class="def"><span class="t">משפט</span>אם ישר ניצב ל<b>שני</b> ישרים במישור, שאינם באותו כיוון, אז הוא ניצב למישור כולו.</div>
+    <p>בווקטורים: אם $[u:1]$ ו־ $[v:2]$ פורשים את המישור, מספיק לבדוק:</p>
+    $$[h:3] · [u:1] = 0 ;; [h:3] · [v:2] = 0$$
+  </div>
+  <div class="step">
+    <details class="enrich"><summary>העשרה למי שרוצה: למה שניים מספיקים?</summary>
+    <p>כל וקטור [w:e] במישור הוא צירוף לינארי של [u:1] ו־ [v:2] (שיעור 3):</p>
+    $$[w:e] = k[u:1] + t[v:2]$$
+    <p>נחשב את המכפלה שלו עם [h:3]:</p>
+    $$[h:3] · [w:e] = [h:3] · (k[u:1] + t[v:2]) // [h:3] · [w:e] = k([h:3] · [u:1]) + t([h:3] · [v:2]) // [h:3] · [w:e] = k · 0 + t · 0 = 0$$
+    <p>לכן [h:3] ניצב לכל וקטור במישור.</p>
+    </details>
+  </div>
+</div>
+
+<!-- 4 -->
+<div class="screen" data-t="דוגמה: אלכסון הקובייה" data-w="w4">
+  <span class="badge cls">בכיתה</span>
+  <h2>להוכיח שישר ניצב למישור</h2>
+  <div class="step">
+    <figure id="f4" style="margin:6px 0"></figure>
+    <p>בקובייה $ABCDA'B'C'D'$ העברנו את האלכסון $AC'$ ואת המישור $A'BD$ (הצבוע).</p>
+    <p><b>הוכיחו: האלכסון $AC'$ ניצב למישור $A'BD$.</b></p>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span>לפי המשפט מספיק לבדוק שני וקטורים במישור. אילו שניים הייתם בוחרים?</div>
+  </div>
+  <div class="step">
+    <div class="widget" id="w4">
+      <div class="wt">ההוכחה</div>
+      <div class="slot"></div>
+      <div class="steplist"></div>
+      <div class="ctl"><button class="b pri" data-a="next">השלב הבא ↓</button><button class="b" data-a="prev">חזרה שלב</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="method"><span class="t">איך מוכיחים שישר ניצב למישור</span>
+    <div class="keypt"><b>1</b><div>בוחרים שני וקטורים במישור, שאינם באותו כיוון.</div></div>
+    <div class="keypt"><b>2</b><div>מביעים אותם ואת הווקטור של הישר בעזרת וקטורי הבסיס.</div></div>
+    <div class="keypt"><b>3</b><div>מראים ש<b>שתי</b> המכפלות הסקלריות הן 0.</div></div></div>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="screen" data-t="משפט שלושת האנכים" data-w="w5">
+  <span class="badge cls">בכיתה</span>
+  <h2>משפט שלושת האנכים</h2>
+  <div class="step">
+    <figure id="f5" style="margin:6px 0"></figure>
+    <p>הנקודה $P$ נמצאת מעל המישור. נכיר שלושה שמות:</p>
+    <div class="keypt"><b>1</b><div><span class="c-dir"><b>אנך</b></span> הוא $PH$, הקטע שניצב למישור.</div></div>
+    <div class="keypt"><b>2</b><div><span class="c-eq"><b>משופע</b></span> הוא $PA$, הקטע מ־ $P$ לנקודה אחרת במישור.</div></div>
+    <div class="keypt"><b>3</b><div><span class="c-vec"><b>היטל</b></span> הוא $HA$, ה"צל" של המשופע על המישור.</div></div>
+  </div>
+  <div class="step">
+    <p>השרטוט תלת־ממדי: <b>גררו אותו כדי לסובב</b>. הישר הוורוד נמצא במישור ועובר דרך $A$. בסליידר מסובבים אותו, ורואים שתי זוויות: בינו לבין ההיטל, ובינו לבין המשופע.</p>
+    <div class="disc"><span class="t">נסו לגלות</span>סובבו עד שהישר ניצב להיטל. מה קורה באותו רגע לזווית עם המשופע?</div>
+    <div class="widget" id="w5">
+      <div class="wt">מסובבים את הישר</div>
+      <div class="slot"></div>
+      <div class="ctl"><span>סיבוב הישר</span><input type="range" dir="ltr" id="w5s" min="20" max="160" step="5" value="40" style="flex:1;min-width:140px;accent-color:#d6336c"></div>
+      <div class="status"></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="def"><span class="t">משפט שלושת האנכים</span>אם ישר במישור ניצב <b>להיטל</b> של משופע, אז הוא ניצב גם <b>למשופע</b> עצמו.<br>וגם להפך: אם הוא ניצב למשופע, אז הוא ניצב גם להיטל.</div>
+    <details class="enrich"><summary>העשרה למי שרוצה: למה זה נכון?</summary>
+    <p>נסמן ב־ [u:2] וקטור על הישר. הולכים מ־ $A$ אל $P$ דרך $H$:</p>
+    $$[AP:e] = [AH:1] + [HP:3]$$
+    <p>נכפול ב־ [u:2]:</p>
+    $$[u:2] · [AP:e] = [u:2] · [AH:1] + [u:2] · [HP:3]$$
+    <p>$HP$ ניצב למישור, ולכן $[u:2] · [HP:3] = 0$. נשאר:</p>
+    $$[u:2] · [AP:e] = [u:2] · [AH:1]$$
+    <p>שתי המכפלות שוות. אם אחת מהן היא 0, גם השנייה 0.</p>
+    </details>
+  </div>
+</div>
+
+<!-- 6 -->
+<div class="screen" data-t="דוגמה: פירמידה" data-w="w6">
+  <span class="badge self">לבד</span>
+  <h2>משתמשים במשפט שלושת האנכים</h2>
+  <div class="step">
+    <figure id="f6" style="margin:6px 0"></figure>
+    <p>בפירמידה $SABC$ המקצוע $SA$ ניצב למישור הבסיס. בבסיס, הזווית $ACB$ ישרה.</p>
+    <p>נתון:</p>
+    $$SA = 4 ;; AC = 3 ;; BC = 6$$
+    <p><b>1) הוכיחו שהזווית $SCB$ ישרה.</b><br><b>2) חשבו את שטח המשולש $SBC$.</b></p>
+  </div>
+  <div class="step">
+    <div class="widget" id="w6">
+      <div class="wt">הפתרון</div>
+      <div class="slot"></div>
+      <div class="steplist"></div>
+      <div class="ctl"><button class="b pri" data-a="next">השלב הבא ↓</button><button class="b" data-a="prev">חזרה שלב</button><button class="b" data-a="reset">מההתחלה</button><span class="status"></span></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="method"><span class="t">איך משתמשים במשפט שלושת האנכים</span>
+    <div class="keypt"><b>1</b><div>מוצאים את האנך למישור.</div></div>
+    <div class="keypt"><b>2</b><div>מזהים את המשופע ואת ההיטל שלו: שניהם מתחילים באותה נקודה במישור.</div></div>
+    <div class="keypt"><b>3</b><div>מוצאים ישר במישור שניצב לאחד מהם, ומסיקים שהוא ניצב גם לשני.</div></div></div>
+  </div>
+</div>
+
+<!-- 7 -->
+<div class="screen" data-t="סיכום">
+  <h2>סיכום השיעור</h2>
+  <ul class="sumcards">
+    <li><b>להוכיח ששני קטעים ניצבים:</b> מביעים אותם בעזרת וקטורי הבסיס, ומראים שהמכפלה הסקלרית היא 0.</li>
+    <li><b>ישר ניצב למישור</b> אם הוא ניצב לכל הישרים שבמישור.</li>
+    <li>כדי להוכיח שישר ניצב למישור, מספיק להראות שהוא ניצב ל<b>שני</b> ישרים במישור, שאינם באותו כיוון.</li>
+    <li><b>משפט שלושת האנכים:</b> אם ישר במישור ניצב להיטל של משופע, אז הוא ניצב גם למשופע, וגם להפך.</li>
+  </ul>
+  <p>עכשיו, לתרגול!</p>
+</div>
+
+<!-- 8 -->
+<div class="screen" data-t="תרגול בסיסי">
+  <span class="badge self">לבד</span>
+  <h2>תרגול בסיסי</h2>
+  <p class="small">אפשר לנסות שוב אחרי טעות. תשובה נכונה בניסיון הראשון — נקודה שלמה; בניסיון נוסף — חצי נקודה.</p>
+  <div class="scorebar"><span>ניקוד: <b id="scB">0</b> מתוך <b id="totB">0</b></span><span id="doneB"></span></div>
+  <div id="basicQ"></div>
+</div>
+
+<!-- 9 -->
+<div class="screen" data-t="תרגול מתקדם">
+  <span class="badge self">לבד</span>
+  <h2>תרגול מתקדם</h2>
+  <p class="small">בשאלות האלה יש רמז, ובחלקן אפשר לראות פתרון מלא — נסו קודם לבד!</p>
+  <div class="scorebar"><span>ניקוד: <b id="scA">0</b> מתוך <b id="totA">0</b></span><span id="doneA"></span></div>
+  <div id="advQ"></div>
+</div>
+
+<div class="navbtns" id="nav">
+  <button class="b" id="prev">→ הקודם</button>
+  <span class="gate" id="gate"></span>
+  <button class="b pri" id="next">הבא ←</button>
+</div>
+</main>
