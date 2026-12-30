@@ -3,13 +3,13 @@
 const {chromium}=require('playwright');
 const path=require('path');
 (async()=>{
-const N=+process.argv[2];
+const CK=process.argv[2]==='check',N=+process.argv[2];
 const b=await chromium.launch();const p=await b.newPage({viewport:{width:900,height:1000}});
 p.on('pageerror',e=>console.error('page error:',e.message));
 await p.addInitScript(()=>{window.PLAIN=true});   // the text without the LaTeX layer
-await p.goto('file://'+path.resolve(__dirname,'..',`lesson-${N}.html`)+'?preview=1');await p.waitForTimeout(500);
+await p.goto('file://'+path.resolve(__dirname,'..',CK?'check.html':`lesson-${N}.html`)+'?preview=1');await p.waitForTimeout(500);
 const k=await p.evaluate(()=>document.querySelectorAll('.screen').length);
-for(let i=0;i<k;i++){await p.evaluate(i=>{show(i);if(window.revealAll)revealAll(document.querySelectorAll('.screen')[i])},i);await p.waitForTimeout(150);
+if(!CK)for(let i=0;i<k;i++){await p.evaluate(i=>{show(i);if(window.revealAll)revealAll(document.querySelectorAll('.screen')[i])},i);await p.waitForTimeout(150);
   // steppers: show all steps
   await p.evaluate(i=>{document.querySelectorAll('.screen')[i].querySelectorAll('.widget button').forEach(bt=>{if(bt.textContent.includes('כל השלבים'))bt.click()})},i);await p.waitForTimeout(80)}
 const out=await p.evaluate(()=>{
@@ -86,6 +86,16 @@ const out=await p.evaluate(()=>{
     if(q.sol){blocks.push({kind:'label',box:'exp',segs:[{s:'t',t:'פתרון מלא',b:true}]});q.sol.forEach(s=>{const d=html(s);flow(d,{box:'exp'});d.remove()})}
     if(q.key)part('לזכור',q.key,'exp');
   }
+  if(typeof QS!=='undefined'){   // the self-check
+    const add=(h,box,lead)=>{const d=html(h);if(lead)blocks.push({kind:'label',box,segs:[{s:'t',t:lead,b:true}]});flow(d,{box});d.remove()};
+    blocks.push({kind:'h1',segs:[{s:'t',t:'מסך הפתיחה'}]});flow(document.querySelector('.screen'),{});
+    QS.forEach((q,i)=>{const [t,nm]=CHECK_META.qs[i];
+      if(!i||CHECK_META.qs[i-1][0]!==t)blocks.push({kind:'h1',segs:[{s:'t',t:`נושא ${t+1}: ${CHECK_META.topics[t].t}`}]});
+      blocks.push({kind:'h3',segs:[{s:'t',t:`שאלה ${i+1} (${nm})`}]});if(q.fig)blocks.push({kind:'p',segs:[{s:'t',t:'[שרטוט]'}],note:true});
+      if(q.given)add(q.given);add(q.ask);
+      q.o.forEach((o,j)=>{add(o,j?'hint':'exp',LET[j]+'.'+(j?'':'  ✓ (נכונה)'));if(j)add(q.w[j],'hint','המשוב למי שבחר בה:')});
+      add(q.exp,'exp','הסבר לתשובה הנכונה')});
+    return {title:'מבדק עצמי אחרי שיעור 8',blocks}}
   const screens=[...document.querySelectorAll('.screen')];
   const title=document.title.split(' · ').slice(0,2).join(' · ');
   screens.forEach((sc,i)=>{

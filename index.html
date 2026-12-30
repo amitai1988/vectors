@@ -177,6 +177,7 @@ a.ls:hover{border-color:var(--ink)}
 </div></div>
 
 <script src="course-api.js"></script>
+<script src="check-meta.js"></script>
 <script src="three.min.js"></script>
 <script src="journey.js"></script>
 <script>
@@ -211,7 +212,7 @@ const seenKey=()=>'vec-seen-'+(ST?ST.code:'');
 
 function merge(all){
   byL={};(all||[]).forEach(r=>byL[r.lesson]=r);
-  LESSONS.filter(l=>l.href).forEach(l=>{const lp=localProg(l.n,ST.code);if(lp){const r=byL[l.n]=byL[l.n]||{lesson:l.n,max:0,passed:0};
+  [...LESSONS.filter(l=>l.href),{n:CHECK_META.id}].forEach(l=>{const lp=localProg(l.n,ST.code);if(lp){const r=byL[l.n]=byL[l.n]||{lesson:l.n,max:0,passed:0};
     r.max=Math.max(r.max||0,lp.max);r.passed=Math.max(r.passed||0,lp.passed);if(lp.done)r.done=true}});
 }
 const isDone=i=>!!(byL[i+1]&&byL[i+1].done);
@@ -219,7 +220,11 @@ const doneArr=()=>LESSONS.map((l,i)=>isDone(i));
 let LOCKS={lessons:{},stops:{}};
 const isLocked=l=>!!(LOCKS.lessons&&LOCKS.lessons[l.n]);
 // תחנה נפתחת רק אחרי שסיימו את התחנה שלפניה (לא בגרסה הפתוחה למורים אחרים)
-const waits=l=>{const i=LESSONS.indexOf(l);return !CourseAPI.guest&&i>0&&!isDone(i)&&!isDone(i-1)};
+const waits=l=>{const i=LESSONS.indexOf(l);return !CourseAPI.guest&&i>0&&!isDone(i)&&(!isDone(i-1)||(l.n===CHECK_META.after+1&&!chkDone()))};
+// המבדק העצמי: בין תחנה 8 לתחנה 9. מספיק להגיש כדי להמשיך
+const chkDone=()=>!!(byL[CHECK_META.id]&&byL[CHECK_META.id].done);
+const chkNow=()=>isDone(CHECK_META.after-1)&&!isDone(CHECK_META.after)&&!chkDone();
+const chkOpen=()=>CourseAPI.guest||isDone(CHECK_META.after-1)||chkDone();
 const openArr=()=>LESSONS.map(l=>!!l.href&&!isLocked(l)&&!waits(l));
 function curStation(){const i=LESSONS.findIndex((l,i)=>!isDone(i));return i<0?N:i}
 const pct=l=>{const r=byL[l.n];return r&&l.screens?Math.min(100,Math.round((r.max||0)/l.screens*100)):0};
@@ -228,12 +233,14 @@ const pct=l=>{const r=byL[l.n];return r&&l.screens?Math.min(100,Math.round((r.ma
 function cardHTML(i,isCur){
   if(i>=N)return `<div class="k">הגעת לפסגה!</div><div class="t">סיימת את כל 14 התחנות. האוצר שלך!</div>
     <div class="row"><button class="sec" data-list style="flex:1">השיעורים שלי</button></div><div class="credit">פותח על ידי אמתי צוברי · © כל הזכויות שמורות</div>`;
+  if(i===CHECK_META.after&&chkNow())return `<div class="k">לפני שממשיכים לתחנה ${i+1}</div><div class="t">🧭 ${CHECK_META.title}</div><div class="s">מה כבר יושב טוב, ומה כדאי לחזק? בלי ציון, עם משוב אישי</div>
+    <div class="row"><a class="go" href="check.html">למבדק</a><button class="sec" data-list>השיעורים שלי</button></div><div class="credit">פותח על ידי אמתי צוברי · © כל הזכויות שמורות</div>`;
   const l=LESSONS[i],r=byL[l.n],started=r&&r.max>0,done=isDone(i);
   const k=done?'תחנה שכבשת':isCur?(l.href&&started?'להמשיך מאיפה שעצרת':'התחנה הבאה בשביל'):`תחנה ${l.n}`;
   const s=!l.href?'':
     done?(r&&r.basic!==''&&r.basic!=null?`תרגול בסיסי: ${r.basic} מתוך ${l.basic}`+(r.adv!==''&&r.adv!=null?` · מתקדם: ${r.adv} מתוך ${l.adv}`:''):'השיעור הושלם'):
     started?`הגעת למסך ${r.max} מתוך ${l.screens}`:'';
-  const btn=!l.href?`<span class="go off" style="flex:1">ייפתח בקרוב</span>`:isLocked(l)?`<span class="go off" style="flex:1">🔒 נעול — המורה יפתח בקרוב</span>`:waits(l)?`<span class="go off" style="flex:1">🔒 ייפתח אחרי שיעור ${LESSONS[i-1].n}</span>`:
+  const btn=!l.href?`<span class="go off" style="flex:1">ייפתח בקרוב</span>`:isLocked(l)?`<span class="go off" style="flex:1">🔒 נעול — המורה יפתח בקרוב</span>`:waits(l)?`<span class="go off" style="flex:1">🔒 ייפתח אחרי ${l.n===CHECK_META.after+1?'המבדק העצמי':'שיעור '+LESSONS[i-1].n}</span>`:
     `<a class="go" href="${l.href}">${done?'חזרה לשיעור':isCur?'ממשיכים לטפס':'לשיעור'}</a>`;
   return `<div class="k">${k}</div><div class="t">שיעור ${l.n} · ${esc(l.t)}</div>
     ${l.href&&!done?`<div class="pb"><i style="width:${Math.max(pct(l),3)}%"></i></div>`:''}${s?`<div class="s">${s}</div>`:''}
@@ -257,14 +264,16 @@ function renderSheet(){
   $('#stats').innerHTML=`<div class="stat"><div class="n">${doneN}</div><div class="l">תחנות שנכבשו</div></div>
     <div class="stat"><div class="n">${checks}</div><div class="l">בדיקות הבנה שעברת (מתוך ${checksTot})</div></div>
     <div class="stat"><div class="n">${basics.length?String(+(basics.map(Number).reduce((a,b)=>a+b,0)/basics.length).toFixed(1)):'—'}</div><div class="l">ניקוד ממוצע בתרגול הבסיסי</div></div>`;
-  $('#lessons').innerHTML=LESSONS.map((l,i)=>{
+  const chkRow=()=>{const o=chkOpen(),d=chkDone(),in_=`<div class="num">${d?'✓':'🧭'}</div><div><div class="tt">${CHECK_META.title}</div><div class="dd">${d?'המשוב שלכם מחכה כאן':o?'מה כבר יושב טוב, ומה כדאי לחזק?':'ייפתח אחרי שתסיימו את שיעור '+CHECK_META.after}</div></div>`;
+    return o?`<a class="ls ${d?'done':''} ${chkNow()?'cur':''}" href="check.html">${in_}<span class="tag ${d?'ok':'new'}">${d?'הוגש':'חדש'}</span></a>`:`<div class="ls lock">${in_}<span class="tag soon">🔒</span></div>`};
+  $('#lessons').innerHTML=LESSONS.map((l,i)=>(i===CHECK_META.after?chkRow():'')+(()=>{
     if(!l.href)return `<div class="ls lock"><div class="num">${l.n}</div><div><div class="tt">${esc(l.t)}</div><div class="dd">${esc(l.d)}</div></div><span class="tag soon">בקרוב</span></div>`;
     const r=byL[l.n];const done=isDone(i),st=r&&r.max>0;
     const sc=r&&(r.basic!==''&&r.basic!=null)?`תרגול בסיסי: ${r.basic} מתוך ${l.basic}`+(r.adv!==''&&r.adv!=null?` · מתקדם: ${r.adv} מתוך ${l.adv}`:''):esc(l.d);
     if(isLocked(l))return `<div class="ls lock"><div class="num">${l.n}</div><div><div class="tt">${esc(l.t)}</div><div class="dd">המורה יפתח את השיעור בקרוב</div></div><span class="tag soon">🔒 נעול</span></div>`;
-    if(waits(l))return `<div class="ls lock"><div class="num">${l.n}</div><div><div class="tt">${esc(l.t)}</div><div class="dd">ייפתח אחרי שתסיימו את שיעור ${LESSONS[i-1].n}</div></div><span class="tag soon">🔒</span></div>`;
-    return `<a class="ls ${done?'done':''} ${i===cur?'cur':''}" href="${l.href}"><div class="num">${done?'✓':l.n}</div><div><div class="tt">${esc(l.t)}</div><div class="dd">${sc}</div>${st&&!done?`<div class="mini"><i style="width:${pct(l)}%"></i></div>`:''}</div>
-      <span class="tag ${done?'ok':st?'go':'new'}">${done?'נכבשה':st?'בדרך':'חדש'}</span></a>`}).join('');
+    if(waits(l))return `<div class="ls lock"><div class="num">${l.n}</div><div><div class="tt">${esc(l.t)}</div><div class="dd">ייפתח אחרי ${l.n===CHECK_META.after+1?'שתגישו את המבדק העצמי':'שתסיימו את שיעור '+LESSONS[i-1].n}</div></div><span class="tag soon">🔒</span></div>`;
+    return `<a class="ls ${done?'done':''} ${i===cur&&!chkNow()?'cur':''}" href="${l.href}"><div class="num">${done?'✓':l.n}</div><div><div class="tt">${esc(l.t)}</div><div class="dd">${sc}</div>${st&&!done?`<div class="mini"><i style="width:${pct(l)}%"></i></div>`:''}</div>
+      <span class="tag ${done?'ok':st?'go':'new'}">${done?'נכבשה':st?'בדרך':'חדש'}</span></a>`})()).join('');
 }
 function openSheet(){renderSheet();$('#sheet').classList.add('on')}
 $('#shx').onclick=()=>$('#sheet').classList.remove('on');

@@ -94,7 +94,7 @@
     setTimeout(() => inp.focus(), 50);
   }
   // ---- סדר התחנות: תחנה נפתחת רק אחרי שסיימו את התחנה שלפניה (בגרסה של הכיתה) ----
-  const ORDER = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+  const ORDER = [1, 2, 3, 4, 5, 6, 7, 8, 101, 9, 10, 11, 12, 13, 14]; // 101 = המבדק העצמי (check.html)
   const before = n => ORDER[ORDER.indexOf(n) - 1] || 0;
   const doneHere = n => { try { return !!(JSON.parse(localStorage.getItem('vec-l' + n + '-progress-' + student.code) || '{}') || {}).done; } catch (e) { return false; } };
   const doneIn = (all, n) => (all || []).some(r => Number(r.lesson) === n && r.done);
@@ -103,6 +103,11 @@
     o.innerHTML = `<div class="cl-box">${html}</div>`; return o;
   }
   function refuse(need) {
+    if (need === 101) {
+      cover(`<div style="font-size:44px">🧭</div><h2>קודם המבדק העצמי</h2><p>השיעור הזה ייפתח אחרי שתגישו את המבדק. זה לא ציון: מספיק להגיש, ומקבלים משוב.</p>
+        <p style="margin-top:14px"><a href="check.html" style="display:block;padding:10px;border-radius:10px;background:#f2553d;color:#fff;text-decoration:none;font-size:17px">למבדק</a></p><p><a href="index.html" style="color:#2B44A0">חזרה לשביל</a></p>`);
+      return;
+    }
     cover(`<div style="font-size:44px">🔒</div><h2>קודם מסיימים את שיעור ${need}</h2><p>השיעור הזה ייפתח אחרי שתעברו את כל המסכים של שיעור ${need} ותשלימו בו את שני התרגולים, הבסיסי והמתקדם.</p>
       <p style="margin-top:14px"><a href="lesson-${need}.html" style="display:block;padding:10px;border-radius:10px;background:#f2553d;color:#fff;text-decoration:none;font-size:17px">לשיעור ${need}</a></p><p><a href="index.html" style="color:#2B44A0">חזרה לשביל</a></p>`);
   }
@@ -185,7 +190,19 @@
     }
     return j;
   }
+  // ---- המבדק העצמי ----
+  async function checkState() {
+    if (!LIVE || !student) return null;
+    try { const r = await fetch(`${API_URL}?action=check&code=${encodeURIComponent(student.code)}`); return await r.json(); } catch (e) { return null; }
+  }
+  async function sendCheck(data) {
+    if (!LIVE || !student) return null;
+    try {
+      const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'check', code: student.code, data }) });
+      return await r.json();
+    } catch (e) { return null; }
+  }
   function setStudent(s) { student = s; try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch (e) {} }
   function logout() { if (queue.length) send(); student = null; try { localStorage.removeItem(SKEY); } catch (e) {} }
-  window.CourseAPI = { start, log, url: API_URL, preview: PREVIEW, guest: GUEST, get live() { return LIVE; }, get student() { return student; }, loginFull, setStudent, logout, flush: send, getAvatar, saveAvatar, getLocks, watchLocks, get serverVersion() { return serverV; } };
+  window.CourseAPI = { start, log, url: API_URL, preview: PREVIEW, guest: GUEST, get live() { return LIVE; }, get student() { return student; }, loginFull, setStudent, logout, flush: send, getAvatar, saveAvatar, getLocks, watchLocks, checkState, sendCheck, get serverVersion() { return serverV; } };
 })();

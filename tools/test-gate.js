@@ -39,6 +39,8 @@ const srv = http.createServer((q, r) => { const f = path.join(REPO, decodeURICom
     say((DB[N] || {}).done && /כבשתם/.test(await p.evaluate(() => document.querySelector('#basicQ ~ .endbox').textContent)), `lesson ${N}: done after both practices (${nB}+${nA})`);
   }
   await go(p, 'lesson-8.html'); say(!await gate(p), 'lesson 8 opens after 7'); await go(p, 'lesson-9.html'); say(await gate(p), 'lesson 9 closed');
+  DB[8] = { lesson: 8, max: 10, passed: 6, done: true }; await go(p, 'lesson-9.html'); say(/המבדק העצמי/.test(await txt(p, '#cl-gate').catch(() => '')), 'after lesson 8: the self-check comes before lesson 9');
+  delete DB[8];
   // another device: nothing is stored locally
   p = await fresh(); await go(p, 'lesson-8.html'); say(!await gate(p), 'another device: open by what the server knows');
   p = await fresh(); down = true; await go(p, 'lesson-8.html'); say(/אין חיבור/.test(await txt(p, '#cl-gate')), 'no connection: not let in, with a retry'); down = false; await p.click('#cl-again'); await p.waitForTimeout(800); say(!await gate(p), 'retry works');

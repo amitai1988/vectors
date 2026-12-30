@@ -12,6 +12,9 @@ const TEACHER_KEY = 'כתבו-כאן-את-הסיסמה';
 const SH_STUDENTS = 'תלמידים';
 const SH_LOG = 'תשובות';
 const SH_PROG = 'התקדמות';
+const SH_CHECK = 'מבדק עצמי';
+const CHECK_HEAD = ['קוד', 'שם', 'פתוח', 'הוגש', 'סיכום לפי נושאים', 'תשובות'];
+const CHECK_ID = 101; // המספר של המבדק בלשונית "התקדמות"
 const LOG_HEAD = ['תאריך ושעה', 'קוד', 'שם', 'שיעור', 'סוג', 'מסך', 'שאלה', 'נכון?', 'ניסיון', 'ניקוד בחלק'];
 const PROG_HEAD = ['קוד', 'שם', 'שיעור', 'מסך אחרון', 'מסך מקסימלי', 'בדיקות הבנה שעברו',
   'ניקוד תרגול בסיסי', 'שאלות בסיסי שנענו', 'ניקוד תרגול מתקדם', 'שאלות מתקדם שנענו', 'סיים את השיעור', 'עדכון אחרון'];
@@ -22,7 +25,7 @@ function setup() {
   if (!st) { st = ss.insertSheet(SH_STUDENTS); st.appendRow(['כיתה', 'שם', 'קוד', 'דמות']); st.setRightToLeft(true); }
   else if (String(st.getRange(1, 1).getValue()) === 'קוד') { st.getRange(1, 1, 1, 3).setValues([['כיתה', 'שם', 'קוד']]); }
   if (!String(st.getRange(1, 4).getValue())) st.getRange(1, 4).setValue('דמות');
-  [[SH_LOG, LOG_HEAD], [SH_PROG, PROG_HEAD]].forEach(([name, head]) => {
+  [[SH_LOG, LOG_HEAD], [SH_PROG, PROG_HEAD], [SH_CHECK, CHECK_HEAD]].forEach(([name, head]) => {
     let sh = ss.getSheetByName(name);
     if (!sh) {
       sh = ss.insertSheet(name);
@@ -101,13 +104,59 @@ function setLock_(p) {
   return out_({ ok: true, locks: o });
 }
 
+// ---- המבדק העצמי: פתיחה לכל תלמיד בנפרד, והגשה אחת ----
+function checkRow_(code) {
+  const sh = SpreadsheetApp.getActive().getSheetByName(SH_CHECK), v = sh.getDataRange().getValues();
+  for (let i = 1; i < v.length; i++) if (String(v[i][0]).trim().toUpperCase() === code) return { row: i + 1, vals: v[i] };
+  return null;
+}
+function openCheck_(p) {
+  if (String(p.key || '') !== TEACHER_KEY) return out_({ ok: false, error: 'סיסמה שגויה' });
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName(SH_CHECK), val = p.value === '1' ? 'כן' : '';
+    const codes = p.code === '*' ? ss.getSheetByName(SH_STUDENTS).getDataRange().getValues().slice(1).filter(r => r[1] && r[2]).map(r => String(r[2])) : [p.code];
+    codes.forEach(c => {
+      const st = findStudent_(c); if (!st) return;
+      const r = checkRow_(st.code);
+      if (r) sh.getRange(r.row, 3).setValue(val); else sh.appendRow([st.code, st.name, val, '', '', '']);
+    });
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+  return teacher_(p);
+}
+function checkState_(st) {
+  const r = checkRow_(st.code); let data = null;
+  if (r && r.vals[3]) { try { data = JSON.parse(r.vals[5]); } catch (err) {} }
+  return { ok: true, v: 4, open: !!r && String(r.vals[2]) === 'כן', sent: !!(r && r.vals[3]), data: data };
+}
+function saveCheck_(st, data) {
+  const json = JSON.stringify(data || {});
+  if (!data || !Array.isArray(data.ans) || json.length > 4000) return out_({ ok: false, error: 'bad data' });
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const ss = SpreadsheetApp.getActive(), sh = ss.getSheetByName(SH_CHECK), t = new Date();
+    let r = checkRow_(st.code);
+    if (r && r.vals[3]) { const s = checkState_(st); s.already = true; return out_(s); } // הגשה אחת בלבד
+    if (!r) { sh.appendRow([st.code, st.name, '', '', '', '']); r = checkRow_(st.code); }
+    sh.getRange(r.row, 4, 1, 3).setValues([[t, String(data.summary || ''), json]]);
+    const prog = ss.getSheetByName(SH_PROG), pr = progRow_(prog, st.code, CHECK_ID);
+    const row = [st.code, st.name, CHECK_ID, 'המבדק הוגש', 1, '', '', '', '', '', 'כן', t];
+    if (pr) prog.getRange(pr.row, 1, 1, row.length).setValues([row]); else prog.appendRow(row);
+    ss.getSheetByName(SH_LOG).appendRow([t, st.code, st.name, CHECK_ID, 'הגשת המבדק העצמי', '', '', '', '', '']);
+  } finally { lock.releaseLock(); }
+  return out_({ ok: true });
+}
+
 function doGet(e) {
   setup();
   const p = e.parameter || {};
   if (p.action === 'teacher') return teacher_(p);
-  if (p.action === 'locks') return out_({ ok: true, v: 3, locks: locks_() });
+  if (p.action === 'locks') return out_({ ok: true, v: 4, locks: locks_() });
   if (p.action === 'setlock') return setLock_(p);
+  if (p.action === 'opencheck') return openCheck_(p);
   const st = findStudent_(p.code);
+  if (p.action === 'check') return out_(st ? checkState_(st) : { ok: false });
   if (p.action === 'login') {
     if (!st) return out_({ ok: false });
     let prog = null;
@@ -121,7 +170,7 @@ function doGet(e) {
       .map(r => ({ lesson: Number(r[2]), max: Number(r[4]) || 0, passed: String(r[5] || '').split(',').filter(String).length,
         basic: r[6], basicDone: r[7], adv: r[8], advDone: r[9], done: r[10] === 'כן',
         last: r[11] instanceof Date ? r[11].toISOString() : r[11] }));
-    return out_({ ok: true, v: 3, name: st.name, code: st.code, prog: prog, all: all, avatar: st.avatar, locks: locks_() });
+    return out_({ ok: true, v: 4, name: st.name, code: st.code, prog: prog, all: all, avatar: st.avatar, locks: locks_() });
   }
   return out_({ ok: false, error: 'unknown action' });
 }
@@ -140,6 +189,7 @@ function doPost(e) {
     SpreadsheetApp.getActive().getSheetByName(SH_STUDENTS).getRange(st.row, 4).setValue(a);
     return out_({ ok: true });
   }
+  if (d.action === 'check') return saveCheck_(st, d.data);
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -186,5 +236,5 @@ function teacher_(p) {
   const conv = r => r.map(x => x instanceof Date ? x.toISOString() : x);
   const rows = name => { const sh = ss.getSheetByName(name); return sh ? sh.getDataRange().getValues().slice(1).map(conv) : []; };
   const students = rows(SH_STUDENTS).filter(r => r[1] && r[2]).map(r => ({ cls: String(r[0]), name: String(r[1]), code: String(r[2]).trim().toUpperCase(), avatar: String(r[3] || '') }));
-  return out_({ ok: true, v: 3, students: students, prog: rows(SH_PROG), log: rows(SH_LOG), locks: locks_(), now: new Date().toISOString() });
+  return out_({ ok: true, v: 4, students: students, check: rows(SH_CHECK), prog: rows(SH_PROG), log: rows(SH_LOG), locks: locks_(), now: new Date().toISOString() });
 }

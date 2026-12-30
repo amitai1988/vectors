@@ -62,6 +62,7 @@ section{border:0;border-radius:24px;box-shadow:0 8px 26px rgba(40,60,90,.08)}
 .pill{border-radius:999px;font-weight:500}
 .hard .it{border-radius:16px}
 .av{width:30px;height:30px;vertical-align:middle;margin-left:6px;border-radius:50%;background:#E6F4FF}
+.ck th{white-space:normal;min-width:86px;font-size:13px;line-height:1.35}
 .lk{display:grid;gap:8px}
 .lk .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border:1px solid #e6eaf1;border-radius:16px;padding:8px 12px}
 .lk .row.on{background:#FFF4F4;border-color:#FFC9C9}.lk .row.st{background:#FFF9E8;border-color:#FFE08A}
@@ -85,6 +86,7 @@ section{border:0;border-radius:24px;box-shadow:0 8px 26px rgba(40,60,90,.08)}
 <main id="main"></main>
 <footer>פותח על ידי אמתי צוברי · © כל הזכויות שמורות</footer>
 <script src="course-api.js"></script>
+<script src="check-meta.js"></script>
 <script>
 const LESSONS={1:{title:'מהו וקטור?',screens:11,checks:7,basic:10,adv:7},2:{title:'חיבור, חיסור וכפל בסקלר',screens:12,checks:8,basic:10,adv:7},3:{title:'צירוף לינארי',screens:9,checks:5,basic:9,adv:6},4:{title:'תלות לינארית במישור',screens:10,checks:4,basic:12,adv:11},5:{title:'תלות לינארית במרחב',screens:6,checks:2,basic:8,adv:15},6:{title:'נקודה על ישר ונקודה במישור',screens:8,checks:5,basic:6,adv:20},7:{title:'מכפלה סקלרית',screens:11,checks:7,basic:7,adv:15},8:{title:'הוכחות בעזרת מכפלה סקלרית',screens:10,checks:6,basic:7,adv:16},9:{title:'מערכת צירים במרחב',screens:10,checks:6,basic:6,adv:11},10:{title:'ישרים במרחב',screens:10,checks:6,basic:5,adv:11},11:{title:'מישורים',screens:9,checks:5,basic:6,adv:11},12:{title:'מרחקים במרחב',screens:9,checks:5,basic:5,adv:10},13:{title:'זוויות במרחב',screens:10,checks:6,basic:5,adv:9},14:{title:'גליל, חרוט וכדור',screens:10,checks:6,basic:6,adv:10}};
 // שמות המסכים בכל שיעור (לבחירת נקודת עצירה)
@@ -165,11 +167,43 @@ function render(){
     h+=`<div class="it"><div><div class="lbl">${esc(it.label)}</div><div class="who">${it.wrongAny.size?'טעו לפחות פעם אחת: '+[...it.wrongAny].map(esc).join(', '):'כולם ענו נכון'}</div></div>
       <div><div class="bar2"><i style="width:${pct}%;background:${col}"></i></div><div class="muted">${pct}% (${it.ok} מתוך ${it.n})</div></div></div>`});
   h+='</div></section>';
-  $('#pv').innerHTML=Object.entries(LESSONS).map(([k,v])=>`<a href="lesson-${k}.html?preview=1" target="_blank" title="כל המסכים פתוחים ושום דבר לא נשמר" style="text-decoration:none"><button class="g">👁 תצוגה מקדימה: שיעור ${k}</button></a>`).join(' ');
-  h=lockHTML()+h;
+  $('#pv').innerHTML=Object.entries(LESSONS).map(([k,v])=>`<a href="lesson-${k}.html?preview=1" target="_blank" title="כל המסכים פתוחים ושום דבר לא נשמר" style="text-decoration:none"><button class="g">👁 תצוגה מקדימה: שיעור ${k}</button></a>`).join(' ')+' <a href="check.html?preview=1" target="_blank" style="text-decoration:none"><button class="g">👁 תצוגה מקדימה: המבדק העצמי</button></a>';
+  h=lockHTML()+checkHTML(studs)+h;
   $('#main').innerHTML=h;
-  bindLocks();
+  bindLocks();bindCheck();
   document.querySelectorAll('tr.click').forEach(tr=>tr.onclick=()=>detail(tr.dataset.c,log));
+}
+
+// ===== המבדק העצמי =====
+let CKOPEN=null,CKMSG='';
+const ckRow=c=>(DATA.check||[]).find(r=>String(r[0]).trim().toUpperCase()===c);
+const ckData=r=>{try{return r&&r[3]?JSON.parse(r[5]):null}catch(e){return null}};
+function checkHTML(studs){
+  const T=CHECK_META.topics,Q=CHECK_META.qs;
+  let h=`<section><h2>🧭 המבדק העצמי (אחרי שיעור ${CHECK_META.after})</h2><div class="muted">פותחים לכל תלמיד בנפרד, או לכולם. כל תלמיד מגיש פעם אחת ומקבל משוב לפי נושאים. שיעור ${CHECK_META.after+1} נפתח לו אחרי ההגשה. לחיצה על שם מציגה את התשובות שלו.</div>`;
+  if(DATA.check===undefined)return h+'<div class="err" style="margin:8px 0">השרת עוד לא עודכן לגרסה עם המבדק. צריך להדביק את Code.gs החדש, ולעשות Deploy ← Manage deployments ← עריכה ← New version.</div></section>';
+  const got=studs.map(s=>({s,r:ckRow(s.code)})).map(x=>({...x,d:ckData(x.r),open:!!x.r&&x.r[2]==='כן'})),sent=got.filter(x=>x.d);
+  h+=`<div class="bar" style="margin:10px 0"><button data-ck="*" data-v="1">פתיחה לכולם</button><button class="g" data-ck="*" data-v="">סגירה לכולם</button><span class="muted">הגישו ${sent.length} מתוך ${studs.length}</span><span class="err">${esc(CKMSG)}</span></div>
+    <div class="tw"><table class="ck"><thead><tr><th>שם</th><th>מצב</th>${T.map(t=>`<th>${esc(t.t)}</th>`).join('')}</tr></thead><tbody>`;
+  got.forEach(({s,r,d,open})=>{h+=`<tr><td>${avIcon(s.avatar)}${d?`<a href="#" data-cd="${esc(s.code)}"><b>${esc(s.name)}</b></a>`:`<b>${esc(s.name)}</b>`}</td>
+    <td>${d?`<span class="pill ok">הוגש</span> <span class="muted">${ago(r[3])}</span>`:`<button class="${open?'g':''}" data-ck="${esc(s.code)}" data-v="${open?'':'1'}">${open?'סגירה':'פתיחה'}</button> ${open?'<span class="pill mid">פתוח</span>':''}`}</td>
+    ${T.map((t,k)=>{if(!d)return '<td class="muted">—</td>';const q=Q.map((x,i)=>i).filter(i=>Q[i][0]===k),n=q.filter(i=>d.ans[i]===0).length;return `<td><span class="pill ${n===q.length?'ok':n?'mid':'no'}">${n} מתוך ${q.length}</span></td>`}).join('')}</tr>`});
+  if(sent.length)h+=`<tr><td><b>כל הכיתה</b></td><td class="muted">אחוז התשובות הנכונות</td>${T.map((t,k)=>{const q=Q.map((x,i)=>i).filter(i=>Q[i][0]===k),p=Math.round(sent.reduce((a,x)=>a+q.filter(i=>x.d.ans[i]===0).length,0)/(sent.length*q.length)*100);return `<td><span class="pill ${p>=80?'ok':p>=50?'mid':'no'}">${p}%</span></td>`}).join('')}</tr>`;
+  h+='</tbody></table></div>';
+  const x=got.find(x=>x.s.code===CKOPEN&&x.d);
+  if(x)h+=`<h2 style="margin-top:16px">${esc(x.s.name)}, לפי שאלות</h2><div class="tl">${Q.map((q,i)=>{const a=x.d.ans[i];return `<div>שאלה ${i+1} · ${esc(T[q[0]].t)} · ${esc(q[1])} · ${a===0?'✔ נכון':a>0?'✘ לא נכון':a===-1?'🤔 סימן/ה "עוד לא יודע/ת"':'לא ענה/ענתה'}</div>`}).join('')}</div>`;
+  return h+'</section>';
+}
+async function setCheck(code,v){
+  if(!CourseAPI.live){(code==='*'?DATA.students.map(s=>s.code):[code]).forEach(c=>{let r=ckRow(c);if(!r)DATA.check.push(r=[c,'','','','','']);r[2]=v?'כן':''});render();return}
+  CKMSG='שולח...';render();
+  try{const r=await fetch(`${CourseAPI.url}?action=opencheck&key=${encodeURIComponent($('#key').value.trim())}&code=${encodeURIComponent(code)}&value=${v}`),j=await r.json();
+    if(j.ok&&j.check){DATA=j;CKMSG=''}else CKMSG=j.error||'שגיאה'}catch(e){CKMSG='אין חיבור לשרת'}
+  render();
+}
+function bindCheck(){
+  document.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>setCheck(b.dataset.ck,b.dataset.v));
+  document.querySelectorAll('[data-cd]').forEach(a=>a.onclick=e=>{e.preventDefault();CKOPEN=CKOPEN===a.dataset.cd?null:a.dataset.cd;render()});
 }
 
 // ===== עצירות ונעילות =====
@@ -223,7 +257,9 @@ function demo(){
     add(250-i*10,c,n,'בדיקת הבנה','וקטורים במקבילית','',i===2?'לא':'כן',1,'');
     if(i!==2){add(100-i*5,c,n,'תרגול','','בסיסי 9',i===1||i===3?'לא':'כן',1,'');add(90-i*5,c,n,'תרגול','','בסיסי 6','כן',1,'')}
     if(i===0||i===3)add(40,c,n,'תרגול','','מתקדם 4',i===3?'לא':'כן',1,'')});
-  return {students,prog,log};
+  const A=a=>JSON.stringify({ans:a});
+  const check=[['K7PM','נועה','כן',t(20),'',A([0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0])],['R3XT','איתי','כן',t(12),'',A([0,1,0,0,0,0,0,2,-1,1,0,-1,0,0,1,1,0,-1])],['H9QD','מאיה','כן','','','']];
+  return {students,prog,log,check};
 }
 if(!CourseAPI.live)load();else if($('#key').value)load();
 </script>

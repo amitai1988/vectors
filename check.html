@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מבדק עצמי · שביל הווקטורים</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="katex/katex.min.css?v=273f4869">
+<style>
+:root{
+  --navy:#172230;--blue:#2B44A0;--blue-l:#EEF2F8;--gray:#8A96A5;--bg:#F4F6FA;
+  --vec:#2f5bea;--vec2:#d6336c;--len:#e8590c;--dir:#7b3fe4;--eq:#16935a;--bad:#c92a2a;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Rubik",system-ui,sans-serif;background:var(--bg);color:var(--navy);line-height:1.9;font-size:17px}
+.credit{background:var(--navy);color:#fff;text-align:center;font-size:13.5px;padding:5px 10px}
+.topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid var(--blue);box-shadow:0 2px 8px rgba(23,34,48,.06)}
+.topbar .wrap{max-width:860px;margin:0 auto;padding:8px 14px 8px}
+.topbar .row1{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.topbar .ttl{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .ttl a{color:var(--blue);text-decoration:none;font-weight:500}
+.topbar .cnt{font-size:13.5px;color:var(--gray);white-space:nowrap}
+.dots{display:flex;gap:4px;margin-top:6px}
+.dots button{flex:1;height:7px;border:0;border-radius:4px;background:#e1e6ef;padding:0;cursor:pointer}
+.dots button.done{background:#9fb0dd}
+.dots button.cur{background:var(--blue)}
+.dots button:disabled{cursor:default}
+main{max-width:860px;margin:0 auto;padding:14px 14px 40px}
+.screen{display:none;background:#fff;border:1px solid #dde3ec;border-radius:16px;padding:20px 22px;animation:fade .25s}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.screen h2{margin:0 0 4px;font-size:24px;color:var(--blue);line-height:1.4}
+.badge{display:inline-block;font-size:12.5px;border-radius:10px;padding:1px 10px;margin-bottom:8px;font-weight:600}
+.badge.cls{background:#FFF0C2;color:#8a6400}.badge.self{background:#DDF2E3;color:#1c6b3a}
+h3{font-size:19px;margin:16px 0 4px}
+p{margin:8px 0}
+.m{direction:ltr;unicode-bidi:isolate;font-style:normal;white-space:nowrap}
+.v{display:inline-block;position:relative;direction:ltr;unicode-bidi:isolate;font-weight:600;font-style:normal;padding-top:.28em;line-height:1;white-space:nowrap}
+.v::before{content:"";position:absolute;left:1px;right:4px;top:.06em;border-top:1.6px solid currentColor}
+.v::after{content:"";position:absolute;right:0;top:calc(.06em - 3.2px);border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:6px solid currentColor}
+.c-vec{color:var(--vec)}.c-vec2{color:var(--vec2)}.c-len{color:var(--len)}.c-dir{color:var(--dir)}.c-eq{color:var(--eq)}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.plan div{border-radius:10px;padding:10px 14px;font-size:15.5px;line-height:1.75}
+.plan .cls{background:#FFF6DC;border:1px solid #f0d58a}
+.plan .self{background:#E8F5EC;border:1px solid #a9d8b8}
+.plan b{display:block}
+.goals li{margin-bottom:4px}
+.def{background:var(--blue-l);border-right:5px solid var(--blue);border-radius:8px;padding:12px 16px;margin:12px 0}
+.def .t{font-weight:700;color:var(--blue);display:block}
+.ex{color:#4a5566;font-size:15.5px;margin-top:4px}
+.note{background:#FFF8E6;border-right:5px solid #f0b400;border-radius:8px;padding:10px 16px;margin:12px 0}
+.disc{background:#FFF1F5;border-right:5px solid var(--vec2);border-radius:8px;padding:10px 16px;margin:12px 0}
+.disc .t{font-weight:700;color:var(--vec2)}
+.widget{border:1px solid #c9d3e6;border-radius:12px;margin:14px 0;background:#fbfcfe;overflow:hidden}
+.widget .wt{background:var(--blue-l);padding:7px 14px;font-weight:600;font-size:15px;color:var(--blue);border-bottom:1px solid #dbe2ef}
+.widget .slot{background:#fff;line-height:0}
+.widget svg,.widget canvas{display:block;width:100%;touch-action:none;background:#fff}
+.widget .ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;border-top:1px solid #e3e8f1}
+.widget .status{padding:8px 14px;font-size:15.5px;border-top:1px solid #e3e8f1;line-height:1.8;min-height:44px}
+.widget .legend{padding:4px 14px 8px;font-size:13px;color:#5b6575;display:flex;gap:14px;flex-wrap:wrap;align-items:center;line-height:1.6}
+.legend .hd{display:inline-block;width:12px;height:12px;border-radius:50%;background:#FFD43B;border:2px solid #172230;vertical-align:middle;margin-left:4px}
+.legend .fx{display:inline-block;width:8px;height:8px;border-radius:50%;background:#172230;vertical-align:middle;margin-left:4px}
+button.b{font:inherit;font-size:14.5px;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:8px;padding:7px 12px;cursor:pointer;line-height:1.5}
+button.b.pri{background:var(--blue);color:#fff}
+button.b:disabled{opacity:.45;cursor:default}
+button.b.on{background:var(--blue);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:10px 0}
+.card{border:1px solid #d5ddea;border-radius:10px;padding:8px 12px;background:#fff;font-size:15.5px;line-height:1.6}
+.card .opts{display:flex;gap:6px;margin-top:6px}
+.card .opts button{flex:1;font:inherit;font-size:14px;border:1px solid #c9d3e6;background:#fff;border-radius:7px;padding:5px;cursor:pointer}
+.card .opts button.sel{background:var(--blue);color:#fff;border-color:var(--blue)}
+.card.ok{border-color:var(--eq);background:#EEF8F1}
+.card.no{border-color:var(--bad);background:#FDEEEE}
+.card .why{font-size:13.5px;color:#4a5566;margin-top:4px;display:none}
+.card.ok .why,.card.no .why{display:block}
+/* check box */
+.check{margin-top:18px;border:2px solid #c9d3e6;border-radius:12px;padding:12px 16px;background:#FAFBFE}
+.check.done{border-color:var(--eq);background:#F2FAF4}
+.check .h{font-weight:700;color:var(--blue);font-size:15px}
+.check .cq{margin:4px 0 8px}
+.check .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.check .opts button{font:inherit;font-size:16px;border:1px solid #c9d3e6;background:#fff;border-radius:9px;padding:7px;cursor:pointer;color:var(--navy)}
+.check .opts button.ok{background:#E3F3E8;border-color:var(--eq);color:var(--eq)}
+.check .opts button.no{background:#FBE6E6;border-color:var(--bad);color:var(--bad)}
+.check .fb{margin-top:8px;font-size:15.5px;line-height:1.8}
+.check .fb.ok{color:var(--eq)}.check .fb.no{color:var(--bad)}
+.more{display:none;margin-top:10px;background:#FFF8E6;border:1px solid #f3dc9b;border-radius:10px;padding:10px 14px;font-size:15.5px}
+.more.on{display:block}
+.navbtns{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:18px;flex-wrap:wrap}
+.navbtns .gate{font-size:13.5px;color:var(--gray)}
+.summary li{margin-bottom:8px}
+/* practice */
+.q{border:1px solid #dde3ec;border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
+.q .qh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.q .qn{font-weight:700;color:var(--navy);font-size:17px}
+.q .tag{font-size:12.5px;color:var(--gray)}
+.q .given{margin:6px 0 2px}
+.q .ask{margin:4px 0 8px}
+.q .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.q .opts button{font:inherit;font-size:17px;border:1px solid #c9d3e6;background:#fff;border-radius:9px;padding:7px;cursor:pointer;color:var(--navy)}
+.q .opts button:hover:not(:disabled){border-color:var(--blue)}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;padding:9px 12px;margin:8px 0;border:1.5px solid #d5ddea;border-radius:14px;background:#fff}
+.mrow .mq{font-size:18px}.mrow .row{gap:6px}
+.mrow button{font:inherit;font-size:16px;min-width:40px;min-height:40px;border:1.5px solid #c9d3e6;border-radius:12px;background:#fff;color:var(--navy);padding:4px 10px;cursor:pointer}
+.mrow button.sel{background:#FFE08A;border-color:var(--navy);font-weight:600}
+.mrow.ok{border-color:var(--eq);background:#EEF8F1}.mrow.no{border-color:var(--bad);background:#FDEEEE}
+.mrow button:disabled{cursor:default;opacity:.55}.mrow button.sel:disabled{opacity:1}
+.q .opts button.ok{background:#E3F3E8;border-color:var(--eq);color:var(--eq)}
+.q .opts button.no{background:#FBE6E6;border-color:var(--bad);color:var(--bad)}
+.q input.num{font:inherit;width:120px;padding:5px 8px;border:1px solid #b9c4d6;border-radius:7px;direction:ltr;text-align:center}
+.q .fb{margin-top:8px;font-size:15.5px;line-height:1.8}
+.q .fb.ok{color:var(--eq)}.q .fb.no{color:var(--bad)}
+.q .hint,.q .sol{display:none;margin-top:8px;padding:9px 13px;border-radius:8px;font-size:15.5px;line-height:1.85}
+.q .hint{background:#FFF8E6;border:1px solid #f3dc9b}
+.q .sol{background:#F3F8F4;border:1px solid #b9dcc4}
+.q .sol .ln{display:block;margin:3px 0}
+.q .tools{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.q figure{margin:8px 0}
+.scorebar{background:var(--blue-l);border-radius:10px;padding:6px 14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:15px;margin:10px 0}
+.small{font-size:14.5px;color:#5b6575}
+.endbox{margin-top:16px;border:2px solid var(--eq);background:#F2FAF4;border-radius:14px;padding:16px;text-align:center;line-height:1.9;animation:fade .4s}
+.endbox .big{font-size:20px;font-weight:700;color:var(--eq)}
+.endbox .b{margin-top:10px;font-size:16px;padding:9px 18px}
+.endbox a.b{background:var(--blue);color:#fff;border-radius:8px}
+footer{text-align:center;color:var(--gray);font-size:13px;padding:10px 20px 24px}
+a.home{color:var(--blue)}
+@media (max-width:600px){
+  body{font-size:16px}
+  .screen{padding:16px 14px;border-radius:12px}
+  .screen h2{font-size:21px}
+  .plan{grid-template-columns:1fr}
+  main{padding:10px 8px 30px}
+  .widget{margin:12px -6px}
+}
+
+/* ===== עיצוב "שביל הפסגה" ===== */
+:root{--blue:#5149D6;--blue-l:#ECEAFF;--navy:#26324A;--bg:#EEF6FF;--cor:#FF6B6B;--vio:#6C63FF;--grn:#4CB782}
+body{background:linear-gradient(180deg,#DDF0FF 0,#EEF6FF 260px,#F4F8FD 100%) fixed}
+.credit{background:transparent;color:#7D8BA6;font-size:12px;padding:4px}
+.screen h2,.topbar .ttl,.check .h,.endbox .big,.widget .wt,h3{font-family:'Varela Round',Rubik,sans-serif;font-weight:400}
+.screen h2{color:var(--navy);font-size:26px}
+.topbar{background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:0;box-shadow:0 4px 18px rgba(40,60,90,.08);border-radius:0 0 22px 22px}
+.topbar .ttl{font-size:16.5px}
+.topbar .ttl a{color:var(--vio);background:var(--blue-l);border-radius:999px;padding:2px 10px;font-weight:400}
+.topbar .stn{color:var(--vio)}
+/* פס ההתקדמות כשביל עם תחנות */
+.dots{position:relative;gap:0;margin:8px 4px 2px;align-items:center;height:18px}
+.dots::before{content:"";position:absolute;left:6px;right:6px;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:repeating-linear-gradient(90deg,#D5DCE8 0 8px,transparent 8px 13px)}
+.dots button{position:relative;flex:1;height:18px;background:transparent;border-radius:0}
+.dots button::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #D5DCE8;transition:all .2s}
+.dots button.done{background:transparent}
+.dots button.done::after{background:var(--grn);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--grn)}
+.dots button.cur{background:transparent}
+.dots button.cur::after{width:18px;height:18px;margin:-9px 0 0 -9px;background:var(--vio);box-shadow:0 0 0 3px #fff,0 2px 8px rgba(108,99,255,.5)}
+.screen{border:0;border-radius:26px;box-shadow:0 10px 30px rgba(40,60,90,.09);padding:22px 24px}
+.badge{border-radius:999px;padding:2px 12px;font-weight:500}
+.def{background:#F1F0FF;border-right:0;border-radius:18px;box-shadow:inset 4px 0 0 0 var(--vio)}
+.def .t{color:var(--blue)}
+.note{background:#FFF6E2;border-right:0;border-radius:18px;box-shadow:inset 4px 0 0 0 #FFB547}
+.disc{border-right:0;border-radius:18px;box-shadow:inset 4px 0 0 0 var(--vec2)}
+.plan div{border-radius:18px}
+.widget{border:0;border-radius:20px;box-shadow:0 4px 16px rgba(40,60,90,.08);background:#fff}
+.widget .wt{background:#F1F0FF;color:var(--blue);border-bottom:0}
+button.b{border-radius:999px;padding:7px 15px;border-color:#CFCBFF;color:var(--blue)}
+button.b.pri,.endbox a.b{background:var(--cor);border-color:var(--cor);color:#fff;box-shadow:0 5px 12px rgba(255,107,107,.3)}
+button.b.on{background:var(--vio);border-color:var(--vio)}
+.navbtns button.b{font-size:16px;padding:9px 20px}
+.card{border-radius:16px;border-color:#E2E7F0}
+.card .opts button{border-radius:999px}
+.card .opts button.sel{background:var(--vio);border-color:var(--vio)}
+.check{border:0;border-radius:20px;background:#F6F5FF;box-shadow:inset 0 0 0 2px #E3E0FF}
+.check.done{background:#EFF9F2;box-shadow:inset 0 0 0 2px #BFE5CC}
+.check .opts button,.q .opts button{border-radius:14px}
+.more{border-radius:16px}
+.q{border:0;border-radius:20px;box-shadow:0 3px 14px rgba(40,60,90,.07)}
+.q .hint,.q .sol{border-radius:14px}
+.scorebar{background:#F1F0FF;border-radius:999px;padding:6px 18px}
+.endbox{border:0;border-radius:22px;background:linear-gradient(135deg,#EFF9F2,#FFF6E2);box-shadow:0 8px 24px rgba(76,183,130,.18)}
+.endbox .big{font-size:22px}
+footer a.home{color:var(--vio)}
+@media (max-width:600px){.screen{border-radius:20px;padding:16px 14px}.topbar{border-radius:0 0 18px 18px}.topbar .row1{flex-wrap:wrap;row-gap:0}.topbar .ttl{flex:1 1 100%}.topbar .cnt{font-size:12.5px}}
+
+.tbl{display:grid;gap:6px;margin:10px 0}
+.tbl div{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#F7F8FC;border-radius:14px;padding:8px 14px;flex-wrap:wrap}
+.tbl b{color:var(--blue);font-weight:500}
+.steps{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:#F7F8FC;border-radius:14px;padding:10px 16px;margin:8px 0}
+.steps .m{direction:ltr}
+
+/* ===== reading in small steps ===== */
+.screen .step{display:none}
+.screen .step.shown{display:block;animation:stepIn .35s ease}
+@keyframes stepIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.screen.chunked:not(.allshown) .check{display:none}
+.screen.chunked:not(.allshown) .navbtns #next{opacity:.35;pointer-events:none}
+.stepmore{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 4px;background:#6C63FF;color:#fff;border:0;border-radius:999px;padding:10px 26px;font:inherit;font-size:16px;cursor:pointer;box-shadow:0 5px 14px rgba(108,99,255,.3)}
+.stepmore small{opacity:.75;font-size:12.5px}
+.say{display:flex;gap:10px;align-items:flex-end;margin:10px 0}
+.say .who{flex:none;width:46px;height:46px}
+.say .who svg{width:46px;height:46px;border-radius:50%;background:#E6F4FF;display:block}
+.say .bub{position:relative;background:#fff;border-radius:18px 18px 4px 18px;padding:10px 14px;box-shadow:0 3px 12px rgba(40,60,90,.1);font-size:16.5px;line-height:1.7}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+.tiles>div{background:#fff;border-radius:18px;padding:12px;text-align:center;box-shadow:0 2px 10px rgba(40,60,90,.07)}
+.tiles>div>i{display:block;font-style:normal;font-size:28px;line-height:1.2;margin-bottom:4px}
+.tiles>div>b{display:block;font-weight:500;color:#26324A}
+.tiles>div>span{display:block;font-size:13.5px;color:#5B6680;line-height:1.5;margin-top:2px}
+.ill{display:block;width:100%;max-width:420px;margin:8px auto}
+.big1{font-family:'Varela Round',Rubik,sans-serif;font-size:21px;line-height:1.5;margin:6px 0;color:#26324A}
+.keypt{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:16px;padding:10px 14px;margin:8px 0;box-shadow:0 2px 10px rgba(40,60,90,.07)}
+.keypt>b{flex:none;width:28px;height:28px;border-radius:50%;background:#6C63FF;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:500}
+.keynote{margin-top:10px;background:#FFF6E2;border-radius:14px;padding:10px 14px;box-shadow:inset 4px 0 0 0 #FFB547;font-weight:500}
+.q.gaveup{opacity:.92}
+.tools button.warn{background:#FFF0F0;border-color:#FF6B6B;color:#c92a2a}
+#lockov{position:fixed;inset:0;z-index:90;background:rgba(238,246,255,.96);display:flex;align-items:center;justify-content:center;padding:20px}
+#lockov .lockbox{background:#fff;border-radius:26px;padding:26px 22px;max-width:380px;text-align:center;box-shadow:0 12px 34px rgba(40,60,90,.14)}
+#lockov h2{margin:6px 0;font-family:'Varela Round',Rubik,sans-serif;font-weight:400}
+
+.fr{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;line-height:1.05;font-size:.82em;margin:0 .22em}.fr>span{display:block}.fr>span:first-child{border-bottom:2px solid currentColor}
+.mline{text-align:center;margin:8px 0;font-size:19px;line-height:1.6}.eqs{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;direction:ltr;unicode-bidi:isolate;text-align:left}.eqs>span{white-space:nowrap}
+details.enrich>summary{cursor:pointer;list-style:none}</style>
+<link rel="stylesheet" href="lesson-skin.css?v=dab5d378">
+<style>.topbar .ttl{gap:12px}.rules{margin:12px 0 0;padding:0 20px 0 0}.rules li{margin:10px 0}
+.start{margin-top:22px;text-align:center}.start .b{font-size:20px;padding:10px 40px}
+.waitbox{background:#e6f2fb;border:2.5px solid var(--ink);border-radius:16px;padding:12px 16px;margin:12px 0;text-align:center}
+.pgr{margin-top:0}.pgr button.ans{background:#cfe3ff}.pgr button.on{background:var(--cor)}
+.cq .qn{font:600 23px Fredoka,Rubik,sans-serif;margin:6px 0 4px}.cq .ask{font-weight:500;margin:8px 0}.cq figure,.all figure{margin:8px 0}.screen svg{background:transparent!important}
+.cq .opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:12px}.cq .opts.col{grid-template-columns:minmax(0,1fr)}
+.cq .opts button,.idk{font:inherit;font-size:18px;line-height:1.5;border:2.5px solid var(--ink);border-radius:14px;min-height:52px;padding:8px 12px;color:var(--ink);background:#fff;cursor:pointer}
+.cq .opts .mline{margin:2px 0}
+.idk{display:block;width:100%;margin-top:14px;border-style:dashed;border-color:#a596b8;font-size:16.5px;min-height:46px}
+.cq .opts button.sel,.idk.sel{background:var(--sun);border-style:solid;border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.navbtns{display:flex;justify-content:space-between;gap:10px}
+a.b{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:2.5px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:500 18px Fredoka,Rubik,sans-serif;padding:8px 20px;min-height:44px;box-shadow:0 3px 0 var(--ink)}a.b.pri{background:var(--cor);color:#fff;font-weight:600}
+.tp{border:2.5px solid var(--ink);border-radius:16px;padding:11px 15px;margin:10px 0;background:#fff}.tp.good{background:#e3f6e7}.tp.mid{background:#fff3cf}.tp.weak{background:#fde6df}
+.th{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.th b{font:600 18.5px/1.35 Fredoka,Rubik,sans-serif}.th span{flex:none;font-size:15.5px;color:var(--mut)}
+.tw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;margin-top:9px}
+.ql{font:500 15px Rubik,sans-serif;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:5px 10px;min-height:38px;cursor:pointer;white-space:nowrap}
+.gos{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:11px}.gos span{font-size:15.5px;color:var(--mut)}
+.back{background:var(--ink);color:#fff;text-decoration:none;border-radius:10px;padding:6px 12px;font-size:15.5px;line-height:1.5}
+.your{border-radius:14px;padding:10px 14px;margin:12px 0}.your.no{background:#fde6df}.your.ok{background:#e3f6e7}.your>b{font-family:Fredoka,Rubik,sans-serif;font-weight:600}.wy{margin-top:4px}
+@media(min-width:760px){.cq.wf{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:26px;align-items:start}.cq.wf .qn{grid-column:1/-1}.cq.wf figure{grid-column:2;grid-row:2;position:sticky;top:100px}.cq.wf .body{grid-column:1;grid-row:2}}
+.pgr{display:grid;grid-template-columns:repeat(18,minmax(0,42px));gap:6px}.pgr button{width:100%;height:auto;aspect-ratio:1}
+@media(max-width:860px){.pgr{grid-template-columns:repeat(9,minmax(0,42px))}}
+@media(max-width:600px){.pgr{gap:5px}.pgr button{font-size:14.5px}}
+</style></head>
+<body><div class="credit">פותח על ידי אמתי צוברי · © כל הזכויות שמורות</div>
+<header class="topbar"><div class="wrap"><div class="row1"><div class="ttl"><span class="nm"><b>מבדק עצמי</b><span class="where" id="where"></span></span><a href="index.html">ההר שלי</a></div></div><div id="who"></div></div></header>
+<main id="app"></main>
+<footer>פותח על ידי אמתי צוברי · © כל הזכויות שמורות</footer>
+<script src="course-api.js?v=2992d315"></script><script src="check-meta.js?v=1a248090"></script>
+<script type="text/plain" id="lesson-code">/* ================= helpers ================= */
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+const COL={vec:'#2f5bea',vec2:'#d6336c',len:'#e8590c',dir:'#7b3fe4',eq:'#16935a',bad:'#c92a2a',navy:'#172230',grid:'#e3e8f1'};
+const COARSE=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+const HR=COARSE?13:10;
+const fmt=(x,d=2)=>String(+(+x).toFixed(d));
+const vecHTML=(t,cls='c-vec')=>`<span class="v ${cls}">${t}</span>`;
+const clampBox=(p,b,m=.35)=>[Math.max(b.x0+m,Math.min(b.x1-m,p[0])),Math.max(b.y0+m,Math.min(b.y1-m,p[1]))];
+function mkSvg(slot,H){slot.innerHTML='';const W=Math.max(260,slot.clientWidth||600);H=Math.round(H);return el('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H},slot)}
+
+class Board{
+  constructor(svg,{x0,x1,y0,y1,grid=true}){
+    this.svg=svg;const vb=svg.viewBox.baseVal;this.W=vb.width;this.H=vb.height;
+    this.x0=x0;this.x1=x1;this.y0=y0;this.y1=y1;this.s=Math.min(this.W/(x1-x0),this.H/(y1-y0));
+    this.ox=(this.W-(x1-x0)*this.s)/2;this.oy=(this.H-(y1-y0)*this.s)/2;
+    this.gl=el('g',{},svg);this.dl=el('g',{},svg);this.hl=el('g',{},svg);
+    if(grid){for(let x=Math.ceil(x0);x<=x1;x++)el('line',{x1:this.X(x),y1:this.Y(y0),x2:this.X(x),y2:this.Y(y1),stroke:COL.grid,'stroke-width':1},this.gl);
+      for(let y=Math.ceil(y0);y<=y1;y++)el('line',{x1:this.X(x0),y1:this.Y(y),x2:this.X(x1),y2:this.Y(y),stroke:COL.grid,'stroke-width':1},this.gl);}
+  }
+  X(x){return this.ox+(x-this.x0)*this.s}Y(y){return this.oy+(this.y1-y)*this.s}
+  P(p){return [this.X(p[0]),this.Y(p[1])]}
+  toWorld(e){const pt=this.svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(this.svg.getScreenCTM().inverse());return [(q.x-this.ox)/this.s+this.x0,this.y1-(q.y-this.oy)/this.s]}
+  clear(){this.dl.innerHTML=''}
+  arrow(p,q,col,w=4,opt={}){
+    const [x1,y1]=this.P(p),[x2,y2]=this.P(q);const L=Math.hypot(x2-x1,y2-y1);if(L<1)return;
+    const ux=(x2-x1)/L,uy=(y2-y1)/L,h=Math.min(16,L*.45),hw=h*.5;
+    const g=el('g',{opacity:opt.op??1},this.dl);
+    el('line',{x1,y1,x2:x2-ux*h*.8,y2:y2-uy*h*.8,stroke:col,'stroke-width':w,'stroke-linecap':'round','stroke-dasharray':opt.dash||''},g);
+    el('polygon',{points:`${x2},${y2} ${x2-ux*h-uy*hw},${y2-uy*h+ux*hw} ${x2-ux*h+uy*hw},${y2-uy*h-ux*hw}`,fill:col},g);
+    return g;
+  }
+  seg(p,q,col,w=2,dash=''){const [x1,y1]=this.P(p),[x2,y2]=this.P(q);return el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':w,'stroke-dasharray':dash,'stroke-linecap':'round'},this.dl)}
+  dot(p,col=COL.navy,r=4){const [x,y]=this.P(p);return el('circle',{cx:x,cy:y,r,fill:col},this.dl)}
+  text(px,py,t,{col=COL.navy,size=18,w=700,anchor='middle',vec=false,halo=true}={}){
+    const g=el('g',{},this.dl);
+    const tx=el('text',{x:px,y:py,'font-size':size*1.16,'font-weight':400,fill:col,'text-anchor':anchor,'dominant-baseline':'middle','font-family':'LxMath, Rubik, sans-serif',direction:'ltr',...(halo?{stroke:'#fff','stroke-width':4,'paint-order':'stroke'}:{})},g);
+    tx.textContent=t;
+    if(vec){let bb=tx.getBBox();if(!bb.width){const wd=t.length*size*.58;bb={x:anchor==='middle'?px-wd/2:(anchor==='end'?px-wd:px),y:py-size*.55,width:wd}}
+      const yy=bb.y-1.5;el('line',{x1:bb.x+1,y1:yy,x2:bb.x+bb.width-2,y2:yy,stroke:col,'stroke-width':1.8},g);
+      el('polygon',{points:`${bb.x+bb.width+2},${yy} ${bb.x+bb.width-5},${yy-3.6} ${bb.x+bb.width-5},${yy+3.6}`,fill:col},g)}
+    return g;
+  }
+  midLabel(p,q,t,opt={},off=18){
+    const [x1,y1]=this.P(p),[x2,y2]=this.P(q);const L=Math.hypot(x2-x1,y2-y1)||1;let nx=-(y2-y1)/L,ny=(x2-x1)/L;
+    if(off<0){nx=-nx;ny=-ny;off=-off}
+    return this.text((x1+x2)/2+nx*off,(y1+y2)/2+ny*off,t,opt);
+  }
+  handle(getP,setP,{snap=false,onTap=null}={}){
+    const c=el('circle',{r:HR,fill:'#FFD43B',stroke:COL.navy,'stroke-width':2.2,style:'cursor:grab'},this.hl);
+    const place=()=>{const [x,y]=this.P(getP());c.setAttribute('cx',x);c.setAttribute('cy',y)};place();
+    let drag=null;
+    c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,m:0};e.preventDefault()});
+    c.addEventListener('pointermove',e=>{if(!drag)return;drag.m+=Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y);drag.x=e.clientX;drag.y=e.clientY;
+      if(drag.m<4)return;let w=this.toWorld(e);if(snap)w=w.map(Math.round);setP(w)});
+    c.addEventListener('pointerup',()=>{if(!drag)return;const tap=drag.m<4;drag=null;if(tap&&onTap)onTap()});
+    c.addEventListener('pointercancel',()=>{drag=null});
+    return {el:c,place};
+  }
+}
+const lab=(B,p,n,center,dist=20,size=19)=>{const [x,y]=B.P(p),[cx,cy]=B.P(center);const L=Math.hypot(x-cx,y-cy)||1;B.text(x+(x-cx)/L*dist,y+(y-cy)/L*dist,n,{size})};
+
+const V=(t,c='')=>`<span class="v ${c}">${t}</span>`;
+const M=s=>`<span class="m">${s}</span>`;
+const EQ=(...a)=>M(a.join(' = '));
+/* ================= shared helpers (lessons 3+) ================= */
+const vsum=(p,q)=>[p[0]+q[0],p[1]+q[1]],vdif=(p,q)=>[p[0]-q[0],p[1]-q[1]],vmul=(k,p)=>[k*p[0],k*p[1]];
+const same=(p,q)=>Math.abs(p[0]-q[0])<1e-9&&Math.abs(p[1]-q[1])<1e-9;
+const lerp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+function ptLab(B,p,n,others,dist=20){const [x,y]=B.P(p);let dx=0,dy=0;others.forEach(o=>{const [ox,oy]=B.P(o);const L=Math.hypot(x-ox,y-oy)||1;dx+=(x-ox)/L;dy+=(y-oy)/L});
+  let L=Math.hypot(dx,dy);if(L<.3){dx=-.7;dy=-.7;L=1}B.text(x+dx/L*dist,y+dy/L*dist,n,{size:19})}
+// a stacked fraction: numerator centred above the bar
+const F=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+// a ratio of segments, written as a fraction (the teacher's rule): RFR('AP','PB',1,3) → AP/PB = 1/3; n = 1 → a whole number
+const RFR=(p,q,m,n)=>M(F(p,q)+(m===undefined?'':' = '+(n===undefined||n===1||n==='1'?m:F(m,n))));
+// the same from a string: 'AP : PB = 1 : 3', 'AK : KC' (no value) — a bare '2 : 1' (no segments) stays as it is
+function RSTR(t){const un=s=>s.replace(/^\((.*)\)$/,'$1');
+  let m=t.match(/^\s*([A-Z]+)\s*:\s*([A-Z]+)\s*=\s*(.+?)\s*:\s*(.+?)\s*$/);if(m)return RFR(m[1],m[2],un(m[3]),un(m[4]));
+  m=t.match(/^\s*([A-Z]+)\s*:\s*([A-Z]+)\s*$/);if(m)return RFR(m[1],m[2]);
+  return `<span class="ratio">${t}</span>`}
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+// exact rational → HTML (stacked fraction when needed)
+function Q(num,den=1){if(den<0){num=-num;den=-den}const g=gcd(Math.abs(num),den)||1;num/=g;den/=g;
+  if(den===1)return (num<0?'−':'')+Math.abs(num);return (num<0?'−':'')+F(Math.abs(num),den)}
+// coefficient in front of a vector: 1 → '', −1 → '−'
+function coef(num,den=1,first=false){if(num===0)return null;const neg=num<0;const a=Math.abs(num);
+  let body=(a===den)?'':Q(a,den);return (neg?(first?'−':'− '):(first?'':'+ '))+body}
+// k·a + t·b as HTML, with exact rationals given as [num,den]
+function combo(terms){let out=[];terms.forEach(([n,d,vec])=>{const c=coef(n,d,!out.length);if(c!==null)out.push(c+vec)});return out.length?out.join(' '):V('0')}
+
+/* Path widget: a figure with base vectors; choosing a target shows a path along known segments */
+function PathW(id,{pts,poly,base,targets,box,extraDots=[],h=330}){
+  const w=document.getElementById(id),st=w.querySelector('.status'),tb=w.querySelector('.targets');let B,ti=-1;
+  function renderT(){tb.innerHTML=targets.map((t,i)=>`<button class="b ${i===ti?'on':''}" data-t="${i}">${V(t.n)}</button>`).join('')}
+  tb.addEventListener('click',e=>{const bt=e.target.closest('[data-t]');if(!bt)return;ti=+bt.dataset.t;renderT();draw()});
+  const cen=()=>{const ps=poly.map(n=>pts[n]);return [ps.reduce((a,p)=>a+p[0],0)/ps.length,ps.reduce((a,p)=>a+p[1],0)/ps.length]};
+  function draw(){
+    B.clear();
+    el('polygon',{points:poly.map(n=>B.P(pts[n]).join(',')).join(' '),fill:'rgba(108,99,255,.05)',stroke:'#9aa7bd','stroke-width':2},B.dl);
+    if(ti<0)base.forEach(([p,q,lb,c,off])=>{B.arrow(pts[p],pts[q],c,4.5);B.midLabel(pts[p],pts[q],lb,{col:c,size:19,vec:true},off||18)});
+    else{const t=targets[ti];
+      t.path.forEach(([p,q,lb,c,off])=>{B.arrow(pts[p],pts[q],c,4,{dash:'9 6'});B.midLabel(pts[p],pts[q],lb,{col:c,size:16},off||18)});
+      B.arrow(pts[t.n[0]],pts[t.n.slice(1)],COL.eq,5.5)}
+    const C=cen();
+    poly.forEach(n=>{B.dot(pts[n]);lab(B,pts[n],n,C,18,20)});
+    extraDots.forEach(([n,off])=>{B.dot(pts[n],COL.navy,5);const p=B.P(pts[n]);B.text(p[0]+off[0],p[1]+off[1],n,{size:19})});
+    st.innerHTML=ti<0?'בחרו וקטור. הוא יופיע בירוק, והדרך לאורך הקטעים — במקווקו.':targets[ti].txt;
+  }
+  function build(slot){const W=slot.clientWidth;const svg=mkSvg(slot,Math.min(h,W*.72));B=new Board(svg,{...box,grid:false});draw()}
+  renderT();
+  return {build};
+}
+
+/* Stepper widget: a figure that develops step by step, with the written step under it */
+function Stepper(id,{box,steps,draw,h=320}){
+  const w=document.getElementById(id),st=w.querySelector('.status'),list=w.querySelector('.steplist');let B,k=0,all=false;
+  const nb=w.querySelector('[data-a=next]'),pb=w.querySelector('[data-a=prev]'),rb=w.querySelector('[data-a=reset]');
+  // "show all steps" toggle (by default only the current step is shown, in place of the previous one)
+  const ab=document.createElement('button');ab.className='b';ab.dataset.a='all';ab.textContent='📜 כל השלבים';rb.after(ab);
+  function render(){B.clear();draw(B,k);
+    const one=(s,i)=>`<div class="stp ${i===k?'cur':''}"><b>${i+1}</b><div>${s}</div></div>`;
+    list.innerHTML=all?steps.map(one).join(''):one(steps[k],k);
+    nb.disabled=k>=steps.length-1;pb.disabled=k<=0;st.textContent=`שלב ${k+1} מתוך ${steps.length}`;
+    ab.textContent=all?'רק השלב הנוכחי':'📜 כל השלבים';ab.classList.toggle('on',all)}
+  nb.onclick=()=>{if(k<steps.length-1){k++;render()}};pb.onclick=()=>{if(k>0){k--;render()}};rb.onclick=()=>{k=0;render()};
+  ab.onclick=()=>{all=!all;render()};
+  function build(slot){const W=slot.clientWidth;const svg=mkSvg(slot,Math.min(h,W*.72));B=new Board(svg,{...box,grid:false});render()}
+  return {build};
+}
+
+/* confetti burst from an element (success feedback) */
+function confetti(fromEl,n=70){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const r=fromEl.getBoundingClientRect(),x0=r.left+r.width/2,y0=r.top+r.height*.4;
+  const cols=['#6C63FF','#FF6B6B','#FFB547','#16935a','#2f5bea','#d6336c','#FFD43B'];
+  for(let i=0;i<n;i++){const p=document.createElement('span');const s=6+Math.random()*6;
+    p.style.cssText=`position:fixed;left:${x0}px;top:${y0}px;width:${s}px;height:${s*.6}px;background:${cols[i%cols.length]};border-radius:2px;pointer-events:none;z-index:9999`;
+    document.body.appendChild(p);const a=Math.random()*Math.PI*2,v=120+Math.random()*220,dx=Math.cos(a)*v,dy=Math.sin(a)*v-160;
+    p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${dx}px,${dy+260}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:1100+Math.random()*600,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>p.remove()}
+}
+// numbered equations, each on its own line: EQS('x + 1 = 3','y − 3 = 7')
+const EQS=(...l)=>'<span class="eqs">'+l.map((x,i)=>`<span>${i+1}) <span class="m">${x}</span></span>`).join('')+'</span>';
+
+/* ================= shared by lessons 7+ ================= */
+/* the short math syntax of src/mathtext.py, for text written in JS. TX(x) also walks arrays and objects (functions stay). */
+const TXC={1:'c-vec',2:'c-vec2',3:'c-dir',e:'c-eq'};
+const tx1=s=>s.replace(/\$\$([\s\S]+?)\$\$/g,(m,b)=>b.includes(';;')?'<div class="mline"><span class="eqs">'+b.split(';;').map((x,i)=>`<span>${i+1}) <span class="m">${x.trim()}</span></span>`).join('')+'</span></div>'
+  :b.split('//').map(x=>`<div class="mline"><span class="m">${x.trim()}</span></div>`).join(''))
+  .replace(/\$([^$]+)\$/g,'<span class="m">$1</span>')
+  .replace(/\{([^{}\/]+)\/([^{}]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>')
+  .replace(/\[([A-Za-z0'′₁₂]{1,5})(?::([123e]))?\]/g,(m,v,c)=>`<span class="v ${TXC[c]||''}">${v}</span>`);
+// √(…) that holds a vector or inner brackets: one root over all of it (as _roots in mathtext.py)
+const roots=s=>{let i=s.indexOf('√(');while(i>=0){let d=0,j=i+1;for(;j<s.length;j++){if(s[j]==='(')d++;else if(s[j]===')'&&--d===0)break}if(j>=s.length)break;const x=s.slice(i+2,j);
+  if(x){s=s.slice(0,i)+'<span class="rt">√(<span class="ri">'+x+'</span>)</span>'+s.slice(j+1);i=s.indexOf('√(',i+20)}else i=s.indexOf('√(',j)}return s};
+const TX=x=>typeof x==='string'?roots(tx1(x)):Array.isArray(x)?x.map(TX):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,TX(v)])):x;
+const nfmt=x=>{const r=Math.round(x*100)/100;let s=Math.abs(r).toFixed(2).replace(/0+$/,'').replace(/\.$/,'');return (r<0?'−':'')+s};
+
+/* ---- flat figures ---- */
+const vecsOn=list=>B=>list.forEach(([p,q,lb,c,off])=>{B.arrow(p,q,c,4.2);if(lb)B.midLabel(p,q,lb,{col:c,size:18,vec:true},off||18)});
+const segOn=(p,q,c,dash)=>B=>B.seg(p,q,c||COL.navy,2.2,dash?'6 5':'');
+const labsAt=(B,list)=>list.forEach(([n,p,o,c])=>{B.dot(p,c||COL.navy,c?6:4.5);B.text(B.X(p[0])+o[0],B.Y(p[1])+o[1],n,{size:19,col:c||COL.navy})});
+const pt=(p,n,o,c)=>B=>labsAt(B,[[n,p,o,c]]);
+const dirPx=(B,o,p)=>{const [x,y]=B.P(o),[a,b]=B.P(p),L=Math.hypot(a-x,b-y)||1;return [(a-x)/L,(b-y)/L]};
+// a right-angle mark at o, between the directions to p and to q
+const rightAt=(o,p,q,s=13,c=COL.navy)=>B=>{const [x,y]=B.P(o),u=dirPx(B,o,p),v=dirPx(B,o,q);el('polyline',{points:`${x+u[0]*s},${y+u[1]*s} ${x+(u[0]+v[0])*s},${y+(u[1]+v[1])*s} ${x+v[0]*s},${y+v[1]*s}`,fill:'none',stroke:c,'stroke-width':2},B.dl)};
+// an angle arc at o from the direction of p to the direction of q, with a label
+const arcAt=(o,p,q,lb,{r=30,c=COL.len,lr=20,size=17}={})=>B=>{const [x,y]=B.P(o),u=dirPx(B,o,p),v=dirPx(B,o,q);let a=Math.atan2(u[1],u[0]),d=Math.atan2(v[1],v[0])-a;d=Math.atan2(Math.sin(d),Math.cos(d));
+  const e=a+d,m=a+d/2;el('path',{d:`M${x} ${y}L${x+r*Math.cos(a)} ${y+r*Math.sin(a)}A${r} ${r} 0 0 ${d>0?1:0} ${x+r*Math.cos(e)} ${y+r*Math.sin(e)}Z`,fill:c,'fill-opacity':.16,stroke:c,'stroke-width':2},B.dl);
+  if(lb)B.text(x+(r+lr)*Math.cos(m),y+(r+lr)*Math.sin(m),lb,{size,col:c})};
+// two vectors from one point, with the angle between them; o.arc=false hides the arc
+const angFig=(deg,lu,lv,{u='u',v='v',arc=null,h=190,right=false,extra=[],tilt=0}={})=>{const t=tilt*Math.PI/180,a=deg*Math.PI/180+t,U=[lu*Math.cos(t),lu*Math.sin(t)],W=[lv*Math.cos(a),lv*Math.sin(a)];
+  const xs=[0,U[0],W[0]],ys=[0,U[1],W[1]];const X0=Math.min(...xs),X1=Math.max(...xs),Y0=Math.min(...ys),Y1=Math.max(...ys),k=Math.min(290/(X1-X0),(h-60)/Math.max(Y1-Y0,1)),mx=34/k,my=30/k;
+  const svg=el('svg',{viewBox:`0 0 ${(X1-X0)*k+68} ${(Y1-Y0)*k+60}`,style:`max-width:${((X1-X0)*k+68)*1.15}px;width:100%;display:block;margin:auto`});
+  const B=new Board(svg,{x0:X0-mx,x1:X1+mx,y0:Y0-my,y1:Y1+my,grid:false});
+  if(right)rightAt([0,0],U,W)(B);else if(arc!==false)arcAt([0,0],U,W,arc===null?deg+'°':arc)(B);
+  vecsOn([[[0,0],U,u,COL.vec,18],[[0,0],W,v,COL.vec2,-18]])(B);extra.forEach(f=>f(B,U,W));B.dot([0,0]);return svg};
+
+/* ---- solids: points in space, drawn flat ---- */
+function sol3({P,E=[],H=[],off={},plane,planes,ar=[],seg=[],right=[],dots=[],hide=[],max=460,dx=24,dy=15}){
+  const pr3=([x,y,z])=>[x*46+y*dx,-z*44-y*dy],Q={};for(const n in P)Q[n]=pr3(P[n]);const xs=Object.values(Q).map(p=>p[0]),ys=Object.values(Q).map(p=>p[1]);
+  const x0=Math.min(...xs)-36,y0=Math.min(...ys)-34,w=Math.max(...xs)-x0+36,h=Math.max(...ys)-y0+36;
+  const svg=el('svg',{viewBox:`${x0} ${y0} ${w} ${h}`,style:`max-width:${Math.min(max,w*1.5)}px;width:100%;display:block;margin:auto`});
+  (planes||(plane?[plane]:[])).forEach(pl=>el('polygon',{points:pl.map(n=>Q[n].join(',')).join(' '),fill:'rgba(22,147,90,.22)',stroke:'#16935a','stroke-width':1.5},svg));
+  const ln=(p,q,c,wd,da)=>el('line',{x1:Q[p][0],y1:Q[p][1],x2:Q[q][0],y2:Q[q][1],stroke:c,'stroke-width':wd,'stroke-dasharray':da||'','stroke-linecap':'round'},svg);
+  H.forEach(e=>ln(...e,'#9aa7bd',1.6,'6 5'));E.forEach(e=>ln(...e,'#172230',2));seg.forEach(([p,q,c,da])=>ln(p,q,c||COL.navy,2.6,da?'7 5':''));
+  right.forEach(([p,o,q,s=.42])=>{const V=(a,b)=>a.map((x,i)=>b[i]-x),nm=v=>{const L=Math.hypot(...v)||1;return v.map(x=>x/L*s)},u=nm(V(P[o],P[p])),v=nm(V(P[o],P[q])),A=(...k)=>pr3(P[o].map((x,i)=>x+k.reduce((t,r)=>t+r[i],0))).join(',');
+    el('polyline',{points:[A(u),A(u,v),A(v)].join(' '),fill:'none',stroke:COL.len,'stroke-width':2.2},svg)});
+  const text=(x,y,t,c)=>{const e=el('text',{x,y,'font-size':22,'font-weight':400,'text-anchor':'middle','dominant-baseline':'middle','font-family':'LxMath, Rubik, sans-serif',fill:c,direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);e.textContent=t};
+  ar.forEach(([p,q,c,lb,lo=[0,18],da])=>{const [x1,y1]=Q[p],[x2,y2]=Q[q],L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;
+    el('line',{x1,y1,x2:x2-ux*11,y2:y2-uy*11,stroke:c,'stroke-width':4.3,'stroke-linecap':'round','stroke-dasharray':da?'9 6':''},svg);
+    el('polygon',{points:`${x2},${y2} ${x2-ux*15-uy*7},${y2-uy*15+ux*7} ${x2-ux*15+uy*7},${y2-uy*15-ux*7}`,fill:c},svg);if(lb)text((x1+x2)/2+lo[0],(y1+y2)/2+lo[1],lb,c)});
+  const cx=xs.reduce((a,b)=>a+b)/xs.length,cy=ys.reduce((a,b)=>a+b)/ys.length;
+  for(const n in P){if(hide.includes(n))continue;if(dots.includes(n))el('circle',{cx:Q[n][0],cy:Q[n][1],r:4.5,fill:'#172230'},svg);const [x,y]=Q[n],L=Math.hypot(x-cx,y-cy)||1,o=off[n]||[(x-cx)/L*17,(y-cy)/L*17];text(x+o[0],y+o[1],n,'#172230')}
+  return svg}
+const BOX3=(w,d,h)=>({P:{A:[0,0,0],B:[w,0,0],C:[w,d,0],D:[0,d,0],"A'":[0,0,h],"B'":[w,0,h],"C'":[w,d,h],"D'":[0,d,h]},
+  E:[['A','B'],['B','C'],["A'","B'"],["B'","C'"],["C'","D'"],["D'","A'"],['A',"A'"],['B',"B'"],['C',"C'"]],H:[['C','D'],['D','A'],['D',"D'"]],
+  off:{A:[-14,12],B:[10,15],C:[17,6],D:[-15,-9],"A'":[-17,-6],"B'":[17,11],"C'":[17,-8],"D'":[-6,-15]}});
+const with3=(S0,o={})=>sol3({...S0,...o,P:{...S0.P,...(o.P||{})},off:{...S0.off,...(o.off||{})},E:o.E||S0.E,H:o.H||S0.H});
+const ABC3=[['A','B',COL.vec,'a',[0,20]],['A','D',COL.vec2,'b',[17,6]],['A',"A'",COL.dir,'c',[-15,0]]];
+
+/* ---- a long solution: the steps stay open one under the other ---- */
+function PileSteps(id,steps,fig){
+  steps=TX(steps);const w=document.getElementById(id),st=w.querySelector('.status'),list=w.querySelector('.steplist'),slot=w.querySelector('.slot');let k=0,all=false;
+  const nb=w.querySelector('[data-a=next]'),pb=w.querySelector('[data-a=prev]'),rb=w.querySelector('[data-a=reset]');
+  const ab=document.createElement('button');ab.className='b';ab.dataset.a='all';rb.after(ab);
+  function render(){slot.innerHTML='';slot.appendChild(fig(all?steps.length-1:k));
+    const one=(s,i)=>`<div class="stp ${i===k&&!all?'cur':''}"><b>${i+1}</b><div>${s}</div></div>`;
+    list.innerHTML=(all?steps:steps.slice(0,k+1)).map(one).join('');
+    nb.disabled=all||k>=steps.length-1;pb.disabled=all||k<=0;st.textContent=all?'':`שלב ${k+1} מתוך ${steps.length}`;
+    ab.textContent=all?'שלב אחרי שלב':'📜 כל השלבים'}
+  nb.onclick=()=>{if(k<steps.length-1){k++;render()}};pb.onclick=()=>{if(k>0){k--;render()}};rb.onclick=()=>{k=0;all=false;render()};ab.onclick=()=>{all=!all;render()};
+  render();return {build(){render()}}}
+
+/* ---- a real 3D scene that turns when dragged. make(K) builds it and returns draw(); K has the tools below ---- */
+function Space3(id,make,{home={th:.6,ph:1.12},look=[0,1.2,0],dist=12,text=()=>{}}={}){
+  const w=document.getElementById(id);let G=null,loading=false;
+  function scene(slot){const T=THREE,V3=(x,y,z)=>new T.Vector3(x,y,z),UP=V3(0,1,0);
+    const cv=document.createElement('canvas');cv.style.cssText='display:block;width:100%;cursor:grab;touch-action:none';cv.setAttribute('aria-label','שרטוט תלת־ממדי');
+    const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});slot.innerHTML='';slot.appendChild(cv);r.setPixelRatio(Math.min(devicePixelRatio||1,2));
+    const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,200);sc.add(new T.HemisphereLight(0xffffff,0xb9c4dd,2.2));const sun=new T.DirectionalLight(0xffffff,1.7);sun.position.set(5,12,8);sc.add(sun);
+    const mat=(c,o=1)=>new T.MeshLambertMaterial({color:c,transparent:o<1,opacity:o}),mesh=(g,m,p)=>{const x=new T.Mesh(g,m);if(p)x.position.copy(p);sc.add(x);return x};
+    const rod=(c,rad,o=1)=>{const m=mat(c,o),s=mesh(new T.CylinderGeometry(rad,rad,1,14),m);s.aim=(p,q)=>{const d=q.clone().sub(p),L=d.length();s.scale.y=L||.001;s.position.copy(p).lerp(q,.5);s.quaternion.setFromUnitVectors(UP,d.normalize())};return s};
+    const arrow=(c,rad)=>{const g=new T.Group(),m=mat(c),s=new T.Mesh(new T.CylinderGeometry(rad,rad,1,14),m),h=new T.Mesh(new T.ConeGeometry(rad*2.9,rad*7,18),m);g.add(s,h);g.mat=m;sc.add(g);
+      g.aim=(p,q)=>{const d=q.clone().sub(p),L=d.length(),hl=rad*7;h.position.y=L-hl/2;s.scale.y=L-hl*.9;s.position.y=(L-hl*.9)/2;g.position.copy(p);g.quaternion.setFromUnitVectors(UP,d.normalize())};return g};
+    const label=(t,c='#172230',sz=.62)=>{const k=document.createElement('canvas');k.width=k.height=128;const x=k.getContext('2d');x.font='100px LxMath, Rubik, sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=16;x.lineJoin='round';x.strokeStyle='#fff';x.strokeText(t,64,68);x.fillStyle=c;x.fillText(t,64,68);
+      const tx=new T.CanvasTexture(k);tx.colorSpace=T.SRGBColorSpace;const s=new T.Sprite(new T.SpriteMaterial({map:tx,depthTest:false}));s.scale.setScalar(sz);s.renderOrder=9;sc.add(s);return s};
+    const dot=(p,c=0x172230,rad=.09)=>mesh(new T.SphereGeometry(rad,16,12),mat(c),p);
+    const floor=(R=3.4)=>{const m=mesh(new T.PlaneGeometry(2*R,2*R),new T.MeshBasicMaterial({color:0x2f5bea,transparent:true,opacity:.14,side:T.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;const gp=[];for(let i=-4;i<=4;i++){const k=i/4*R;gp.push(V3(k,0,-R),V3(k,0,R),V3(-R,0,k),V3(R,0,k))}sc.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(gp),new T.LineBasicMaterial({color:0x8fa3e8,transparent:true,opacity:.55})));return m};
+    // a right-angle mark at o between the directions u and v
+    const corner=(c,s=.42)=>{const m=new T.LineBasicMaterial({color:c}),l=new T.Line(new T.BufferGeometry(),m),b=[.985,1,1.015].map(()=>{const x=new T.Line(new T.BufferGeometry(),m);sc.add(x);return x});
+      return {set(o,u,v,on=true){b.forEach((x,i)=>{x.visible=on;const k=s*[.95,1,1.05][i],U=u.clone().normalize().multiplyScalar(k),W=v.clone().normalize().multiplyScalar(k);x.geometry.dispose();x.geometry=new T.BufferGeometry().setFromPoints([o.clone().add(U),o.clone().add(U).add(W),o.clone().add(W)])})}}};
+    let th=home.th,ph=home.ph,raf=0;const LK=V3(...look);
+    const tick=()=>{raf=0;cam.position.setFromSpherical(new T.Spherical(dist*(cam.aspect<1.15?1.15/cam.aspect*1.02:1),ph,th)).add(LK);cam.lookAt(LK);r.render(sc,cam)},ask=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+    let dr=null;cv.addEventListener('pointerdown',e=>{dr=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
+    cv.addEventListener('pointermove',e=>{if(!dr)return;th-=(e.clientX-dr[0])*.011;ph=Math.max(.15,Math.min(1.75,ph-(e.clientY-dr[1])*.008));dr=[e.clientX,e.clientY];ask()});
+    for(const ev of['pointerup','pointercancel'])cv.addEventListener(ev,()=>{dr=null;cv.style.cursor='grab'});
+    // the axes of the lessons inside the 3D scene: C(x,y,z) turns a point of the lesson into a point of the scene
+    const C=(x,y,z)=>V3(y,z,x),axes=(n=4,neg=0)=>{[[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,t])=>{arrow(0x7d8ba6,.022).aim(C(-a*neg,-b*neg,-c*neg),C(a*n,b*n,c*n));label(t,'#55627a',.5).position.copy(C(a*(n+.32),b*(n+.32),c*(n+.32)))})};
+    // a flat sheet through the point o, spanned by the directions u and v
+    const sheet=(o,u,v,R=3,c=0x16935a,op=.2)=>{const a=u.clone().normalize(),n=u.clone().cross(v).normalize(),b=n.clone().cross(a),m=mesh(new T.PlaneGeometry(2*R,2*R),new T.MeshBasicMaterial({color:c,transparent:true,opacity:op,side:T.DoubleSide,depthWrite:false}),o);m.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(a,b,n));return m};
+    const draw=make({T,V3,C,axes,sheet,sc,mat,mesh,rod,arrow,label,dot,floor,corner});
+    const size=()=>{const W=slot.clientWidth;if(!W)return;const h=Math.round(Math.min(420,Math.max(280,W*.82)));cv.style.height=h+'px';r.setSize(W,h,false);cam.aspect=W/h;cam.updateProjectionMatrix();ask()};
+    size();draw();return {draw(){draw();ask()},size}}
+  function build(slot){text();if(G){G.size();return}if(loading)return;loading=true;slot.innerHTML='<div style="line-height:1.6;padding:40px 16px;text-align:center">השרטוט התלת־ממדי נטען…</div>';
+    const fail=()=>{loading=false;slot.innerHTML='<div style="line-height:1.6;padding:26px 16px;text-align:center">התלת־ממד לא נטען במכשיר הזה. אפשר להזיז את הסליידר ולעקוב אחרי הזוויות שכתובות למטה.</div>'};
+    const go=()=>{try{G=scene(slot)}catch(e){fail()}};if(window.THREE)return go();const s=document.createElement('script');s.src='three.min.js';s.onload=go;s.onerror=fail;document.head.appendChild(s)}
+  return {build,update(){text();if(G)G.draw()}}}
+
+/* ---- the axes of space, drawn flat: x comes towards us, y to the right, z up ---- */
+let PX=[.52,.4];const pA=([x,y,z],k=36)=>[y*k-x*k*PX[0],-z*k+x*k*PX[1]];
+// o: ax lengths of the axes · box a point with its dashed path box · pts {A:[x,y,z]} · ar/seg between names or points · poly lists of points
+function ax3({ax=[4,5,4],box,pts={},off={},ar=[],seg=[],poly=[],right=[],hide=[],k=36,neg=0,noax=false,px,txt=[]}){
+  PX=px||[.52,.4];
+  const g=p=>typeof p==='string'?pts[p]:p,all=[...Object.values(pts),...poly.flat().map(g),...(noax?[]:[[0,0,0],[ax[0],0,0],[0,ax[1],0],[0,0,ax[2]]])].map(p=>pA(p,k)),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+  const x0=Math.min(...xs)-34,y0=Math.min(...ys)-32,w=Math.max(...xs)-x0+38,h=Math.max(...ys)-y0+34;
+  const svg=el('svg',{viewBox:`${x0} ${y0} ${w} ${h}`,style:`max-width:${Math.min(460,w*1.45)}px;width:100%;display:block;margin:auto`});
+  const ln=(p,q,c,wd,da)=>{const [a,b]=pA(g(p),k),[d,e]=pA(g(q),k);return el('line',{x1:a,y1:b,x2:d,y2:e,stroke:c,'stroke-width':wd,'stroke-dasharray':da||'','stroke-linecap':'round'},svg)};
+  const text=(x,y,t,c,s=18)=>{const e=el('text',{x,y,'font-size':22,'font-weight':400,'text-anchor':'middle','dominant-baseline':'middle','font-family':'LxMath, Rubik, sans-serif',fill:c,direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);e.textContent=t;return e};
+  const arrow=(p,q,c,wd,da)=>{const [x1,y1]=pA(g(p),k),[x2,y2]=pA(g(q),k),L=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/L,uy=(y2-y1)/L,s=wd>3?15:10;el('line',{x1,y1,x2:x2-ux*s*.7,y2:y2-uy*s*.7,stroke:c,'stroke-width':wd,'stroke-linecap':'round','stroke-dasharray':da||''},svg);
+    el('polygon',{points:`${x2},${y2} ${x2-ux*s-uy*s*.46},${y2-uy*s+ux*s*.46} ${x2-ux*s+uy*s*.46},${y2-uy*s-ux*s*.46}`,fill:c},svg);return [(x1+x2)/2,(y1+y2)/2]};
+  poly.forEach(pl=>el('polygon',{points:pl.map(p=>pA(g(p),k).join(',')).join(' '),fill:'rgba(22,147,90,.22)',stroke:'#16935a','stroke-width':1.5},svg));
+  if(!noax)[[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,n],i)=>{const e=[a*ax[0],b*ax[1],c*ax[2]];if(neg)ln([0,0,0],e.map(v=>v?-neg:0),'#b9c2d3',1.4,'4 4');arrow([0,0,0],e,'#7d8ba6',1.7);const [x,y]=pA(e,k);text(x+(i===0?-10:i===1?13:0),y+(i===0?11:i===1?2:-13),n,'#55627a')});
+  if(box){const [x,y,z]=box,c='#9aa7bd';[[[x,0,0],[x,y,0]],[[0,y,0],[x,y,0]],[[x,y,0],[x,y,z]],[[0,0,z],[x,0,z]],[[0,0,z],[0,y,z]],[[x,0,z],[x,y,z]],[[0,y,z],[x,y,z]],[[x,0,0],[x,0,z]],[[0,y,0],[0,y,z]]].forEach(([p,q])=>ln(p,q,c,1.3,'4 4'))}
+  seg.forEach(([p,q,c,da,wd])=>ln(p,q,c||COL.navy,wd||2.4,da?'7 5':''));
+  right.forEach(([p,o,q,s=.4])=>{const O=g(o),nm=(a)=>{const v=g(a).map((x,i)=>x-O[i]),L=Math.hypot(...v)||1;return v.map(x=>x/L*s)},u=nm(p),v=nm(q),A=(...r)=>pA(O.map((x,i)=>x+r.reduce((t,m)=>t+m[i],0)),k).join(',');el('polyline',{points:[A(u),A(u,v),A(v)].join(' '),fill:'none',stroke:COL.len,'stroke-width':2.2},svg)});
+  ar.forEach(([p,q,c,lb,lo=[0,-16],da])=>{const [mx,my]=arrow(p,q,c,4.2,da?'9 6':'');if(lb)text(mx+lo[0],my+lo[1],lb,c)});
+  txt.forEach(([p,t,o=[0,0],c='#172230'])=>{const [x,y]=pA(g(p),k);text(x+o[0],y+o[1],t,c)});
+  for(const n in pts){if(hide.includes(n))continue;const [x,y]=pA(pts[n],k);el('circle',{cx:x,cy:y,r:4.5,fill:'#172230'},svg);const o=off[n]||[14,-13];text(x+o[0],y+o[1],n,'#172230')}
+  return svg}
+// a flat picture with no points of its own: box [x0,x1,y0,y1], and functions that draw on it
+const flat=([x0,x1,y0,y1],extra,k=36)=>{const w=(x1-x0)*k,h=(y1-y0)*k,svg=el('svg',{viewBox:`0 0 ${w} ${h}`,style:`max-width:${Math.min(460,w*1.4)}px;width:100%;display:block;margin:auto`}),B=new Board(svg,{x0,x1,y0,y1,grid:false});extra.forEach(f=>f(B));return svg};
+/* a piece of a plane (6 by 4), with whatever stands on it: the usual picture for lines and planes */
+const PLN=(o={},w=6,d=4)=>sol3({...o,P:{p1:[0,0,0],p2:[w,0,0],p3:[w,d,0],p4:[0,d,0],...(o.P||{})},hide:['p1','p2','p3','p4',...(o.hide||[])],planes:[['p1','p2','p3','p4'],...(o.planes||[])]});
+// a row of small pictures with a title and a line under each
+const cards=list=>{const d=document.createElement('div');d.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px';list.forEach(([f,t,m])=>{const c=document.createElement('div');c.style.cssText='text-align:center;background:#f6f0fa;border-radius:16px;padding:8px 6px';c.appendChild(f);c.insertAdjacentHTML('beforeend',TX(`<b>${t}</b>${m?'<br>'+m:''}`));d.appendChild(c)});return d};
+const put=(id,f)=>document.getElementById(id).appendChild(f);
+const sld=id=>document.getElementById(id);
+// a cube or a box standing on the axes: A at the origin, AB on x, AD on y, AA' on z
+const BXA=(x,y,z)=>({A:[0,0,0],B:[x,0,0],C:[x,y,0],D:[0,y,0],"A'":[0,0,z],"B'":[x,0,z],"C'":[x,y,z],"D'":[0,y,z]});
+const boxA=(x,y,z,o={})=>{const P=BXA(x,y,z);return ax3({ax:[x+1.3,y+1.3,z+1],k:o.k||36,...o,pts:{...P,...(o.pts||{})},off:{A:[-13,-10],B:[-15,6],C:[8,17],D:[10,15],"A'":[-15,-7],"B'":[-16,-4],"C'":[17,8],"D'":[13,-13],...(o.off||{})},
+  seg:[...[['B','C'],['C','D'],["A'","B'"],["B'","C'"],["C'","D'"],["D'","A'"],['B',"B'"],['C',"C'"],['D',"D'"]].map(([p,q])=>[p,q,'#172230',0,2]),...[['A','B'],['A','D'],['A',"A'"]].map(([p,q])=>[p,q,'#9aa7bd',1,1.5]),...(o.seg||[])]})};
+
+/* ---- names used by the practice files ---- */
+const S=(...p)=>M(p.join(' '));
+const a_=V('a'),b_=V('b'),c_=V('c');
+// a line that crosses a plane at P
+const SL12=()=>PLN({P:{a:[2,.2,2.3],P:[3.2,2,0],b:[4.1,3.35,-1.72]},hide:['a','b','P'],seg:[['a','P',COL.vec],['P','b',COL.vec,1]]});
+
+function figGrid(arrows,{x1=14,y1=8}={}){
+  const u=30;const svg=el('svg',{viewBox:`0 0 ${x1*u} ${y1*u}`,style:`max-width:${x1*u*1.3}px;width:100%;display:block;margin:auto;background:#fff`});
+  const B=new Board(svg,{x0:0,x1,y0:0,y1});
+  arrows.forEach(([p,q,n,c])=>{B.arrow(p,q,c||COL.vec,4);B.midLabel(p,q,n,{col:c||COL.vec,size:19,vec:true},20)});
+  return svg;
+}
+function figPoly(pts,{close=true,extra=[],w=420,h=240,pad=1}={}){
+  const xs=pts.map(p=>p[1][0]),ys=pts.map(p=>p[1][1]);
+  const x0=Math.min(...xs)-pad,x1=Math.max(...xs)+pad,y0=Math.min(...ys)-pad,y1=Math.max(...ys)+pad;
+  const s=Math.min(w/(x1-x0),h/(y1-y0));
+  const svg=el('svg',{viewBox:`0 0 ${(x1-x0)*s} ${(y1-y0)*s}`,style:`max-width:${w*1.3}px;width:100%;display:block;margin:auto;background:#fff`});
+  const B=new Board(svg,{x0,x1,y0,y1,grid:false});
+  if(close)el('polygon',{points:pts.map(p=>B.P(p[1]).join(',')).join(' '),fill:'rgba(43,68,160,.04)',stroke:'#172230','stroke-width':2},B.dl);
+  extra.forEach(f=>f(B));
+  const cx=xs.reduce((a,b)=>a+b)/xs.length,cy=ys.reduce((a,b)=>a+b)/ys.length;
+  pts.forEach(([n,p])=>{B.dot(p);lab(B,p,n,[cx,cy],18,20)});
+  return svg;
+}
+function boxFig(opt={}){
+  const svg=el('svg',{viewBox:'0 0 460 280',style:'max-width:480px;width:100%;display:block;margin:auto;background:#fff'});
+  const pr=(x,y,z)=>[48+x*46+y*24,240-z*44-y*15];
+  const a=6.2,b=3,h=3.6;
+  const P={A:pr(0,0,0),B:pr(a,0,0),C:pr(a,b,0),D:pr(0,b,0),"A'":pr(0,0,h),"B'":pr(a,0,h),"C'":pr(a,b,h),"D'":pr(0,b,h)};
+  const XP=opt.pts||{};for(const n in XP){const [x,y,z]=XP[n][0];P[n]=pr(x*a,y*b,z*h)}
+  if(opt.plane)el('polygon',{points:opt.plane.map(n=>P[n].join(',')).join(' '),fill:opt.planeCol||'rgba(22,147,90,.15)',stroke:'#16935a','stroke-width':1.5},svg);
+  const ln=(p,q,dash)=>el('line',{x1:P[p][0],y1:P[p][1],x2:P[q][0],y2:P[q][1],stroke:dash?'#9aa7bd':'#172230','stroke-width':dash?1.5:2,'stroke-dasharray':dash?'6 5':''},svg);
+  [['A','B'],['B','C'],["A'","B'"],["B'","C'"],["C'","D'"],["D'","A'"],['A',"A'"],['B',"B'"],['C',"C'"]].forEach(e=>ln(...e));
+  [['C','D'],['D','A'],['D',"D'"]].forEach(e=>ln(...e,true));
+  const ar=(p,q,col,lb,lo,dash)=>{const [x1,y1]=P[p],[x2,y2]=P[q];const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;
+      el('line',{x1,y1,x2:x2-ux*11,y2:y2-uy*11,stroke:col,'stroke-width':4.5,'stroke-linecap':'round','stroke-dasharray':dash||''},svg);
+      el('polygon',{points:`${x2},${y2} ${x2-ux*15-uy*7},${y2-uy*15+ux*7} ${x2-ux*15+uy*7},${y2-uy*15-ux*7}`,fill:col},svg);
+      if(!lb)return;
+      if(!lo){const cx=(x1+x2)/2,cy=(y1+y2)/2;let nx=-uy,ny=ux;const bc=[250,160];if((cx-bc[0])*nx+(cy-bc[1])*ny<0){nx=-nx;ny=-ny}lo=[nx*17,ny*17]}
+      const t=el('text',{x:(x1+x2)/2+lo[0],y:(y1+y2)/2+lo[1],'font-size':22,'font-weight':400,'text-anchor':'middle','dominant-baseline':'middle','font-family':'LxMath, Rubik, sans-serif',fill:col,direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=lb;
+      if(lb.length===1){const tx=(x1+x2)/2+lo[0],ty=(y1+y2)/2+lo[1],wd=11,yy=ty-13;   // arrow drawn above the letter (no combining character)
+        el('line',{x1:tx-wd/2,y1:yy,x2:tx+wd/2-2,y2:yy,stroke:col,'stroke-width':1.9},svg);
+        el('polygon',{points:`${tx+wd/2+3},${yy} ${tx+wd/2-4},${yy-3.6} ${tx+wd/2-4},${yy+3.6}`,fill:col},svg)}};
+  if(opt.vecs){ar('A','B',COL.vec,'a',[0,22]);ar('A','D',COL.vec2,'b',[18,8]);ar('A',"A'",COL.dir,'c',[-14,0])}
+  (opt.path||[]).forEach(([p,q,col,lb,lo])=>ar(p,q,col,lb,lo));
+  if(opt.hl){const [p,q,lb,lo]=opt.hl;ar(p,q,COL.eq,lb===undefined?'?':lb,lo,'9 6')}
+  const off={A:[-14,12],B:[10,15],C:[17,6],D:[-17,-4],"A'":[-17,-6],"B'":[6,-14],"C'":[17,-8],"D'":[-6,-15]};
+  if(opt.mid){P.M=pr(a/2,0,0);P.N=pr(a/2,b,h);off.M=[0,17];off.N=[0,-15]}
+  for(const n in XP)off[n]=XP[n][1];
+  for(const n in P){if(n==='M'||n==='N'||XP[n])el('circle',{cx:P[n][0],cy:P[n][1],r:4.5,fill:'#172230'},svg);
+    const t=el('text',{x:P[n][0]+off[n][0],y:P[n][1]+off[n][1],'font-size':22,'font-weight':400,'text-anchor':'middle','dominant-baseline':'middle','font-family':'LxMath, Rubik, sans-serif',fill:'#172230',direction:'ltr',stroke:'#fff','stroke-width':4,'paint-order':'stroke'},svg);t.textContent=n}
+  return svg;
+}
+
+const hexPts=()=>{const out=[];'ABCDEF'.split('').forEach((n,i)=>{const a=(200-60*i)*Math.PI/180;out.push([n,[3*Math.cos(a),3*Math.sin(a)]])});return out};
+
+
+/* The self-check after lesson 8: two questions for each topic of check-meta.js, in the same order.
+   o[0] is the right answer (the order on the screen is mixed). w[i] = what choosing option i tells the student. exp = why the right one is right. */
+const askV=(p,q,off=16,lb='?')=>B=>{B.arrow(p,q,COL.eq,4,{dash:'9 6'});if(lb)B.midLabel(p,q,lb,{col:COL.eq,size:19},off)};
+const QS=TX([
+ {fig:()=>figPoly([['A',[0,0]],['B',[5,.6]],['C',[6.8,3]],['E',[5.6,5.6]],['F',[.6,5]],['D',[1.8,2.4]]],{h:250,extra:[B=>B.seg([1.8,2.4],[6.8,3],'#172230',2)]}),
+  given:'$ABCD$ ו־ $DCEF$ הן מקביליות.',ask:'איזה וקטור שווה ל־ [AB]?',o:['[FE]','[EF]','[AC]','[CE]'],
+  w:[,'הקטע נכון, אבל הכיוון הפוך. סדר האותיות קובע את הכיוון של הווקטור.','[AC] הוא אלכסון, ולכן גם האורך וגם הכיוון שונים.','[CE] הוא צלע של המקבילית השנייה, אבל לא זו שמול $DC$.'],
+  exp:'$DC$ צלע משותפת לשתי המקביליות, ולכן:$$[AB] = [DC] = [FE]$$'},
+ {given:'נתון:$$|[u]| = |[v]|$$',ask:'מה אפשר לומר על [u] ועל [v]?',o:['יש להם אותו אורך, אבל לא יודעים אם הם שווים','הם שווים, כי האורכים שלהם שווים','הם שווים, או נגדיים זה לזה'],
+  w:[,'אורך שווה לא מספיק. וקטורים שווים צריכים גם אותו כיוון.','יש עוד הרבה אפשרויות. שני וקטורים באותו אורך יכולים להיות בכל זווית זה לזה.'],
+  exp:'וקטורים שווים אם יש להם גם אותו אורך וגם אותו כיוון. כאן ידוע רק האורך.'},
+
+ {fig:()=>figPoly([['A',[0,0]],['B',[2.2,3.6]],['C',[7,3]],['D',[8.4,-.4]]],{h:200}),
+  ask:'למה שווה הביטוי הזה?$$[AB] − [CB] + [CD]$$',o:['[AD]','[DA]','[BD]','[AC]'],
+  w:[,'המסלול נכון, אבל הכיוון הפוך: מתחילים ב־ $A$ ומגיעים אל $D$.','זה הסכום של שני הווקטורים האחרונים בלבד. חסר [AB].','זה הסכום של שני הווקטורים הראשונים בלבד. חסר [CD].'],
+  exp:'חיסור של [CB] הוא חיבור של הווקטור הנגדי, [BC]:$$[AB] + [BC] + [CD] = [AD]$$'},
+ {given:'נתון:$$|[a]| = 4$$',ask:'מה האורך של הווקטור $−3[a] + [a]$?',o:['$8$','$−8$','$16$'],
+  w:[,'אורך של וקטור אף פעם אינו שלילי. המינוס אומר רק שהכיוון מנוגד.','חיברת את האורכים, 12 ועוד 4. קודם מחברים את הווקטורים, ורק אחר כך מחשבים אורך.'],
+  exp:'קודם מחברים את הווקטורים:$$−3[a] + [a] = −2[a]$$ואז מחשבים אורך:$$|−2[a]| = 2 · 4 = 8$$'},
+
+ {fig:()=>{const E=[2+7/3,4];return figPoly([['A',[0,0]],['B',[7,0]],['C',[9,4]],['D',[2,4]]],{h:210,extra:[vecsOn([[[0,0],[7,0],'a',COL.vec,18],[[0,0],[2,4],'b',COL.vec2,-18]]),askV(E,[7,0],-16),pt(E,'E',[0,-18])]})},
+  given:'במקבילית $ABCD$ נסמן:$$[AB] = [a:1] // [AD] = [b:2]$$הנקודה $E$ על הצלע $DC$, ומתקיים:$${DE/EC} = {1/2}$$',ask:'מהו [EB:e]?',
+  o:['$⅔[a:1] − [b:2]$','$⅔[a:1] + [b:2]$','$⅓[a:1] − [b:2]$','$−⅔[a:1] + [b:2]$'],
+  w:[,'מ־ $C$ אל $B$ הולכים נגד הכיוון של [b:2], ולכן המקדם שלו שלילי.','$DE$ הוא שליש מהצלע, אבל כאן צריך את $EC$, שהוא שני שלישים ממנה.','זה הווקטור הנגדי, [BE].'],
+  exp:'הולכים מ־ $E$ אל $C$, ומשם אל $B$:$$[EB:e] = [EC] + [CB] // [EB:e] = ⅔[a:1] − [b:2]$$'},
+ {fig:()=>boxFig({vecs:true,pts:{M:[[0,1,.5],[17,-4]]},hl:['B','M','?',[4,-14]]}),
+  given:"בתיבה $ABCDA'B'C'D'$ נסמן:$$[AB] = [a:1] ;; [AD] = [b:2] ;; [AA'] = [c:3]$$$M$ היא אמצע המקצוע $DD'$.",ask:'מהו [BM:e]?',
+  o:['$−[a:1] + [b:2] + ½[c:3]$','$[a:1] + [b:2] + ½[c:3]$','$−[a:1] + [b:2] + [c:3]$','$−[a:1] + ½[c:3]$'],
+  w:[,'מ־ $B$ אל $A$ הולכים נגד הכיוון של [a:1], ולכן המקדם שלו שלילי.',"$M$ היא אמצע המקצוע, ולכן עולים רק חצי מ־ [c:3].",'חסר המעבר מ־ $A$ אל $D$, כלומר [b:2].'],
+  exp:'הולכים מ־ $B$ אל $A$, משם אל $D$, ומשם עולים אל $M$:$$[BM:e] = [BA] + [AD] + [DM] // [BM:e] = −[a:1] + [b:2] + ½[c:3]$$'},
+
+ {given:'[a] ו־ [b] לא באותו כיוון. נתון:$$[u] = 2[a] − 3[b] ;; [v] = −4[a] + k[b]$$',ask:'עבור איזה $k$ הווקטורים [u] ו־ [v] באותו כיוון (או בכיוונים מנוגדים)?',o:['$6$','$−6$','$−3$'],
+  w:[,'המקדם של [a] הוכפל ב־ $−2$. גם $−3$ צריך להיות מוכפל ב־ $−2$, ואז יוצא מספר חיובי.','גם המקדם של [b] צריך להשתנות. את שני המקדמים כופלים באותו מספר.'],
+  exp:'אחד מהם הוא כפולה של השני. לפי המקדמים של [a]:$$[v] = −2[u]$$ולכן לפי המקדמים של [b]:$$k = −2 · (−3) = 6$$'},
+ {fig:()=>figPoly([['A',[3.4,.5]],['B',[7.6,1.5]]],{h:130,close:false,pad:.9,extra:[B=>B.seg([0,-.31],[10.6,2.21],'#9aa7bd',2)]}),
+  given:'הנקודה $P$ מקיימת:$$[AP] = −½[AB]$$',ask:'איפה נמצאת $P$?',o:['על הישר $AB$, מחוץ לקטע, בצד של $A$','על הישר $AB$, מחוץ לקטע, בצד של $B$','באמצע הקטע $AB$','לא על הישר $AB$'],
+  w:[,'המקדם שלילי, ולכן יוצאים מ־ $A$ לכיוון ההפוך מ־ $B$.','זה היה נכון בלי המינוס. המקדם שלילי, ולכן יוצאים מ־ $A$ לכיוון ההפוך.','[AP] הוא כפולה של [AB], ולכן $P$ חייבת להיות על הישר.'],
+  exp:'[AP] הוא כפולה של [AB], ולכן $P$ על הישר. המקדם שלילי, ולכן מתחילים ב־ $A$ והולכים חצי מהאורך, לכיוון ההפוך מ־ $B$.'},
+
+ {given:'[a], [b], [c] הם וקטורים במרחב, שאינם תלויים לינארית. נתון:$$[u] = [a] + [b] ;; [v] = [c]$$',ask:'איזה וקטור אפשר לבנות מ־ [u] ומ־ [v]?',o:['$2[a] + 2[b] − 3[c]$','$[a] − [b] + [c]$','$[a] + [c]$'],
+  w:[,'ב־ [u] המקדמים של [a] ושל [b] שווים, ולכן גם בכל כפולה של [u] הם שווים. כאן הם שונים.','כשלוקחים את [u] מקבלים גם את [a] וגם את [b]. אי אפשר לקחת רק את [a].'],
+  exp:'$$2[u] − 3[v] = 2[a] + 2[b] − 3[c]$$'},
+ {given:'הנקודות $A$, $B$, $C$ לא על ישר אחד. הנקודה $D$ מקיימת:$$[AD] = 2[AB] − 3[AC]$$',ask:'האם ארבע הנקודות $A, B, C, D$ במישור אחד?',o:['כן, כי בנינו את [AD] מ־ [AB] ומ־ [AC]','לא, כי סכום המקדמים אינו 1','לא, כי אחד המקדמים שלילי'],
+  w:[,'סכום המקדמים 1 הוא תנאי אחר: הוא בודק אם $D$ על הישר $BC$. כדי להיות במישור מספיק לבנות את [AD] משני הווקטורים.','גם עם מקדמים שליליים נשארים באותו מישור. פשוט הולכים לכיוון ההפוך.'],
+  exp:'[AB] ו־ [AC] נמצאים במישור $ABC$. כל וקטור שיוצא מ־ $A$ ונבנה מהם נשאר במישור הזה.'},
+
+ {given:'הנקודה $P$ על הישר $AB$, ומתקיים:$$[OP] = (2t − 1)[OA] + 3t[OB]$$($O$ לא על הישר $AB$.)',ask:'מהו $t$?',o:['${2/5}$','${1/5}$','$−1$'],
+  w:[,'השווית את סכום המקדמים ל־0. הסכום צריך להיות 1.','השווית את המקדמים זה לזה. צריך <b>לחבר</b> אותם, והסכום צריך להיות 1.'],
+  exp:'$P$ על הישר $AB$, ולכן סכום המקדמים הוא 1:$$2t − 1 + 3t = 1 // 5t = 2 // t = {2/5}$$'},
+ {fig:()=>figPoly([['O',[4,-3]],['A',[1.2,1.2]],['B',[6.4,1.9]]],{h:210,close:false,extra:[B=>B.seg([-1.5,.84],[10,2.38],'#9aa7bd',2),vecsOn([[[4,-3],[1.2,1.2],'OA',COL.vec,-30],[[4,-3],[6.4,1.9],'OB',COL.vec2,30]])]}),
+  given:'הנקודה $P$ מקיימת:$$[OP] = −½[OA:1] + {3/2}[OB:2]$$',ask:'איפה נמצאת $P$?',o:['על הישר $AB$, מעבר ל־ $B$','על הישר $AB$, מעבר ל־ $A$','על הקטע $AB$, קרוב יותר ל־ $B$','לא על הישר $AB$'],
+  w:[,'המקדם של [OB:2] אומר כמה מתקדמים מ־ $A$ לכיוון $B$. הוא גדול מ־1, ולכן עוברים את $B$.','על הקטע עצמו שני המקדמים הם בין 0 ל־1. כאן אחד מהם שלילי.','בדקו את סכום המקדמים. הוא יוצא 1, ולכן $P$ על הישר.'],
+  exp:'סכום המקדמים הוא 1, ולכן $P$ על הישר $AB$. המקדם של [OB:2] אומר כמה מתקדמים מ־ $A$:$$[AP] = {3/2}[AB]$$'},
+
+ {given:'נתון:$$|[u]| = 2 ;; |[v]| = 5 ;; [u] · [v] = −10$$',ask:'מה נכון לגבי [u] ו־ [v]?',o:['הם בכיוונים מנוגדים','הם ניצבים','הזווית ביניהם היא $120°$','זה לא ייתכן, כי מכפלה סקלרית אינה שלילית'],
+  w:[,'וקטורים ניצבים כאשר המכפלה הסקלרית שלהם היא 0.','בזווית של $120°$ המכפלה הייתה $2 · 5 · (−½) = −5$.','מכפלה סקלרית יכולה להיות שלילית: זה קורה כשהזווית קהה, או $180°$.'],
+  exp:'$$cos α = {−10/2 · 5} = −1$$לכן הזווית היא $180°$, והווקטורים בכיוונים מנוגדים.'},
+ {fig:()=>angFig(60,2,3,{u:'a',v:'b'}),given:'נתון:$$|[a:1]| = 2 // |[b:2]| = 3$$הזווית בין הווקטורים היא $60°$.',ask:'חשבו:$$([a:1] + [b:2]) · (2[a:1] − [b:2])$$',o:['$2$','$−1$','$5$'],
+  w:[,'האיברים עם $[a:1] · [b:2]$ לא מתבטלים כאן: $−[a:1] · [b:2] + 2[a:1] · [b:2]$ משאיר $[a:1] · [b:2]$ אחד.','במכפלה $[a:1] · [b:2]$ צריך לכפול גם בקוסינוס של הזווית. היא שווה 3, ולא 6.'],
+  exp:'$$[a:1] · [b:2] = 2 · 3 · cos 60° = 3$$פותחים סוגריים:$$2[a:1]² + [a:1] · [b:2] − [b:2]² // 2 · 4 + 3 − 9 = 2$$'},
+
+ {given:'נתון:$$|[a]| = 3 ;; |[b]| = 2 ;; [a] · [b] = −3$$',ask:'מה האורך של הווקטור $[a] − 2[b]$?',o:['$√37$','$√13$','$37$','$5$'],
+  w:[,'טעות בסימן: האיבר האמצעי הוא $−4[a] · [b]$, והמכפלה עצמה שלילית. לכן מוסיפים 12, ולא מחסרים.','זו המכפלה של הווקטור בעצמו. האורך הוא השורש שלה.','חסר האיבר האמצעי, $−4[a] · [b]$. הוא מתאפס רק כשהווקטורים ניצבים.'],
+  exp:'כותבים את האורך כשורש של המכפלה הסקלרית:$$|[a] − 2[b]| = √(([a] − 2[b])²) // = √([a]² − 4[a] · [b] + 4[b]²) // = √(9 + 12 + 16) = √37$$'},
+ {fig:()=>{const A=[2,5],B0=[0,0],C=[8.4,1],Mm=[4.2,.5];return figPoly([['A',A],['B',B0],['C',C]],{h:230,extra:[vecsOn([[A,B0,'a',COL.vec,18],[A,C,'b',COL.vec2,-18]]),askV(A,Mm,14,''),pt(Mm,'M',[0,20])]})},
+  given:'במשולש $ABC$ נסמן:$$[AB] = [a:1] // [AC] = [b:2]$$$M$ היא אמצע $BC$.',ask:'איזה ביטוי נותן את האורך של $AM$?',o:['$√((½[a:1] + ½[b:2])²)$','$½|[a:1]| + ½|[b:2]|$','$√(½[a:1]² + ½[b:2]²)$'],
+  w:[,'האורך של סכום אינו סכום האורכים. זה נכון רק כשהווקטורים באותו כיוון.','כשמעלים סכום בריבוע פותחים סוגריים: יש גם איבר אמצעי עם $[a:1] · [b:2]$, והמקדמים עולים בריבוע.'],
+  exp:'קודם מביעים את הווקטור:$$[AM:e] = ½[a:1] + ½[b:2]$$ואז כותבים את האורך כשורש של המכפלה הסקלרית שלו בעצמו.'},
+
+ {fig:()=>sol3({P:{A:[0,0,0],B:[4.6,-.6,0],C:[3.4,3.4,0],D:[2.6,-.34,0],S:[0,0,3.8]},E:[['A','B'],['B','C'],['S','A'],['S','B'],['S','C']],H:[['A','C']],dots:['D'],off:{A:[-15,8],D:[0,19],S:[0,-16]},seg:[['S','A',COL.vec]]}),
+  given:'בפירמידה $SABC$ הנקודה $D$ על המקצוע $AB$.',ask:'רוצים להוכיח ש־ $SA$ ניצב למישור $ABC$. מה מספיק להראות?',
+  o:['$$[SA] · [AB] = 0 // [SA] · [AC] = 0$$','$$[SA] · [AB] = 0 // [SA] · [AD] = 0$$','$$[SA] · [AB] = 0$$'],
+  w:[,'[AB] ו־ [AD] נמצאים על אותו ישר, ולכן זו בעצם בדיקה אחת. צריך שני וקטורים שאינם באותו כיוון.','ישר יכול להיות מאונך לישר אחד במישור, ועדיין לא להיות ניצב למישור. צריך שני וקטורים שאינם באותו כיוון.'],
+  exp:'מספיק להוכיח שהישר מאונך לשני וקטורים במישור, שאינם באותו כיוון. [AB] ו־ [AC] מתאימים.'},
+ {fig:()=>flat([-4,4,-3.4,3.9],[B=>{const [x,y]=B.P([0,0]);el('circle',{cx:x,cy:y,r:3*B.s,fill:'rgba(43,68,160,.04)',stroke:'#9aa7bd','stroke-width':2},B.dl);B.seg([-3,0],[3,0],COL.navy,2);B.seg([-3,0],[-1.2,2.75],COL.navy,2);B.seg([3,0],[-1.2,2.75],COL.navy,2)},
+   vecsOn([[[0,0],[-3,0],'a',COL.vec,-20],[[0,0],[-1.2,2.75],'c',COL.dir,16]]),B=>labsAt(B,[['O',[0,0],[4,19]],['A',[-3,0],[-17,4]],['B',[3,0],[17,4]],['C',[-1.2,2.75],[-6,-18]]])],34),
+  given:'$AB$ הוא קוטר במעגל שמרכזו $O$, ו־ $C$ נקודה על המעגל. נסמן:$$[OA] = [a:1] // [OC] = [c:3]$$נועה רוצה להוכיח שהזווית $ACB$ ישרה. היא קיבלה:$$[CA] · [CB] = [c:3]² − [a:1]²$$',ask:'למה המכפלה הזו שווה 0?',
+  o:['כי $|[a:1]| = |[c:3]|$, שניהם רדיוסים','כי $[a:1] · [c:3] = 0$','כי $[a:1] = [c:3]$'],
+  w:[,'לא נתון ש־ [a:1] ו־ [c:3] ניצבים. חוץ מזה, האיברים עם $[a:1] · [c:3]$ כבר התבטלו.','האורכים שלהם שווים, אבל הכיוונים שונים, ולכן הווקטורים עצמם אינם שווים.'],
+  exp:'$[a:1]²$ ו־ $[c:3]²$ הם האורכים בריבוע. שני הווקטורים הם רדיוסים, ולכן האורכים שווים וההפרש הוא 0.'}
+]);
+/* ================= the self-check page ================= */
+const META=CHECK_META,NQ=QS.length,app=document.getElementById('app'),$=(s,r=document)=>r.querySelector(s);
+if(META.qs.length!==NQ)throw new Error('check-meta.js and questions.js do not match');
+let KEY='',ST0=null,OPEN=false,poll=0;
+const blank=()=>({ans:Array(NQ).fill(null),mix:QS.map(q=>{const a=q.o.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}),cur:0,max:0,started:false,done:false,acked:false,t:0});
+const save=()=>{ST0.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(ST0))}catch(e){}};
+const real=()=>CourseAPI.live;                       // the class version, with codes
+const okQ=i=>ST0.ans[i]===0;
+const topicOf=k=>META.qs.map((q,i)=>i).filter(i=>META.qs[i][0]===k);
+const fmtTitle=(h,s)=>`<h2>${h}</h2>${s?`<p>${s}</p>`:''}`;
+function screen(html){app.innerHTML=`<div class="screen on">${html}</div>`;window.scrollTo(0,0);return $('.screen')}
+const bar=t=>{$('#where').textContent=t};
+
+/* ---------- opening ---------- */
+const RULES=`<ul class="rules">
+  <li><b>זה לא ציון.</b> המטרה היא לדעת מה אתם כבר יודעים, ומה כדאי לחזק לפני שממשיכים לשיעור 9.</li>
+  <li><b>${NQ} שאלות,</b> שתיים מכל נושא. כדאי להכין דף ועט.</li>
+  <li><b>ניסיון אחד, בלי רמזים.</b> עד ההגשה אפשר לחזור לכל שאלה ולשנות.</li>
+  <li><b>לא יודעים? לא לנחש.</b> בחרו "עוד לא יודע/ת". כך המשוב יהיה מדויק.</li></ul>`;
+function intro(){
+  bar('לפני שמתחילים');
+  const can=!real()||OPEN;
+  const s=screen(`${fmtTitle('מה כבר יושב טוב, ומה כדאי לחזק?')}${RULES}
+    <div class="start">${can?`<button class="b pri" id="go">מתחילים</button>`:'<div class="waitbox"><b>המבדק עוד לא פתוח</b><br>עושים אותו בכיתה. כשהמורה יפתח לכם, הכפתור יופיע כאן לבד.</div>'}</div>`);
+  const g=$('#go',s);if(g)g.onclick=()=>{ST0.started=true;save();clearInterval(poll);question(ST0.cur)};
+}
+
+/* ---------- a question ---------- */
+const circles=()=>`<div class="pgr" aria-label="השאלות">${QS.map((_,i)=>`<button data-q="${i}" class="${ST0.ans[i]!=null?'ans':''} ${i===ST0.cur?'on':''}" aria-label="שאלה ${i+1}${ST0.ans[i]!=null?', נענתה':''}">${i+1}</button>`).join('')}</div>`;
+const bindCircles=s=>s.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>question(+b.dataset.q));
+function question(i){
+  ST0.cur=i;ST0.max=Math.max(ST0.max,i);save();const q=QS[i];bar(`שאלה ${i+1} מתוך ${NQ}`);
+  const s=screen(`${circles()}<div class="cq${q.fig?' wf':''}"><div class="qn">שאלה ${i+1}</div>${q.fig?'<figure></figure>':''}<div class="body">${q.given?`<div class="given">${q.given}</div>`:''}<div class="ask">${q.ask}</div>
+    <div class="opts${q.o.some(x=>/[א-ת]/.test(x)&&x.length>16)?' col':''}">${ST0.mix[i].map(k=>`<button data-k="${k}" aria-pressed="false">${q.o[k]}</button>`).join('')}</div><button class="idk" data-k="-1" aria-pressed="false">עוד לא יודע/ת</button></div></div>
+    <div class="navbtns"><button class="b" id="pv" ${i?'':'disabled'}>→ הקודמת</button><button class="b pri" id="nx">${i<NQ-1?'הבאה ←':'לסיום ←'}</button></div>`);
+  if(q.fig)$('figure',s).append(q.fig());
+  const mark=()=>s.querySelectorAll('[data-k]').forEach(b=>{const on=ST0.ans[i]===+b.dataset.k;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});
+  s.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ST0.ans[i]=+b.dataset.k;save();mark();$(`[data-q="${i}"]`,s).classList.add('ans')});mark();bindCircles(s);
+  $('#pv',s).onclick=()=>i&&question(i-1);$('#nx',s).onclick=()=>i<NQ-1?question(i+1):review();
+}
+
+/* ---------- before handing in ---------- */
+function review(){
+  bar('לפני ההגשה');const miss=QS.map((_,i)=>i).filter(i=>ST0.ans[i]==null);
+  const s=screen(`${fmtTitle('סיימתם? בואו נגיש')}${circles()}
+    ${miss.length?`<div class="note">עוד לא עניתם על ${miss.length===1?`שאלה ${miss[0]+1}`:`${miss.length} שאלות: ${miss.map(i=>i+1).join(', ')}`}. אפשר לחזור ולענות, או להגיש כך.</div>`:'<div class="note">עניתם על כל השאלות.</div>'}
+    <p>אחרי ההגשה אי אפשר לשנות תשובות. מיד אחריה תקבלו את המשוב.</p>
+    <div class="navbtns"><button class="b" id="pv">→ חזרה לשאלות</button><button class="b pri" id="send">מגישים</button></div>`);
+  bindCircles(s);$('#pv',s).onclick=()=>question(ST0.cur);
+  $('#send',s).onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='בטוחים? לחצו שוב להגשה';return}
+    ST0.done=true;ST0.max=NQ-1;save();deliver();feedback(true)};
+}
+
+/* ---------- handing in: kept on the device, and sent until the server confirms ---------- */
+async function deliver(){
+  if(!real()||ST0.acked)return;
+  const topics=META.topics.map((t,k)=>topicOf(k).filter(okQ).length);
+  const j=await CourseAPI.sendCheck({ans:ST0.ans,topics,summary:META.topics.map((t,k)=>`${t.t}: ${topics[k]} מתוך ${topicOf(k).length}`).join(' · ')});
+  if(j&&j.ok){ST0.acked=true;if(j.data&&j.already)ST0.ans=j.data.ans;save();const w=$('#pend');if(w)w.remove()}
+  else setTimeout(deliver,6000);
+}
+
+/* ---------- feedback ---------- */
+const LV=[['weak','כדאי לחזור','🔁'],['mid','כמעט שם','🌤️'],['good','יושב טוב','✅']];
+function feedback(first){
+  bar('המשוב שלכם');clearInterval(poll);
+  const T=META.topics.map((t,k)=>{const qs=topicOf(k),n=qs.filter(okQ).length;return {...t,k,qs,n,lv:n===qs.length?2:n?1:0}});
+  const cnt=l=>T.filter(t=>t.lv===l).length,good=cnt(2),todo=T.filter(t=>t.lv<2);
+  const lead=good===T.length?'כל הנושאים יושבים טוב. אפשר להמשיך בביטחון לשיעור 9.':good?`ב־${good} מתוך ${T.length} הנושאים אתם כבר בטוחים. ${todo.length===1?'נושא אחד כדאי':'את האחרים כדאי'} לחזק לפני שממשיכים.`:'עכשיו ברור מאיפה להתחיל. חזרו על הנושאים לפי הסדר, כי כל אחד עוזר לבא אחריו.';
+  const link=([l,s,t])=>`<a class="back" href="lesson-${l}.html?s=${s}">שיעור ${l} · ${t}</a>`;
+  const row=t=>`<div class="tp ${LV[t.lv][0]}"><div class="th"><b>${t.t}</b><span>${t.n} מתוך ${t.qs.length}</span></div>
+    ${t.lv<2?t.qs.filter(i=>!okQ(i)).map(i=>`<div class="tw"><button class="ql" data-j="${i}">שאלה ${i+1}</button><div>${ST0.ans[i]>0?QS[i].w[ST0.ans[i]]:ST0.ans[i]===-1?'סימנתם שאתם עוד לא יודעים. טוב לדעת את זה!':'לא עניתם על השאלה.'}</div></div>`).join('')+`<div class="gos"><span>לחזור אל</span>${t.go.map(link).join('')}</div>`:''}</div>`;
+  const s=screen(`${fmtTitle('המשוב שלכם')}
+    ${real()&&!ST0.acked?'<div class="waitbox" id="pend">התשובות נשמרו במכשיר, ונשלחות עכשיו. השאירו את הדף פתוח עוד רגע.</div>':''}
+    <div class="def"><span class="t">בקצרה</span>${lead}</div>
+    ${[0,1,2].map(l=>{const L=T.filter(t=>t.lv===l);return L.length?`<h3>${LV[l][2]} ${LV[l][1]}</h3>${L.map(row).join('')}`:''}).join('')}
+    <h3>כל השאלות, עם הסבר</h3><div class="all">${QS.map((q,i)=>`<details class="enrich" id="r${i}"><summary>שאלה ${i+1} · ${okQ(i)?'✅ נכון':ST0.ans[i]>0?'✘ לא נכון':'🤔 עוד לא'}</summary></details>`).join('')}</div>
+    <div class="navbtns"><a class="b" href="index.html">להר שלי</a><a class="b pri" href="lesson-${META.after+1}.html">לשיעור ${META.after+1} ←</a></div>`);
+  s.querySelectorAll('.all details').forEach((d,i)=>d.addEventListener('toggle',()=>{if(!d.open||d.dataset.on)return;d.dataset.on=1;const q=QS[i],a=ST0.ans[i],x=document.createElement('div');
+    x.innerHTML=`${q.fig?'<figure></figure>':''}${q.given?`<div class="given">${q.given}</div>`:''}<div class="ask">${q.ask}</div>
+      ${a>0?`<div class="your no"><b>בחרתם</b><div>${q.o[a]}</div><div class="wy">${q.w[a]}</div></div>`:''}<div class="your ok"><b>התשובה הנכונה</b><div>${q.o[0]}</div><div class="wy">${q.exp}</div></div>`;
+    if(q.fig)$('figure',x).append(q.fig());d.append(x)}));
+  s.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const d=$('#r'+b.dataset.j);d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),60)});
+  if(first&&good>=T.length/2)confetti($('.def',s));
+}
+
+/* ---------- start ---------- */
+CourseAPI.start(META.id,async()=>{
+  KEY='vec-l'+META.id+'-progress-'+(CourseAPI.preview?'preview':((CourseAPI.student&&CourseAPI.student.code)||'guest'));
+  try{ST0=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(!ST0||!Array.isArray(ST0.ans)||ST0.ans.length!==NQ||!ST0.mix)ST0=blank();
+  const look=async()=>{const j=await CourseAPI.checkState();if(!j||!j.ok)return null;OPEN=!!j.open;return j};
+  if(real()){
+    const j=await look();
+    if(j&&j.sent&&j.data&&Array.isArray(j.data.ans)&&j.data.ans.length===NQ){ST0.ans=j.data.ans;ST0.done=ST0.acked=true;save()}   // handed in, maybe on another device
+    else if(j&&!j.sent&&ST0.acked)ST0=blank();                                                                                   // the teacher deleted the row: a new attempt
+  }
+  if(ST0.done){feedback();deliver();return}
+  if(ST0.started){question(ST0.cur);return}
+  intro();
+  if(real())poll=setInterval(async()=>{if(document.hidden||ST0.started)return;const was=OPEN;await look();if(was!==OPEN&&!ST0.started)intro()},8000);
+});
+</script>
+<script src="katex/katex.min.js?v=f4e1ebdc"></script><script src="lesson-tex.js?v=1868757c"></script>
+<script>(()=>{const f=document.fonts?Promise.all(['A','1'].map(c=>document.fonts.load('20px LxMath',c))):Promise.resolve();
+Promise.race([f,new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(()=>{const s=document.createElement('script');s.textContent=document.getElementById('lesson-code').textContent;document.body.append(s);if(window.katex&&!window.PLAIN)lessonTex()})})()</script>
+</body></html>

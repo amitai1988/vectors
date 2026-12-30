@@ -13,7 +13,41 @@ if len(sys.argv) == 1:  # all lessons
     import subprocess
     for n in [1, *TITLES]:
         subprocess.run([sys.executable, __file__, str(n)], check=True)
+    subprocess.run([sys.executable, __file__, 'check'], check=True)
     sys.exit()
+if sys.argv[1] == 'check':  # the self-check after lesson 8 (src/check/, check-meta.js)
+    from skin import ver
+    rd = lambda f: open(HERE + f, encoding='utf-8').read()
+    sh = rd('shell.html')
+    css = re.search(r'<style>(.*?)</style>', sh, re.S)[1]
+    links = ''.join(re.findall(r'<link[^>]*fonts[^>]*>', sh))
+    cut = lambda a, b: sh[sh.index(a):sh.index(b)]
+    js = cut('/* ================= helpers', '/* ================= lesson 2 widgets') + rd('common.js') + '\n' + rd('common7.js') + '\n' + cut('function figGrid(', 'function mountPractice(') + rd('check/questions.js') + rd('check/page.js')
+    js = js.replace("'font-family':'Rubik, Arial, sans-serif'", "'font-family':'LxMath, Rubik, sans-serif'").replace("'font-size':size,'font-weight':w", "'font-size':size*1.16,'font-weight':400")
+    js = re.sub(r"'font-size':(\d+),'font-weight':700", lambda m: f"'font-size':{round(int(m[1]) * 1.16)},'font-weight':400", js)
+    page = f'''<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מבדק עצמי · שביל הווקטורים</title>{links}
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{ver('katex/katex.min.css')}">
+<style>{css}
+.fr{{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;line-height:1.05;font-size:.82em;margin:0 .22em}}.fr>span{{display:block}}.fr>span:first-child{{border-bottom:2px solid currentColor}}
+.mline{{text-align:center;margin:8px 0;font-size:19px;line-height:1.6}}.eqs{{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;direction:ltr;unicode-bidi:isolate;text-align:left}}.eqs>span{{white-space:nowrap}}
+details.enrich>summary{{cursor:pointer;list-style:none}}</style>
+<link rel="stylesheet" href="{ver('lesson-skin.css')}">
+<style>{rd('check/check.css')}</style></head>
+<body><div class="credit">פותח על ידי אמתי צוברי · © כל הזכויות שמורות</div>
+<header class="topbar"><div class="wrap"><div class="row1"><div class="ttl"><span class="nm"><b>מבדק עצמי</b><span class="where" id="where"></span></span><a href="index.html">ההר שלי</a></div></div><div id="who"></div></div></header>
+<main id="app"></main>
+<footer>פותח על ידי אמתי צוברי · © כל הזכויות שמורות</footer>
+<script src="{ver('course-api.js')}"></script><script src="{ver('check-meta.js')}"></script>
+<script type="text/plain" id="lesson-code">{js}</script>
+<script src="{ver('katex/katex.min.js')}"></script><script src="{ver('lesson-tex.js')}"></script>
+<script>(()=>{{const f=document.fonts?Promise.all(['A','1'].map(c=>document.fonts.load('20px LxMath',c))):Promise.resolve();
+Promise.race([f,new Promise(r=>setTimeout(r,2500))]).catch(()=>{{}}).then(()=>{{const s=document.createElement('script');s.textContent=document.getElementById('lesson-code').textContent;document.body.append(s);if(window.katex&&!window.PLAIN)lessonTex()}})}})()</script>
+</body></html>'''
+    open(R + 'check.html', 'w', encoding='utf-8').write(page)
+    print('self-check'); sys.exit()
 N = int(sys.argv[1])
 if N == 1:  # lesson 1 is written by hand in src/lesson-1.html
     open(R + 'lesson-1.html', 'w', encoding='utf-8').write(skin(open(HERE + 'lesson-1.html', encoding='utf-8').read()))

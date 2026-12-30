@@ -113,7 +113,7 @@ def build(n):
     p = doc.add_paragraph(); rtl_para(p); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     text_run(p, data['title'], bold=True, size=20, color='2B2E83')
     p = doc.add_paragraph(); rtl_para(p); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    text_run(p, 'המלל המלא של השיעור, מסך אחרי מסך, לתיקון ניסוחים. אפשר לכתוב הערות או לשנות את הטקסט ישירות. שרטוטים ויישומונים מופיעים רק כסימון.', size=10, color='7D8BA6')
+    text_run(p, ('המלל המלא, ' + ('שאלה אחרי שאלה' if n == 'check' else 'מסך אחרי מסך') + ', לתיקון ניסוחים. אפשר לכתוב הערות או לשנות את הטקסט ישירות. שרטוטים ויישומונים מופיעים רק כסימון.'), size=10, color='7D8BA6')
 
     prev_box = None
     for b in data['blocks']:
@@ -153,11 +153,11 @@ def build(n):
                 p._p.append(omath(s['items']))
     schema_order(doc.element.body)
     schema_order(doc.styles.element)
-    out = os.path.join(HERE, f'lesson-{n}.docx')
+    out = os.path.join(HERE, 'self-check.docx' if n == 'check' else f'lesson-{n}.docx')
     doc.save(out)
     print('wrote', out)
 
 
 if __name__ == '__main__':
     for a in sys.argv[1:]:
-        build(int(a))
+        build(a if a == 'check' else int(a))
