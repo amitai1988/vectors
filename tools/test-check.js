@@ -16,6 +16,10 @@ const srv = http.createServer((q, r) => fs.readFile(path.join(REPO, decodeURICom
       const o = q.method() === 'POST' ? ctx.doPost({ postData: { contents: q.postData() } }) : ctx.doGet({ parameter: Object.fromEntries(u.searchParams) }); rt.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: o.t }) });
     await c.addInitScript(init); const p = await c.newPage(); p.on('pageerror', e => say(false, 'JS ' + e.message)); return p };
   const as = c => `if(!localStorage.getItem('vec-student'))localStorage.setItem('vec-student','{"code":"${c}","name":"x"}')`, go = async (p, f, t = 1500) => { await p.goto('http://localhost:8792/' + f); await p.waitForTimeout(t) }, has = (p, s) => p.locator(s).count();
+  // answers the question on the screen: right, wrong, or "not yet"
+  const put = async (p, how) => { const i = +(await p.locator('#where').innerText()).match(/\d+/)[0] - 1, q = await p.evaluate(i => ({ num: QS[i].num || '', near: (QS[i].near || [['9']])[0][0], n: (QS[i].o || []).length }), i);
+    if (how === null) await p.click('.idk'); else if (q.num) for (const c of how ? q.num : q.near) await p.click(`[data-p="${{ '−': 'neg', '/': 'frac' }[c] || c}"]`); else { if (q.n !== 4) say(false, `question ${i + 1} has ${q.n} options`); await p.click(`[data-k="${how ? 0 : 1}"]`) }
+    await p.waitForTimeout(60); const ok = await p.evaluate(i => okQ(i), i); if (ok !== (how === true)) say(false, `question ${i + 1}: ${how} was read as ${ok}`); await p.click('#nx') };
   let u = await open(as('BBBB')); await go(u, 'check.html'); say(/שיעור 8/.test(await u.locator('#cl-gate').innerText()), 'closed before lesson 8 is done');
   let p = await open(as('AAAA')); await go(p, 'lesson-9.html'); say(/המבדק העצמי/.test(await p.locator('#cl-gate').innerText()), 'lesson 9 sends to the self-check');
   await go(p, 'index.html', 4500); say(/מבדק עצמי/.test(await p.evaluate(() => (document.querySelector('#card').textContent + document.querySelector('#flat').textContent))), 'the personal page offers the self-check'); await p.screenshot({ path: '/tmp/ck-index.png' });
@@ -23,11 +27,12 @@ const srv = http.createServer((q, r) => fs.readFile(path.join(REPO, decodeURICom
   const T = await open(`localStorage.setItem('vec-tkey',${JSON.stringify(ctx.KEY)})`, 1250); await go(T, 'teacher.html', 1800); await T.click('[data-ck="AAAA"]'); await T.waitForTimeout(800);
   say(S['מבדק עצמי'].v.length === 2 && S['מבדק עצמי'].v[1][2] === 'כן', 'the teacher opened it for one student');
   await p.waitForTimeout(9000); say(await has(p, '#go'), 'the start button shows up by itself');
-  await p.click('#go'); for (let i = 0; i < 9; i++) { await p.click(`[data-k="${i % 3 ? 0 : 1}"]`); await p.click('#nx') }
+  await p.click('#go'); for (let i = 0; i < 9; i++) await put(p, i % 3 !== 0)
   await go(p, 'check.html'); say(/שאלה 10/.test(await p.locator('#where').innerText()) && await has(p, '.pgr .ans') === 9, 'leaving and coming back keeps the answers and the place');
-  for (let i = 9; i < 18; i++) { await p.click(`[data-k="${i % 4 ? 0 : -1}"]`); await p.click('#nx') }
+  for (let i = 9; i < 18; i++) await put(p, i % 4 ? true : null)
   down = true; await p.click('#send'); await p.click('#send'); await p.waitForTimeout(900); say(await has(p, '#pend') && await has(p, '.tp') === 9, 'no connection: the feedback is shown, the answers wait'); down = false; await p.waitForTimeout(6500);
-  const row = S['מבדק עצמי'].v[1]; say(!await has(p, '#pend') && !!row[3] && JSON.parse(row[5]).ans.length === 18, 'then they are sent: ' + String(row[4]).slice(0, 60)); const keep = row[5];
+  const row = S['מבדק עצמי'].v[1]; say(!await has(p, '#pend') && !!row[3] && JSON.parse(row[5]).ans.length === 18 && JSON.parse(row[5]).tm.length === 18 && JSON.parse(row[5]).ok.join('') === '011011011111011101'.replace(/./g, (c, i) => i < 9 ? +(i % 3 !== 0) : +(i % 4 !== 0)), 'then they are sent: ' + String(row[4]).slice(0, 60)); const keep = row[5];
+  say(await p.evaluate(() => [['3/4', .75], ['−2/5', -.4], ['√37', Math.sqrt(37)], ['2√7', 2 * Math.sqrt(7)], ['0.4', .4], ['√3/2', Math.sqrt(3) / 2], ['3/', NaN], ['−', NaN], ['√', NaN], ['', NaN], ['1/0', NaN]].every(([a, b]) => Number.isFinite(b) ? Math.abs(valOf(a) - b) < 1e-9 : !Number.isFinite(valOf(a)))), 'typed values are read correctly');
   await go(p, 'lesson-9.html'); say(!await has(p, '#cl-gate'), 'lesson 9 is open now');
   const again = JSON.parse(ctx.doPost({ postData: { contents: JSON.stringify({ action: 'check', code: 'AAAA', data: { ans: Array(18).fill(0) } }) } }).t); say(again.already && row[5] === keep, 'a second submission changes nothing');
   p = await open(as('AAAA')); await go(p, 'check.html'); say(await has(p, '.tp') === 9 && !await has(p, '#go'), 'another device: the feedback, not a new attempt');

@@ -202,3 +202,6 @@ ul.sumcards li.key{background:#ffd35c;border-width:3px}
 /* a figure inside a (green) check stands on white, so a coloured plane is seen */
 .check figure{background:#fff;border:2px solid #cfe6d6;border-radius:16px;padding:8px;box-sizing:border-box}
 .guide{margin-top:8px;padding:8px 12px;border-radius:12px;background:#fff3cf;font-size:17px;line-height:1.7}
+
+/* a tap on a formula inside a button always belongs to its own button (the drawn root is much wider than it looks) */
+button .katex *{pointer-events:none}

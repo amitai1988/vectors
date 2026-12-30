@@ -21,3 +21,15 @@ a.b{display:inline-flex;align-items:center;justify-content:center;text-decoratio
 .pgr{display:grid;grid-template-columns:repeat(18,minmax(0,42px));gap:6px}.pgr button{width:100%;height:auto;aspect-ratio:1}
 @media(max-width:860px){.pgr{grid-template-columns:repeat(9,minmax(0,42px))}}
 @media(max-width:600px){.pgr{gap:5px}.pgr button{font-size:14.5px}}
+
+/* the keypad */
+.nb{max-width:380px;margin:14px auto 0}
+.disp{display:flex;align-items:center;justify-content:center;gap:4px;min-height:78px;background:#fff;border:3px solid var(--ink);border-radius:16px;font:28px/1.2 LxMath,serif;padding:6px 12px}
+.sl{display:inline-block;min-width:24px;text-align:center;padding:2px 5px;border-radius:8px;cursor:pointer}.sl.at{background:var(--sun)}
+.hole{display:inline-block;width:20px;height:24px;border:2px dashed #a596b8;border-radius:5px;vertical-align:middle}
+.frc{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center}.frc .sl:first-child{border-bottom:2.5px solid var(--ink);border-radius:8px 8px 0 0}.frc .sl:last-child{border-radius:0 0 8px 8px}
+.rad>span{border-top:2px solid currentColor;padding:0 2px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.keys button{font:500 21px Rubik,sans-serif;min-height:48px;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:13px;box-shadow:0 3px 0 var(--ink);cursor:pointer;padding:0;touch-action:manipulation}
+.keys button:active{transform:translateY(3px);box-shadow:none}.keys .op{background:#efe6f7}.keys [data-p=clr]{font-size:17px}
+.fic{display:inline-flex;flex-direction:column;gap:3px;align-items:center;vertical-align:middle}.fic i{width:13px;height:10px;border:2px solid var(--ink);border-radius:2px}.fic i:first-child{box-shadow:0 5px 0 -3px var(--ink)}

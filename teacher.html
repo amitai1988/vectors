@@ -178,20 +178,26 @@ function render(){
 let CKOPEN=null,CKMSG='';
 const ckRow=c=>(DATA.check||[]).find(r=>String(r[0]).trim().toUpperCase()===c);
 const ckData=r=>{try{return r&&r[3]?JSON.parse(r[5]):null}catch(e){return null}};
+const ckOk=(d,i)=>!!(d.ok&&d.ok[i]);
+const clock=s=>{s=Math.round(s||0);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};   // דקות:שניות
+const ckSum=d=>(d.tm||[]).reduce((a,b)=>a+b,0);
 function checkHTML(studs){
   const T=CHECK_META.topics,Q=CHECK_META.qs;
   let h=`<section><h2>🧭 המבדק העצמי (אחרי שיעור ${CHECK_META.after})</h2><div class="muted">פותחים לכל תלמיד בנפרד, או לכולם. כל תלמיד מגיש פעם אחת ומקבל משוב לפי נושאים. שיעור ${CHECK_META.after+1} נפתח לו אחרי ההגשה. לחיצה על שם מציגה את התשובות שלו.</div>`;
   if(DATA.check===undefined)return h+'<div class="err" style="margin:8px 0">השרת עוד לא עודכן לגרסה עם המבדק. צריך להדביק את Code.gs החדש, ולעשות Deploy ← Manage deployments ← עריכה ← New version.</div></section>';
   const got=studs.map(s=>({s,r:ckRow(s.code)})).map(x=>({...x,d:ckData(x.r),open:!!x.r&&x.r[2]==='כן'})),sent=got.filter(x=>x.d);
   h+=`<div class="bar" style="margin:10px 0"><button data-ck="*" data-v="1">פתיחה לכולם</button><button class="g" data-ck="*" data-v="">סגירה לכולם</button><span class="muted">הגישו ${sent.length} מתוך ${studs.length}</span><span class="err">${esc(CKMSG)}</span></div>
-    <div class="tw"><table class="ck"><thead><tr><th>שם</th><th>מצב</th>${T.map(t=>`<th>${esc(t.t)}</th>`).join('')}</tr></thead><tbody>`;
+    <div class="tw"><table class="ck"><thead><tr><th>שם</th><th>מצב</th><th>זמן פתרון</th>${T.map(t=>`<th>${esc(t.t)}</th>`).join('')}</tr></thead><tbody>`;
   got.forEach(({s,r,d,open})=>{h+=`<tr><td>${avIcon(s.avatar)}${d?`<a href="#" data-cd="${esc(s.code)}"><b>${esc(s.name)}</b></a>`:`<b>${esc(s.name)}</b>`}</td>
     <td>${d?`<span class="pill ok">הוגש</span> <span class="muted">${ago(r[3])}</span>`:`<button class="${open?'g':''}" data-ck="${esc(s.code)}" data-v="${open?'':'1'}">${open?'סגירה':'פתיחה'}</button> ${open?'<span class="pill mid">פתוח</span>':''}`}</td>
-    ${T.map((t,k)=>{if(!d)return '<td class="muted">—</td>';const q=Q.map((x,i)=>i).filter(i=>Q[i][0]===k),n=q.filter(i=>d.ans[i]===0).length;return `<td><span class="pill ${n===q.length?'ok':n?'mid':'no'}">${n} מתוך ${q.length}</span></td>`}).join('')}</tr>`});
-  if(sent.length)h+=`<tr><td><b>כל הכיתה</b></td><td class="muted">אחוז התשובות הנכונות</td>${T.map((t,k)=>{const q=Q.map((x,i)=>i).filter(i=>Q[i][0]===k),p=Math.round(sent.reduce((a,x)=>a+q.filter(i=>x.d.ans[i]===0).length,0)/(sent.length*q.length)*100);return `<td><span class="pill ${p>=80?'ok':p>=50?'mid':'no'}">${p}%</span></td>`}).join('')}</tr>`;
+    <td>${d?`<b dir="ltr">${clock(ckSum(d))}</b>`:'<span class="muted">—</span>'}</td>
+    ${T.map((t,k)=>{if(!d)return '<td class="muted">—</td>';const q=Q.map((x,i)=>i).filter(i=>Q[i][0]===k),n=q.filter(i=>ckOk(d,i)).length;return `<td><span class="pill ${n===q.length?'ok':n?'mid':'no'}">${n} מתוך ${q.length}</span></td>`}).join('')}</tr>`});
+  if(sent.length)h+=`<tr><td><b>כל הכיתה</b></td><td class="muted">ממוצע</td><td><b dir="ltr">${clock(sent.reduce((a,x)=>a+ckSum(x.d),0)/sent.length)}</b></td>${T.map((t,k)=>{const q=Q.map((x,i)=>i).filter(i=>Q[i][0]===k),p=Math.round(sent.reduce((a,x)=>a+q.filter(i=>ckOk(x.d,i)).length,0)/(sent.length*q.length)*100);return `<td><span class="pill ${p>=80?'ok':p>=50?'mid':'no'}">${p}%</span></td>`}).join('')}</tr>`;
   h+='</tbody></table></div>';
+  if(sent.length){const av=Q.map((q,i)=>sent.reduce((a,x)=>a+((x.d.tm||[])[i]||0),0)/sent.length),mx=Math.max(...av,1);
+    h+=`<h2 style="margin-top:16px">לפי שאלות</h2><div class="muted">כמה תלמידים ענו נכון, וכמה זמן התעכבו בממוצע על כל שאלה (דקות:שניות).</div><div class="tw"><table><thead><tr><th>שאלה</th><th>נושא</th><th>ענו נכון</th><th>זמן ממוצע</th></tr></thead><tbody>${Q.map((q,i)=>{const n=sent.filter(x=>ckOk(x.d,i)).length,p=n/sent.length;return `<tr><td><b>${i+1}</b> · ${esc(q[1])}</td><td>${esc(T[q[0]].t)}</td><td><span class="pill ${p>=.8?'ok':p>=.5?'mid':'no'}">${n} מתוך ${sent.length}</span></td><td><div class="prog"><div class="b"><i style="width:${Math.round(av[i]/mx*100)}%"></i></div><span dir="ltr">${clock(av[i])}</span></div></td></tr>`}).join('')}</tbody></table></div>`}
   const x=got.find(x=>x.s.code===CKOPEN&&x.d);
-  if(x)h+=`<h2 style="margin-top:16px">${esc(x.s.name)}, לפי שאלות</h2><div class="tl">${Q.map((q,i)=>{const a=x.d.ans[i];return `<div>שאלה ${i+1} · ${esc(T[q[0]].t)} · ${esc(q[1])} · ${a===0?'✔ נכון':a>0?'✘ לא נכון':a===-1?'🤔 סימן/ה "עוד לא יודע/ת"':'לא ענה/ענתה'}</div>`}).join('')}</div>`;
+  if(x)h+=`<h2 style="margin-top:16px">${esc(x.s.name)}, לפי שאלות</h2><div class="tl">${Q.map((q,i)=>{const a=x.d.ans[i];return `<div>שאלה ${i+1} · ${esc(T[q[0]].t)} · ${esc(q[1])} · ${ckOk(x.d,i)?'✔ נכון':a===-1?'🤔 סימן/ה "עוד לא יודע/ת"':a==null?'לא ענה/ענתה':'✘ לא נכון'}${typeof a==='string'?` · כתב/ה <span dir="ltr">${esc(a)}</span>`:''} · <span class="muted">זמן <span dir="ltr">${clock((x.d.tm||[])[i])}</span></span></div>`}).join('')}</div>`;
   return h+'</section>';
 }
 async function setCheck(code,v){
@@ -257,8 +263,8 @@ function demo(){
     add(250-i*10,c,n,'בדיקת הבנה','וקטורים במקבילית','',i===2?'לא':'כן',1,'');
     if(i!==2){add(100-i*5,c,n,'תרגול','','בסיסי 9',i===1||i===3?'לא':'כן',1,'');add(90-i*5,c,n,'תרגול','','בסיסי 6','כן',1,'')}
     if(i===0||i===3)add(40,c,n,'תרגול','','מתקדם 4',i===3?'לא':'כן',1,'')});
-  const A=a=>JSON.stringify({ans:a});
-  const check=[['K7PM','נועה','כן',t(20),'',A([0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0])],['R3XT','איתי','כן',t(12),'',A([0,1,0,0,0,0,0,2,-1,1,0,-1,0,0,1,1,0,-1])],['H9QD','מאיה','כן','','','']];
+  const A=(k,z)=>JSON.stringify({ans:k.map((v,i)=>v?0:i%3?1:-1),ok:k,tm:k.map((v,i)=>40+(i*37%90)+(v?0:z))});
+  const check=[['K7PM','נועה','כן',t(20),'',A([1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1],30)],['R3XT','איתי','כן',t(12),'',A([1,0,1,1,0,0,1,0,0,0,1,0,1,1,0,0,1,0],70)],['H9QD','מאיה','כן','','','']];
   return {students,prog,log,check};
 }
 if(!CourseAPI.live)load();else if($('#key').value)load();

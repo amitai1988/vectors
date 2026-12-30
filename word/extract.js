@@ -93,7 +93,8 @@ const out=await p.evaluate(()=>{
       if(!i||CHECK_META.qs[i-1][0]!==t)blocks.push({kind:'h1',segs:[{s:'t',t:`נושא ${t+1}: ${CHECK_META.topics[t].t}`}]});
       blocks.push({kind:'h3',segs:[{s:'t',t:`שאלה ${i+1} (${nm})`}]});if(q.fig)blocks.push({kind:'p',segs:[{s:'t',t:'[שרטוט]'}],note:true});
       if(q.given)add(q.given);add(q.ask);
-      q.o.forEach((o,j)=>{add(o,j?'hint':'exp',LET[j]+'.'+(j?'':'  ✓ (נכונה)'));if(j)add(q.w[j],'hint','המשוב למי שבחר בה:')});
+      if(q.num){blocks.push({kind:'label',box:'exp',segs:[{s:'t',t:'תשובה פתוחה, מקלידים ערך. התשובה הנכונה:',b:true}]});add(showVal(q.num),'exp');(q.near||[]).forEach(([v,w])=>{add(showVal(v),'hint','טעות צפויה:');add(w,'hint','המשוב למי שכתב אותה:')})}
+      else q.o.forEach((o,j)=>{add(o,j?'hint':'exp',LET[j]+'.'+(j?'':'  ✓ (נכונה)'));if(j)add(q.w[j],'hint','המשוב למי שבחר בה:')});
       add(q.exp,'exp','הסבר לתשובה הנכונה')});
     return {title:'מבדק עצמי אחרי שיעור 8',blocks}}
   const screens=[...document.querySelectorAll('.screen')];
