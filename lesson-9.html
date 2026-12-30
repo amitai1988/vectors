@@ -284,9 +284,15 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     <div class="def"><span class="t">נקודה במרחב</span>כל נקודה מתוארת בשלושה מספרים, תמיד באותו סדר:<div class="mline"><span class="m">P(x, y, z)</span></div>המספרים האלה נקראים <b>שיעורי הנקודה</b>.</div>
   </div>
   <div class="step">
+    <h3>הרצפה והקירות</h3>
+    <figure id="f1p" style="margin:6px 0"></figure>
+    <div class="def"><span class="t">מישורי הצירים</span>כל שני צירים נמצאים במישור אחד, והמישור נקרא על שמם. למשל, <b>מישור <span class="m">xy</span></b> הוא המישור שבו נמצאים ציר <span class="m">x</span> וציר <span class="m">y</span>.</div>
+    <p>דמיינו פינה של חדר. הרצפה היא מישור <span class="m">xy</span>, ושני הקירות הם מישור <span class="m">xz</span> ומישור <span class="m">yz</span>. הראשית היא הפינה עצמה.</p>
+  </div>
+  <div class="step">
     <p>איך מגיעים לנקודה <span class="m">P(2, 3, 2)</span>? מתחילים בראשית <span class="m">O</span>, הולכים 2 צעדים בכיוון ציר <span class="m">x</span>, אחר כך 3 צעדים בכיוון ציר <span class="m">y</span>, ובסוף עולים 2 צעדים בכיוון ציר <span class="m">z</span>.</p>
     <p>כאן רואים את הנקודה הולכת לבד, צעד אחרי צעד. בסליידרים בוחרים כמה צעדים היא תלך בכל כיוון, וכשעוזבים את הסליידר היא יוצאת לדרך. <b>גררו את השרטוט כדי לסובב אותו</b>.</p>
-    <div class="disc"><span class="t">נסו</span><br>1) הביאו את <span class="m">P</span> אל ציר <span class="m">z</span>. אילו משלושת השיעורים שלה חייבים להיות 0?<br>2) הביאו את <span class="m">P</span> אל ה"רצפה", המישור שבו נמצאים ציר <span class="m">x</span> וציר <span class="m">y</span>. איזה שיעור חייב להיות 0?</div>
+    <div class="disc"><span class="t">נסו</span><br>1) הביאו את <span class="m">P</span> אל ציר <span class="m">z</span>. אילו משלושת השיעורים שלה חייבים להיות 0?<br>2) הביאו את <span class="m">P</span> אל מישור <span class="m">xy</span> (הרצפה). איזה שיעור חייב להיות 0?</div>
     <div class="widget" id="w1">
       <div class="wt">הנקודה יוצאת לדרך</div>
       <div class="slot"></div>
@@ -298,7 +304,7 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     </div>
   </div>
   <div class="step">
-    <div class="note">שיעור שהוא 0 אומר לאן <b>לא</b> זזנו. אם <span class="m">z = 0</span>, הנקודה על הרצפה (מישור <span class="m">xy</span>). אם גם <span class="m">x = 0</span> וגם <span class="m">y = 0</span>, הנקודה על ציר <span class="m">z</span>.</div>
+    <div class="note">שיעור שהוא 0 אומר לאן <b>לא</b> זזנו. אם רק <span class="m">z = 0</span>, הנקודה במישור <span class="m">xy</span> (על הרצפה). אם גם <span class="m">x = 0</span> וגם <span class="m">y = 0</span>, הנקודה על ציר <span class="m">z</span>.</div>
   </div>
 </div>
 
@@ -329,7 +335,12 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     <div class="mline"><span class="m"><span class="v c-eq">AB</span> = (−2, 3, 1)</span></div>
   </div>
   <div class="step">
-    <h3>מזיזים את הווקטור לראשית</h3>
+    <p>בכל כיוון חישבנו <b>סוף פחות התחלה</b>. זה הכלל:</p>
+    <div class="def"><span class="t">וקטור בין שתי נקודות</span>מחסרים משיעורי הנקודה שבה הווקטור <b>נגמר</b> את שיעורי הנקודה שבה הוא <b>מתחיל</b>:<div class="mline"><span class="m"><span class="v">AB</span> = B − A</span></div></div>
+  </div>
+  <div class="step">
+    <details class="enrich"><summary>העשרה למי שרוצה: למה זה נכון?</summary>
+    <p>שיעורים של וקטור הגדרנו לווקטור שיוצא מהראשית. לכן <b>מזיזים את <span class="v c-eq">AB</span> לראשית</b>.</p>
     <div class="recall"><span class="t">תזכורת משיעור 1</span>שני וקטורים שווים אם יש להם אותו אורך ואותו כיוון. לכן מותר להזיז וקטור, והוא נשאר אותו וקטור.</div>
     <p>לחצו על הכפתור, או הזיזו את הסליידר, וראו לאיזו נקודה מגיע <span class="v c-eq">AB</span> כשהוא יוצא מהראשית.</p>
     <div class="widget" id="w2">
@@ -339,10 +350,9 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
       <div class="status" style="min-height:128px"></div>
       <div class="ctl"><button id="w2go" class="b pri">▶ הזיזו לראשית</button></div>
     </div>
-  </div>
-  <div class="step">
-    <div class="def"><span class="t">וקטור בין שתי נקודות</span>מחסרים משיעורי הנקודה שבה הווקטור <b>נגמר</b> את שיעורי הנקודה שבה הוא <b>מתחיל</b>:<div class="mline"><span class="m"><span class="v">AB</span> = B − A</span></div></div>
-    <div class="note">זה בדיוק חיסור הווקטורים שכבר הכרנו. הולכים מ־ <span class="m">A</span> אל <span class="m">B</span> דרך הראשית:<div class="mline"><span class="m"><span class="v">AB</span> = <span class="v">AO</span> + <span class="v">OB</span> = <span class="v">OB</span> − <span class="v">OA</span></span></div></div>
+    <p>אותו דבר בחישוב: הולכים מ־ <span class="m">A</span> אל <span class="m">B</span> דרך הראשית, ומקבלים חיסור של שני וקטורים שיוצאים מהראשית.</p>
+    <div class="mline"><span class="m"><span class="v">AB</span> = <span class="v">AO</span> + <span class="v">OB</span> = <span class="v">OB</span> − <span class="v">OA</span></span></div>
+    </details>
   </div>
 </div>
 
@@ -355,9 +365,32 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     <p>כל פעולה עושים בכל כיוון בנפרד. נתון:</p>
     <div class="mline"><span class="m"><span class="v c-vec">u</span> = (2, 3, 0)</span></div><div class="mline"><span class="m"><span class="v c-vec2">v</span> = (1, −1, 3)</span></div>
     <h3>חיבור</h3>
+    <p>מחברים את השיעורים המתאימים:</p>
     <div class="mline"><span class="m"><span class="v c-vec">u</span> + <span class="v c-vec2">v</span> = (2 + 1, 3 + (−1), 0 + 3)</span></div><div class="mline"><span class="m"><span class="v c-vec">u</span> + <span class="v c-vec2">v</span> = (3, 2, 3)</span></div>
+    <details class="enrich"><summary>העשרה למי שרוצה: למה זה נכון?</summary>
+    <figure id="f3a" style="margin:6px 0"></figure>
+    <p>לחבר וקטורים פירושו ללכת לפי <span class="v c-vec">u</span>, ומשם להמשיך לפי <span class="v c-vec2">v</span>. נספור כמה הלכנו <b>בסך הכול</b> בכל כיוון.</p>
+    <p>בכיוון ציר <span class="m">x</span> הלכנו 2 צעדים, ואחר כך עוד 1:</p>
+    <div class="mline"><span class="m">2 + 1 = 3</span></div>
+    <p>בכיוון ציר <span class="m">y</span> הלכנו 3 צעדים קדימה, ואחר כך צעד אחד אחורה:</p>
+    <div class="mline"><span class="m">3 + (−1) = 2</span></div>
+    <p>בכיוון ציר <span class="m">z</span> לא זזנו, ואחר כך עלינו 3 צעדים:</p>
+    <div class="mline"><span class="m">0 + 3 = 3</span></div>
+    <p>צעדים בכיוון אחד לא משנים את המקום שלנו בכיוונים האחרים. לכן מותר לחבר כל כיוון בנפרד.</p>
+    </details>
+  </div>
+  <div class="step">
     <h3>כפל במספר</h3>
-    <div class="mline"><span class="m">2<span class="v c-vec">u</span> = (4, 6, 0)</span></div>
+    <p>כופלים כל שיעור במספר:</p>
+    <div class="mline"><span class="m">2<span class="v c-vec">u</span> = (2 · 2, 2 · 3, 2 · 0)</span></div><div class="mline"><span class="m">2<span class="v c-vec">u</span> = (4, 6, 0)</span></div>
+    <details class="enrich"><summary>העשרה למי שרוצה: למה זה נכון?</summary>
+    <figure id="f3k" style="margin:6px 0"></figure>
+    <p>רחפן טס 2 מטרים ימינה, 3 מטרים למעלה ו־4 מטרים קדימה. אחר כך הוא עושה <b>שוב בדיוק את אותו מסלול</b>.</p>
+    <p>כמה הוא זז בסך הכול? 4 מטרים ימינה, 6 מטרים למעלה ו־8 מטרים קדימה. כל כיוון הוכפל ב־2.</p>
+    <p>כך גם בווקטורים: <span class="m">2<span class="v c-eq">u</span></span> הוא ללכת לפי <span class="v c-eq">u</span> פעמיים, ולכן כל שיעור מוכפל ב־2:</p>
+    <div class="mline"><span class="m">2<span class="v c-eq">u</span> = <span class="v c-eq">u</span> + <span class="v c-eq">u</span></span></div>
+    <p>אם כופלים ב־ <span class="m">−1</span>, הולכים אותו מסלול בכיוון ההפוך, ולכן כל שיעור משנה סימן.</p>
+    </details>
   </div>
   <div class="step">
     <h3>מתי שני וקטורים באותו כיוון?</h3>
@@ -378,24 +411,33 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     <div class="def"><span class="t">מכפלה סקלרית</span>אם <span class="m"><span class="v c-vec">u</span> = (x₁, y₁, z₁)</span> ו־ <span class="m"><span class="v c-vec2">v</span> = (x₂, y₂, z₂)</span>, אז:<div class="mline"><span class="m"><span class="v c-vec">u</span> · <span class="v c-vec2">v</span> = x₁x₂ + y₁y₂ + z₁z₂</span></div></div>
     <h3>דוגמה</h3>
     <div class="mline"><span class="m"><span class="v c-vec">u</span> = (1, 2, −1)</span></div><div class="mline"><span class="m"><span class="v c-vec2">v</span> = (3, 0, 2)</span></div><div class="mline"><span class="m"><span class="v c-vec">u</span> · <span class="v c-vec2">v</span> = 1 · 3 + 2 · 0 + (−1) · 2 = 1</span></div>
+    <details class="enrich"><summary>העשרה למי שרוצה: למה זה נכון?</summary>
+    <figure id="f4a" style="margin:6px 0"></figure>
+    <p>נסמן ב־ <span class="v c-vec">a</span>, <span class="v c-vec2">b</span>, <span class="v c-dir">c</span> את הווקטורים באורך 1 על שלושת הצירים. ללכת <span class="m">x₁</span> צעדים בכיוון ציר <span class="m">x</span> זה <span class="m">x₁<span class="v c-vec">a</span></span>, וכך גם בשאר הכיוונים. לכן:</p>
+    <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v">u</span> = x₁<span class="v c-vec">a</span> + y₁<span class="v c-vec2">b</span> + z₁<span class="v c-dir">c</span></span></span><span>2) <span class="m"><span class="v">v</span> = x₂<span class="v c-vec">a</span> + y₂<span class="v c-vec2">b</span> + z₂<span class="v c-dir">c</span></span></span></span></div>
+    <p><b>כיוונים שונים:</b> הצירים ניצבים, ולכן המכפלה הסקלרית היא 0:</p>
+    <div class="mline"><span class="m"><span class="v c-vec">a</span> · <span class="v c-vec2">b</span> = 0</span></div><div class="mline"><span class="m"><span class="v c-vec">a</span> · <span class="v c-dir">c</span> = 0</span></div><div class="mline"><span class="m"><span class="v c-vec2">b</span> · <span class="v c-dir">c</span> = 0</span></div>
+    <p><b>אותו כיוון:</b> האורך הוא 1, ולכן:</p>
+    <div class="mline"><span class="m"><span class="v c-vec">a</span>² = <span class="v c-vec2">b</span>² = <span class="v c-dir">c</span>² = 1</span></div>
+    <p>כופלים את <span class="v">u</span> ב־ <span class="v">v</span> ופותחים סוגריים. כל מכפלה של כיוונים שונים מתאפסת, ונשארות רק המכפלות של אותו כיוון:</p>
+    <div class="mline"><span class="m"><span class="v">u</span> · <span class="v">v</span> = x₁x₂<span class="v c-vec">a</span>² + y₁y₂<span class="v c-vec2">b</span>² + z₁z₂<span class="v c-dir">c</span>²</span></div><div class="mline"><span class="m"><span class="v">u</span> · <span class="v">v</span> = x₁x₂ + y₁y₂ + z₁z₂</span></div>
+    </details>
   </div>
   <div class="step">
     <div class="recall"><span class="t">🔑 אורך של וקטור (שיעור 7)</span>אורך של וקטור הוא השורש של המכפלה הסקלרית שלו בעצמו:<div class="mline"><span class="m">|<span class="v c-vec">u</span>| = <span class="rt">√(<span class="ri"><span class="v c-vec">u</span> · <span class="v c-vec">u</span></span>)</span></span></div></div>
     <p>עם צירים, המכפלה בתוך השורש היא <span class="m">x · x + y · y + z · z</span>. לכן:</p>
     <div class="def"><span class="t">אורך של וקטור</span>אם <span class="m"><span class="v c-vec">u</span> = (x, y, z)</span>, אז:<div class="mline"><span class="m">|<span class="v c-vec">u</span>| = <span class="rt">√(<span class="ri">x² + y² + z²</span>)</span></span></div></div>
+    <details class="enrich"><summary>העשרה למי שרוצה: איך רואים את זה בשרטוט?</summary>
+    <figure id="f4d" style="margin:6px 0"></figure>
+    <p>זה משפט פיתגורס, פעמיים.</p>
+    <p><b>על הרצפה:</b> הולכים <span class="m">x</span> בכיוון אחד ו־ <span class="m">y</span> בכיוון ניצב לו. לפי משפט פיתגורס, המרחק מהראשית הוא:</p>
+    <div class="mline"><span class="m">d = <span class="rt">√(<span class="ri">x² + y²</span>)</span></span></div>
+    <p><b>ועכשיו עולים</b> <span class="m">z</span>, בניצב לרצפה. שוב נוצר משולש ישר זווית, עם הניצבים <span class="m">d</span> ו־ <span class="m">z</span>. לפי משפט פיתגורס:</p>
+    <div class="mline"><span class="m">|<span class="v c-vec">u</span>| = <span class="rt">√(<span class="ri">d² + z²</span>)</span></span></div><div class="mline"><span class="m">|<span class="v c-vec">u</span>| = <span class="rt">√(<span class="ri">x² + y² + z²</span>)</span></span></div>
+    </details>
     <h3>דוגמה</h3>
     <p>המרחק בין <span class="m">A(1, 0, 2)</span> ל־ <span class="m">B(3, 1, 4)</span> הוא האורך של <span class="v">AB</span>:</p>
     <div class="mline"><span class="m"><span class="v">AB</span> = (2, 1, 2)</span></div><div class="mline"><span class="m">|<span class="v">AB</span>| = <span class="rt">√(<span class="ri">4 + 1 + 4</span>)</span> = 3</span></div>
-  </div>
-  <div class="step">
-    <details class="enrich"><summary>העשרה למי שרוצה: למה זה נכון?</summary>
-    <p>נסמן ב־ <span class="v c-vec">a</span>, <span class="v c-vec2">b</span>, <span class="v c-dir">c</span> את הווקטורים באורך 1 על שלושת הצירים. הם ניצבים, ולכן כל המכפלות ביניהם הן 0:</p>
-    <div class="mline"><span class="m"><span class="v c-vec">a</span> · <span class="v c-vec2">b</span> = <span class="v c-vec">a</span> · <span class="v c-dir">c</span> = <span class="v c-vec2">b</span> · <span class="v c-dir">c</span> = 0</span></div><div class="mline"><span class="m"><span class="v c-vec">a</span>² = <span class="v c-vec2">b</span>² = <span class="v c-dir">c</span>² = 1</span></div>
-    <p>כותבים את שני הווקטורים בעזרת <span class="v c-vec">a</span>, <span class="v c-vec2">b</span> ו־ <span class="v c-dir">c</span>:</p>
-    <div class="mline"><span class="eqs"><span>1) <span class="m"><span class="v">u</span> = x₁<span class="v c-vec">a</span> + y₁<span class="v c-vec2">b</span> + z₁<span class="v c-dir">c</span></span></span><span>2) <span class="m"><span class="v">v</span> = x₂<span class="v c-vec">a</span> + y₂<span class="v c-vec2">b</span> + z₂<span class="v c-dir">c</span></span></span></span></div>
-    <p>כשפותחים סוגריים, נשארים רק האיברים שבהם וקטור כפול עצמו:</p>
-    <div class="mline"><span class="m"><span class="v">u</span> · <span class="v">v</span> = x₁x₂ + y₁y₂ + z₁z₂</span></div>
-    </details>
   </div>
 </div>
 
@@ -732,7 +774,7 @@ function Space3(id,make,{home={th:.6,ph:1.12},look=[0,1.2,0],dist=12,text=()=>{}
 /* ---- the axes of space, drawn flat: x comes towards us, y to the right, z up ---- */
 let PX=[.52,.4];const pA=([x,y,z],k=36)=>[y*k-x*k*PX[0],-z*k+x*k*PX[1]];
 // o: ax lengths of the axes · box a point with its dashed path box · pts {A:[x,y,z]} · ar/seg between names or points · poly lists of points
-function ax3({ax=[4,5,4],box,pts={},off={},ar=[],seg=[],poly=[],right=[],hide=[],k=36,neg=0,noax=false,px}){
+function ax3({ax=[4,5,4],box,pts={},off={},ar=[],seg=[],poly=[],right=[],hide=[],k=36,neg=0,noax=false,px,txt=[]}){
   PX=px||[.52,.4];
   const g=p=>typeof p==='string'?pts[p]:p,all=[...Object.values(pts),...poly.flat().map(g),...(noax?[]:[[0,0,0],[ax[0],0,0],[0,ax[1],0],[0,0,ax[2]]])].map(p=>pA(p,k)),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
   const x0=Math.min(...xs)-34,y0=Math.min(...ys)-32,w=Math.max(...xs)-x0+38,h=Math.max(...ys)-y0+34;
@@ -747,6 +789,7 @@ function ax3({ax=[4,5,4],box,pts={},off={},ar=[],seg=[],poly=[],right=[],hide=[]
   seg.forEach(([p,q,c,da,wd])=>ln(p,q,c||COL.navy,wd||2.4,da?'7 5':''));
   right.forEach(([p,o,q,s=.4])=>{const O=g(o),nm=(a)=>{const v=g(a).map((x,i)=>x-O[i]),L=Math.hypot(...v)||1;return v.map(x=>x/L*s)},u=nm(p),v=nm(q),A=(...r)=>pA(O.map((x,i)=>x+r.reduce((t,m)=>t+m[i],0)),k).join(',');el('polyline',{points:[A(u),A(u,v),A(v)].join(' '),fill:'none',stroke:COL.len,'stroke-width':2.2},svg)});
   ar.forEach(([p,q,c,lb,lo=[0,-16],da])=>{const [mx,my]=arrow(p,q,c,4.2,da?'9 6':'');if(lb)text(mx+lo[0],my+lo[1],lb,c)});
+  txt.forEach(([p,t,o=[0,0],c='#172230'])=>{const [x,y]=pA(g(p),k);text(x+o[0],y+o[1],t,c)});
   for(const n in pts){if(hide.includes(n))continue;const [x,y]=pA(pts[n],k);el('circle',{cx:x,cy:y,r:4.5,fill:'#172230'},svg);const o=off[n]||[14,-13];text(x+o[0],y+o[1],n,'#172230')}
   return svg}
 // a flat picture with no points of its own: box [x0,x1,y0,y1], and functions that draw on it
@@ -802,7 +845,7 @@ const W2=(()=>{const s=sld('w2t'),st=document.querySelector('#w2 .status'),go=sl
     const q=[[0,0,0],[D[0],0,0],[D[0],D[1],0],D].map(c);rods.forEach((r,i)=>r.aim(q[i],q[i+1]));
     return ()=>{const t=+s.value/100,p=A.map(v=>v*(1-t)),on=t>=1;ar.aim(c(p),c(p.map((v,i)=>v+D[i])));end.visible=on;rods.forEach(r=>r.visible=on)}},{text,home:{th:.72,ph:1.12},look:[1,1.5,.4],dist:16});
   const play=()=>{cancelAnimationFrame(raf);if(still9){s.value=100;SP.update();return}s.value=0;SP.update();const t0=performance.now()+400,f=t=>{const e=Math.max(0,Math.min(1,(t-t0)/2400));s.value=100*e*e*(3-2*e);SP.update();if(e<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
-  s.addEventListener('input',()=>{cancelAnimationFrame(raf);SP.update()});go.onclick=play;return SP})();
+  s.addEventListener('input',()=>{cancelAnimationFrame(raf);SP.update()});go.onclick=play;sld('w2').closest('details').addEventListener('toggle',e=>{if(e.target.open)SP.build(document.querySelector('#w2 .slot'))});return SP})();
 
 const CB=o=>boxA(2,2,2,{k:62,ax:[2.9,2.9,2.7],...o,pts:{M:[2,2,1],...(o.pts||{})},off:{M:[15,0],...(o.off||{})}});
 const W6=PileSteps('w6',[
@@ -816,6 +859,13 @@ const WIDGETS={w1:W1,w2:W2,w6:W6};
 put('f0',ax3({ax:[3.2,3.4,3.2],ar:[[[0,0,0],[1,0,0],COL.vec,'1',[-12,-6]],[[0,0,0],[0,1,0],COL.vec2,'1',[0,17]],[[0,0,0],[0,0,1],COL.dir,'1',[14,0]]],k:46}));
 const path9=(p,o={})=>ax3({ax:[4,5,3.6],box:p,pts:{P:p,O:[0,0,0]},off:{O:[-14,-8]},ar:[[[0,0,0],[p[0],0,0],COL.vec,String(p[0]),[-14,-4]],[[p[0],0,0],[p[0],p[1],0],COL.vec2,String(p[1]),[0,17]],[[p[0],p[1],0],p,COL.dir,String(p[2]),[14,0]]],...o});
 put('f1',path9([2,3,2]));
+const pl9=(pl,o)=>ax3({ax:[3,3,3],poly:[pl],k:34,...o});
+put('f1p',cards([[pl9([[0,0,0],[2.5,0,0],[2.5,2.5,0],[0,2.5,0]]),'מישור $xy$','הרצפה'],[pl9([[0,0,0],[2.5,0,0],[2.5,0,2.5],[0,0,2.5]]),'מישור $xz$','קיר'],[pl9([[0,0,0],[0,2.5,0],[0,2.5,2.5],[0,0,2.5]]),'מישור $yz$','קיר']]));
+put('f3a',ax3({ax:[4,4.6,4],pts:{O:[0,0,0]},off:{O:[-14,-8]},ar:[[[0,0,0],[2,3,0],COL.vec,'u',[2,20]],[[2,3,0],[3,2,3],COL.vec2,'v',[18,0]],[[0,0,0],[3,2,3],COL.eq,'u + v',[-30,-14]]]}));
+put('f3k',(()=>{const st=[[0,2,0],[0,0,3],[-4,0,0]],cl=[COL.vec,COL.vec2,COL.dir],nm=['2','3','4'],of=[[0,16],[-12,0],[0,-16]];let p=[0,0,0];const ar=[],P=[p];for(let i=0;i<6;i++){const q=p.map((v,j)=>v+st[i%3][j]);ar.push([p,q,cl[i%3],nm[i%3],of[i%3]]);p=q;P.push(q)}
+  return ax3({noax:true,px:[.95,.32],k:26,pts:{A:P[0],B:P[3],C:P[6]},off:{A:[-14,6],B:[2,-20],C:[14,-8]},ar:[...ar,[P[0],P[3],COL.eq,'u',[26,8]],[P[3],P[6],COL.eq,'u',[26,8]]]})})());
+put('f4a',ax3({ax:[3.2,3.4,3.2],ar:[[[0,0,0],[1,0,0],COL.vec,'a',[-13,-8]],[[0,0,0],[0,1,0],COL.vec2,'b',[0,19]],[[0,0,0],[0,0,1],COL.dir,'c',[16,0]]],k:50}));
+put('f4d',ax3({ax:[4,5,3.8],box:[2.4,3.4,2.6],k:44,poly:[[[0,0,0],[2.4,3.4,0],[2.4,3.4,2.6]]],ar:[[[0,0,0],[2.4,3.4,2.6],COL.vec,'u',[-8,-18]]],seg:[[[0,0,0],[2.4,0,0],COL.navy,0,2.4],[[2.4,0,0],[2.4,3.4,0],COL.navy,0,2.4],[[0,0,0],[2.4,3.4,0],COL.vec2,0,3],[[2.4,3.4,0],[2.4,3.4,2.6],COL.dir,0,3]],right:[[[0,0,0],[2.4,3.4,0],[2.4,3.4,2.6]],[[0,0,0],[2.4,0,0],[2.4,3.4,0]]],txt:[[[1.2,0,0],'x',[-12,-6]],[[2.4,1.7,0],'y',[0,17]],[[1.2,1.7,0],'d',[14,-11]],[[2.4,3.4,1.3],'z',[15,0],COL.dir]]}));
 put('f2v',ax3({ax:[4,5,3.6],box:[2,3,2],pts:{P:[2,3,2],O:[0,0,0]},off:{O:[-14,-8]},ar:[['O','P',COL.vec,'u',[-6,-20]]]}));
 const AB9=ask=>ax3({ax:[4.2,5,4.4],pts:{A:[3,1,3],B:[1,4,4]},off:{A:[-14,4]},seg:[[[3,1,0],'A','#9aa7bd',1,1.4],[[1,4,0],'B','#9aa7bd',1,1.4]],ar:[['A','B',COL.eq,'AB',[0,-20]]]});
 put('f2',AB9());

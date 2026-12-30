@@ -687,7 +687,7 @@ function Space3(id,make,{home={th:.6,ph:1.12},look=[0,1.2,0],dist=12,text=()=>{}
 /* ---- the axes of space, drawn flat: x comes towards us, y to the right, z up ---- */
 let PX=[.52,.4];const pA=([x,y,z],k=36)=>[y*k-x*k*PX[0],-z*k+x*k*PX[1]];
 // o: ax lengths of the axes · box a point with its dashed path box · pts {A:[x,y,z]} · ar/seg between names or points · poly lists of points
-function ax3({ax=[4,5,4],box,pts={},off={},ar=[],seg=[],poly=[],right=[],hide=[],k=36,neg=0,noax=false,px}){
+function ax3({ax=[4,5,4],box,pts={},off={},ar=[],seg=[],poly=[],right=[],hide=[],k=36,neg=0,noax=false,px,txt=[]}){
   PX=px||[.52,.4];
   const g=p=>typeof p==='string'?pts[p]:p,all=[...Object.values(pts),...poly.flat().map(g),...(noax?[]:[[0,0,0],[ax[0],0,0],[0,ax[1],0],[0,0,ax[2]]])].map(p=>pA(p,k)),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
   const x0=Math.min(...xs)-34,y0=Math.min(...ys)-32,w=Math.max(...xs)-x0+38,h=Math.max(...ys)-y0+34;
@@ -702,6 +702,7 @@ function ax3({ax=[4,5,4],box,pts={},off={},ar=[],seg=[],poly=[],right=[],hide=[]
   seg.forEach(([p,q,c,da,wd])=>ln(p,q,c||COL.navy,wd||2.4,da?'7 5':''));
   right.forEach(([p,o,q,s=.4])=>{const O=g(o),nm=(a)=>{const v=g(a).map((x,i)=>x-O[i]),L=Math.hypot(...v)||1;return v.map(x=>x/L*s)},u=nm(p),v=nm(q),A=(...r)=>pA(O.map((x,i)=>x+r.reduce((t,m)=>t+m[i],0)),k).join(',');el('polyline',{points:[A(u),A(u,v),A(v)].join(' '),fill:'none',stroke:COL.len,'stroke-width':2.2},svg)});
   ar.forEach(([p,q,c,lb,lo=[0,-16],da])=>{const [mx,my]=arrow(p,q,c,4.2,da?'9 6':'');if(lb)text(mx+lo[0],my+lo[1],lb,c)});
+  txt.forEach(([p,t,o=[0,0],c='#172230'])=>{const [x,y]=pA(g(p),k);text(x+o[0],y+o[1],t,c)});
   for(const n in pts){if(hide.includes(n))continue;const [x,y]=pA(pts[n],k);el('circle',{cx:x,cy:y,r:4.5,fill:'#172230'},svg);const o=off[n]||[14,-13];text(x+o[0],y+o[1],n,'#172230')}
   return svg}
 // a flat picture with no points of its own: box [x0,x1,y0,y1], and functions that draw on it

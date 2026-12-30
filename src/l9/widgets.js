@@ -32,7 +32,7 @@ const W2=(()=>{const s=sld('w2t'),st=document.querySelector('#w2 .status'),go=sl
     const q=[[0,0,0],[D[0],0,0],[D[0],D[1],0],D].map(c);rods.forEach((r,i)=>r.aim(q[i],q[i+1]));
     return ()=>{const t=+s.value/100,p=A.map(v=>v*(1-t)),on=t>=1;ar.aim(c(p),c(p.map((v,i)=>v+D[i])));end.visible=on;rods.forEach(r=>r.visible=on)}},{text,home:{th:.72,ph:1.12},look:[1,1.5,.4],dist:16});
   const play=()=>{cancelAnimationFrame(raf);if(still9){s.value=100;SP.update();return}s.value=0;SP.update();const t0=performance.now()+400,f=t=>{const e=Math.max(0,Math.min(1,(t-t0)/2400));s.value=100*e*e*(3-2*e);SP.update();if(e<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
-  s.addEventListener('input',()=>{cancelAnimationFrame(raf);SP.update()});go.onclick=play;return SP})();
+  s.addEventListener('input',()=>{cancelAnimationFrame(raf);SP.update()});go.onclick=play;sld('w2').closest('details').addEventListener('toggle',e=>{if(e.target.open)SP.build(document.querySelector('#w2 .slot'))});return SP})();
 
 const CB=o=>boxA(2,2,2,{k:62,ax:[2.9,2.9,2.7],...o,pts:{M:[2,2,1],...(o.pts||{})},off:{M:[15,0],...(o.off||{})}});
 const W6=PileSteps('w6',[
@@ -46,6 +46,13 @@ const WIDGETS={w1:W1,w2:W2,w6:W6};
 put('f0',ax3({ax:[3.2,3.4,3.2],ar:[[[0,0,0],[1,0,0],COL.vec,'1',[-12,-6]],[[0,0,0],[0,1,0],COL.vec2,'1',[0,17]],[[0,0,0],[0,0,1],COL.dir,'1',[14,0]]],k:46}));
 const path9=(p,o={})=>ax3({ax:[4,5,3.6],box:p,pts:{P:p,O:[0,0,0]},off:{O:[-14,-8]},ar:[[[0,0,0],[p[0],0,0],COL.vec,String(p[0]),[-14,-4]],[[p[0],0,0],[p[0],p[1],0],COL.vec2,String(p[1]),[0,17]],[[p[0],p[1],0],p,COL.dir,String(p[2]),[14,0]]],...o});
 put('f1',path9([2,3,2]));
+const pl9=(pl,o)=>ax3({ax:[3,3,3],poly:[pl],k:34,...o});
+put('f1p',cards([[pl9([[0,0,0],[2.5,0,0],[2.5,2.5,0],[0,2.5,0]]),'מישור $xy$','הרצפה'],[pl9([[0,0,0],[2.5,0,0],[2.5,0,2.5],[0,0,2.5]]),'מישור $xz$','קיר'],[pl9([[0,0,0],[0,2.5,0],[0,2.5,2.5],[0,0,2.5]]),'מישור $yz$','קיר']]));
+put('f3a',ax3({ax:[4,4.6,4],pts:{O:[0,0,0]},off:{O:[-14,-8]},ar:[[[0,0,0],[2,3,0],COL.vec,'u',[2,20]],[[2,3,0],[3,2,3],COL.vec2,'v',[18,0]],[[0,0,0],[3,2,3],COL.eq,'u + v',[-30,-14]]]}));
+put('f3k',(()=>{const st=[[0,2,0],[0,0,3],[-4,0,0]],cl=[COL.vec,COL.vec2,COL.dir],nm=['2','3','4'],of=[[0,16],[-12,0],[0,-16]];let p=[0,0,0];const ar=[],P=[p];for(let i=0;i<6;i++){const q=p.map((v,j)=>v+st[i%3][j]);ar.push([p,q,cl[i%3],nm[i%3],of[i%3]]);p=q;P.push(q)}
+  return ax3({noax:true,px:[.95,.32],k:26,pts:{A:P[0],B:P[3],C:P[6]},off:{A:[-14,6],B:[2,-20],C:[14,-8]},ar:[...ar,[P[0],P[3],COL.eq,'u',[26,8]],[P[3],P[6],COL.eq,'u',[26,8]]]})})());
+put('f4a',ax3({ax:[3.2,3.4,3.2],ar:[[[0,0,0],[1,0,0],COL.vec,'a',[-13,-8]],[[0,0,0],[0,1,0],COL.vec2,'b',[0,19]],[[0,0,0],[0,0,1],COL.dir,'c',[16,0]]],k:50}));
+put('f4d',ax3({ax:[4,5,3.8],box:[2.4,3.4,2.6],k:44,poly:[[[0,0,0],[2.4,3.4,0],[2.4,3.4,2.6]]],ar:[[[0,0,0],[2.4,3.4,2.6],COL.vec,'u',[-8,-18]]],seg:[[[0,0,0],[2.4,0,0],COL.navy,0,2.4],[[2.4,0,0],[2.4,3.4,0],COL.navy,0,2.4],[[0,0,0],[2.4,3.4,0],COL.vec2,0,3],[[2.4,3.4,0],[2.4,3.4,2.6],COL.dir,0,3]],right:[[[0,0,0],[2.4,3.4,0],[2.4,3.4,2.6]],[[0,0,0],[2.4,0,0],[2.4,3.4,0]]],txt:[[[1.2,0,0],'x',[-12,-6]],[[2.4,1.7,0],'y',[0,17]],[[1.2,1.7,0],'d',[14,-11]],[[2.4,3.4,1.3],'z',[15,0],COL.dir]]}));
 put('f2v',ax3({ax:[4,5,3.6],box:[2,3,2],pts:{P:[2,3,2],O:[0,0,0]},off:{O:[-14,-8]},ar:[['O','P',COL.vec,'u',[-6,-20]]]}));
 const AB9=ask=>ax3({ax:[4.2,5,4.4],pts:{A:[3,1,3],B:[1,4,4]},off:{A:[-14,4]},seg:[[[3,1,0],'A','#9aa7bd',1,1.4],[[1,4,0],'B','#9aa7bd',1,1.4]],ar:[['A','B',COL.eq,'AB',[0,-20]]]});
 put('f2',AB9());
