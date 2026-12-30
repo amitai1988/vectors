@@ -72,7 +72,7 @@ function PileSteps(id,steps,fig){
 function Space3(id,make,{home={th:.6,ph:1.12},look=[0,1.2,0],dist=12,text=()=>{}}={}){
   const w=document.getElementById(id);let G=null,loading=false;
   function scene(slot){const T=THREE,V3=(x,y,z)=>new T.Vector3(x,y,z),UP=V3(0,1,0);
-    const cv=document.createElement('canvas');cv.style.cssText='display:block;width:100%;cursor:grab;touch-action:pan-y';cv.setAttribute('aria-label','שרטוט תלת־ממדי');
+    const cv=document.createElement('canvas');cv.style.cssText='display:block;width:100%;cursor:grab;touch-action:none';cv.setAttribute('aria-label','שרטוט תלת־ממדי');
     const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});slot.innerHTML='';slot.appendChild(cv);r.setPixelRatio(Math.min(devicePixelRatio||1,2));
     const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,200);sc.add(new T.HemisphereLight(0xffffff,0xb9c4dd,2.2));const sun=new T.DirectionalLight(0xffffff,1.7);sun.position.set(5,12,8);sc.add(sun);
     const mat=(c,o=1)=>new T.MeshLambertMaterial({color:c,transparent:o<1,opacity:o}),mesh=(g,m,p)=>{const x=new T.Mesh(g,m);if(p)x.position.copy(p);sc.add(x);return x};

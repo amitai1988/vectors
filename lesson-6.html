@@ -721,7 +721,7 @@ const W3=(()=>{
   }
   function scene3(slot){
     const T=THREE,V3=(x,y,z)=>new T.Vector3(x,y,z),UP=V3(0,1,0);
-    const cv=document.createElement('canvas');cv.style.cssText='display:block;width:100%;cursor:grab;touch-action:pan-y';cv.setAttribute('aria-label','שרטוט תלת־ממדי: הנקודה O, המישור ABC והנקודה P');
+    const cv=document.createElement('canvas');cv.style.cssText='display:block;width:100%;cursor:grab;touch-action:none';cv.setAttribute('aria-label','שרטוט תלת־ממדי: הנקודה O, המישור ABC והנקודה P');
     const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});slot.innerHTML='';slot.appendChild(cv);r.setPixelRatio(Math.min(devicePixelRatio||1,2));
     const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,200);
     sc.add(new T.HemisphereLight(0xffffff,0xb9c4dd,2.2));const sun=new T.DirectionalLight(0xffffff,1.7);sun.position.set(5,12,8);sc.add(sun);

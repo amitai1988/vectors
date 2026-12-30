@@ -282,18 +282,19 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
     <figure id="f1" style="margin:6px 0"></figure>
     <div class="def"><span class="t">מערכת צירים במרחב</span>שלושה ישרים שניצבים זה לזה ונפגשים בנקודה אחת: <b>ציר <span class="m">x</span></b>, <b>ציר <span class="m">y</span></b> ו<b>ציר <span class="m">z</span></b>. נקודת המפגש <span class="m">O</span> נקראת <b>הראשית</b>.</div>
     <div class="def"><span class="t">נקודה במרחב</span>כל נקודה מתוארת בשלושה מספרים, תמיד באותו סדר:<div class="mline"><span class="m">P(x, y, z)</span></div>המספרים האלה נקראים <b>שיעורי הנקודה</b>.</div>
-    <p>איך מגיעים לנקודה <span class="m">P(2, 3, 2)</span>? מתחילים בראשית <span class="m">O</span>, הולכים 2 בכיוון ציר <span class="m">x</span>, אחר כך 3 בכיוון ציר <span class="m">y</span>, ובסוף עולים 2 בכיוון ציר <span class="m">z</span>.</p>
   </div>
   <div class="step">
-    <p>השרטוט תלת־ממדי: <b>גררו אותו כדי לסובב</b>. בסליידרים בוחרים את שלושת השיעורים, ורואים את המסלול אל הנקודה <span class="m">P</span>.</p>
+    <p>איך מגיעים לנקודה <span class="m">P(2, 3, 2)</span>? מתחילים בראשית <span class="m">O</span>, הולכים 2 צעדים בכיוון ציר <span class="m">x</span>, אחר כך 3 צעדים בכיוון ציר <span class="m">y</span>, ובסוף עולים 2 צעדים בכיוון ציר <span class="m">z</span>.</p>
+    <p>כאן רואים את הנקודה הולכת לבד, צעד אחרי צעד. בסליידרים בוחרים כמה צעדים היא תלך בכל כיוון, וכשעוזבים את הסליידר היא יוצאת לדרך. <b>גררו את השרטוט כדי לסובב אותו</b>.</p>
     <div class="disc"><span class="t">נסו</span><br>1) הביאו את <span class="m">P</span> אל ציר <span class="m">z</span>. אילו משלושת השיעורים שלה חייבים להיות 0?<br>2) הביאו את <span class="m">P</span> אל ה"רצפה", המישור שבו נמצאים ציר <span class="m">x</span> וציר <span class="m">y</span>. איזה שיעור חייב להיות 0?</div>
     <div class="widget" id="w1">
-      <div class="wt">בחרו את הנקודה</div>
+      <div class="wt">הנקודה יוצאת לדרך</div>
       <div class="slot"></div>
       <div class="ctl"><span><span class="m">x</span></span><input type="range" dir="ltr" id="w1x" min="-2" max="4" step="1" value="2" style="flex:1;min-width:120px;accent-color:#2f5bea"><b class="m" id="w1xv"></b></div>
       <div class="ctl"><span><span class="m">y</span></span><input type="range" dir="ltr" id="w1y" min="-2" max="4" step="1" value="3" style="flex:1;min-width:120px;accent-color:#d6336c"><b class="m" id="w1yv"></b></div>
       <div class="ctl"><span><span class="m">z</span></span><input type="range" dir="ltr" id="w1z" min="-2" max="4" step="1" value="2" style="flex:1;min-width:120px;accent-color:#7b3fe4"><b class="m" id="w1zv"></b></div>
-      <div class="status"></div>
+      <div class="status" style="min-height:76px"></div>
+      <div class="ctl"><button id="w1go" class="b pri">▶ שוב מההתחלה</button></div>
     </div>
   </div>
   <div class="step">
@@ -302,22 +303,46 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
 </div>
 
 <!-- 2 -->
-<div class="screen" data-t="וקטור לפי נקודות">
+<div class="screen" data-t="וקטור במרחב" data-w="w2">
   <span class="badge cls">בכיתה</span>
-  <h2>וקטור בין שתי נקודות</h2>
+  <h2>וקטור במרחב</h2>
   <div class="step">
+    <figure id="f2v" style="margin:6px 0"></figure>
+    <div class="def"><span class="t">וקטור במרחב</span>גם וקטור מתואר בשלושה מספרים, <b>שיעורי הווקטור</b>:<div class="mline"><span class="m"><span class="v c-vec">u</span> = (2, 3, 2)</span></div>זהו הווקטור שיוצא מהראשית <span class="m">O</span>, ומגיע לנקודה שיש לה אותם שיעורים:<div class="mline"><span class="m">P(2, 3, 2)</span></div></div>
+  </div>
+  <div class="step">
+    <h3>ואם הווקטור לא יוצא מהראשית?</h3>
     <figure id="f2" style="margin:6px 0"></figure>
     <p>נתונות שתי נקודות:</p>
-    <div class="mline"><span class="m">A(3, 1, 1)</span></div><div class="mline"><span class="m">B(1, 4, 3)</span></div>
-    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br>כמה צריך לזוז בכיוון ציר <span class="m">x</span>, כמה בכיוון ציר <span class="m">y</span> וכמה בכיוון ציר <span class="m">z</span>, כדי להגיע מ־ <span class="m">A</span> אל <span class="m">B</span>?</div>
+    <div class="mline"><span class="m">A(3, 1, 3)</span></div><div class="mline"><span class="m">B(1, 4, 4)</span></div>
+    <div class="disc"><span class="t">חשבו לפני שממשיכים</span><br>מה השיעורים של הווקטור <span class="v c-eq">AB</span>, שיוצא מ־ <span class="m">A</span> ולא מהראשית?<br>אפשר להיעזר בשאלה: כמה צעדים הולכים מ־ <span class="m">A</span> אל <span class="m">B</span> בכל אחד משלושת הכיוונים, ולאיזה צד?</div>
   </div>
   <div class="step">
-    <p>בכל כיוון מחסרים: <b>סוף פחות התחלה</b>.</p>
-    <div class="mline"><span class="m"><span class="v c-eq">AB</span> = (1 − 3, 4 − 1, 3 − 1)</span></div><div class="mline"><span class="m"><span class="v c-eq">AB</span> = (−2, 3, 2)</span></div>
-    <div class="def"><span class="t">וקטור לפי שתי נקודות</span>מחסרים את הנקודה שבה הווקטור <b>מתחיל</b> מהנקודה שבה הוא <b>נגמר</b>:<div class="mline"><span class="m"><span class="v">AB</span> = B − A</span></div></div>
+    <p><b>סופרים צעדים מ־ <span class="m">A</span> אל <span class="m">B</span>.</b></p>
+    <p>בכיוון ציר <span class="m">x</span> הולכים מ־3 אל 1, כלומר 2 צעדים אחורה:</p>
+    <div class="mline"><span class="m">1 − 3 = −2</span></div>
+    <p>בכיוון ציר <span class="m">y</span> הולכים מ־1 אל 4, כלומר 3 צעדים קדימה:</p>
+    <div class="mline"><span class="m">4 − 1 = 3</span></div>
+    <p>בכיוון ציר <span class="m">z</span> הולכים מ־3 אל 4, כלומר צעד אחד למעלה:</p>
+    <div class="mline"><span class="m">4 − 3 = 1</span></div>
+    <p>לכן:</p>
+    <div class="mline"><span class="m"><span class="v c-eq">AB</span> = (−2, 3, 1)</span></div>
   </div>
   <div class="step">
-    <div class="note">זו לא נוסחה חדשה. הולכים מ־ <span class="m">A</span> אל <span class="m">B</span> דרך הראשית:<div class="mline"><span class="m"><span class="v">AB</span> = <span class="v">AO</span> + <span class="v">OB</span> = <span class="v">OB</span> − <span class="v">OA</span></span></div>לכן לווקטור שיוצא מהראשית יש אותם שיעורים כמו לנקודה שהוא מגיע אליה.</div>
+    <h3>מזיזים את הווקטור לראשית</h3>
+    <div class="recall"><span class="t">תזכורת משיעור 1</span>שני וקטורים שווים אם יש להם אותו אורך ואותו כיוון. לכן מותר להזיז וקטור, והוא נשאר אותו וקטור.</div>
+    <p>לחצו על הכפתור, או הזיזו את הסליידר, וראו לאיזו נקודה מגיע <span class="v c-eq">AB</span> כשהוא יוצא מהראשית.</p>
+    <div class="widget" id="w2">
+      <div class="wt">מזיזים את <span class="m">AB</span> לראשית</div>
+      <div class="slot"></div>
+      <div class="ctl"><span>הזזה</span><input type="range" dir="ltr" id="w2t" min="0" max="100" step="1" value="0" style="flex:1;min-width:120px;accent-color:#16935a"><b class="m" id="w2tv"></b></div>
+      <div class="status" style="min-height:128px"></div>
+      <div class="ctl"><button id="w2go" class="b pri">▶ הזיזו לראשית</button></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="def"><span class="t">וקטור בין שתי נקודות</span>מחסרים משיעורי הנקודה שבה הווקטור <b>נגמר</b> את שיעורי הנקודה שבה הוא <b>מתחיל</b>:<div class="mline"><span class="m"><span class="v">AB</span> = B − A</span></div></div>
+    <div class="note">זה בדיוק חיסור הווקטורים שכבר הכרנו. הולכים מ־ <span class="m">A</span> אל <span class="m">B</span> דרך הראשית:<div class="mline"><span class="m"><span class="v">AB</span> = <span class="v">AO</span> + <span class="v">OB</span> = <span class="v">OB</span> − <span class="v">OA</span></span></div></div>
   </div>
 </div>
 
@@ -421,7 +446,8 @@ details.enrich h4{margin:10px 0 4px;font-size:15.5px;color:#5149D6;font-weight:5
 <div class="screen" data-t="סיכום">
   <h2>סיכום השיעור</h2>
   <ul class="sumcards">
-    <li><b>וקטור לפי נקודות:</b> סוף פחות התחלה.<div class="mline"><span class="m"><span class="v">AB</span> = B − A</span></div></li>
+    <li><b>וקטור שיוצא מהראשית:</b> השיעורים שלו הם שיעורי הנקודה שהוא מגיע אליה.</li>
+    <li><b>וקטור בין שתי נקודות:</b> סוף פחות התחלה.<div class="mline"><span class="m"><span class="v">AB</span> = B − A</span></div></li>
     <li><b>חיבור וכפל במספר:</b> בכל כיוון בנפרד.</li>
     <li><b>אותו כיוון (או כיוונים מנוגדים):</b> אותו מספר <span class="m">k</span> מתאים בכל שלושת הכיוונים.</li>
     <li><b>מכפלה סקלרית:</b><div class="mline"><span class="m"><span class="v">u</span> · <span class="v">v</span> = x₁x₂ + y₁y₂ + z₁z₂</span></div>אם היא 0, הווקטורים ניצבים.</li>
@@ -672,7 +698,7 @@ function PileSteps(id,steps,fig){
 function Space3(id,make,{home={th:.6,ph:1.12},look=[0,1.2,0],dist=12,text=()=>{}}={}){
   const w=document.getElementById(id);let G=null,loading=false;
   function scene(slot){const T=THREE,V3=(x,y,z)=>new T.Vector3(x,y,z),UP=V3(0,1,0);
-    const cv=document.createElement('canvas');cv.style.cssText='display:block;width:100%;cursor:grab;touch-action:pan-y';cv.setAttribute('aria-label','שרטוט תלת־ממדי');
+    const cv=document.createElement('canvas');cv.style.cssText='display:block;width:100%;cursor:grab;touch-action:none';cv.setAttribute('aria-label','שרטוט תלת־ממדי');
     const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});slot.innerHTML='';slot.appendChild(cv);r.setPixelRatio(Math.min(devicePixelRatio||1,2));
     const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,200);sc.add(new T.HemisphereLight(0xffffff,0xb9c4dd,2.2));const sun=new T.DirectionalLight(0xffffff,1.7);sun.position.set(5,12,8);sc.add(sun);
     const mat=(c,o=1)=>new T.MeshLambertMaterial({color:c,transparent:o<1,opacity:o}),mesh=(g,m,p)=>{const x=new T.Mesh(g,m);if(p)x.position.copy(p);sc.add(x);return x};
@@ -743,13 +769,40 @@ const a_=V('a'),b_=V('b'),c_=V('c');
 const SL12=()=>PLN({P:{a:[2,.2,2.3],P:[3.2,2,0],b:[4.1,3.35,-1.72]},hide:['a','b','P'],seg:[['a','P',COL.vec],['P','b',COL.vec,1]]});
 
 /* ================= lesson 9 widgets: axes in space ================= */
-const W1=(()=>{const S3=['x','y','z'].map(n=>sld('w1'+n)),st=document.querySelector('#w1 .status');let SP=null;
-  const text=()=>{const [x,y,z]=S3.map(s=>+s.value);S3.forEach(s=>sld(s.id+'v').textContent=nfmt(+s.value));const n0=[x,y,z].filter(v=>v===0).length;
-    const pl=z===0?'xy':y===0?'xz':'yz',axn=x!==0?'x':y!==0?'y':'z';
-    st.innerHTML=TX(`$$P(${[x,y,z].map(nfmt).join(', ')})$$`)+TX(n0===3?'<b class="c-eq">זו הראשית, $O$.</b>':n0===2?`<b class="c-eq">$P$ על ציר $${axn}$.</b>`:n0===1?`<b class="c-eq">$P$ במישור $${pl}$.</b>`:'')};
-  SP=Space3('w1',K=>{K.axes(4.4,2.2);const f=K.sheet(K.C(1,1,0),K.C(1,0,0),K.C(0,1,0),3.2,0x2f5bea,.1),a=K.rod(COL.vec,.07),b=K.rod(COL.vec2,.07),c=K.rod(COL.dir,.07),op=K.arrow(COL.eq,.06),p=K.dot(K.C(0,0,0),0xc92a2a,.17),l=K.label('P','#c92a2a',.75);K.dot(K.C(0,0,0));K.label('O').position.copy(K.C(-.1,-.35,-.32));
-    return ()=>{const [x,y,z]=S3.map(s=>+s.value),P=K.C(x,y,z),q=[K.C(0,0,0),K.C(x,0,0),K.C(x,y,0),P];[a,b,c].forEach((r,i)=>{r.visible=q[i].distanceTo(q[i+1])>.01;if(r.visible)r.aim(q[i],q[i+1])});op.visible=P.length()>.4;if(op.visible)op.aim(q[0],P);p.position.copy(P);l.position.copy(P).add(K.V3(.3,.4,0))}},{text,home:{th:.72,ph:1.12},look:[1.1,.9,.9],dist:14});
-  S3.forEach(s=>s.addEventListener('input',()=>SP.update()));return SP})();
+const seen9=(id,fn)=>{const w=sld(id);if(!('IntersectionObserver' in window))return fn();const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)&&w.querySelector('canvas')){io.disconnect();fn()}},{threshold:[.5,.6,.7]});const go=()=>w.querySelector('canvas')?io.observe(w.querySelector('canvas')):setTimeout(go,200);go()};
+const still9=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* the point walks by itself from the origin, one unit at a time: first along x, then y, then z */
+const W1=(()=>{const S3=['x','y','z'].map(n=>sld('w1'+n)),st=document.querySelector('#w1 .status'),go=sld('w1go'),NM=['x','y','z'],CL=['c-vec','c-vec2','c-dir'];
+  let SP=null,k=1e9,raf=0,last='',busy=false;
+  const goal=()=>S3.map(s=>+s.value),total=()=>goal().reduce((t,v)=>t+Math.abs(v),0);
+  // where the point is after k steps, and along which axis it is moving
+  const at=k=>{let r=k;const p=[0,0,0];let ax=-1;goal().forEach((v,i)=>{const n=Math.min(Math.abs(v),Math.max(0,r));if(n>0)ax=i;p[i]=Math.sign(v)*n;r-=Math.abs(v)});return {p,ax}};
+  const text=()=>{const G=goal(),[x,y,z]=G,done=k>=total();S3.forEach(s=>sld(s.id+'v').textContent=nfmt(+s.value));let h;
+    if(done){const n0=G.filter(v=>v===0).length,pl=z===0?'xy':y===0?'xz':'yz',axn=x!==0?'x':y!==0?'y':'z';
+      h=TX(`$$P(${G.map(nfmt).join(', ')})$$`)+TX(n0===3?'<b class="c-eq">זו הראשית, $O$.</b>':n0===2?`<b class="c-eq">הגענו! $P$ על ציר $${axn}$.</b>`:n0===1?`<b class="c-eq">הגענו! $P$ במישור $${pl}$.</b>`:'<b class="c-eq">הגענו!</b>')}
+    else{const a=at(Math.ceil(k+1e-6)),i=a.ax,n=Math.abs(a.p[i]);h=TX(`$$(${at(Math.floor(k)).p.map(v=>nfmt(v||0)).join(', ')})$$`)+TX(`<b class="${CL[i]}">צעד ${n} מתוך ${Math.abs(G[i])} בכיוון ציר $${NM[i]}$${G[i]<0?' (אחורה)':''}</b>`)}
+    if(h!==last){last=h;st.innerHTML=h}};
+  SP=Space3('w1',K=>{K.axes(4.4,2.2);K.sheet(K.C(1,1,0),K.C(1,0,0),K.C(0,1,0),3.2,0x2f5bea,.1);
+    const rods=[COL.vec,COL.vec2,COL.dir].map(c=>K.rod(c,.07)),op=K.arrow(COL.eq,.06),p=K.dot(K.C(0,0,0),0xc92a2a,.2),l=K.label('P','#c92a2a',.75),prints=[...Array(12)].map(()=>K.dot(K.C(0,0,0),0x172230,.1));
+    const ghost=K.mesh(new K.T.SphereGeometry(.2,16,12),K.mat(0xc92a2a,.28));K.dot(K.C(0,0,0));K.label('O').position.copy(K.C(-.1,-.35,-.32));
+    return ()=>{const G=goal(),T=total(),done=k>=T,c=at(k).p,P=K.C(...c),q=[K.C(0,0,0),K.C(c[0],0,0),K.C(c[0],c[1],0),P];
+      rods.forEach((r,i)=>{r.visible=q[i].distanceTo(q[i+1])>.01;if(r.visible)r.aim(q[i],q[i+1])});
+      prints.forEach((d,i)=>{d.visible=i+1<=k+1e-6&&i+1<T;if(d.visible)d.position.copy(K.C(...at(i+1).p))});
+      ghost.visible=!done;ghost.position.copy(K.C(...G));op.visible=done&&P.length()>.4;if(op.visible)op.aim(q[0],P);p.position.copy(P);l.position.copy(P).add(K.V3(.3,.4,0))}},{text,home:{th:.72,ph:1.12},look:[1.1,1.15,.9],dist:14.6});
+  const stop=()=>{cancelAnimationFrame(raf);busy=false};
+  const walk=()=>{stop();const T=total();if(still9||!T){k=1e9;SP.update();return}busy=true;const t0=performance.now()+500,U=620;k=0;SP.update();
+    const f=t=>{const s=Math.max(0,(t-t0)/U),n=Math.floor(s),e=Math.min(1,(s-n)/.72);k=Math.min(T,n+e*e*(3-2*e));SP.update();if(k<T)raf=requestAnimationFrame(f);else busy=false};raf=requestAnimationFrame(f)};
+  S3.forEach(s=>{s.addEventListener('input',()=>{stop();k=0;SP.update()});s.addEventListener('change',walk)});go.onclick=walk;seen9('w1',walk);return SP})();
+
+/* the vector AB slides, without turning, until it starts at the origin */
+const W2=(()=>{const s=sld('w2t'),st=document.querySelector('#w2 .status'),go=sld('w2go'),A=[3,1,3],D=[-2,3,1];let raf=0,last='';
+  const text=()=>{const v=+s.value;sld('w2tv').textContent='';const h=v>=100?TX('<b class="c-eq">הווקטור יוצא מהראשית, ומגיע לנקודה:</b>$$(−2, 3, 1)$$אלה השיעורים שלו.'):v<=0?TX('הווקטור יוצא מ־ $A$ ומגיע ל־ $B$.'):'מזיזים, בלי לסובב ובלי לשנות את האורך.';if(h!==last){last=h;st.innerHTML=h}};
+  const SP=Space3('w2',K=>{K.axes(4.4,2.6);K.sheet(K.C(1,1,0),K.C(1,0,0),K.C(0,1,0),3.2,0x2f5bea,.1);const c=p=>K.C(...p),B=A.map((v,i)=>v+D[i]),old=K.rod(0x9aa7bd,.035);old.aim(c(A),c(B));K.dot(c(A));K.dot(c(B));K.dot(c([0,0,0]));
+    K.label('A').position.copy(c(A)).add(K.V3(-.1,-.4,0));K.label('B').position.copy(c(B)).add(K.V3(.3,.3,0));K.label('O').position.copy(K.C(-.1,-.35,-.32));const ar=K.arrow(COL.eq,.075),end=K.dot(c(D),0xc92a2a,.15),rods=[COL.vec,COL.vec2,COL.dir].map(x=>K.rod(x,.05));
+    const q=[[0,0,0],[D[0],0,0],[D[0],D[1],0],D].map(c);rods.forEach((r,i)=>r.aim(q[i],q[i+1]));
+    return ()=>{const t=+s.value/100,p=A.map(v=>v*(1-t)),on=t>=1;ar.aim(c(p),c(p.map((v,i)=>v+D[i])));end.visible=on;rods.forEach(r=>r.visible=on)}},{text,home:{th:.72,ph:1.12},look:[1,1.5,.4],dist:16});
+  const play=()=>{cancelAnimationFrame(raf);if(still9){s.value=100;SP.update();return}s.value=0;SP.update();const t0=performance.now()+400,f=t=>{const e=Math.max(0,Math.min(1,(t-t0)/2400));s.value=100*e*e*(3-2*e);SP.update();if(e<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+  s.addEventListener('input',()=>{cancelAnimationFrame(raf);SP.update()});go.onclick=play;return SP})();
 
 const CB=o=>boxA(2,2,2,{k:62,ax:[2.9,2.9,2.7],...o,pts:{M:[2,2,1],...(o.pts||{})},off:{M:[15,0],...(o.off||{})}});
 const W6=PileSteps('w6',[
@@ -758,12 +811,13 @@ const W6=PileSteps('w6',[
   "<b>המכפלה הסקלרית, והאורכים</b> (כל אחד כשורש של המכפלה הסקלרית):$$[MA:1] · [MA':2] = 4 + 4 − 1 = 7 ;; |[MA:1]| = √(4 + 4 + 1) = 3 ;; |[MA':2]| = √(4 + 4 + 1) = 3$$",
   "<b>הזווית,</b> לפי הנוסחה לזווית בין וקטורים:$$cos α = {7/3 · 3} = {7/9} // α ≈ 38.94°$$",
 ],k=>CB({ar:k>=1?[['M','A',COL.vec,'',0],['M',"A'",COL.vec2,'',0]]:[]}));
-const WIDGETS={w1:W1,w6:W6};
+const WIDGETS={w1:W1,w2:W2,w6:W6};
 
 put('f0',ax3({ax:[3.2,3.4,3.2],ar:[[[0,0,0],[1,0,0],COL.vec,'1',[-12,-6]],[[0,0,0],[0,1,0],COL.vec2,'1',[0,17]],[[0,0,0],[0,0,1],COL.dir,'1',[14,0]]],k:46}));
 const path9=(p,o={})=>ax3({ax:[4,5,3.6],box:p,pts:{P:p,O:[0,0,0]},off:{O:[-14,-8]},ar:[[[0,0,0],[p[0],0,0],COL.vec,String(p[0]),[-14,-4]],[[p[0],0,0],[p[0],p[1],0],COL.vec2,String(p[1]),[0,17]],[[p[0],p[1],0],p,COL.dir,String(p[2]),[14,0]]],...o});
 put('f1',path9([2,3,2]));
-const AB9=ask=>ax3({ax:[4.2,5,4],pts:{A:[3,1,1],B:[1,4,3]},off:{A:[-14,4]},seg:[[[3,1,0],'A','#9aa7bd',1,1.4],[[1,4,0],'B','#9aa7bd',1,1.4]],ar:[['A','B',COL.eq,'AB',[0,-20]]]});
+put('f2v',ax3({ax:[4,5,3.6],box:[2,3,2],pts:{P:[2,3,2],O:[0,0,0]},off:{O:[-14,-8]},ar:[['O','P',COL.vec,'u',[-6,-20]]]}));
+const AB9=ask=>ax3({ax:[4.2,5,4.4],pts:{A:[3,1,3],B:[1,4,4]},off:{A:[-14,4]},seg:[[[3,1,0],'A','#9aa7bd',1,1.4],[[1,4,0],'B','#9aa7bd',1,1.4]],ar:[['A','B',COL.eq,'AB',[0,-20]]]});
 put('f2',AB9());
 put('f3',ax3({ax:[4,4.6,4],ar:[[[0,0,0],[2,3,0],COL.vec,'u',[4,18]],[[0,0,0],[1,-1,3],COL.vec2,'v',[-16,2]],[[0,0,0],[3,2,3],COL.eq,'u + v',[-2,-44]]],seg:[[[2,3,0],[3,2,3],COL.vec2,1,2],[[1,-1,3],[3,2,3],COL.vec,1,2]]}));
 put('f4',ax3({ax:[3.4,3.4,3],neg:1,ar:[[[0,0,0],[1,2,-1],COL.vec,'u',[10,16]],[[0,0,0],[3,0,2],COL.vec2,'v',[-16,-4]]],k:42}));
